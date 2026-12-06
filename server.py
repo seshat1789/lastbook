@@ -886,8 +886,6 @@ def vector_rows(z, x, y):
     lon0, lat0, lon1, lat1 = tile_bounds(z, x, y)
     pad = (lon1 - lon0) * .04
     args = (lon0 - pad, lon1 + pad, lat0 - pad, lat1 + pad, z)
-    sql = ('SELECT f.id,f.layer,f.cls,f.name,f.minz,f.geom FROM feat_idx i JOIN feat f ON f.id=i.id '
-           'WHERE i.maxx>=? AND i.minx<=? AND i.maxy>=? AND i.miny<=? AND i.minz<=?')
     rows = []
     for filename in ('map.sqlite', 'national.sqlite', 'water.sqlite'):
         dbs = _map_dbs(filename)
@@ -898,7 +896,7 @@ def vector_rows(z, x, y):
             if all(i * 100000 + j in cells for i in range(int((lon0 + 180) / c), int((lon1 + 180) / c) + 1)
                    for j in range(int((lat0 + 90) / c), int((lat1 + 90) / c) + 1)):
                 continue
-        found = map_sets.union_rows(dbs, sql + ' ORDER BY f.id', args, key=lambda row: row[1:])
+        found = map_sets.unique_rows((db.tile_features(args) for db in dbs), key=lambda row: row[1:])
         rows.extend((filename, *r) for r in found)
     return rows
 
@@ -2001,9 +1999,7 @@ def places(q, limit=20, near=None):
             return 3
         k = (round(r[3], 2), round(r[4], 2))
         if k not in size:
-            hits = [nat.execute("SELECT MIN(CASE f.cls WHEN 'city' THEN 0 WHEN 'town' THEN 1 ELSE 2 END) FROM feat_idx i JOIN feat f ON f.id=i.id "
-                                "WHERE i.minx BETWEEN ? AND ? AND i.miny BETWEEN ? AND ? AND i.minz<=10 AND f.layer='place' AND f.name=?",
-                                (r[4] - .08, r[4] + .08, r[3] - .08, r[3] + .08, r[0])).fetchone()[0] for nat in nationals]
+            hits = [nat.place_importance((r[4] - .08, r[4] + .08, r[3] - .08, r[3] + .08, r[0])) for nat in nationals]
             size[k] = min((hit for hit in hits if hit is not None), default=2)
         return size[k]
     home = near or home_area()

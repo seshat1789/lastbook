@@ -25,6 +25,13 @@ A map set lives in the data folder. `map-set.json` at its top lists the files an
 | `library-data/geography/resources/atlas.sqlite` | `resource`, `spatial` | Natural resource records. The state map checked held minerals only; the fish, boating and well layers are labelled California in `web/map.js` | `server.py` |
 | `derived/geo/addresses/` | one index per state | Street addresses for address search | `engine/address_search.py` |
 
+A desktop map can declare `geometry.layout = "spatial-block-v2"` in `map-set.json`. In that case
+`derived/geo/national.lbix` locates features in `derived/geo/national.lbgeom`, and `national.sqlite` still holds
+the place pins and metadata. Setup verifies the two checksums and the correspondence between the index and blocks
+before it installs the set. Each installed map keeps its own reader, so a SQLite map and a compact map can share a
+library. Offer the compact pair through catalogs for clients that support it. The iPad catalog still needs its own
+compatible reader before it can list compact maps.
+
 Two kinds of table carry the things a person can tap:
 
 - `poi(id, cls, name, lon, lat)`: a point with a class, such as `hospital` or `fuel`.

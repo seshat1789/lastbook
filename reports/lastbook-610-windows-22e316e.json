@@ -1,0 +1,1752 @@
+{
+  "revision": "22e316e2f2126f813254eba6212224a6bb000479",
+  "case": "mmfix",
+  "original_archive_sha256": "4f3a85ba87874a011950082bf5340bc4b70a825237ca23ed0597bd62b67e4cf6",
+  "baseline_archive_sha256": "6eedb9832ab3bfc34ff9519146d9bec63b44e205958e8d285e8a9fb890818763",
+  "replacement_archive_sha256": "4f3a85ba87874a011950082bf5340bc4b70a825237ca23ed0597bd62b67e4cf6",
+  "archive_member_content_identical": true,
+  "baseline": {
+    "RI": {
+      "tiles": [
+        {
+          "path": "/api/map/tile/9/154/190",
+          "features": 3561,
+          "sha256": "76c8faab7cc0e58eec78dfb647e7d23e1e4e0a67f02452b589e086084c961ea8"
+        },
+        {
+          "path": "/api/map/tile/12/1235/1523",
+          "features": 2382,
+          "sha256": "c2bffaef677868add2406cc5b53ee7fdca9377dd50b7664646092d9beb7487f4"
+        },
+        {
+          "path": "/api/map/tile/15/9883/12185",
+          "features": 1444,
+          "sha256": "3ebb8b84796d1aae989a2524161982a51ee133108c56e64346948ff6893fbb3a"
+        },
+        {
+          "path": "/api/map/tile/17/39535/48742",
+          "features": 141,
+          "sha256": "62e333ed62ed5702696180b2e7904fea11ed2e192c9fd44c66aedd3c6e3405da"
+        },
+        {
+          "path": "/api/map/tile/9/154/191",
+          "features": 551,
+          "sha256": "caf98e06033c3988c80710f3f2137c70a01a5218b9d2bd8c66dc5030959baba3"
+        },
+        {
+          "path": "/api/map/tile/12/1236/1528",
+          "features": 496,
+          "sha256": "b2bcaec84660cfc664d25d1f561cdb86c0fae659b8c6a1a3018fbf034e9f6e6a"
+        },
+        {
+          "path": "/api/map/tile/15/9892/12226",
+          "features": 1377,
+          "sha256": "d6999f3dd6e0356c1b9496320cf9c7489c0ca4e4ed2203ce1e5628fd577356f1"
+        },
+        {
+          "path": "/api/map/tile/17/39571/48904",
+          "features": 231,
+          "sha256": "30aaf95a45abd9864f15cac9525a94d5b2cae7afc223e2b6c2c50c5b9773990b"
+        },
+        {
+          "path": "/api/map/tile/9/154/190",
+          "features": 3561,
+          "sha256": "76c8faab7cc0e58eec78dfb647e7d23e1e4e0a67f02452b589e086084c961ea8"
+        },
+        {
+          "path": "/api/map/tile/12/1236/1522",
+          "features": 577,
+          "sha256": "632a7eb7ce8296eda42043ffcc043e3a772e17c4abd2856613f1501226b6b67b"
+        },
+        {
+          "path": "/api/map/tile/15/9888/12183",
+          "features": 795,
+          "sha256": "f748afbe2767d82c1a63add53489aba9dce298c6ac011377a3748b5e0c231a80"
+        },
+        {
+          "path": "/api/map/tile/17/39552/48735",
+          "features": 17,
+          "sha256": "a55515c3e399be8aa98161cb2aa46015134b9c0e2358d172b930e9b808284f72"
+        }
+      ],
+      "address_results": [
+        {
+          "name": "25 DORRANCE Street",
+          "kind": "Street address",
+          "detail": "RI, 02903",
+          "lat": 41.824142,
+          "lon": -71.412914,
+          "source": "Overture Maps",
+          "onMap": true
+        }
+      ],
+      "place_results": [
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Providence County, Rhode Island",
+          "lat": 41.8239891,
+          "lon": -71.4128343,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Polk County, Florida",
+          "lat": 28.1539044,
+          "lon": -81.9734145,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Fort Bend County, Texas",
+          "lat": 29.681,
+          "lon": -95.6494,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Union County, Florida",
+          "lat": 30.0041267,
+          "lon": -82.5473413,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Polk County, Texas",
+          "lat": 30.6654762,
+          "lon": -94.8938218,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Grady County, Georgia",
+          "lat": 30.8607467,
+          "lon": -84.2896262,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Angelina County, Texas",
+          "lat": 31.3243513,
+          "lon": -94.7963202,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Forrest County, Mississippi",
+          "lat": 31.4307263,
+          "lon": -89.3611742,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "James V Turner Reservoir",
+          "kind": "Dam",
+          "detail": "Providence County, Rhode Island · also called East Providence Water Works",
+          "lat": 41.83319855,
+          "lon": -71.34188076,
+          "source": "water",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Covington County, Mississippi",
+          "lat": 31.6404428,
+          "lon": -89.5056227,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Butler County, Alabama",
+          "lat": 31.7221001,
+          "lon": -86.8227551,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Marengo County, Alabama",
+          "lat": 32.3418079,
+          "lon": -87.7805662,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Attala County, Mississippi",
+          "lat": 33.0492959,
+          "lon": -89.4150718,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Denton County, Texas",
+          "lat": 33.2334,
+          "lon": -96.961582,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Berkeley County, South Carolina",
+          "lat": 33.270446,
+          "lon": -79.8986888,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Orangeburg County, South Carolina",
+          "lat": 33.3926614,
+          "lon": -80.5420358,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Randolph County, Alabama",
+          "lat": 33.3990028,
+          "lon": -85.3735614,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Jefferson County, Alabama",
+          "lat": 33.4528896,
+          "lon": -87.2999999,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Talladega County, Alabama",
+          "lat": 33.5139949,
+          "lon": -86.0577482,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Walker County, Alabama",
+          "lat": 33.7220536,
+          "lon": -87.3338926,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Lexington County, South Carolina",
+          "lat": 34.0165361,
+          "lon": -81.2600998,
+          "source": "USGS GNIS",
+          "onMap": true
+        }
+      ],
+      "map_find_label": "25 DORRANCE StreetStreet address · RI, 02903",
+      "map_find_target": "#/map?lat=41.82414&lon=-71.41291&z=15.00&layers=hospital,water,reservoir",
+      "canvas_colors": 16171,
+      "visible_tile_requests": 9
+    },
+    "DE": {
+      "tiles": [
+        {
+          "path": "/api/map/tile/9/148/194",
+          "features": 3804,
+          "sha256": "3e2307ff56904b4f28b949f810f12914cf7cd109df79ba5f9c25028450c20082"
+        },
+        {
+          "path": "/api/map/tile/12/1188/1554",
+          "features": 2126,
+          "sha256": "e9e65aff4f5d68a11e6b7afc2e69a8f3cdf25f19d590958787d84afbe460b7a5"
+        },
+        {
+          "path": "/api/map/tile/15/9507/12435",
+          "features": 1095,
+          "sha256": "0bd0f35acfcee6a3e1dcc3be0e41e8c1e8ef0f3e0af1856f38ba0cbb4c6519ae"
+        },
+        {
+          "path": "/api/map/tile/17/38030/49742",
+          "features": 107,
+          "sha256": "8db277b6e41ba66308d9383cf613ea28da3c8280e9b29327469ac3c549902e02"
+        },
+        {
+          "path": "/api/map/tile/9/148/195",
+          "features": 1427,
+          "sha256": "cf1408539872fc104e482375bdc6ad3ce29b1aa2819b5ca52ffeddb78e64bc8c"
+        },
+        {
+          "path": "/api/map/tile/12/1188/1563",
+          "features": 1056,
+          "sha256": "dcd5d5e366fe0c748aa3cede28e8cc9b4c402ca1f46dbb7c723c673d59cd41b8"
+        },
+        {
+          "path": "/api/map/tile/15/9509/12504",
+          "features": 1408,
+          "sha256": "4172d899091d90d5a1dcff465c9f3133432f2ead9020a220688c791efcceba81"
+        },
+        {
+          "path": "/api/map/tile/17/38038/50018",
+          "features": 124,
+          "sha256": "ab68237f716b26f41de120cf296a09d345748064bce2086550f8f717fd8462d6"
+        },
+        {
+          "path": "/api/map/tile/9/149/196",
+          "features": 836,
+          "sha256": "d10e1068ce6fe82682c2985aac949c6986fbd1d1a8f398db64644b63cd346c1f"
+        },
+        {
+          "path": "/api/map/tile/12/1193/1569",
+          "features": 476,
+          "sha256": "07ab3042ae66030a2bd6a75482314a8aa7763e239688cc52c4eb2c5486fae390"
+        },
+        {
+          "path": "/api/map/tile/15/9550/12556",
+          "features": 671,
+          "sha256": "65df5b3dec941403d878514e84b682892b25b4f318ce2991c4fe493a271a9f1f"
+        },
+        {
+          "path": "/api/map/tile/17/38200/50225",
+          "features": 83,
+          "sha256": "c014133794eb22ae89a57ec628817d6e55c568d17ff1e7d00bdf579d8345f831"
+        }
+      ],
+      "address_results": [
+        {
+          "name": "800 North FRENCH Street",
+          "kind": "Street address",
+          "detail": "Wilmington, DE, 19801",
+          "lat": 39.742947,
+          "lon": -75.54672,
+          "source": "Overture Maps",
+          "onMap": true
+        },
+        {
+          "name": "800 North FRENCH Street",
+          "kind": "Street address",
+          "detail": "Wilmington, DE, 19801",
+          "lat": 39.743186,
+          "lon": -75.546847,
+          "source": "Overture Maps",
+          "onMap": true
+        }
+      ],
+      "place_results": [
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "New Hanover County, North Carolina",
+          "lat": 34.2257256,
+          "lon": -77.9447102,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.7459467,
+          "lon": -75.5465889,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Clinton County, Ohio",
+          "lat": 39.4453393,
+          "lon": -83.8285375,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Middlesex County, Massachusetts",
+          "lat": 42.5464828,
+          "lon": -71.1736669,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Chatham County, Georgia",
+          "lat": 31.9818819,
+          "lon": -80.9970558,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Los Angeles County, California",
+          "lat": 33.780018,
+          "lon": -118.2625711,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Fluvanna County, Virginia",
+          "lat": 37.8493085,
+          "lon": -78.2013913,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Wabaunsee County, Kansas",
+          "lat": 38.7444509,
+          "lon": -95.9594343,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "City of Wilmington Sewage Lagoon",
+          "kind": "Dam",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.72813,
+          "lon": -75.5073,
+          "source": "water",
+          "onMap": true
+        },
+        {
+          "name": "City of Wilmington Sludge Disposal Area",
+          "kind": "Dam",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.7303,
+          "lon": -75.50693,
+          "source": "water",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Dearborn County, Indiana",
+          "lat": 39.0625573,
+          "lon": -84.9466193,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Salt Lake County, Utah",
+          "lat": 40.7227244,
+          "lon": -111.8752131,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Will County, Illinois",
+          "lat": 41.3078094,
+          "lon": -88.1467243,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Windham County, Vermont",
+          "lat": 42.8684143,
+          "lon": -72.8714868,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Houston County, Minnesota",
+          "lat": 43.5469146,
+          "lon": -91.5423643,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Essex County, New York",
+          "lat": 44.3883803,
+          "lon": -73.8154203,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington (historical)",
+          "kind": "town or neighborhood",
+          "detail": "Campbell County, Kentucky",
+          "lat": 38.85117,
+          "lon": -84.46311,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Beach",
+          "kind": "town or neighborhood",
+          "detail": "New Hanover County, North Carolina",
+          "lat": 34.018784,
+          "lon": -77.8985967,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Island",
+          "kind": "town or neighborhood",
+          "detail": "Chatham County, Georgia",
+          "lat": 32.0035477,
+          "lon": -80.973723,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Junction",
+          "kind": "town or neighborhood",
+          "detail": "Middlesex County, Massachusetts",
+          "lat": 42.5903709,
+          "lon": -71.166723,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Manor",
+          "kind": "town or neighborhood",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.6867795,
+          "lon": -75.5843695,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Manor Gardens",
+          "kind": "town or neighborhood",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.6728906,
+          "lon": -75.581314,
+          "source": "USGS GNIS",
+          "onMap": true
+        }
+      ],
+      "map_find_label": "800 North FRENCH StreetStreet address · Wilmington, DE, 19801",
+      "map_find_target": "#/map?lat=39.74319&lon=-75.54685&z=15.00&layers=hospital,water,reservoir",
+      "canvas_colors": 12633,
+      "visible_tile_requests": 12
+    }
+  },
+  "webview": "Edg/158.0.4370.61",
+  "install_ui": {
+    "ok": true,
+    "action": "Add update to list",
+    "completion": "Downloads complete\n782 MB · 100%\nRhode Island\n782 MB\nReady · 100%\n\nAll selected downloads are ready. Choose another area to continue."
+  },
+  "update_offer": {
+    "maps": {
+      "DE": {
+        "id": "DE",
+        "title": "DE",
+        "bytes": 1926181423,
+        "included": false,
+        "update_available": false
+      },
+      "RI": {
+        "id": "RI",
+        "title": "RI",
+        "bytes": 1861878317,
+        "included": false,
+        "update_available": true
+      }
+    },
+    "addresses": [
+      "DE",
+      "RI"
+    ],
+    "managed_addresses": [
+      "DE",
+      "RI"
+    ],
+    "active": "RI"
+  },
+  "after": {
+    "maps": {
+      "DE": {
+        "id": "DE",
+        "title": "DE",
+        "bytes": 1926181423,
+        "included": false,
+        "update_available": false
+      },
+      "RI": {
+        "id": "RI",
+        "title": "RI",
+        "bytes": 1861878317,
+        "included": false,
+        "update_available": false
+      }
+    },
+    "addresses": [
+      "DE",
+      "RI"
+    ],
+    "managed_addresses": [
+      "DE",
+      "RI"
+    ],
+    "active": "RI"
+  },
+  "after_update": {
+    "RI": {
+      "tiles": [
+        {
+          "path": "/api/map/tile/9/154/190",
+          "features": 3561,
+          "sha256": "76c8faab7cc0e58eec78dfb647e7d23e1e4e0a67f02452b589e086084c961ea8"
+        },
+        {
+          "path": "/api/map/tile/12/1235/1523",
+          "features": 2382,
+          "sha256": "c2bffaef677868add2406cc5b53ee7fdca9377dd50b7664646092d9beb7487f4"
+        },
+        {
+          "path": "/api/map/tile/15/9883/12185",
+          "features": 1444,
+          "sha256": "3ebb8b84796d1aae989a2524161982a51ee133108c56e64346948ff6893fbb3a"
+        },
+        {
+          "path": "/api/map/tile/17/39535/48742",
+          "features": 141,
+          "sha256": "62e333ed62ed5702696180b2e7904fea11ed2e192c9fd44c66aedd3c6e3405da"
+        },
+        {
+          "path": "/api/map/tile/9/154/191",
+          "features": 551,
+          "sha256": "caf98e06033c3988c80710f3f2137c70a01a5218b9d2bd8c66dc5030959baba3"
+        },
+        {
+          "path": "/api/map/tile/12/1236/1528",
+          "features": 496,
+          "sha256": "b2bcaec84660cfc664d25d1f561cdb86c0fae659b8c6a1a3018fbf034e9f6e6a"
+        },
+        {
+          "path": "/api/map/tile/15/9892/12226",
+          "features": 1377,
+          "sha256": "d6999f3dd6e0356c1b9496320cf9c7489c0ca4e4ed2203ce1e5628fd577356f1"
+        },
+        {
+          "path": "/api/map/tile/17/39571/48904",
+          "features": 231,
+          "sha256": "30aaf95a45abd9864f15cac9525a94d5b2cae7afc223e2b6c2c50c5b9773990b"
+        },
+        {
+          "path": "/api/map/tile/9/154/190",
+          "features": 3561,
+          "sha256": "76c8faab7cc0e58eec78dfb647e7d23e1e4e0a67f02452b589e086084c961ea8"
+        },
+        {
+          "path": "/api/map/tile/12/1236/1522",
+          "features": 577,
+          "sha256": "632a7eb7ce8296eda42043ffcc043e3a772e17c4abd2856613f1501226b6b67b"
+        },
+        {
+          "path": "/api/map/tile/15/9888/12183",
+          "features": 795,
+          "sha256": "f748afbe2767d82c1a63add53489aba9dce298c6ac011377a3748b5e0c231a80"
+        },
+        {
+          "path": "/api/map/tile/17/39552/48735",
+          "features": 17,
+          "sha256": "a55515c3e399be8aa98161cb2aa46015134b9c0e2358d172b930e9b808284f72"
+        }
+      ],
+      "address_results": [
+        {
+          "name": "25 DORRANCE Street",
+          "kind": "Street address",
+          "detail": "RI, 02903",
+          "lat": 41.824142,
+          "lon": -71.412914,
+          "source": "Overture Maps",
+          "onMap": true
+        }
+      ],
+      "place_results": [
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Providence County, Rhode Island",
+          "lat": 41.8239891,
+          "lon": -71.4128343,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Polk County, Florida",
+          "lat": 28.1539044,
+          "lon": -81.9734145,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Fort Bend County, Texas",
+          "lat": 29.681,
+          "lon": -95.6494,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Union County, Florida",
+          "lat": 30.0041267,
+          "lon": -82.5473413,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Polk County, Texas",
+          "lat": 30.6654762,
+          "lon": -94.8938218,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Grady County, Georgia",
+          "lat": 30.8607467,
+          "lon": -84.2896262,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Angelina County, Texas",
+          "lat": 31.3243513,
+          "lon": -94.7963202,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Forrest County, Mississippi",
+          "lat": 31.4307263,
+          "lon": -89.3611742,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "James V Turner Reservoir",
+          "kind": "Dam",
+          "detail": "Providence County, Rhode Island · also called East Providence Water Works",
+          "lat": 41.83319855,
+          "lon": -71.34188076,
+          "source": "water",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Covington County, Mississippi",
+          "lat": 31.6404428,
+          "lon": -89.5056227,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Butler County, Alabama",
+          "lat": 31.7221001,
+          "lon": -86.8227551,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Marengo County, Alabama",
+          "lat": 32.3418079,
+          "lon": -87.7805662,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Attala County, Mississippi",
+          "lat": 33.0492959,
+          "lon": -89.4150718,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Denton County, Texas",
+          "lat": 33.2334,
+          "lon": -96.961582,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Berkeley County, South Carolina",
+          "lat": 33.270446,
+          "lon": -79.8986888,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Orangeburg County, South Carolina",
+          "lat": 33.3926614,
+          "lon": -80.5420358,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Randolph County, Alabama",
+          "lat": 33.3990028,
+          "lon": -85.3735614,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Jefferson County, Alabama",
+          "lat": 33.4528896,
+          "lon": -87.2999999,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Talladega County, Alabama",
+          "lat": 33.5139949,
+          "lon": -86.0577482,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Walker County, Alabama",
+          "lat": 33.7220536,
+          "lon": -87.3338926,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Lexington County, South Carolina",
+          "lat": 34.0165361,
+          "lon": -81.2600998,
+          "source": "USGS GNIS",
+          "onMap": true
+        }
+      ],
+      "map_find_label": "25 DORRANCE StreetStreet address · RI, 02903",
+      "map_find_target": "#/map?lat=41.82414&lon=-71.41291&z=15.00&layers=hospital,water,reservoir",
+      "canvas_colors": 16170,
+      "visible_tile_requests": 9
+    },
+    "DE": {
+      "tiles": [
+        {
+          "path": "/api/map/tile/9/148/194",
+          "features": 3804,
+          "sha256": "3e2307ff56904b4f28b949f810f12914cf7cd109df79ba5f9c25028450c20082"
+        },
+        {
+          "path": "/api/map/tile/12/1188/1554",
+          "features": 2126,
+          "sha256": "e9e65aff4f5d68a11e6b7afc2e69a8f3cdf25f19d590958787d84afbe460b7a5"
+        },
+        {
+          "path": "/api/map/tile/15/9507/12435",
+          "features": 1095,
+          "sha256": "0bd0f35acfcee6a3e1dcc3be0e41e8c1e8ef0f3e0af1856f38ba0cbb4c6519ae"
+        },
+        {
+          "path": "/api/map/tile/17/38030/49742",
+          "features": 107,
+          "sha256": "8db277b6e41ba66308d9383cf613ea28da3c8280e9b29327469ac3c549902e02"
+        },
+        {
+          "path": "/api/map/tile/9/148/195",
+          "features": 1427,
+          "sha256": "cf1408539872fc104e482375bdc6ad3ce29b1aa2819b5ca52ffeddb78e64bc8c"
+        },
+        {
+          "path": "/api/map/tile/12/1188/1563",
+          "features": 1056,
+          "sha256": "dcd5d5e366fe0c748aa3cede28e8cc9b4c402ca1f46dbb7c723c673d59cd41b8"
+        },
+        {
+          "path": "/api/map/tile/15/9509/12504",
+          "features": 1408,
+          "sha256": "4172d899091d90d5a1dcff465c9f3133432f2ead9020a220688c791efcceba81"
+        },
+        {
+          "path": "/api/map/tile/17/38038/50018",
+          "features": 124,
+          "sha256": "ab68237f716b26f41de120cf296a09d345748064bce2086550f8f717fd8462d6"
+        },
+        {
+          "path": "/api/map/tile/9/149/196",
+          "features": 836,
+          "sha256": "d10e1068ce6fe82682c2985aac949c6986fbd1d1a8f398db64644b63cd346c1f"
+        },
+        {
+          "path": "/api/map/tile/12/1193/1569",
+          "features": 476,
+          "sha256": "07ab3042ae66030a2bd6a75482314a8aa7763e239688cc52c4eb2c5486fae390"
+        },
+        {
+          "path": "/api/map/tile/15/9550/12556",
+          "features": 671,
+          "sha256": "65df5b3dec941403d878514e84b682892b25b4f318ce2991c4fe493a271a9f1f"
+        },
+        {
+          "path": "/api/map/tile/17/38200/50225",
+          "features": 83,
+          "sha256": "c014133794eb22ae89a57ec628817d6e55c568d17ff1e7d00bdf579d8345f831"
+        }
+      ],
+      "address_results": [
+        {
+          "name": "800 North FRENCH Street",
+          "kind": "Street address",
+          "detail": "Wilmington, DE, 19801",
+          "lat": 39.742947,
+          "lon": -75.54672,
+          "source": "Overture Maps",
+          "onMap": true
+        },
+        {
+          "name": "800 North FRENCH Street",
+          "kind": "Street address",
+          "detail": "Wilmington, DE, 19801",
+          "lat": 39.743186,
+          "lon": -75.546847,
+          "source": "Overture Maps",
+          "onMap": true
+        }
+      ],
+      "place_results": [
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "New Hanover County, North Carolina",
+          "lat": 34.2257256,
+          "lon": -77.9447102,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.7459467,
+          "lon": -75.5465889,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Clinton County, Ohio",
+          "lat": 39.4453393,
+          "lon": -83.8285375,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Middlesex County, Massachusetts",
+          "lat": 42.5464828,
+          "lon": -71.1736669,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Chatham County, Georgia",
+          "lat": 31.9818819,
+          "lon": -80.9970558,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Los Angeles County, California",
+          "lat": 33.780018,
+          "lon": -118.2625711,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Fluvanna County, Virginia",
+          "lat": 37.8493085,
+          "lon": -78.2013913,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Wabaunsee County, Kansas",
+          "lat": 38.7444509,
+          "lon": -95.9594343,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "City of Wilmington Sewage Lagoon",
+          "kind": "Dam",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.72813,
+          "lon": -75.5073,
+          "source": "water",
+          "onMap": true
+        },
+        {
+          "name": "City of Wilmington Sludge Disposal Area",
+          "kind": "Dam",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.7303,
+          "lon": -75.50693,
+          "source": "water",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Dearborn County, Indiana",
+          "lat": 39.0625573,
+          "lon": -84.9466193,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Salt Lake County, Utah",
+          "lat": 40.7227244,
+          "lon": -111.8752131,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Will County, Illinois",
+          "lat": 41.3078094,
+          "lon": -88.1467243,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Windham County, Vermont",
+          "lat": 42.8684143,
+          "lon": -72.8714868,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Houston County, Minnesota",
+          "lat": 43.5469146,
+          "lon": -91.5423643,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Essex County, New York",
+          "lat": 44.3883803,
+          "lon": -73.8154203,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington (historical)",
+          "kind": "town or neighborhood",
+          "detail": "Campbell County, Kentucky",
+          "lat": 38.85117,
+          "lon": -84.46311,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Beach",
+          "kind": "town or neighborhood",
+          "detail": "New Hanover County, North Carolina",
+          "lat": 34.018784,
+          "lon": -77.8985967,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Island",
+          "kind": "town or neighborhood",
+          "detail": "Chatham County, Georgia",
+          "lat": 32.0035477,
+          "lon": -80.973723,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Junction",
+          "kind": "town or neighborhood",
+          "detail": "Middlesex County, Massachusetts",
+          "lat": 42.5903709,
+          "lon": -71.166723,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Manor",
+          "kind": "town or neighborhood",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.6867795,
+          "lon": -75.5843695,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Manor Gardens",
+          "kind": "town or neighborhood",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.6728906,
+          "lon": -75.581314,
+          "source": "USGS GNIS",
+          "onMap": true
+        }
+      ],
+      "map_find_label": "800 North FRENCH StreetStreet address · Wilmington, DE, 19801",
+      "map_find_target": "#/map?lat=39.74319&lon=-75.54685&z=15.00&layers=hospital,water,reservoir",
+      "canvas_colors": 12633,
+      "visible_tile_requests": 12
+    }
+  },
+  "after_restart": {
+    "RI": {
+      "tiles": [
+        {
+          "path": "/api/map/tile/9/154/190",
+          "features": 3561,
+          "sha256": "76c8faab7cc0e58eec78dfb647e7d23e1e4e0a67f02452b589e086084c961ea8"
+        },
+        {
+          "path": "/api/map/tile/12/1235/1523",
+          "features": 2382,
+          "sha256": "c2bffaef677868add2406cc5b53ee7fdca9377dd50b7664646092d9beb7487f4"
+        },
+        {
+          "path": "/api/map/tile/15/9883/12185",
+          "features": 1444,
+          "sha256": "3ebb8b84796d1aae989a2524161982a51ee133108c56e64346948ff6893fbb3a"
+        },
+        {
+          "path": "/api/map/tile/17/39535/48742",
+          "features": 141,
+          "sha256": "62e333ed62ed5702696180b2e7904fea11ed2e192c9fd44c66aedd3c6e3405da"
+        },
+        {
+          "path": "/api/map/tile/9/154/191",
+          "features": 551,
+          "sha256": "caf98e06033c3988c80710f3f2137c70a01a5218b9d2bd8c66dc5030959baba3"
+        },
+        {
+          "path": "/api/map/tile/12/1236/1528",
+          "features": 496,
+          "sha256": "b2bcaec84660cfc664d25d1f561cdb86c0fae659b8c6a1a3018fbf034e9f6e6a"
+        },
+        {
+          "path": "/api/map/tile/15/9892/12226",
+          "features": 1377,
+          "sha256": "d6999f3dd6e0356c1b9496320cf9c7489c0ca4e4ed2203ce1e5628fd577356f1"
+        },
+        {
+          "path": "/api/map/tile/17/39571/48904",
+          "features": 231,
+          "sha256": "30aaf95a45abd9864f15cac9525a94d5b2cae7afc223e2b6c2c50c5b9773990b"
+        },
+        {
+          "path": "/api/map/tile/9/154/190",
+          "features": 3561,
+          "sha256": "76c8faab7cc0e58eec78dfb647e7d23e1e4e0a67f02452b589e086084c961ea8"
+        },
+        {
+          "path": "/api/map/tile/12/1236/1522",
+          "features": 577,
+          "sha256": "632a7eb7ce8296eda42043ffcc043e3a772e17c4abd2856613f1501226b6b67b"
+        },
+        {
+          "path": "/api/map/tile/15/9888/12183",
+          "features": 795,
+          "sha256": "f748afbe2767d82c1a63add53489aba9dce298c6ac011377a3748b5e0c231a80"
+        },
+        {
+          "path": "/api/map/tile/17/39552/48735",
+          "features": 17,
+          "sha256": "a55515c3e399be8aa98161cb2aa46015134b9c0e2358d172b930e9b808284f72"
+        }
+      ],
+      "address_results": [
+        {
+          "name": "25 DORRANCE Street",
+          "kind": "Street address",
+          "detail": "RI, 02903",
+          "lat": 41.824142,
+          "lon": -71.412914,
+          "source": "Overture Maps",
+          "onMap": true
+        }
+      ],
+      "place_results": [
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Providence County, Rhode Island",
+          "lat": 41.8239891,
+          "lon": -71.4128343,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Polk County, Florida",
+          "lat": 28.1539044,
+          "lon": -81.9734145,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Fort Bend County, Texas",
+          "lat": 29.681,
+          "lon": -95.6494,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Union County, Florida",
+          "lat": 30.0041267,
+          "lon": -82.5473413,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Polk County, Texas",
+          "lat": 30.6654762,
+          "lon": -94.8938218,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Grady County, Georgia",
+          "lat": 30.8607467,
+          "lon": -84.2896262,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Angelina County, Texas",
+          "lat": 31.3243513,
+          "lon": -94.7963202,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Forrest County, Mississippi",
+          "lat": 31.4307263,
+          "lon": -89.3611742,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "James V Turner Reservoir",
+          "kind": "Dam",
+          "detail": "Providence County, Rhode Island · also called East Providence Water Works",
+          "lat": 41.83319855,
+          "lon": -71.34188076,
+          "source": "water",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Covington County, Mississippi",
+          "lat": 31.6404428,
+          "lon": -89.5056227,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Butler County, Alabama",
+          "lat": 31.7221001,
+          "lon": -86.8227551,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Marengo County, Alabama",
+          "lat": 32.3418079,
+          "lon": -87.7805662,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Attala County, Mississippi",
+          "lat": 33.0492959,
+          "lon": -89.4150718,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Denton County, Texas",
+          "lat": 33.2334,
+          "lon": -96.961582,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Berkeley County, South Carolina",
+          "lat": 33.270446,
+          "lon": -79.8986888,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Orangeburg County, South Carolina",
+          "lat": 33.3926614,
+          "lon": -80.5420358,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Randolph County, Alabama",
+          "lat": 33.3990028,
+          "lon": -85.3735614,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Jefferson County, Alabama",
+          "lat": 33.4528896,
+          "lon": -87.2999999,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Talladega County, Alabama",
+          "lat": 33.5139949,
+          "lon": -86.0577482,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Walker County, Alabama",
+          "lat": 33.7220536,
+          "lon": -87.3338926,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Providence",
+          "kind": "town or neighborhood",
+          "detail": "Lexington County, South Carolina",
+          "lat": 34.0165361,
+          "lon": -81.2600998,
+          "source": "USGS GNIS",
+          "onMap": true
+        }
+      ],
+      "map_find_label": "25 DORRANCE StreetStreet address · RI, 02903",
+      "map_find_target": "#/map?lat=41.82414&lon=-71.41291&z=15.00&layers=hospital,water,reservoir",
+      "canvas_colors": 16170,
+      "visible_tile_requests": 9
+    },
+    "DE": {
+      "tiles": [
+        {
+          "path": "/api/map/tile/9/148/194",
+          "features": 3804,
+          "sha256": "3e2307ff56904b4f28b949f810f12914cf7cd109df79ba5f9c25028450c20082"
+        },
+        {
+          "path": "/api/map/tile/12/1188/1554",
+          "features": 2126,
+          "sha256": "e9e65aff4f5d68a11e6b7afc2e69a8f3cdf25f19d590958787d84afbe460b7a5"
+        },
+        {
+          "path": "/api/map/tile/15/9507/12435",
+          "features": 1095,
+          "sha256": "0bd0f35acfcee6a3e1dcc3be0e41e8c1e8ef0f3e0af1856f38ba0cbb4c6519ae"
+        },
+        {
+          "path": "/api/map/tile/17/38030/49742",
+          "features": 107,
+          "sha256": "8db277b6e41ba66308d9383cf613ea28da3c8280e9b29327469ac3c549902e02"
+        },
+        {
+          "path": "/api/map/tile/9/148/195",
+          "features": 1427,
+          "sha256": "cf1408539872fc104e482375bdc6ad3ce29b1aa2819b5ca52ffeddb78e64bc8c"
+        },
+        {
+          "path": "/api/map/tile/12/1188/1563",
+          "features": 1056,
+          "sha256": "dcd5d5e366fe0c748aa3cede28e8cc9b4c402ca1f46dbb7c723c673d59cd41b8"
+        },
+        {
+          "path": "/api/map/tile/15/9509/12504",
+          "features": 1408,
+          "sha256": "4172d899091d90d5a1dcff465c9f3133432f2ead9020a220688c791efcceba81"
+        },
+        {
+          "path": "/api/map/tile/17/38038/50018",
+          "features": 124,
+          "sha256": "ab68237f716b26f41de120cf296a09d345748064bce2086550f8f717fd8462d6"
+        },
+        {
+          "path": "/api/map/tile/9/149/196",
+          "features": 836,
+          "sha256": "d10e1068ce6fe82682c2985aac949c6986fbd1d1a8f398db64644b63cd346c1f"
+        },
+        {
+          "path": "/api/map/tile/12/1193/1569",
+          "features": 476,
+          "sha256": "07ab3042ae66030a2bd6a75482314a8aa7763e239688cc52c4eb2c5486fae390"
+        },
+        {
+          "path": "/api/map/tile/15/9550/12556",
+          "features": 671,
+          "sha256": "65df5b3dec941403d878514e84b682892b25b4f318ce2991c4fe493a271a9f1f"
+        },
+        {
+          "path": "/api/map/tile/17/38200/50225",
+          "features": 83,
+          "sha256": "c014133794eb22ae89a57ec628817d6e55c568d17ff1e7d00bdf579d8345f831"
+        }
+      ],
+      "address_results": [
+        {
+          "name": "800 North FRENCH Street",
+          "kind": "Street address",
+          "detail": "Wilmington, DE, 19801",
+          "lat": 39.742947,
+          "lon": -75.54672,
+          "source": "Overture Maps",
+          "onMap": true
+        },
+        {
+          "name": "800 North FRENCH Street",
+          "kind": "Street address",
+          "detail": "Wilmington, DE, 19801",
+          "lat": 39.743186,
+          "lon": -75.546847,
+          "source": "Overture Maps",
+          "onMap": true
+        }
+      ],
+      "place_results": [
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "New Hanover County, North Carolina",
+          "lat": 34.2257256,
+          "lon": -77.9447102,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.7459467,
+          "lon": -75.5465889,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Clinton County, Ohio",
+          "lat": 39.4453393,
+          "lon": -83.8285375,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Middlesex County, Massachusetts",
+          "lat": 42.5464828,
+          "lon": -71.1736669,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Chatham County, Georgia",
+          "lat": 31.9818819,
+          "lon": -80.9970558,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Los Angeles County, California",
+          "lat": 33.780018,
+          "lon": -118.2625711,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Fluvanna County, Virginia",
+          "lat": 37.8493085,
+          "lon": -78.2013913,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Wabaunsee County, Kansas",
+          "lat": 38.7444509,
+          "lon": -95.9594343,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "City of Wilmington Sewage Lagoon",
+          "kind": "Dam",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.72813,
+          "lon": -75.5073,
+          "source": "water",
+          "onMap": true
+        },
+        {
+          "name": "City of Wilmington Sludge Disposal Area",
+          "kind": "Dam",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.7303,
+          "lon": -75.50693,
+          "source": "water",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Dearborn County, Indiana",
+          "lat": 39.0625573,
+          "lon": -84.9466193,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Salt Lake County, Utah",
+          "lat": 40.7227244,
+          "lon": -111.8752131,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Will County, Illinois",
+          "lat": 41.3078094,
+          "lon": -88.1467243,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Windham County, Vermont",
+          "lat": 42.8684143,
+          "lon": -72.8714868,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Houston County, Minnesota",
+          "lat": 43.5469146,
+          "lon": -91.5423643,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington",
+          "kind": "town or neighborhood",
+          "detail": "Essex County, New York",
+          "lat": 44.3883803,
+          "lon": -73.8154203,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington (historical)",
+          "kind": "town or neighborhood",
+          "detail": "Campbell County, Kentucky",
+          "lat": 38.85117,
+          "lon": -84.46311,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Beach",
+          "kind": "town or neighborhood",
+          "detail": "New Hanover County, North Carolina",
+          "lat": 34.018784,
+          "lon": -77.8985967,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Island",
+          "kind": "town or neighborhood",
+          "detail": "Chatham County, Georgia",
+          "lat": 32.0035477,
+          "lon": -80.973723,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Junction",
+          "kind": "town or neighborhood",
+          "detail": "Middlesex County, Massachusetts",
+          "lat": 42.5903709,
+          "lon": -71.166723,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Manor",
+          "kind": "town or neighborhood",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.6867795,
+          "lon": -75.5843695,
+          "source": "USGS GNIS",
+          "onMap": true
+        },
+        {
+          "name": "Wilmington Manor Gardens",
+          "kind": "town or neighborhood",
+          "detail": "New Castle County, Delaware",
+          "lat": 39.6728906,
+          "lon": -75.581314,
+          "source": "USGS GNIS",
+          "onMap": true
+        }
+      ],
+      "map_find_label": "800 North FRENCH StreetStreet address · Wilmington, DE, 19801",
+      "map_find_target": "#/map?lat=39.74319&lon=-75.54685&z=15.00&layers=hospital,water,reservoir",
+      "canvas_colors": 12633,
+      "visible_tile_requests": 12
+    }
+  },
+  "result": "pass",
+  "delaware_files_unchanged": 13,
+  "unchanged_delaware_receipt": true,
+  "unchanged_rhode_island_map_members": true
+}

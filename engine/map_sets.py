@@ -7,8 +7,16 @@ import sqlite3
 import threading
 from pathlib import Path
 
+from engine.map_geometry import Geometry
 from engine.paths import ro_uri
-from engine.setup import install
+from engine.setup import geometry_pair, install
+
+
+TILE_FEATURES = ('SELECT f.id,f.layer,f.cls,f.name,f.minz,f.geom FROM feat_idx i JOIN feat f ON f.id=i.id '
+                 'WHERE i.maxx>=? AND i.minx<=? AND i.maxy>=? AND i.miny<=? AND i.minz<=? ORDER BY f.id')
+PLACE_IMPORTANCE = ("SELECT MIN(CASE f.cls WHEN 'city' THEN 0 WHEN 'town' THEN 1 ELSE 2 END) "
+                    'FROM feat_idx i JOIN feat f ON f.id=i.id WHERE i.minx BETWEEN ? AND ? '
+                    "AND i.miny BETWEEN ? AND ? AND i.minz<=10 AND f.layer='place' AND f.name=?")
 
 
 @dataclass(frozen=True)
@@ -131,6 +139,8 @@ class _ReadOnly:
         self.generation = self.state.generation
         self.closed = self.retired = False
         self.db = None
+        self.geometry = None
+        self.geometry_checked = False
         self.functions = {}
         self.lock = threading.RLock()
         with self.state.handles_lock:
@@ -143,6 +153,9 @@ class _ReadOnly:
             if self.db is not None:
                 self.db.close()
                 self.db = None
+            if self.geometry is not None:
+                self.geometry.close()
+                self.geometry = None
             with self.state.handles_lock:
                 self.state.handles.discard(self)
 
@@ -153,7 +166,7 @@ class _ReadOnly:
                 self.db.create_function(name, nargs, func, **options)
 
     @contextmanager
-    def cursor(self, sql, args=()):
+    def reading(self):
         if self.closed:
             error = MapRemoved if self.retired else sqlite3.ProgrammingError
             raise error('Map query handle has been released')
@@ -162,6 +175,11 @@ class _ReadOnly:
                 raise MapRemoved('Map set has been removed')
             if self.closed or self.generation != self.state.generation:
                 raise sqlite3.ProgrammingError('Map query handle has been released')
+            yield
+
+    @contextmanager
+    def cursor(self, sql, args=()):
+        with self.reading():
             if self.db is None:
                 self.db = sqlite3.connect(ro_uri(self.path), uri=True, check_same_thread=False)
                 self.db.execute('PRAGMA query_only=ON')
@@ -181,6 +199,31 @@ class _ReadOnly:
         """Stream SQL aggregates under a read lease rather than materializing all groups."""
         with self.cursor(sql, args) as rows:
             yield from rows
+
+    def _geometry(self):
+        if not self.geometry_checked:
+            marker = (install.map_set(self.path.parents[2]) or {}).get('geometry')
+            if marker is not None:
+                if not isinstance(marker, dict) or marker.get('layout') != geometry_pair.LAYOUT:
+                    raise ValueError('Unsupported geometry layout')
+                self.geometry = Geometry(self.path.parents[2])
+            self.geometry_checked = True
+        return self.geometry
+
+    def tile_features(self, bounds):
+        if self.path.name == 'national.sqlite':
+            with self.reading():
+                geometry = self._geometry()
+                if geometry is not None:
+                    return geometry.tile(*bounds)
+        return self.execute(TILE_FEATURES, bounds)
+
+    def place_importance(self, bounds_and_name):
+        with self.reading():
+            geometry = self._geometry()
+            if geometry is not None:
+                return geometry.place_importance(*bounds_and_name)
+        return self.execute(PLACE_IMPORTANCE, bounds_and_name).fetchone()[0]
 
 
 def close_all(lib):
@@ -281,6 +324,10 @@ def _connection(lib, path):
     # registered between the file stamp and its first query.
     with _library(lib).reading(), _set(lib,path).reading():
         sig = stamp(path)
+        if sig is not None and path.name == 'national.sqlite':
+            unit = _unit(lib, path)
+            sig = (sig, stamp(unit / 'map-set.json'), stamp(unit / geometry_pair.INDEX),
+                   stamp(unit / geometry_pair.BLOCKS))
         old_sig, db = state.connections.get(path, (None, None))
         if db is not None and (old_sig != sig or db.closed):
             db.close()
@@ -304,9 +351,14 @@ def union_rows(dbs, sql, args=(), key=lambda row: row[0], later_sql=None):
 
     later_sql can omit shared low-zoom rows in all but the first database.
     """
+    return unique_rows((db.execute(later_sql if index and later_sql else sql, args)
+                        for index, db in enumerate(dbs)), key)
+
+
+def unique_rows(groups, key):
     out, seen = [], set()
-    for index, db in enumerate(dbs):
-        for row in db.execute(later_sql if index and later_sql else sql, args):
+    for group in groups:
+        for row in group:
             k = key(row)
             if k not in seen:
                 seen.add(k)
@@ -364,6 +416,7 @@ def shared_atlas(lib):
 def data_token(lib):
     """Sorted names and exact database stamps, including WALs while a builder runs."""
     token = tuple((s.name, str(s.unit), tuple((p.name, stamp(p)) for p in sorted(s.geo.glob('*.sqlite*'))),
+                   stamp(s.unit / 'map-set.json'), stamp(s.unit / geometry_pair.INDEX), stamp(s.unit / geometry_pair.BLOCKS),
                    stamp(s.atlas), stamp(Path(str(s.atlas) + '-wal')),
                    stamp(s.geo / 'national-status.json')) for s in installed_geo_dirs(lib))
     atlas = shared_atlas(lib)

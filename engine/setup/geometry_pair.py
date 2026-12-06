@@ -34,7 +34,7 @@ def _hash(stream):
     return result
 
 
-def _check_index(index, length, features):
+def index_layout(index, length, features):
     magic_and_version = _read(index, 6)
     levels = int.from_bytes(_read(index, 2), 'little')
     if magic_and_version != b'LBIX\x01\x00' or not 1 <= levels <= 32:
@@ -48,9 +48,10 @@ def _check_index(index, length, features):
     stride = NODE.size if levels > 1 else LEAF.size
     if root[-2] != 0 or root[-1] * stride != lengths[-1]:
         raise ValueError('Invalid spatial index root')
+    return lengths, root[-2], root[-1]
 
 
-def _inflate(blocks, size):
+def inflate_block(blocks, size):
     decoder = zlib.decompressobj(-zlib.MAX_WBITS)
     raw = decoder.decompress(_read(blocks, size), MAX_BLOCK + 1)
     if len(raw) > MAX_BLOCK or decoder.unconsumed_tail:
@@ -77,14 +78,30 @@ def _check_block(index, raw, count, style_count):
             raise ValueError('Invalid geometry record pointers')
 
 
-def _check_blocks(index, blocks, length, capacity, count, directory, style_length, features):
+def read_styles(blocks, length, count, directory, style_length):
     style_start = directory + count * DIRECTORY.size
     if not HEADER.size <= directory or style_length > MAX_BLOCK or style_start + style_length != length:
         raise ValueError('Invalid geometry directory')
     blocks.seek(style_start)
     styles = json.loads(_read(blocks, style_length))
-    if not isinstance(styles, list) or not all(isinstance(s, list) and len(s) == 3 for s in styles):
+    if not isinstance(styles, list) or not all(
+        isinstance(s, list) and len(s) == 3 and isinstance(s[0], str)
+        and (isinstance(s[1], str) or s[1] is None) and type(s[2]) is int and 0 <= s[2] <= 255
+        for s in styles
+    ):
         raise ValueError('Invalid geometry styles')
+    return styles
+
+
+def block_header(blocks):
+    magic, capacity, count, directory, style_length, features = HEADER.unpack(_read(blocks, HEADER.size))
+    if magic != b'LBG2' or not 1 <= capacity <= 1023 or count != (features + capacity - 1) // capacity:
+        raise ValueError('Invalid geometry block header or feature count')
+    return capacity, count, directory, style_length, features
+
+
+def _check_blocks(index, blocks, length, capacity, count, directory, style_length, features):
+    styles = read_styles(blocks, length, count, directory, style_length)
     end = HEADER.size
     for n in range(count):
         blocks.seek(directory + n * DIRECTORY.size)
@@ -92,7 +109,7 @@ def _check_blocks(index, blocks, length, capacity, count, directory, style_lengt
         if offset != end or not 0 < size <= MAX_BLOCK or offset + size > directory:
             raise ValueError('Invalid or oversized compressed geometry block')
         blocks.seek(offset)
-        raw = _inflate(blocks, size)
+        raw = inflate_block(blocks, size)
         _check_block(index, raw, min(capacity, features - n * capacity), len(styles))
         end = offset + size
     if end != directory:
@@ -114,10 +131,8 @@ def verify(unit, manifest):
             raise ValueError('Spatial index checksum mismatch')
         if _hash(blocks) != marker.get('blocks_sha256'):
             raise ValueError('Geometry blocks checksum mismatch')
-        magic, capacity, count, directory, style_length, features = HEADER.unpack(_read(blocks, HEADER.size))
-        if magic != b'LBG2' or not 1 <= capacity <= 1023 or count != (features + capacity - 1) // capacity:
-            raise ValueError('Invalid geometry block header or feature count')
-        _check_index(index, files[INDEX], features)
+        capacity, count, directory, style_length, features = block_header(blocks)
+        index_layout(index, files[INDEX], features)
         _check_blocks(index, blocks, files[BLOCKS], capacity, count, directory, style_length, features)
     if LEGACY not in files:
         raise ValueError('This Lastbook version requires national.sqlite alongside the geometry pair')

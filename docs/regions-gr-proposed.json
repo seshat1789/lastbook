@@ -1,0 +1,1205 @@
+{
+ "about": "Greece as one detailed map with alternative boxes for all 13 administrative regions and Mount Athos. Proposal for discussion in docs/REGIONS-GR.md. No code reads this file and it does not ship.",
+ "status": "proposal",
+ "checked": "2026-12-28",
+ "how_checked": "Anonymous reads. 'opened' covers only the named page, file, response or byte range. 'search only' means only a search result was readable. 'not checked' identifies a missing check, including failed requests. Counts describe these snapshots only.",
+ "codes": {
+  "proposal": "GR for Greece. ISO 3166-2:GR options GR-A, GR-B, GR-C, GR-D, GR-E, GR-F, GR-G, GR-H, GR-I, GR-J, GR-K, GR-L, GR-M, GR-69.",
+  "why": "Neither GR, the 14 full codes nor the suffixes alone occur in STATE_CODES (engine/address_search.py) or NAMES (packaging/state_maps.py). Both have the same 52 US keys at a6f85ba. Never shorten an ISO subdivision id.",
+  "packaging": "Retain eu-gr, the existing Greece map key in packaging/europe-countries.json (iso GR). country-publication.json has no opt-ins. GR fits the two-capital address-index rule, eu-gr and subdivisions do not. NL-GR in the Dutch proposal is Groningen.",
+  "verified": "opened ISO 3166-2 Newsletter II-1 (corrected 2010-02-19), pp. 15–16, and the secondary ISO 3166-2:GR list via web reader. Current ISO OBP not checked (403). Matched ELSTAT names and geography to codes, not row order.",
+  "iso_newsletter": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-1_corrected_2010-02-19.pdf",
+  "secondary": "https://en.wikipedia.org/wiki/ISO_3166-2:GR",
+  "iso_obp": "https://www.iso.org/obp/ui/#iso:code:3166:GR",
+  "administration": {
+   "title": "Άρθρο 3 - Διοικητική διαίρεση επικράτειας | Κώδικας Τοπικής Αυτοδιοίκησης",
+   "url": "https://ta.ypes.gov.gr/vivlio-a/meros-a/kefalaio-b/arthro-3",
+   "verified": "opened"
+  }
+ },
+ "layer_keys": {
+  "terrain": "terrain.sqlite",
+  "water": "water.sqlite",
+  "dams": "water.sqlite (NID part today)",
+  "crops": "crops.sqlite",
+  "buildings": "buildings.sqlite",
+  "places": "places.sqlite",
+  "roads": "base map (national.sqlite)",
+  "addresses": "derived/geo/addresses/<code>.sqlite",
+  "pois": "poi rows in national.sqlite"
+ },
+ "licences": {
+  "ODbL-1.0": {
+   "name": "Open Database License 1.0",
+   "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors",
+   "share_alike": true,
+   "verified": "opened copyright page, OSMF attribution guidelines and ODbL §§4.2–4.6. State the ODbL, link or include it, retain notices and offer the derivative database or machine-readable changes and inputs under the applicable terms.",
+   "copyright": "https://www.openstreetmap.org/copyright",
+   "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+   "terms_title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data"
+  },
+  "ELSTAT": {
+   "name": "COPYRIGHT AND REUSE OF DATA",
+   "url": "https://www.statistics.gr/documents/20181/1412250/Copyright_Reuse_Policy_EN.pdf/dfacb7d1-3d9b-471f-851a-8b8b09994a74?t=1464603016196",
+   "attribution": "Source: Hellenic Statistical Authority (ELSTAT), www.statistics.gr. Lastbook reprojected the census data, calculated boxes and counts and translated labels. ELSTAT bears no responsibility for these changes.",
+   "share_alike": false,
+   "verified": "opened policy and archive contents. Proposed wording, no fixed formula. General commercial and non-commercial reuse with attribution and disclosure of modifications. Excludes identified third-party copyright and the logo except within an intact document. No file-specific licence found.",
+   "page": "https://www.statistics.gr/en/pneumatika-diakaiomata-kai-epanachresimopoiese-stoicheion",
+   "terms_title": "Copyright and reuse of data - ELSTAT"
+  },
+  "Copernicus-WorldDEM-30": {
+   "name": "Licence for the use of the Copernicus WorldDEM-30",
+   "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+   "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+   "share_alike": false,
+   "verified": "opened COP-DEM-GLO-30-F, pp. 22–24. Article 6 requires the applicable notices, no implied endorsement and binding onward obligations.",
+   "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+   "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+  },
+  "CC-BY-4.0": {
+   "name": "Creative Commons Attribution 4.0 International",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+   "share_alike": false,
+   "verified": "opened deed, legal code and WorldCover map credit. Credit wording here is specific to WorldCover. Retain supplied credits and notices, link source and licence, identify changes.",
+   "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+   "domokos_credit": "«Υδροστόμια περιοχής ευθύνης Δήμου Δομοκού» © 2026 Δήμος Δομοκού (πηγή: Πυροσβεστικό Κλιμάκιο Δομοκού)",
+   "geoboundaries_credit": "geoBoundaries (www.geoboundaries.org), EuroGeoGraphics, Regional IM Working Group - Europe. Greek extents calculated by Lastbook.",
+   "geoboundaries_terms": "https://www.geoboundaries.org/"
+  },
+  "CC-BY-SA-4.0": {
+   "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+   "attribution": "Credit the metadata rights holder, retain notices, link source and licence, mark changes. No fixed form verified.",
+   "share_alike": true,
+   "verified": "opened legal code and YPEN disclaimer. Dataset records explicitly question approval. Do not rely on the portal statement alone.",
+   "portal": "http://geoportal.ypen.gr/disclaimer.html"
+  },
+  "CC-BY-IGO": {
+   "name": "Creative Commons Attribution 3.0 IGO",
+   "url": "https://creativecommons.org/licenses/by/3.0/igo/",
+   "attribution": "Credit the specified author and title, link source and licence and identify adaptations. No fixed form established.",
+   "share_alike": false,
+   "verified": "opened HDX record and licence guide, deed and legal code. The current record differs from the gbOpen licence field. No HDX data proposed.",
+   "record": "https://data.humdata.org/dataset/gree",
+   "guide": "https://docs.humdata.org/about/data-licenses",
+   "legal_code": "https://creativecommons.org/licenses/by/3.0/igo/legalcode.en"
+  },
+  "Natural-Earth": {
+   "name": "Natural Earth public domain",
+   "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "attribution": "Made with Natural Earth.",
+   "share_alike": false,
+   "verified": "opened via web reader. Optional wording. Cross-check only."
+  },
+  "Cadastre": {
+   "name": "Κτηματολόγιο | Όροι Χρήσης",
+   "url": "https://ktimatologio.gr/oroi-xrisis",
+   "attribution": "Πηγή δεδομένων: Ν.Π.Δ.Δ. ΕΛΛΗΝΙΚΟ ΚΤΗΜΑΤΟΛΟΓΙΟ",
+   "share_alike": false,
+   "verified": "opened. State changes. Resale requires written permission and general terms prevail in conflicts. No unrestricted reuse verified. Not usable as found."
+  },
+  "not-specified": {
+   "name": "No verified grant for this use",
+   "url": null,
+   "attribution": null,
+   "share_alike": null,
+   "verified": "not checked or unresolved as explained per source. Not usable as found."
+  }
+ },
+ "country_layers": {
+  "terrain": [
+   {
+    "dataset": "Copernicus DEM GLO-30 Public (2021 release)",
+    "publisher": "European Union and ESA / Airbus, distributed by Sinergise",
+    "url": "https://registry.opendata.aws/copernicus-dem/",
+    "licence": "Copernicus-WorldDEM-30",
+    "role": "primary",
+    "verified": "opened collection, AWS record, index and first 65,536 bytes of one tile (206, anonymous)",
+    "notes": "Surface model. All 54 one-degree cells intersecting transformed ELSTAT polygons appear in tileList.txt. Full rasters not checked. CDSE direct downloads require registration.",
+    "page_title": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+    "collection": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "collection_title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+    "index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+    "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E025_00_DEM/Copernicus_DSM_COG_10_N35_00_E025_00_DEM.tif"
+   },
+   {
+    "dataset": "Γεωπύλη INSPIRE του Ελληνικού Κτηματολογίου",
+    "publisher": "Hellenic Cadastre",
+    "url": "https://ktimatologio.gr/pliroforiako-yliko/geoxorika/42",
+    "licence": "Cadastre",
+    "role": "not usable as found",
+    "verified": "opened description and terms. Terrain file not checked.",
+    "notes": "Terrain metadata only on the page. Page advertises free access without registration. The linked catalogue returned 404.",
+    "catalogue": "https://www.ktimanet.gr/geoportal/catalog/main/home.page"
+   }
+  ],
+  "water": [
+   {
+    "dataset": "OSM waterways and water areas",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/greece/index.html",
+    "licence": "ODbL-1.0",
+    "role": "primary",
+    "verified": "opened anonymous dated PBF, see osm_extract",
+    "notes": "Keep intermittent flags. Do not infer drinking water.",
+    "download": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf"
+   },
+   {
+    "dataset": "[INSPIRE] Ποτάμια Υδατικά Συστήματα Ελλάδας της Οδηγίας 2000/60",
+    "publisher": "Ministry of Environment and Energy (ΥΠΕΝ)",
+    "url": "http://geoportal.ypen.gr/geonetwork/srv/api/records/96e94573-281c-452b-b27a-f4428bac8147/formatters/xml",
+    "licence": "not-specified",
+    "role": "not usable as found",
+    "verified": "opened metadata and anonymous HTTP WFS sample, 1 of 1,309 reported matches",
+    "notes": "Service and data differ. Dataset mentions CC BY-SA 4.0 but flags lack of formal approval.",
+    "service": "http://geoportal.ypen.gr/geonetwork/srv/api/records/75b2b152-a551-4d24-9cce-59d99bd69a71/formatters/xml",
+    "sample": "http://geoportal.ypen.gr/geoserver/am_wfd_rivers_line/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=am_wfd_rivers_line:ManagementRestrictionOrRegulationZone&count=1",
+    "eu_metadata": "https://data.europa.eu/api/hub/repo/datasets/4af7a248-8a5f-4a69-9c68-d6ec965e0704.ttl"
+   },
+   {
+    "dataset": "ΥΔ01 - Υδρογραφικό δίκτυο",
+    "publisher": "Ministry of Environment and Energy (ΥΠΕΝ)",
+    "url": "https://floods.ypeka.gr/geoportal/",
+    "licence": "not-specified",
+    "role": "not usable as found",
+    "verified": "opened anonymous WFS sample, 1 of 1,292 reported matches",
+    "notes": "District hydrography. No redistribution grant verified.",
+    "sample": "https://gis.floods.ypeka.gr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=floods_rev1:el01_hntw&count=1&outputFormat=application/json"
+   },
+   {
+    "dataset": "Μετεωρολογικοί και Υδρολογικοί Σταθμοί",
+    "publisher": "Decentralized Administration of Crete",
+    "url": "https://data.gov.gr/dataset/apd-kritis-harv2-__-70",
+    "licence": "CC-BY-4.0",
+    "role": "reference only",
+    "verified": "opened CKAN record. KMZ not checked (timeout).",
+    "notes": "Station locations only. CC BY 4.0 per catalogue, no file credit checked.",
+    "download": "https://data.apdkritis.gov.gr/sites/default/files/ydrologikoi_meteorologikoi_stathmoi.kmz",
+    "page_title": "Μετεωρολογικοί και Υδρολογικοί Σταθμοί - Μετεωρολογικοί και Υδρολογικοί Σταθμοί - Σύνολο δεδομένων - data.gov.gr"
+   }
+  ],
+  "dams": [
+   {
+    "dataset": "OSM waterway=dam, waterway=weir, water=reservoir, man_made=dyke",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/greece/index.html",
+    "licence": "ODbL-1.0",
+    "role": "primary",
+    "verified": "opened anonymous dated PBF, see osm_extract",
+    "notes": "Keep separate kinds. No engineering or safety assessment.",
+    "download": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf"
+   },
+   {
+    "dataset": "[AS-IS] Περιοχές Δυνητικά Υψηλού Κινδύνου Πλημμύρας (APSFR) Οδηγίας 2007/60 - Areas of Potential Significant Flood Risk (APSFR) for Directive 2007/60",
+    "publisher": "Ministry of Environment and Energy (ΥΠΕΝ)",
+    "url": "http://geoportal.ypen.gr/geonetwork/srv/api/records/42b6dcb3-2ee7-44e2-84a9-70f14c8e9f7e/formatters/xml",
+    "licence": "not-specified",
+    "role": "not usable as found",
+    "verified": "opened anonymous HTTP WFS sample, 1 of 124 reported matches, and dataset metadata",
+    "notes": "Risk areas, not structures. CC BY-SA 4.0 approval unresolved.",
+    "sample": "http://geoportal.ypen.gr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=nz:NZ.RiskZone_FLD&count=1&outputFormat=application/json"
+   }
+  ],
+  "crops": [
+   {
+    "dataset": "OSM landuse=orchard and landuse=vineyard",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/greece/index.html",
+    "licence": "ODbL-1.0",
+    "role": "primary",
+    "verified": "opened anonymous dated PBF, see osm_extract",
+    "notes": "Keep explicit crop tags when supplied. No inference of species or food safety.",
+    "download": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf"
+   },
+   {
+    "dataset": "ESA WorldCover 10 m 2021 v200",
+    "publisher": "ESA WorldCover consortium",
+    "url": "https://esa-worldcover.org/en/data-access",
+    "licence": "CC-BY-4.0",
+    "role": "land cover only",
+    "verified": "opened page, anonymous bucket listing and first 65,536 bytes of N33E024 (206)",
+    "notes": "Broad land cover. Do not translate cropland into specific crop types.",
+    "page_title": "DATA | WORLDCOVER",
+    "index": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E02",
+    "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E024_Map.tif",
+    "aws": "https://registry.opendata.aws/esa-worldcover-vito/index.html",
+    "aws_title": "ESA WorldCover - Registry of Open Data on AWS"
+   },
+   {
+    "dataset": "Αισθητικά Δάση",
+    "publisher": "Ministry of Environment and Energy (ΥΠΕΝ)",
+    "url": "https://mapsportal.ypen.gr/api/v2/datasets/?filter%7Bname%7D=aisthitiko_dasos",
+    "licence": "not-specified",
+    "role": "not usable as found",
+    "verified": "opened anonymous API and WFS sample, 1 of 19 reported matches",
+    "notes": "Protected scenic forests, not a crop inventory. Licence field not_specified.",
+    "sample": "https://mapsportal.ypen.gr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:aisthitiko_dasos&count=1&outputFormat=application/json",
+    "forest_maps": "https://ypen.gov.gr/perivallon/dasi/anartimenoi-dasikoi-chartes/"
+   }
+  ],
+  "buildings": [
+   {
+    "dataset": "OSM building footprints and tagged heights",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/greece/index.html",
+    "licence": "ODbL-1.0",
+    "role": "primary",
+    "verified": "opened anonymous dated PBF, see osm_extract",
+    "notes": "Use valid outlines and known heights only. No completeness or height audit.",
+    "download": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf"
+   }
+  ],
+  "places": [
+   {
+    "dataset": "OSM place nodes and areas",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/greece/index.html",
+    "licence": "ODbL-1.0",
+    "role": "primary",
+    "verified": "opened anonymous dated PBF, see osm_extract",
+    "notes": "Preserve Greek display, Greek search forms, romanisations and English aliases independently.",
+    "download": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf"
+   },
+   {
+    "dataset": "Οικισμοί (Θέσεις - ονοματολογία), 2021",
+    "publisher": "Hellenic Statistical Authority (ELSTAT)",
+    "url": "https://www.statistics.gr/digital-cartographical-data",
+    "licence": "ELSTAT",
+    "role": "cross-check",
+    "verified": "opened anonymous ZIP and DBF / SHP",
+    "notes": "13,584 distinct KALCODE points including islets. 9,654 distinct trimmed OIKISMOS labels. Do not join by name or by region prefix.",
+    "download": "https://www.statistics.gr/documents/20181/1194366/OIKISMOI_2021.zip/fa7278b0-fc2c-c085-4c92-9b699fda7118",
+    "bytes": 487974,
+    "sha256": "a215b02cf3376270f746813badb7c9d81f1396991c1a08d1aaaf1398abd7c7b4"
+   }
+  ],
+  "roads": [
+   {
+    "dataset": "OSM highways, paths, coastline and ferries",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/greece/index.html",
+    "licence": "ODbL-1.0",
+    "role": "primary",
+    "verified": "opened anonymous dated PBF, see osm_extract",
+    "notes": "Keep routes separate from roads. Terminal tags give no timetable or assurance of service.",
+    "download": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf"
+   }
+  ],
+  "addresses": [
+   {
+    "dataset": "OSM addr:housenumber with addr:street",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/greece/index.html",
+    "licence": "ODbL-1.0",
+    "role": "candidate",
+    "verified": "opened anonymous dated PBF, see osm_extract",
+    "notes": "Partial only. Resolve area geometry and duplicates before indexing. No Greek address support today.",
+    "download": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf"
+   },
+   {
+    "dataset": "Overview | Overture Documentation",
+    "publisher": "Overture Maps Foundation",
+    "url": "https://docs.overturemaps.org/guides/addresses/",
+    "licence": "not-specified",
+    "role": "not usable as found",
+    "verified": "opened guide dated 2026-12-16. Bulk rows not checked.",
+    "notes": "GR absent from 41 listed countries. No Greek source licence established."
+   }
+  ],
+  "pois": [
+   {
+    "dataset": "OSM help points",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/greece/index.html",
+    "licence": "ODbL-1.0",
+    "role": "primary",
+    "verified": "opened anonymous dated PBF, see osm_extract",
+    "notes": "Retain current help classes and water and shelter filters. Audit AEDs and ferry terminals separately.",
+    "download": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf"
+   },
+   {
+    "dataset": "Πυροσβεστικά Υδροστόμια Δήμου Δομοκού",
+    "publisher": "Δήμος Δομοκού",
+    "url": "https://data.gov.gr/dataset/pyrosvestika-ydrostomia-dimoy-domokoy",
+    "licence": "CC-BY-4.0",
+    "role": "local candidate only",
+    "verified": "opened resource metadata and anonymous redirected GeoJSON, 67 Point features",
+    "notes": "Firefighting only. CKAN resource selects CC BY 4.0, file gives authority a choice including CC0. Keep credit and clarify before inclusion.",
+    "download": "https://data.gov.gr/dataset/45bcd7f2-3f37-42d3-a9d0-c41244366432/resource/19a9ccba-699d-40d7-9eb9-28c5e9c1deb2/download/ydrostomia_pk_domokou_2026.geojson",
+    "sha256": "84bcfc40723d36abdfde9df21c04d354dc34fbe891995bc627313b2b7b341f71",
+    "page_title": "Πυροσβεστικά Υδροστόμια Δήμου Δομοκού - Πυροσβεστικά Υδροστόμια Δήμου Δομοκού - Σύνολο δεδομένων - data.gov.gr"
+   },
+   {
+    "dataset": "iSAVELIVES",
+    "publisher": "iSAVELIVES",
+    "url": "https://www.isavelives.gr/",
+    "licence": "not-specified",
+    "role": "not usable as found",
+    "verified": "search only for AED map. Opened JS shells only.",
+    "notes": "Bulk coordinates and reuse terms not checked.",
+    "page": "https://www.isavelives.gr/PrivacyPolicy"
+   }
+  ]
+ },
+ "osm_extract": {
+  "dataset": "Geofabrik Greece, greece-261227.osm.pbf",
+  "publisher": "OpenStreetMap contributors via Geofabrik",
+  "url": "https://download.geofabrik.de/europe/greece/index.html",
+  "page_title": "Download OpenStreetMap for Greece | Geofabrik Download Server",
+  "download": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf",
+  "bytes": 344295533,
+  "sha256": "1a1d59a6e8483e143ad58f5ae29f35d76e7382d8913048d304f76731386eafa1",
+  "md5_url": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf.md5",
+  "md5": "4640b5415d2524a11fb37329f0596bcf",
+  "data_up_to": "2026-12-27T21:21:36Z",
+  "extract_polygon": "https://download.geofabrik.de/europe/greece/greece.poly",
+  "extract_polygon_bbox": {
+   "west": 18.97064,
+   "south": 34.59111,
+   "east": 29.65683,
+   "north": 41.74954
+  },
+  "licence": "ODbL-1.0",
+  "verified": "opened full public PBF via 307 from latest. No login or key. Read replication timestamp, verified dated MD5 and measured SHA-256. Extract cut may include neighbours."
+ },
+ "portals": [
+  {
+   "title": "Καλωσήλθατε - data.gov.gr",
+   "url": "https://data.gov.gr/",
+   "terms": "https://data.gov.gr/pages/terms-of-use",
+   "hvd": "https://data.gov.gr/pages/hvd",
+   "api": "https://data.gov.gr/api/3/action/package_search?fq=is_hvd:Yes&rows=100",
+   "verified": "opened terms and anonymous CKAN High-Value Dataset search. Each record has its own terms."
+  },
+  {
+   "url": "https://geodata.gov.gr/",
+   "http": "http://geodata.gov.gr/",
+   "verified": "not checked. Both protocols timed out. No verified current title, CC BY version, retirement or redirect."
+  },
+  {
+   "url": "https://maps.gov.gr/",
+   "title": "maps.gov.gr",
+   "verified": "opened JavaScript shell only. Datasets and rights not checked."
+  },
+  {
+   "title": "Γεωπύλη του Υπουργείου Περιβάλλοντος και Ενέργειας",
+   "url": "http://geoportal.ypen.gr/",
+   "terms": "http://geoportal.ypen.gr/disclaimer.html",
+   "verified": "opened via HTTP. HTTPS refused. Commercial service use restricted. Check each underlying dataset separately."
+  },
+  {
+   "title": "Υπουργείο Περιβάλλοντος και Ενέργειας",
+   "url": "https://ypen.gov.gr/",
+   "terms": "https://ypen.gov.gr/oroi-chrisis/",
+   "verified": "opened via web reader. Direct 403. No blanket geodata reuse grant relied on."
+  },
+  {
+   "title": "Κτηματολόγιο | Αρχική",
+   "url": "https://ktimatologio.gr/",
+   "terms": "https://ktimatologio.gr/oroi-xrisis",
+   "verified": "opened. data.ktimatologio.gr not checked (403). See Cadastre terms."
+  }
+ ],
+ "addressing": {
+  "order": "Domestic examples use street then number, postcode then locality. Accept number first as in the UPU international example. Keep P.O. boxes distinct from physical locations.",
+  "postal_code": {
+   "format": "Five digits with a space after the third, normalize to a five-character string. Accept compact form as well.",
+   "example_pattern": "105 57 / 10557",
+   "source": {
+    "dataset": "Greece (03/2005)",
+    "publisher": "Universal Postal Union",
+    "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/grcEn.pdf",
+    "verified": "opened"
+   }
+  },
+  "house_number": "Keep full house tokens including letters. Preserve Greek Α versus Latin A. Keep apartment and floor separate. A universal suffix or unit rule was not established.",
+  "sources": [
+   {
+    "title": "Χάρτης Υποχρεώσεων ΕΛTA - Καταναλωτή",
+    "url": "https://media.elta.gr/uploads/media/etairia/politikes_kanonismoi/xyk.updated_041024.pdf",
+    "verified": "opened"
+   },
+   {
+    "title": "Επικοινωνία – Γενική Γραμματεία Συντονισμού",
+    "url": "https://gsco.gov.gr/communication/",
+    "verified": "opened"
+   },
+   {
+    "title": "Επικοινωνία – Εισαγγελία Εφετών Πατρών",
+    "url": "https://eisaggeliaefeton-patron.gov.gr/?page_id=45",
+    "verified": "opened"
+   },
+   {
+    "title": "Publication of a Concise Gazetteer of Greece",
+    "url": "https://unstats.un.org/unsd/geoinfo/UNGEGN/docs/20th-gegn-docs/20th_gegn_WP91.pdf",
+    "verified": "opened"
+   },
+   {
+    "title": "UNSD — United Nations Group of Experts on Geographical Names",
+    "url": "https://unstats.un.org/unsd/ungegn/Data_modelling/Chapter2.2.cshtml",
+    "verified": "opened"
+   }
+  ],
+  "proposed": "NFC Greek for display. Case-fold including final sigma and add a tonos-insensitive key retaining diaeresis. Index Greek, ELOT 743-based forms, supplied Latin spellings and English exonyms alongside each other. Preserve locality and coordinates.",
+  "place_examples": [
+   [
+    "Αθήνα",
+    "Αθηνα",
+    "Athina",
+    "Athens"
+   ],
+   [
+    "Θεσσαλονίκη",
+    "Thessaloniki"
+   ],
+   [
+    "Ηράκλειο",
+    "Iraklio",
+    "Heraklion"
+   ]
+  ],
+  "current_code": "a6f85ba, tested. normalize and normalize_de both discard Greek. Ερμού 12 becomes 12. _parts_de takes 57 as the house in Ermou 12, 105 57 Athina. 10557 Αθήνα enters number-first parsing and leaves no words. find_addresses knows only us and de-1. tools/build_addresses.py filters US, takes the first five postcode characters verbatim and keeps two region characters.",
+  "osm_objects": {
+   "housenumber": 173886,
+   "with_street": 171241,
+   "with_street_subset": {
+    "postcode_five_digits": 64585,
+    "postcode_three_space_two": 3436,
+    "postcode_other_nonempty": 17,
+    "postcode_absent_or_empty": 103203,
+    "unit_nonempty": 260,
+    "number_digits_one_greek_letter": 3004
+   },
+   "verified": "opened full PBF. Counted objects, not distinct addresses. Exact postcode patterns [0-9]{5} and [0-9]{3} [0-9]{2}, number [0-9]+[Α-Ωα-ω]."
+  }
+ },
+ "osm_tag_counts": {
+  "verified": "opened PBF, across the extract before clipping or deduplication. Counted nodes, ways and relations with exact tag values. Key-only counts below are ways only, irrespective of value.",
+  "tags": {
+   "place=city": 59,
+   "place=village": 7418,
+   "place=town": 373,
+   "amenity=ferry_terminal": 594,
+   "place=hamlet": 4959,
+   "waterway=weir": 478,
+   "amenity=shelter": 3067,
+   "amenity=pharmacy": 5729,
+   "amenity=police": 472,
+   "amenity=doctors": 1052,
+   "amenity=clinic": 362,
+   "amenity=drinking_water": 4035,
+   "emergency=defibrillator": 229,
+   "waterway=dam": 321,
+   "emergency=fire_hydrant": 1740,
+   "amenity=fire_station": 218,
+   "amenity=hospital": 401,
+   "water=reservoir": 2488,
+   "natural=water": 9939,
+   "emergency=ambulance_station": 15,
+   "emergency=water_tank": 203,
+   "landuse=orchard": 55486,
+   "waterway=river": 5007,
+   "landuse=vineyard": 2471,
+   "man_made=dyke": 39
+  },
+  "ways_with_key": {
+   "building": 1502382,
+   "highway": 1416707
+  }
+ },
+ "emergency": {
+  "number": "112",
+  "publisher": "Ministry for Climate Crisis and Civil Protection",
+  "url": "https://civilprotection.gov.gr/en/112",
+  "verified": "opened via web reader. Direct 403. Free emergency number. AED availability and emergency routing not checked."
+ },
+ "bbox_source": {
+  "dataset": "Περιφέρειες",
+  "publisher": "Hellenic Statistical Authority (ELSTAT)",
+  "page_title": "Ψηφιακά Χαρτογραφικά Υπόβαθρα - ELSTAT",
+  "url": "https://www.statistics.gr/digital-cartographical-data",
+  "download": "https://www.statistics.gr/documents/20181/1194366/perifereies.zip/0ba1ee1a-e94d-e1f7-5c8d-09478aaf1b11",
+  "licence": "ELSTAT",
+  "verified": "opened catalogue page. Same target for 2011 and 2021. Anonymous ZIP opened. SHP member dated 2013-05-29 in archive. Census use, no claim of legal delimitation.",
+  "bytes": 3753270,
+  "sha256": "a52db90d3527f3bded327702e205cebb8cc5d753fdea54679be1ebfafe2941c0",
+  "shp_sha256": "626b1e31ba76ec00201371c8b03e402267f1cc410bb47d38d1bb513f7a3a946f",
+  "features": 14,
+  "polygon_parts": 2053,
+  "interior_rings": 0,
+  "vertices": 727016,
+  "method": "Decode LEKTIKO as Windows-1253. Transform all stored vertices, including ring closures, from EPSG:2100 to EPSG:4326 with pyproj 3.8.0, PROJ 9.8.1, always_xy=True (GGRS87 to WGS 84 (1)). Min/max longitude and latitude. Country uses extrema across features. Subtract 0.15 from west and south, add 0.15 to east and north, floor lower edges and ceil upper edges to 0.01°. Raw double precision retained, not a claim of survey accuracy.",
+  "cross_check": [
+   {
+    "dataset": "geoBoundaries gbOpen GRC ADM1",
+    "publisher": "William & Mary geoLab, from EuroGeoGraphics and Regional IM Working Group - Europe",
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/GRC/ADM1/",
+    "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/GRC/ADM1/geoBoundaries-GRC-ADM1.geojson",
+    "sha256": "0e7eca06dc79f4eaa74d8879849f2d77979531cfe41fdaef1888ee03e5e05c69",
+    "bytes": 1278149,
+    "features": 8,
+    "polygons": 137,
+    "bbox": {
+     "west": 19.373763999999767,
+     "south": 34.803436999115235,
+     "east": 29.60675899999973,
+     "north": 41.74907299906254
+    },
+    "licence": "CC-BY-4.0",
+    "verified": "opened API and full GeoJSON, 2016 reference year, built 2026-11-02. Seven decentralized administrations plus Athos. shapeISO is unsuitable here. API says CC BY 4.0 but upstream link now leads to a CC BY-IGO record. Cross-check only.",
+    "licence_note": "Snapshot metadata only. Upstream HDX now lists CC-BY-IGO."
+   },
+   {
+    "dataset": "geoBoundaries gbOpen GRC ADM2",
+    "publisher": "William & Mary geoLab, from EuroGeoGraphics and Regional IM Working Group - Europe",
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/GRC/ADM2/",
+    "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/GRC/ADM2/geoBoundaries-GRC-ADM2.geojson",
+    "sha256": "24c6b335f7ff4030374fbaeeff783fe9b9fc99b1163d7eb92c9c629559aaeb4e",
+    "bytes": 1329344,
+    "features": 14,
+    "polygons": 141,
+    "bbox": {
+     "west": 19.373763999999767,
+     "south": 34.803436999115235,
+     "east": 29.60675899999973,
+     "north": 41.74907299906254
+    },
+    "licence": "CC-BY-4.0",
+    "verified": "opened API and full GeoJSON, 2016 reference year, built 2026-11-02. Regional level, shapeISO blank throughout. API says CC BY 4.0 but upstream link now leads to a CC BY-IGO record. Cross-check only.",
+    "licence_note": "Snapshot metadata only. Upstream HDX now lists CC-BY-IGO."
+   },
+   {
+    "dataset": "Natural Earth 1:10m Admin 0 – Countries v5.1.1",
+    "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+    "download": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+    "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+    "bbox": {
+     "west": 19.626475457000083,
+     "south": 34.81500885600008,
+     "east": 28.239756707000083,
+     "north": 41.750475973000064
+    },
+    "licence": "Natural-Earth",
+    "verified": "opened page and terms via web reader (direct 406), anonymous ZIP opened. ADM0_A3 = GRC. Misses outliers at this scale."
+   }
+  ]
+ },
+ "country": {
+  "code": "GR",
+  "name": "Greece",
+  "name_el": "Ελλάδα",
+  "admin_level": "country",
+  "members": [
+   "GR-A",
+   "GR-B",
+   "GR-C",
+   "GR-D",
+   "GR-E",
+   "GR-F",
+   "GR-G",
+   "GR-H",
+   "GR-I",
+   "GR-J",
+   "GR-K",
+   "GR-L",
+   "GR-M",
+   "GR-69"
+  ],
+  "polygons_in_source": 2053,
+  "vertices": 727016,
+  "bbox": {
+   "west": 19.37358825632041,
+   "south": 34.80202124316084,
+   "east": 29.643057787947672,
+   "north": 41.7491133174784
+  },
+  "bbox_with_margin": {
+   "west": 19.22,
+   "south": 34.65,
+   "east": 29.8,
+   "north": 41.9
+  },
+  "bbox_source": "bbox_source",
+  "settlement_points_in_box": {
+   "raw": 13584,
+   "with_margin": 13584
+  },
+  "layers": "country_layers"
+ },
+ "regions": [
+  {
+   "code": "GR-A",
+   "name": "Eastern Macedonia and Thrace",
+   "name_el": "Ανατολική Μακεδονία και Θράκη",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "111",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΑΝΑΤΟΛΙΚΗΣ ΜΑΚΕΔΟΝΙΑΣ ΚΑΙ ΘΡΑΚΗΣ",
+   "polygons_in_source": 18,
+   "vertices": 34615,
+   "bbox": {
+    "west": 23.623070908321075,
+    "south": 40.39132345917798,
+    "east": 26.634939237948853,
+    "north": 41.7491133174784
+   },
+   "bbox_with_margin": {
+    "west": 23.47,
+    "south": 40.24,
+    "east": 26.79,
+    "north": 41.9
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-B",
+    "GR-E",
+    "GR-69"
+   ],
+   "settlement_points_in_box": {
+    "raw": 896,
+    "with_margin": 1007
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-B",
+   "name": "Central Macedonia",
+   "name_el": "Κεντρική Μακεδονία",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "112",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΚΕΝΤΡΙΚΗΣ ΜΑΚΕΔΟΝΙΑΣ",
+   "polygons_in_source": 255,
+   "vertices": 46799,
+   "bbox": {
+    "west": 21.7042750438583,
+    "south": 39.90781975529438,
+    "east": 24.11833992257538,
+    "north": 41.40670964787374
+   },
+   "bbox_with_margin": {
+    "west": 21.55,
+    "south": 39.75,
+    "east": 24.27,
+    "north": 41.56
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-A",
+    "GR-C",
+    "GR-D",
+    "GR-E",
+    "GR-69"
+   ],
+   "settlement_points_in_box": {
+    "raw": 1282,
+    "with_margin": 1519
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-C",
+   "name": "Western Macedonia",
+   "name_el": "Δυτική Μακεδονία",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "121",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΔΥΤΙΚΗΣ ΜΑΚΕΔΟΝΙΑΣ",
+   "polygons_in_source": 1,
+   "vertices": 8692,
+   "bbox": {
+    "west": 20.775408319357307,
+    "south": 39.83048345181193,
+    "east": 22.195563834769697,
+    "north": 40.94401494295844
+   },
+   "bbox_with_margin": {
+    "west": 20.62,
+    "south": 39.68,
+    "east": 22.35,
+    "north": 41.1
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-B",
+    "GR-D",
+    "GR-E",
+    "GR-F"
+   ],
+   "settlement_points_in_box": {
+    "raw": 730,
+    "with_margin": 1053
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-D",
+   "name": "Epirus",
+   "name_el": "Ήπειρος",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "122",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΗΠΕΙΡΟΥ",
+   "polygons_in_source": 64,
+   "vertices": 29666,
+   "bbox": {
+    "west": 20.008867776833274,
+    "south": 38.94434360044593,
+    "east": 21.428861116441762,
+    "north": 40.37674590675497
+   },
+   "bbox_with_margin": {
+    "west": 19.85,
+    "south": 38.79,
+    "east": 21.58,
+    "north": 40.53
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-B",
+    "GR-C",
+    "GR-E",
+    "GR-H",
+    "GR-F",
+    "GR-G"
+   ],
+   "settlement_points_in_box": {
+    "raw": 1420,
+    "with_margin": 1912
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-E",
+   "name": "Thessaly",
+   "name_el": "Θεσσαλία",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "231",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΘΕΣΣΑΛΙΑΣ",
+   "polygons_in_source": 120,
+   "vertices": 40768,
+   "bbox": {
+    "west": 21.1201077312357,
+    "south": 38.96958667773246,
+    "east": 24.333255857312068,
+    "north": 40.1970210434901
+   },
+   "bbox_with_margin": {
+    "west": 20.97,
+    "south": 38.81,
+    "east": 24.49,
+    "north": 40.35
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-A",
+    "GR-B",
+    "GR-C",
+    "GR-D",
+    "GR-H",
+    "GR-F",
+    "GR-G",
+    "GR-69"
+   ],
+   "settlement_points_in_box": {
+    "raw": 1619,
+    "with_margin": 2450
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-F",
+   "name": "Ionian Islands",
+   "name_el": "Ιόνια Νησιά",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "241",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΙΟΝΙΩΝ ΝΗΣΩΝ",
+   "polygons_in_source": 135,
+   "vertices": 52854,
+   "bbox": {
+    "west": 19.37358825632041,
+    "south": 37.24206427993608,
+    "east": 21.120011309331524,
+    "north": 39.90076069037501
+   },
+   "bbox_with_margin": {
+    "west": 19.22,
+    "south": 37.09,
+    "east": 21.28,
+    "north": 40.06
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-C",
+    "GR-D",
+    "GR-E",
+    "GR-H",
+    "GR-G"
+   ],
+   "settlement_points_in_box": {
+    "raw": 1602,
+    "with_margin": 1885
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-G",
+   "name": "Western Greece",
+   "name_el": "Δυτική Ελλάδα",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "242",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΔΥΤΙΚΗΣ ΕΛΛΑΔΑΣ",
+   "polygons_in_source": 183,
+   "vertices": 44084,
+   "bbox": {
+    "west": 20.718273465305607,
+    "south": 37.37636331169627,
+    "east": 22.37795804068742,
+    "north": 39.17461420511814
+   },
+   "bbox_with_margin": {
+    "west": 20.56,
+    "south": 37.22,
+    "east": 22.53,
+    "north": 39.33
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-D",
+    "GR-E",
+    "GR-H",
+    "GR-F",
+    "GR-J"
+   ],
+   "settlement_points_in_box": {
+    "raw": 2424,
+    "with_margin": 3301
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-H",
+   "name": "Central Greece",
+   "name_el": "Στερεά Ελλάδα",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "232",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΣΤΕΡΕΑΣ ΕΛΛΑΔΑΣ",
+   "polygons_in_source": 145,
+   "vertices": 62521,
+   "bbox": {
+    "west": 21.37426877471299,
+    "south": 37.93045193466858,
+    "east": 24.685684612820303,
+    "north": 39.27369330124392
+   },
+   "bbox_with_margin": {
+    "west": 21.22,
+    "south": 37.78,
+    "east": 24.84,
+    "north": 39.43
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-D",
+    "GR-E",
+    "GR-F",
+    "GR-G",
+    "GR-J",
+    "GR-I",
+    "GR-K",
+    "GR-L"
+   ],
+   "settlement_points_in_box": {
+    "raw": 2618,
+    "with_margin": 3553
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-I",
+   "name": "Attica",
+   "name_el": "Αττική",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "351",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΑΤΤΙΚΗΣ",
+   "polygons_in_source": 166,
+   "vertices": 37485,
+   "bbox": {
+    "west": 22.890329968159616,
+    "south": 35.823662283454375,
+    "east": 24.116523662041217,
+    "north": 38.34104441461697
+   },
+   "bbox_with_margin": {
+    "west": 22.74,
+    "south": 35.67,
+    "east": 24.27,
+    "north": 38.5
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-H",
+    "GR-J",
+    "GR-L",
+    "GR-M"
+   ],
+   "settlement_points_in_box": {
+    "raw": 827,
+    "with_margin": 1124
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-J",
+   "name": "Peloponnese",
+   "name_el": "Πελοπόννησος",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "243",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΠΕΛΟΠΟΝΝΗΣΟΥ",
+   "polygons_in_source": 61,
+   "vertices": 46681,
+   "bbox": {
+    "west": 21.538818696936193,
+    "south": 36.38538902328492,
+    "east": 23.45443151305161,
+    "north": 38.1426550255896
+   },
+   "bbox_with_margin": {
+    "west": 21.38,
+    "south": 36.23,
+    "east": 23.61,
+    "north": 38.3
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-H",
+    "GR-G",
+    "GR-I"
+   ],
+   "settlement_points_in_box": {
+    "raw": 2505,
+    "with_margin": 2963
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-K",
+   "name": "North Aegean",
+   "name_el": "Βόρειο Αιγαίο",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "461",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΒΟΡΕΙΟΥ ΑΙΓΑΙΟΥ",
+   "polygons_in_source": 186,
+   "vertices": 67140,
+   "bbox": {
+    "west": 24.97062382348897,
+    "south": 37.5031245820212,
+    "east": 27.070261526034237,
+    "north": 40.036941314589676
+   },
+   "bbox_with_margin": {
+    "west": 24.82,
+    "south": 37.35,
+    "east": 27.23,
+    "north": 40.19
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-H",
+    "GR-L"
+   ],
+   "settlement_points_in_box": {
+    "raw": 718,
+    "with_margin": 853
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-L",
+   "name": "South Aegean",
+   "name_el": "Νότιο Αιγαίο",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "462",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΝΟΤΙΟΥ ΑΙΓΑΙΟΥ",
+   "polygons_in_source": 616,
+   "vertices": 188627,
+   "bbox": {
+    "west": 24.100571927416926,
+    "south": 35.339872276943865,
+    "east": 29.643057787947672,
+    "north": 37.999594926527756
+   },
+   "bbox_with_margin": {
+    "west": 23.95,
+    "south": 35.18,
+    "east": 29.8,
+    "north": 38.15
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-H",
+    "GR-I",
+    "GR-K",
+    "GR-M"
+   ],
+   "settlement_points_in_box": {
+    "raw": 1390,
+    "with_margin": 2115
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-M",
+   "name": "Crete",
+   "name_el": "Κρήτη",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "administrative region",
+   "elstat_kalcode": "471",
+   "elstat_lektiko": "ΠΕΡΙΦΕΡΕΙΑ ΚΡΗΤΗΣ",
+   "polygons_in_source": 84,
+   "vertices": 62141,
+   "bbox": {
+    "west": 23.473322353100592,
+    "south": 34.80202124316084,
+    "east": 26.35298613109946,
+    "north": 35.69564671117496
+   },
+   "bbox_with_margin": {
+    "west": 23.32,
+    "south": 34.65,
+    "east": 26.51,
+    "north": 35.85
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-I",
+    "GR-L"
+   ],
+   "settlement_points_in_box": {
+    "raw": 1594,
+    "with_margin": 1596
+   },
+   "layers": "country_layers"
+  },
+  {
+   "code": "GR-69",
+   "name": "Mount Athos",
+   "name_el": "Άγιο Όρος",
+   "country": "Greece",
+   "country_iso": "GR",
+   "admin_level": "self-governed part",
+   "elstat_kalcode": "991",
+   "elstat_lektiko": "Άγιο Όρος (Αυτοδιοίκητο)",
+   "polygons_in_source": 19,
+   "vertices": 4943,
+   "bbox": {
+    "west": 23.99231663616607,
+    "south": 40.1128946522552,
+    "east": 24.400484170655332,
+    "north": 40.45633764524044
+   },
+   "bbox_with_margin": {
+    "west": 23.84,
+    "south": 39.96,
+    "east": 24.56,
+    "north": 40.61
+   },
+   "bbox_source": "bbox_source",
+   "margin_box_overlaps": [
+    "GR-A",
+    "GR-B",
+    "GR-E"
+   ],
+   "settlement_points_in_box": {
+    "raw": 42,
+    "with_margin": 71
+   },
+   "layers": "country_layers"
+  }
+ ],
+ "boundary_notes": [
+  "Extent order is west, south, east, north in degrees. Islands and separated parts included. Overlaps mean rectangle intersections, not shared boundaries.",
+  "The country box covers Megisti (Kastellorizo), Othonoi and Gavdos. Source geometry and rectangular cuts imply no position on sovereignty, maritime limits, access or routes.",
+  "Neither regional codes nor overseas groupings are inferred from geoBoundaries shapeISO. Use the independent ELSTAT and ISO crosswalk."
+ ],
+ "box_overlap": {
+  "source": "ELSTAT 2021 settlements in country_layers.places. Inclusive membership of each transformed point in each rectangle, independent of polygon assignment.",
+  "points": 13584,
+  "raw_hits": 19667,
+  "padded_hits": 25402,
+  "extra_hits": 11818,
+  "padded_multiplicity": {
+   "1": 4999,
+   "2": 5860,
+   "3": 2248,
+   "4": 446,
+   "5": 31
+  },
+  "points_outside_geofabrik_polygon": 0,
+  "points_east_of_geoboundaries_raw_box": 4,
+  "points_east_of_natural_earth_raw_box": 12,
+  "points_west_of_natural_earth_raw_box": 18
+ },
+ "trial_build": {
+  "revision": "a6f85ba",
+  "tool": "tools/build_places_region.py",
+  "verified": "opened scratch databases, SQLite quick_check and integrity_check ok. Builder unchanged. No map pack or app test.",
+  "method": "pyosmium 4.4.0 BackReferenceWriter retained dependencies of 52,954 objects whose place value was in PLACE or whose tags satisfied poi_class. Ran the builder on the resulting 8,372,456-byte PBF twice for nodes and areas, using bbox_with_margin for GR and GR-M respectively. Tested the GR output points against the fourteen padded subdivision boxes separately. Counts from SQLite after INSERT OR IGNORE.",
+  "samples": [
+   {
+    "code": "GR",
+    "region": "Greece",
+    "places": 19039,
+    "places_bytes": 3891200,
+    "pois": 32397,
+    "poi_only_national_bytes": 3358720
+   },
+   {
+    "code": "GR-M",
+    "region": "Crete",
+    "places": 2034,
+    "places_bytes": 458752,
+    "pois": 2520,
+    "poi_only_national_bytes": 258048
+   }
+  ],
+  "regional_padded_hits_over_gr_rows": {
+   "places": 34629,
+   "pois": 57915
+  },
+  "fts": "City-only FTS5 prefix matches succeeded for Αθήνα, Θεσσαλονίκη and Ηράκλειο. Αθηνα, ΑΘΗΝΑ, Athina, Athens, Thessaloniki, Iraklio and Heraklion missed the corresponding city."
+ },
+ "pilot": {
+  "code": "GR-M",
+  "name": "Crete",
+  "inputs": [
+   "osm_extract",
+   "bbox_source"
+  ],
+  "scope": "Local place finder and help-point tables only, as a first step toward GR. Preserve aliases and add island tests. No publication.",
+  "estimated_bytes": "Allow about 1 MiB for the two SQLite files before further layers. Baseline 716800 bytes, alias growth and complete map size not checked."
+ }
+}

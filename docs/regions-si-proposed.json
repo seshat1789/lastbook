@@ -1,0 +1,1108 @@
+{
+  "about": "One detailed map of Slovenia. The country is the proposed map. The twelve statistical regions describe coverage and an alternative cut. Proposal for discussion in docs/REGIONS-SI.md. No code reads this file and it does not ship.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": {
+    "opened": "Read the named page, response or file. Sample sizes and partial downloads are explicit.",
+    "search only": "Search result only, without confirmation on the page.",
+    "not checked": "No verification of the stated detail or usable response."
+  },
+  "codes": {
+    "proposal": "SI (ISO 3166-1) nationwide. Keep eu-si as the existing packaging key. Members use NUTS 2024 codes, never ISO subdivisions.",
+    "why": "SI occurs in neither STATE_CODES in engine/address_search.py nor NAMES in packaging/state_maps.py. Each has the same 52 entries at 7abe0b4. The separate country-publication.json opt-in list is empty.",
+    "iso_3166_2": "212 municipal codes SI-001 through SI-213 except SI-145. No codes for the twelve statistical regions.",
+    "verified": "opened secondary ISO lists and all 212 GURS RPE municipality features. ISO OBP itself not checked (403 challenge). The observed RPE SIFRA numbers match the suffix set. No assumption that the two schemes will stay in step.",
+    "sources": [
+      "https://g3n-data.com/subdivisions/slovenia/",
+      "https://en.wikipedia.org/wiki/ISO_3166-2:SI"
+    ],
+    "iso_unavailable": "https://www.iso.org/obp/ui/#iso:code:3166:SI",
+    "nuts": "SI03 Vzhodna Slovenija and SI04 Zahodna Slovenija are NUTS 2 cohesion regions. For NUTS 2027 transmission from 1 January 2027 use Istrsko-kraška for SI044. No code or polygon change required for that rename.",
+    "nuts_sources": [
+      "https://www.stat.si/dokument/12675/NUTS_pojasnilo_2024_angl.pdf",
+      "https://eur-lex.europa.eu/eli/reg_del/2023/674/oj/fra/pdf",
+      "https://ec.europa.eu/eurostat/documents/3859598/24754980/KS-01-26-063-EN-N.pdf/b42e5caf-888b-ca1f-0fc9-777164bc7359?download=true&t=1797332562761&version=1.2",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202600195"
+    ],
+    "nuts_verified": "opened SURS and Eurostat. EUR-Lex PDFs opened via web reader, direct requests empty (202)."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "copyright": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "share_alike": true,
+      "conditions": "Display the credit and identify the ODbL. Carry the licence URI and notices with the data. For public use of a derivative database offer the database or all alterations in machine-readable form under ODbL terms. Keep independent registers separate.",
+      "verified": "opened copyright page, OSMF attribution guidelines and licence §§4.2–4.6. This is the proposed credit, not a unique compulsory sentence."
+    },
+    "CC-BY-4.0-GURS": {
+      "name": "Creative Commons Attribution 4.0 International (GURS)",
+      "url": "https://creativecommons.org/licenses/by/4.0/deed.sl",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "terms": "https://www.e-prostor.gov.si/dostopi/javni-dostop/",
+      "attribution": "Geodetska uprava Republike Slovenije, vrsta podatka in čas, na katerega se podatki nanašajo oziroma datum stanja zbirke podatkov",
+      "share_alike": false,
+      "conditions": "Fill in the data type and effective date. Link source and licence, keep supplied notices, describe changes. Use the individual OPSI citations alongside this credit.",
+      "verified": "opened Javni dostop - E-prostor, the Slovenian deed, legal code and individual records. DTM and DTK 50 link the general terms and say Licenca ni opredeljena in their own licence fields. Check terms on any file before use."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "terms": "https://podatki.gov.si/pogoji-uporabe",
+      "attribution": "Use the matching source line in attributions with its OPSI URL and date.",
+      "attributions": [
+        "Hidrografija, MINISTRSTVO ZA OKOLJE IN PROSTOR, DIREKCIJA REPUBLIKE SLOVENIJE ZA VODE",
+        "Integralna karta poplavne nevarnosti (IKPN), MINISTRSTVO ZA OKOLJE IN PROSTOR, DIREKCIJA REPUBLIKE SLOVENIJE ZA VODE",
+        "Spletna objektna storitev (WFS) za izdajanje okoljskih prostorskih podatkov, AGENCIJA REPUBLIKE SLOVENIJE ZA OKOLJE"
+      ],
+      "share_alike": false,
+      "conditions": "Use the matching catalogue credit, URL and retrieval date. Retain supplied notices, link the licence, mark changes.",
+      "verified": "opened deed, legal code, OPSI terms and the two DRSV records. ARSO service record opened, individual live layers not checked."
+    },
+    "GISCO-unresolved": {
+      "name": "Conflicting terms for the Eurostat-derived outline",
+      "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units",
+      "general_notice": "https://ec.europa.eu/info/legal-notice_en",
+      "attribution": "© EuroGeographics for the administrative boundaries",
+      "share_alike": null,
+      "verified": "opened. geoBoundaries cites CC BY 4.0 and the general EC notice. GISCO statistical units have a non-commercial condition and specify this notice in the legend and introduction. Not usable as found. No geometry proposed."
+    },
+    "not-specified": {
+      "name": "No open redistribution licence verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened record or comparison file. No open licence verified for redistribution. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Ciklično lasersko skeniranje Slovenije (CLSS), digitalni model reliefa (DMR)",
+        "publisher": "Geodetska uprava Republike Slovenije",
+        "url": "https://www.gov.si/novice/2026-06-03-lidarski-podatki-za-celotno-slovenijo-dostopni-v-pregledovalniku-3d-podatkov/",
+        "page_title": "Lidarski podatki za celotno Slovenijo dostopni v pregledovalniku 3D podatkov | GOV.SI",
+        "viewer": "https://clss.si/",
+        "licence": "CC-BY-4.0-GURS",
+        "role": "candidate",
+        "verified": "opened announcement and JavaScript viewer. No registration advertised. Up to ten 1 km² LAZ sheets per download. Individual files and nationwide bulk not checked.",
+        "notes": "2023–25 ground model. Check vertical reference, voids, tile seams and downsampling before building relief."
+      },
+      {
+        "dataset": "Digitalni model višin",
+        "page_title": "Digitalni model višin - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Geodetska uprava Republike Slovenije",
+        "url": "https://podatki.gov.si/dataset/digitalni-model-visin",
+        "licence": "CC-BY-4.0-GURS",
+        "role": "alternative",
+        "verified": "opened catalogue. JGP download not checked beyond HTTP 403.",
+        "catalogue_credit": "Digitalni model višin, MINISTRSTVO ZA OKOLJE IN PROSTOR, GEODETSKA UPRAVA REPUBLIKE SLOVENIJE"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Hidrografija",
+        "page_title": "Hidrografija - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Direkcija Republike Slovenije za vode",
+        "url": "https://podatki.gov.si/dataset/hidrografija1",
+        "licence": "CC-BY-4.0",
+        "role": "primary",
+        "verified": "opened catalogue and anonymous first 4096 bytes of both HTTP ZIPs. HTTPS reset.",
+        "downloads": [
+          "http://www.statika.evode.gov.si/fileadmin/vodkat/DRSV_HIDRO5_LIN_PV.zip",
+          "http://www.statika.evode.gov.si/fileadmin/vodkat/DRSV_HIDRO5_OBM_PV.zip"
+        ],
+        "notes": "Surface-water lines and polygons. Verify file integrity before ingest.",
+        "catalogue_credit": "Hidrografija, MINISTRSTVO ZA OKOLJE IN PROSTOR, DIREKCIJA REPUBLIKE SLOVENIJE ZA VODE"
+      },
+      {
+        "dataset": "OSM waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovenia.html",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "notes": "No completeness test."
+      },
+      {
+        "dataset": "Spletna objektna storitev (WFS) za izdajanje okoljskih prostorskih podatkov",
+        "page_title": "Spletna objektna storitev (WFS) za izdajanje okoljskih prostorskih podatkov - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Agencija Republike Slovenije za okolje",
+        "url": "https://podatki.gov.si/dataset/spletna-objektna-storitev-wfs-za-izdajanje-okoljskih-prostorskih-podatkov",
+        "licence": "CC-BY-4.0",
+        "role": "lead only",
+        "verified": "opened catalogue. Service contents not checked, HTTP 503 on capabilities. No layer-specific grant inferred.",
+        "endpoint": "https://gis.arso.gov.si/geoserver/ows?service=WFS&request=GetCapabilities",
+        "catalogue_credit": "Spletna objektna storitev (WFS) za izdajanje okoljskih prostorskih podatkov, AGENCIJA REPUBLIKE SLOVENIJE ZA OKOLJE"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Hidrografija",
+        "page_title": "Hidrografija - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Direkcija Republike Slovenije za vode",
+        "url": "https://podatki.gov.si/dataset/hidrografija1",
+        "licence": "CC-BY-4.0",
+        "role": "primary",
+        "verified": "opened all three HTTP archives anonymously and read DBFs. HTTPS reset.",
+        "downloads": [
+          "http://www.statika.evode.gov.si/fileadmin/vodkat/DRSV_HIDRO5_TC.zip",
+          "http://www.statika.evode.gov.si/fileadmin/vodkat/DRSV_HIDRO5_LIN_OBJ.zip",
+          "http://www.statika.evode.gov.si/fileadmin/vodkat/DRSV_HIDRO5_OBM_OBJ.zip"
+        ],
+        "notes": "jez rows by geometry, 534 points, 2537 lines, 430 polygons. Also 1146 nasip lines and 130 Zemeljska pregrada polygons. No inference of distinct assets or safety ratings.",
+        "catalogue_credit": "Hidrografija, MINISTRSTVO ZA OKOLJE IN PROSTOR, DIREKCIJA REPUBLIKE SLOVENIJE ZA VODE"
+      },
+      {
+        "dataset": "Integralna karta poplavne nevarnosti (IKPN)",
+        "page_title": "Integralna karta poplavne nevarnosti (IKPN) - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Direkcija Republike Slovenije za vode",
+        "url": "https://podatki.gov.si/dataset/integralna-karta-poplavne-nevarnosti-ikpn",
+        "licence": "CC-BY-4.0",
+        "role": "separate flood context",
+        "verified": "opened catalogue and first 4096 bytes of each HTTP ZIP anonymously. HTTPS reset.",
+        "downloads": [
+          "http://www.statika.evode.gov.si/fileadmin/vodkat/DRSV_IKPN_Q10.zip",
+          "http://www.statika.evode.gov.si/fileadmin/vodkat/DRSV_IKPN_Q100.zip",
+          "http://www.statika.evode.gov.si/fileadmin/vodkat/DRSV_IKPN_Q500.zip"
+        ],
+        "notes": "Modelled inundation only within validity areas. Keep separate from mapped structures and live warnings.",
+        "catalogue_credit": "Integralna karta poplavne nevarnosti (IKPN), MINISTRSTVO ZA OKOLJE IN PROSTOR, DIREKCIJA REPUBLIKE SLOVENIJE ZA VODE"
+      },
+      {
+        "dataset": "OSM waterway=dam",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovenia.html",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "notes": "20 nodes, 94 ways and 4 relations in the uncut extract."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "OSM landuse=orchard and landuse=vineyard",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovenia.html",
+        "licence": "ODbL-1.0",
+        "role": "partial coverage",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "notes": "Full PBF counts for orchards are 81090 ways and 14398 relations, for vineyards 49655 ways and 767 relations. Resolve relation members before counting plots. No berry classification assumed."
+      },
+      {
+        "dataset": "Identifikacijski sistem za zemljišča (Blok/GERK)",
+        "page_title": "Identifikacijski sistem za zemljišča (Blok/GERK) - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Ministrstvo za kmetijstvo (OPSI listing)",
+        "url": "https://podatki.gov.si/dataset/identifikacijski-sistem-za-zemljisca-blok-gerk",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened catalogue and first 4096 bytes of an anonymous ZIP. Licenca ni opredeljena.",
+        "download": "https://rkg.gov.si/razno/portal_analysis/GERK_RKG_30jun_2025.zip",
+        "catalogue_credit": "Identifikacijski sistem za zemljišča (Blok/GERK), MINISTRSTVO ZA KMETIJSTVO"
+      },
+      {
+        "dataset": "Evidenca dejanske rabe kmetijskih in gozdnih zemljišč",
+        "page_title": "Evidenca dejanske rabe kmetijskih in gozdnih zemljišč - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Ministrstvo za kmetijstvo (OPSI listing)",
+        "url": "https://podatki.gov.si/dataset/evidenca-dejanske-rabe-kmetijskih-in-gozdnih-zemljisc1",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened record. No named open licence verified. File not checked.",
+        "catalogue_credit": "Evidenca dejanske rabe kmetijskih in gozdnih zemljišč, MINISTRSTVO ZA KMETIJSTVO"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Kataster nepremičnin",
+        "page_title": "Kataster nepremičnin - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Geodetska uprava Republike Slovenije",
+        "url": "https://podatki.gov.si/dataset/kataster-nepremicnin",
+        "licence": "CC-BY-4.0-GURS",
+        "role": "primary",
+        "verified": "opened catalogue and anonymous STAVBE_OBRIS polygon sample. Nationwide archive not checked.",
+        "catalogue_credit": "Kataster nepremičnin, MINISTRSTVO ZA OKOLJE IN PROSTOR, GEODETSKA UPRAVA REPUBLIKE SLOVENIJE",
+        "sample": {
+          "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-kn/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.KN:STAVBE_OBRIS&srsName=EPSG:4326&outputFormat=application/json&count=5",
+          "numberMatched": 1173405,
+          "numberReturned": 5
+        },
+        "notes": "Use EID_STAVBA for the building link. No height assumed."
+      },
+      {
+        "dataset": "OSM building heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovenia.html",
+        "licence": "ODbL-1.0",
+        "role": "supplement",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "notes": "Height coverage not checked."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovenia.html",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "notes": "The current regional builder misses dedicated name:sl, name:it and name:hu aliases."
+      },
+      {
+        "dataset": "Register prostorskih enot",
+        "page_title": "Register prostorskih enot - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Geodetska uprava Republike Slovenije",
+        "url": "https://podatki.gov.si/dataset/register-prostorskih-enot",
+        "licence": "CC-BY-4.0-GURS",
+        "role": "official names and boundaries",
+        "verified": "opened full region and municipality responses and smaller anonymous samples. See bbox_source and cross_checks.",
+        "catalogue_credit": "Register prostorskih enot, MINISTRSTVO ZA OKOLJE IN PROSTOR, GEODETSKA UPRAVA REPUBLIKE SLOVENIJE",
+        "samples": {
+          "NASELJA": {
+            "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-rpe/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.RPE:NASELJA&srsName=EPSG:4326&outputFormat=application/json&count=2",
+            "numberMatched": 6035,
+            "numberReturned": 2
+          },
+          "ULICE": {
+            "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-rpe/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.RPE:ULICE&srsName=EPSG:4326&outputFormat=application/json&count=2",
+            "numberMatched": 10505,
+            "numberReturned": 2
+          },
+          "POSTNI_OKOLISI": {
+            "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-rpe/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.RPE:POSTNI_OKOLISI&srsName=EPSG:4326&outputFormat=application/json&count=5",
+            "numberMatched": 466,
+            "numberReturned": 5
+          }
+        }
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads and paths",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovenia.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "notes": "Check border spill and attribution before creating a base map. The place pilot makes no road tiles."
+      },
+      {
+        "dataset": "Zbirka topografskih podatkov (DTM)",
+        "page_title": "Zbirka topografskih podatkov (DTM) - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Geodetska uprava Republike Slovenije",
+        "url": "https://podatki.gov.si/dataset/zbirka-topografskih-podatkov-dtm",
+        "licence": "CC-BY-4.0-GURS",
+        "role": "cross-check only, not usable as found without a file-level check",
+        "verified": "opened 1:5000 catalogue and anonymous GN_NAPISI_L line sample. These are labels. Road download not checked.",
+        "catalogue_credit": "Zbirka topografskih podatkov (DTM), MINISTRSTVO ZA OKOLJE IN PROSTOR, GEODETSKA UPRAVA REPUBLIKE SLOVENIJE",
+        "sample": {
+          "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-dtm/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.DTM:GN_NAPISI_L&srsName=EPSG:4326&outputFormat=application/json&count=5",
+          "numberMatched": 246172,
+          "numberReturned": 5
+        }
+      },
+      {
+        "dataset": "Državna topografska karta merila 1 : 50 000",
+        "page_title": "Državna topografska karta merila 1 : 50 000 - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Geodetska uprava Republike Slovenije",
+        "url": "https://podatki.gov.si/dataset/drzavna-topografska-karta-merila-1-50-000",
+        "licence": "CC-BY-4.0-GURS",
+        "role": "cross-check only, not usable as found without a file-level check",
+        "verified": "opened catalogue and map description. Raster/vector files not checked, JGP returned 403.",
+        "catalogue_credit": "Državna topografska karta merila 1 : 50 000, MINISTRSTVO ZA OKOLJE IN PROSTOR, GEODETSKA UPRAVA REPUBLIKE SLOVENIJE"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Register naslovov",
+        "page_title": "Register naslovov - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Geodetska uprava Republike Slovenije",
+        "url": "https://podatki.gov.si/dataset/register-naslovov",
+        "licence": "CC-BY-4.0-GURS",
+        "role": "primary",
+        "verified": "opened anonymous WFS sample, five null geometries. One EID_HISNA_STEVILKA matched one cadastral point. Full join not checked.",
+        "catalogue_credit": "Register naslovov, MINISTRSTVO ZA OKOLJE IN PROSTOR, GEODETSKA UPRAVA REPUBLIKE SLOVENIJE",
+        "sample": {
+          "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-rn/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.RN:REGISTER_NASLOVOV&srsName=EPSG:4326&outputFormat=application/json&count=5",
+          "numberMatched": 1104593,
+          "numberReturned": 5
+        },
+        "join_test": "https://ipi.eprostor.gov.si/wfs-si-gurs-kn/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.KN:HISNE_STEVILKE&srsName=EPSG:4326&outputFormat=application/json&CQL_FILTER=EID_HISNA_STEVILKA%3D%27100400000145456202%27",
+        "notes": "Keep EID_NASLOV as text. Separate unit ST_STANOVANJA from HS_DODATEK and retain *_NAZIV_DJ."
+      },
+      {
+        "dataset": "Kataster nepremičnin",
+        "page_title": "Kataster nepremičnin - Zbirke | OPSI - Odprti podatki Slovenije",
+        "publisher": "Geodetska uprava Republike Slovenije",
+        "url": "https://podatki.gov.si/dataset/kataster-nepremicnin",
+        "licence": "CC-BY-4.0-GURS",
+        "role": "house-number points",
+        "verified": "opened anonymous HISNE_STEVILKE sample. Bulk archive not checked.",
+        "catalogue_credit": "Kataster nepremičnin, MINISTRSTVO ZA OKOLJE IN PROSTOR, GEODETSKA UPRAVA REPUBLIKE SLOVENIJE",
+        "sample": {
+          "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-kn/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.KN:HISNE_STEVILKE&srsName=EPSG:4326&outputFormat=application/json&count=5",
+          "numberMatched": 580838,
+          "numberReturned": 5
+        }
+      },
+      {
+        "dataset": "SEZNAM POŠTNIH ŠTEVILK IN POŠT ZA NASLAVLJANJE V SLOVENIJI",
+        "publisher": "Pošta Slovenije",
+        "url": "https://www.posta.si/zasebno-site/Documents/Seznami/Seznam%20po%C5%A1t%20in%20po%C5%A1tnih%20%C5%A1tevilk%20v%20Sloveniji%20za%20naslavljanje.csv",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened for reference only. No licence to redistribute verified."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovenia.html",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "notes": "Read the POI table separately from raw emergency=defibrillator nodes. The current regional builder has no AED class. No live status or completeness guarantee."
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Municipality, settlement, optional street, house, optional suffix and unit. Postal delivery office may differ from settlement.",
+    "order": "Street or settlement + number + optional spaced letter, then four digits and postal locality. Keep floor and flat separately.",
+    "postal_code": {
+      "format": "Four digits, postal region then three post-office digits. Example 1000 Ljubljana.",
+      "example_pattern": "^[0-9]{4}$",
+      "source": {
+        "dataset": "Slovenia",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/svnEn.pdf",
+        "licence": "n/a",
+        "verified": "opened"
+      }
+    },
+    "references": [
+      {
+        "title": "Pravilno naslavljanje",
+        "url": "https://www.posta.si/zasebno-site/Documents/Priro%C4%8Dniki/Prirocnik-za-pravilno-naslavljanje-postnih-posiljk.pdf",
+        "verified": "opened, reference only"
+      },
+      {
+        "title": "Register naslovov - E-prostor",
+        "url": "https://www.e-prostor.gov.si/podrocja/prostorske-enote-in-naslovi/register-naslovov/",
+        "verified": "opened, reference only"
+      },
+      {
+        "title": "Italijanska in madžarska narodna skupnost | GOV.SI",
+        "url": "https://www.gov.si/teme/italijanska-in-madzarska-narodna-skupnost/",
+        "verified": "opened, reference only"
+      },
+      {
+        "title": "Občina in naselja Upravne enote Piran | GOV.SI",
+        "url": "https://www.gov.si/drzavna-uprava/upravne-enote/piran/o-upravni-enoti-piran/obcina-in-naselja-upravne-enote-piran/",
+        "verified": "opened, reference only"
+      },
+      {
+        "title": "SEZNAM POŠTNIH ŠTEVILK IN POŠT ZA NASLAVLJANJE V SLOVENIJI",
+        "url": "https://www.posta.si/zasebno-site/Documents/Seznami/Seznam%20po%C5%A1t%20in%20po%C5%A1tnih%20%C5%A1tevilk%20v%20Sloveniji%20za%20naslavljanje.csv",
+        "verified": "opened, reference only"
+      },
+      {
+        "title": "SEZNAM POŠTNIH ŠTEVILK IN POŠT ZA NASLAVLJANJE V SLOVENIJI",
+        "url": "https://www.posta.si/zasebno-site/Documents/Seznami/Seznam%20po%C5%A1tnih%20%C5%A1tevilk%20za%20naslavljanje.pdf",
+        "verified": "opened, reference only"
+      },
+      {
+        "title": "MESTNA OBČINA KOPER COMUNE CITTA` DI CAPODISTRIA",
+        "url": "https://www.koper.si/wp-content/uploads/2024/12/Komisija-za-vprasanja-italijanske-narodnosti-vabilo12-18-12-2024-ita-slo.pdf",
+        "verified": "opened, reference only"
+      }
+    ],
+    "notes": "Accept 11 a and 11A, Mezgovci 15 / 2252 Dornava, spellings with č š ž and folded aliases. Keep Koper / Capodistria, Piran / Pirano, Lendava / Lendva and bilingual streets. No Slovenian search scheme exists. _parts_de misreads 1000 as a house number after Slovenska cesta 12A."
+  },
+  "bbox_source": {
+    "dataset": "Register prostorskih enot — SI.GURS.RPE:STATISTICNE_REGIJE",
+    "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-rpe/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.RPE:STATISTICNE_REGIJE&srsName=EPSG:4326&outputFormat=application/json",
+    "bytes": 4008611,
+    "sha256": "91427186e9badd9ea9f57aec142da4a318d2f02ba800e458e3c7242344b6e10a",
+    "publisher": "Geodetska uprava Republike Slovenije",
+    "licence": "CC-BY-4.0-GURS",
+    "verified": "opened full anonymous WFS 2.0 GeoJSON response, 12 matched and returned",
+    "served_at": "2026-12-28T22:50:05.618Z",
+    "crs": "EPSG:4326, longitude then latitude in the returned GeoJSON",
+    "method": "Minima and maxima over all rings of each feature and of all 12 together, 155305 coordinate pairs including closure. Subtract 0.15 degrees west and south, add 0.15 east and north, then floor lower and ceil upper limits to 0.01 degree. Hash covers the decoded HTTP body including timeStamp, so retain the original response.",
+    "attribution": "Geodetska uprava Republike Slovenije, Register prostorskih enot – statistične regije, stanje 28. 12. 2026. CC BY 4.0. Calculated envelopes and margins.",
+    "catalogue": "https://podatki.gov.si/dataset/register-prostorskih-enot"
+  },
+  "country": {
+    "code": "SI",
+    "name": "Slovenia",
+    "name_sl": "Slovenija",
+    "name_it": "Slovenia",
+    "name_hu": "Szlovénia",
+    "admin_level": "country",
+    "country_iso": "SI",
+    "packaging_id": "eu-si",
+    "members": [
+      "SI031",
+      "SI032",
+      "SI033",
+      "SI034",
+      "SI035",
+      "SI036",
+      "SI037",
+      "SI038",
+      "SI041",
+      "SI042",
+      "SI043",
+      "SI044"
+    ],
+    "polygons_in_source": 12,
+    "interior_rings": 2,
+    "bbox_source": "bbox_source",
+    "bbox": {
+      "west": 13.3754641,
+      "south": 45.42143004,
+      "east": 16.59670033,
+      "north": 46.87666753
+    },
+    "bbox_with_margin": {
+      "west": 13.22,
+      "south": 45.27,
+      "east": 16.75,
+      "north": 47.03
+    },
+    "layers": "country_layers",
+    "area_km2": {
+      "value": 20271,
+      "at": "2024-01-01",
+      "attribution": "Source: SURS",
+      "url": "https://www.stat.si/obcine/en/Region/Index/8",
+      "verified": "opened"
+    },
+    "municipalities": 212,
+    "name_en": "Slovenia"
+  },
+  "regions": [
+    {
+      "code": "SI031",
+      "name": "Pomurska",
+      "name_sl": "Pomurska",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 1,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 15.78664872,
+        "south": 46.46624495,
+        "east": 16.59670033,
+        "north": 46.87666753
+      },
+      "bbox_with_margin": {
+        "west": 15.63,
+        "south": 46.31,
+        "east": 16.75,
+        "north": 47.03
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 983,
+        "poi": 1389
+      }
+    },
+    {
+      "code": "SI032",
+      "name": "Podravska",
+      "name_sl": "Podravska",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 2,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 15.31120712,
+        "south": 46.2543682,
+        "east": 16.30786931,
+        "north": 46.70755932
+      },
+      "bbox_with_margin": {
+        "west": 15.16,
+        "south": 46.1,
+        "east": 16.46,
+        "north": 46.86
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 1990,
+        "poi": 2075
+      }
+    },
+    {
+      "code": "SI033",
+      "name": "Koroška",
+      "name_sl": "Koroška",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 3,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 14.67487596,
+        "south": 46.38666904,
+        "east": 15.44803725,
+        "north": 46.65984027
+      },
+      "bbox_with_margin": {
+        "west": 14.52,
+        "south": 46.23,
+        "east": 15.6,
+        "north": 46.81
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 1332,
+        "poi": 938
+      }
+    },
+    {
+      "code": "SI034",
+      "name": "Savinjska",
+      "name_sl": "Savinjska",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 4,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 14.56505055,
+        "south": 45.99612847,
+        "east": 15.80157702,
+        "north": 46.48021004
+      },
+      "bbox_with_margin": {
+        "west": 14.41,
+        "south": 45.84,
+        "east": 15.96,
+        "north": 46.64
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 4969,
+        "poi": 3554
+      }
+    },
+    {
+      "code": "SI035",
+      "name": "Zasavska",
+      "name_sl": "Zasavska",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 5,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 14.711712,
+        "south": 45.96304534,
+        "east": 15.1888784,
+        "north": 46.20782671
+      },
+      "bbox_with_margin": {
+        "west": 14.56,
+        "south": 45.81,
+        "east": 15.34,
+        "north": 46.36
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 2667,
+        "poi": 1140
+      }
+    },
+    {
+      "code": "SI036",
+      "name": "Posavska",
+      "name_sl": "Posavska",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 6,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 15.06610528,
+        "south": 45.79119592,
+        "east": 15.73248305,
+        "north": 46.09364897
+      },
+      "bbox_with_margin": {
+        "west": 14.91,
+        "south": 45.64,
+        "east": 15.89,
+        "north": 46.25
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 2162,
+        "poi": 808
+      }
+    },
+    {
+      "code": "SI037",
+      "name": "Jugovzhodna Slovenija",
+      "name_sl": "Jugovzhodna Slovenija",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 7,
+      "polygons_in_source": 1,
+      "interior_rings": 2,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 14.53750971,
+        "south": 45.42143004,
+        "east": 15.40646165,
+        "north": 46.02219722
+      },
+      "bbox_with_margin": {
+        "west": 14.38,
+        "south": 45.27,
+        "east": 15.56,
+        "north": 46.18
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 4036,
+        "poi": 1842
+      }
+    },
+    {
+      "code": "SI038",
+      "name": "Primorsko-notranjska",
+      "name_sl": "Primorsko-notranjska",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 10,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 14.04255107,
+        "south": 45.46927133,
+        "east": 14.57903628,
+        "north": 45.89417547
+      },
+      "bbox_with_margin": {
+        "west": 13.89,
+        "south": 45.31,
+        "east": 14.73,
+        "north": 46.05
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 2195,
+        "poi": 1104
+      }
+    },
+    {
+      "code": "SI041",
+      "name": "Osrednjeslovenska",
+      "name_sl": "Osrednjeslovenska",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 8,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 14.09792923,
+        "south": 45.72660558,
+        "east": 14.94916061,
+        "north": 46.36780109
+      },
+      "bbox_with_margin": {
+        "west": 13.94,
+        "south": 45.57,
+        "east": 15.1,
+        "north": 46.52
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 4960,
+        "poi": 3197
+      }
+    },
+    {
+      "code": "SI042",
+      "name": "Gorenjska",
+      "name_sl": "Gorenjska",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 9,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 13.67630216,
+        "south": 46.00338153,
+        "east": 14.57405873,
+        "north": 46.52346308
+      },
+      "bbox_with_margin": {
+        "west": 13.52,
+        "south": 45.85,
+        "east": 14.73,
+        "north": 46.68
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 3806,
+        "poi": 3183
+      }
+    },
+    {
+      "code": "SI043",
+      "name": "Goriška",
+      "name_sl": "Goriška",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 11,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 13.3754641,
+        "south": 45.7614953,
+        "east": 14.14607113,
+        "north": 46.44670572
+      },
+      "bbox_with_margin": {
+        "west": 13.22,
+        "south": 45.61,
+        "east": 14.3,
+        "north": 46.6
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 2935,
+        "poi": 2050
+      }
+    },
+    {
+      "code": "SI044",
+      "name": "Obalno-kraška",
+      "name_sl": "Obalno-kraška",
+      "name_sl_nuts_2027": "Istrsko-kraška",
+      "country": "Slovenia",
+      "country_iso": "SI",
+      "admin_level": "statistical region (NUTS 3, 2024)",
+      "iso_3166_2": null,
+      "rpe_sifra": 12,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 13.56294688,
+        "south": 45.42512601,
+        "east": 14.13113745,
+        "north": 45.86341772
+      },
+      "bbox_with_margin": {
+        "west": 13.41,
+        "south": 45.27,
+        "east": 14.29,
+        "north": 46.02
+      },
+      "layers": "country_layers",
+      "pilot_rows_in_padded_box": {
+        "place": 2023,
+        "poi": 1278
+      }
+    }
+  ],
+  "cross_checks": {
+    "cohesion": {
+      "dataset": "Register prostorskih enot — SI.GURS.RPE:KOHEZIJSKE_REGIJE",
+      "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-rpe/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.RPE:KOHEZIJSKE_REGIJE&srsName=EPSG:4326&outputFormat=application/json",
+      "bytes": 2256016,
+      "sha256": "1ebed50bb1040c10ae1901328dac43b9e3b26c049f05ef138c8b564c8fb70d27",
+      "licence": "CC-BY-4.0-GURS",
+      "verified": "opened both GURS cohesion regions. Same national limits as the 12 statistical regions.",
+      "served_at": "2026-12-28T22:50:05.272Z",
+      "regions": [
+        {
+          "code": "SI03",
+          "name_sl": "Vzhodna Slovenija",
+          "polygons_in_source": 1,
+          "interior_rings": 2,
+          "bbox": {
+            "west": 14.04255107,
+            "south": 45.42143004,
+            "east": 16.59670033,
+            "north": 46.87666753
+          },
+          "bbox_with_margin": {
+            "west": 13.89,
+            "south": 45.27,
+            "east": 16.75,
+            "north": 47.03
+          }
+        },
+        {
+          "code": "SI04",
+          "name_sl": "Zahodna Slovenija",
+          "polygons_in_source": 1,
+          "interior_rings": 0,
+          "bbox": {
+            "west": 13.3754641,
+            "south": 45.42512601,
+            "east": 14.94916061,
+            "north": 46.52346308
+          },
+          "bbox_with_margin": {
+            "west": 13.22,
+            "south": 45.27,
+            "east": 15.1,
+            "north": 46.68
+          }
+        }
+      ]
+    },
+    "municipalities": {
+      "dataset": "Register prostorskih enot — SI.GURS.RPE:OBCINE",
+      "url": "https://ipi.eprostor.gov.si/wfs-si-gurs-rpe/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SI.GURS.RPE:OBCINE&srsName=EPSG:4326&outputFormat=application/json",
+      "bytes": 13042489,
+      "sha256": "675d6e48d06a027d90ca29449b5876eb2b720985b27deaebd2ec58cca7db416d",
+      "licence": "CC-BY-4.0-GURS",
+      "verified": "opened all 212 features. Same reported country bbox.",
+      "served_at": "2026-12-28T22:52:22.486Z"
+    },
+    "adm1": {
+      "dataset": "geoBoundaries gbOpen SVN ADM1 (SVN-ADM1-3739544)",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SVN/ADM1/geoBoundaries-SVN-ADM1.geojson",
+      "bytes": 4211,
+      "sha256": "42c9b25773cda1fef9c8166b0c67c6bc8d69b597ec03ae8e605543fbbc60a950",
+      "publisher": "geoBoundaries from Eurostat",
+      "metadata": "https://www.geoboundaries.org/api/current/gbOpen/SVN/ADM1/",
+      "licence": "GISCO-unresolved",
+      "verified": "opened full GeoJSON and metadata. Two macroregions (2021), 82 coordinate pairs. Extent comparison only. Not usable as found for redistribution.",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 13.4008699999506,
+        "south": 45.42709000030334,
+        "east": 16.596809999681795,
+        "north": 46.86906999988065
+      },
+      "bbox_with_margin": {
+        "west": 13.25,
+        "south": 45.27,
+        "east": 16.75,
+        "north": 47.02
+      }
+    },
+    "extract": {
+      "dataset": "Geofabrik Slovenia clipping polygon",
+      "url": "https://download.geofabrik.de/europe/slovenia/slovenia.geojson",
+      "bytes": 7464,
+      "sha256": "97851a11ff6bbede4e8a2ca3b6b8fb0b4f9ea18f1e7b064579d3556fb2f94050",
+      "verified": "opened, one polygon. Its western tip extends offshore. No separate licence verified for this clipping polygon. Comparison only, not usable as found for redistribution.",
+      "licence": "not-specified",
+      "bbox": {
+        "west": 13.30509,
+        "south": 45.42081,
+        "east": 16.60034,
+        "north": 46.87956
+      },
+      "bbox_with_margin": {
+        "west": 13.15,
+        "south": 45.27,
+        "east": 16.76,
+        "north": 47.03
+      },
+      "repository_box": {
+        "west": 13.3051,
+        "south": 45.4208,
+        "east": 16.6003,
+        "north": 46.8796
+      }
+    }
+  },
+  "boundary_notes": [
+    "38 of 66 pairs of padded regional rectangles intersect with positive area, up from 25 unpadded. Their summed degree area is 10.2185 versus 6.2128 for the padded country.",
+    "Both interior rings are in SI037 near Brezovica. The envelopes include foreign territory and sea. They imply no position on the Slovenia–Croatia boundary."
+  ],
+  "osm_extract": {
+    "dataset": "slovenia-261227.osm.pbf",
+    "url": "https://download.geofabrik.de/europe/slovenia/slovenia-261227.osm.pbf",
+    "bytes": 315596363,
+    "sha256": "a2298c44de4db50e4aa3a5ad5b973e10e830b3370b66a86dea7979508f62dee1",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "licence": "ODbL-1.0",
+    "page": "https://download.geofabrik.de/europe/slovenia.html",
+    "page_title": "Download OpenStreetMap for Slovenia | Geofabrik Download Server",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "md5_url": "https://download.geofabrik.de/europe/slovenia/slovenia-261227.osm.pbf.md5",
+    "md5": "0c2686890191cc80649756b3a31b2743",
+    "verified": "opened full anonymous download, checked against published MD5 and computed SHA-256.",
+    "raw_tags": {
+      "scope": "Full extract, including any border spill. Counts of tagged objects before selection, deduplication or checking facilities.",
+      "emergency_defibrillator": {
+        "nodes": 1169,
+        "access": {
+          "yes": 763,
+          "missing": 326,
+          "permissive": 49,
+          "private": 14,
+          "no": 9,
+          "customers": 5,
+          "permit": 3
+        },
+        "with_opening_hours": 284
+      },
+      "waterway_dam": {
+        "nodes": 20,
+        "ways": 94,
+        "relations": 4
+      },
+      "landuse_orchard": {
+        "ways": 81090,
+        "relations": 14398
+      },
+      "landuse_vineyard": {
+        "ways": 49655,
+        "relations": 767
+      }
+    }
+  },
+  "emergency_numbers": {
+    "source": "https://www.gov.si/en/topics/emergency-call/",
+    "title": "Emergency call | GOV.SI",
+    "verified": "opened, reference only",
+    "rescue": "112",
+    "police": "113"
+  },
+  "access": {
+    "gurs": {
+      "terms": "https://www.e-prostor.gov.si/dostopi/javni-dostop/",
+      "bulk": "https://ipi.eprostor.gov.si/jgp/",
+      "verified": "opened public service terms, native WFS samples and complete administrative layers without an account or API key. JGP HTTP 403. No inference that registration is required. Nationwide address, building and terrain archives not checked.",
+      "high_value_datasets": "https://eur-lex.europa.eu/eli/reg_impl/2023/138/oj/eng",
+      "notes": "opened Annex 1. OPSI identifies RPE, RN, KN and Digitalni model višin as high-value. Check actual availability and terms per dataset."
+    },
+    "geofabrik": "opened full public download, no account or API key",
+    "drsv": "opened HTTP ZIPs or byte ranges without credentials. Verify integrity first.",
+    "gerk": "opened anonymous byte range only. Permission unresolved."
+  },
+  "trial_build": {
+    "scope": "Slovenia, place finder and help points only. No map pack or app test.",
+    "revision": "7abe0b4",
+    "builder": "tools/build_places_region.py",
+    "osmium": "4.4.0",
+    "input": "osm_extract",
+    "region": "Slovenia",
+    "bbox": {
+      "west": 13.22,
+      "south": 45.27,
+      "east": 16.75,
+      "north": 47.03
+    },
+    "verified": "opened both databases and counted rows locally. SQLite quick_check and integrity_check returned ok for both. Independent SQL counts confirmed both sums.",
+    "bytes": 2740224,
+    "files": {
+      "places.sqlite": {
+        "table": "place",
+        "rows": 11041,
+        "bytes": 1929216,
+        "rows_by_number_of_padded_region_boxes_containing_point": {
+          "1": 876,
+          "2": 2878,
+          "3": 3529,
+          "4": 2167,
+          "5": 1375,
+          "6": 216
+        },
+        "sum_across_12_padded_boxes": 34058,
+        "sha256": "c68a62bdd59285c12c3b6e56da97d796378b5ee83820ffa66b548c09087591cc"
+      },
+      "national.sqlite": {
+        "table": "poi",
+        "rows": 7467,
+        "bytes": 811008,
+        "by_class": {
+          "ambulance_station": 3,
+          "camp_site": 182,
+          "clinic": 88,
+          "community_centre": 272,
+          "dentist": 139,
+          "doctors": 211,
+          "doityourself": 82,
+          "drinking_water": 1431,
+          "fire_station": 964,
+          "fuel": 588,
+          "hardware": 146,
+          "hospital": 98,
+          "pharmacy": 323,
+          "police": 141,
+          "shelter": 423,
+          "social_facility": 181,
+          "supermarket": 1383,
+          "toilets": 747,
+          "water_point": 57,
+          "water_tank": 8
+        },
+        "rows_by_number_of_padded_region_boxes_containing_point": {
+          "1": 479,
+          "2": 2233,
+          "3": 2436,
+          "4": 1395,
+          "5": 819,
+          "6": 105
+        },
+        "sum_across_12_padded_boxes": 22558,
+        "sha256": "502ce1b766edc85026d36eabbec6adc60c8403130b9a61cc6c4932de9346fed0"
+      }
+    },
+    "method": "Inclusive longitude and latitude tests on stored rows, using the twelve padded rectangles. This is a simulation of repeated row selection, not twelve separate builds.",
+    "pilot": "Pin the original GURS country window and dated Geofabrik PBF, verify receipts, counts and search fixtures. Leave other layers and publication for later.",
+    "place_fts": "Both halves of Koper / Capodistria, Piran / Pirano and Lendava / Lendva matched the stored names. Sostanj and Zalec matched Šoštanj and Žalec. No app or address search test."
+  }
+}

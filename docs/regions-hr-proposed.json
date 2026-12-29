@@ -1,0 +1,1324 @@
+{
+  "about": "Croatia, proposed as one detailed map with 21 first-level boxes for comparison. See docs/REGIONS-HR.md. For discussion only. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "opened = page, file or indicated sample actually read. search only = a result without readable content. not checked = missing or unverified. Measurements use the specified snapshots, not the installed app.",
+  "codes": {
+    "proposal": "HR for Croatia and ISO 3166-2:HR codes HR-01 through HR-21 for counties and the City of Zagreb. Reuse eu-hr for packaging.",
+    "why": "No HR, full code or bare numeric suffix in either STATE_CODES (engine/address_search.py) or NAMES (packaging/state_maps.py), 52 entries each. Keep leading zeros. HR fits the two-capital address index rule. County IDs do not.",
+    "verified": "opened · ISO Newsletter II-3, secondary ISO table and all 21 shapeISO fields. Current OBP search only, HTTP 403.",
+    "reference": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf",
+    "comparison": "https://en.wikipedia.org/wiki/ISO_3166-2:HR",
+    "obp": "https://www.iso.org/obp/ui/#iso:code:3166:HR"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/HR.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened · OSM copyright, OSMF attribution guidelines, ODbL §§4.2–4.6, Geofabrik and the HRV ADM1 licence field. Link the notice to the copyright page, name and link ODbL on data. Offer the derivative database or reproducible changes including additional contents. Keep independent databases separate.",
+      "copyright_url": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+    },
+    "OD": {
+      "name": "Otvorena dozvola",
+      "url": "https://data.gov.hr/otvorena-dozvola",
+      "attribution": "Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom",
+      "share_alike": false,
+      "verified": "opened · NN 67/2017 art. 5 and Annex I. The linked portal yielded a JS shell. Use this fallback only absent a specified source statement. Keep the provider, published dataset URI, OD mark and licence link, supplied credit and last change date. Disclose edits and imply no endorsement. Verify rights by dataset.",
+      "legal_text": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2017_07_67_1577.html"
+    },
+    "public-domain": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened · Optional credit. Terms read via web after direct 406. Comparison only."
+    },
+    "not-specified": {
+      "name": "No verified open redistribution licence",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "No open redistribution licence verified for this specific use. See each source for checks and limitations."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "verified": "opened · COP-DEM-GLO-30-F, pp. 22–24 art. 6. Credit above for adapted tiles. Pass notices and obligations on, including liability. No endorsement.",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "unmodified_attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened · WorldCover data page, deed and legal code. Retain notices, cite Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200, doi:10.5281/zenodo.7254221 (identifier from ESA), link licence, flag changes.",
+      "legal_text": "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Visine INSPIRE",
+        "publisher": "Državna geodetska uprava (DGU)",
+        "url": "https://registri.nipp.hr/izvori/455",
+        "licence": "OD",
+        "verified": "opened · anonymous 206 GML and TIFF headers. All tiles not checked.",
+        "role": "primary",
+        "notes": "82 TIFF links, first grid about 20 m, EPSG:3045. Check vertical datum and seams before resampling.",
+        "feed": "https://geoportal.dgu.hr/services/atom/el-cov/xml",
+        "download": "https://geoportal.dgu.hr/services/atom/INSPIRE_Elevation_Grid_Coverage_(EL-COV).gml",
+        "sample": "https://geoportal.dgu.hr/services/atom/RH_ELEV_17.tif"
+      },
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "ESA / Airbus via AWS",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened · unsigned S3 tile list and sample TIFF header (206).",
+        "role": "fallback",
+        "notes": "GLO-30 Public 2021 DSM includes trees and buildings. 34 of 35 southwest origins listed over N42–46 × E013–019. N43 E014 absent. Full land coverage not checked.",
+        "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N45_00_E015_00_DEM/Copernicus_DSM_COG_10_N45_00_E015_00_DEM.tif"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Hidrografija INSPIRE",
+        "publisher": "Državna geodetska uprava (DGU)",
+        "url": "https://registri.nipp.hr/izvori/454",
+        "licence": "OD",
+        "verified": "opened · anonymous 200 ZIP. Counted GML members, 2024-04-08, EPSG:3035.",
+        "role": "primary",
+        "notes": "546,143 Watercourse and 11,255 StandingWater members. Preserve intermittent flow and surface vs line.",
+        "feed": "https://geoportal.dgu.hr/services/atom/hy-p/xml",
+        "download": "https://geoportal.dgu.hr/services/atom/INSPIRE_Hydro_Physical_Waters_(HY-P).zip",
+        "bytes": 268459052,
+        "sha256": "81741a2456bd13958f7a22c8793acc7ca1f8a9d7a169b2143e0896bddf52c787",
+        "catalogue": "https://data.gov.hr/ckan/dataset/hidrografija-inspire"
+      },
+      {
+        "dataset": "Download OpenStreetMap for Croatia | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/croatia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened · anonymous full PBF, see osm_extract",
+        "role": "base map",
+        "notes": "Base map waterways and water areas. Avoid duplicates when adding DGU.",
+        "download": "https://download.geofabrik.de/europe/croatia/croatia-261227.osm.pbf"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Hidrografija INSPIRE",
+        "publisher": "Državna geodetska uprava (DGU)",
+        "url": "https://registri.nipp.hr/izvori/454",
+        "licence": "OD",
+        "verified": "opened · anonymous 200 ZIP. Counted GML members, 2024-04-08, EPSG:3035.",
+        "role": "primary",
+        "notes": "1,103 DamOrWeir and 231,353 Embankment members. No certification of function, integrity or protection level.",
+        "feed": "https://geoportal.dgu.hr/services/atom/hy-p/xml",
+        "download": "https://geoportal.dgu.hr/services/atom/INSPIRE_Hydro_Physical_Waters_(HY-P).zip",
+        "bytes": 268459052,
+        "sha256": "81741a2456bd13958f7a22c8793acc7ca1f8a9d7a169b2143e0896bddf52c787",
+        "catalogue": "https://data.gov.hr/ckan/dataset/hidrografija-inspire"
+      },
+      {
+        "dataset": "Download OpenStreetMap for Croatia | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/croatia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened · anonymous full PBF, see osm_extract",
+        "role": "alternative",
+        "notes": "Keep waterway=dam and waterway=weir distinct. Do not equate reservoir with dam.",
+        "download": "https://download.geofabrik.de/europe/croatia/croatia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Geoportal | Hrvatske vode",
+        "publisher": "Hrvatske vode",
+        "url": "https://www.voda.hr/hr/geoportal",
+        "licence": "not-specified",
+        "verified": "opened · public portal, anonymous WMS capabilities and JS viewer shell. Bulk download not checked. No open licence verified.",
+        "role": "not usable as found",
+        "notes": "Flood hazard scenarios, including failure models. No operational status inferred.",
+        "registry": "https://registri.nipp.hr/izvori/933",
+        "capabilities": "https://servisi.voda.hr/wms?service=WMS&version=1.3.0&request=GetCapabilities"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Download OpenStreetMap for Croatia | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/croatia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened · anonymous full PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Separate orchard and vineyard tags. No blanket assignment of species, harvest or access.",
+        "download": "https://download.geofabrik.de/europe/croatia/croatia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Pokrov zemljišta iz Temeljne topografske baze - INSPIRE",
+        "publisher": "Državna geodetska uprava (DGU)",
+        "url": "https://registri.nipp.hr/izvori/1139",
+        "licence": "OD",
+        "verified": "opened · anonymous 206 LandCoverUnit.gml sample.",
+        "role": "alternative",
+        "notes": "Cover only. Crop class equivalence not checked.",
+        "feed": "https://geoportal.dgu.hr/services/atom/lcv/xml",
+        "download": "https://geoportal.dgu.hr/services/atom/INSPIRE_Land_Cover_Vector_(LCV).zip"
+      },
+      {
+        "dataset": "DATA | WORLDCOVER",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened · unsigned 206 TIFF header. Viewer login separate.",
+        "role": "fallback",
+        "notes": "2021 v200, 10 m. Class 40 annual cropland. Woody crops included in tree or shrub cover.",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E015_Map.tif",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf"
+      },
+      {
+        "dataset": "Prostorni podaci i servisi - Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju",
+        "publisher": "APPRRR",
+        "url": "https://www.apprrr.hr/prostorni-podaci-servisi/",
+        "licence": "not-specified",
+        "verified": "opened · weekly and 2025 archive GeoPackage headers, anonymous HTTP 206. WFS requires approval.",
+        "role": "not usable as found",
+        "notes": "Current registry calls for agreements. Archive says no conditions but no explicit redistribution licence verified. Statistical summaries have separate terms.",
+        "registry": "https://registri.nipp.hr/izvori/44",
+        "archive_registry": "https://registri.nipp.hr/api/izvori/2104/pdf/",
+        "download": "https://www.apprrr.hr/wp-content/uploads/nipp/land_parcels.gpkg",
+        "archive": "https://www.apprrr.hr/wp-content/uploads/nipp/arkod_31_12_2025.gpkg",
+        "codebook": "https://www.apprrr.hr/wp-content/uploads/2026/09/Sifrarnik_2026.xlsx"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Download OpenStreetMap for Croatia | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/croatia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened · anonymous full PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Mapped outlines and explicit heights only. Completeness not checked.",
+        "download": "https://download.geofabrik.de/europe/croatia/croatia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Zgrade iz Temeljne topografske baze - INSPIRE",
+        "publisher": "Državna geodetska uprava (DGU)",
+        "url": "https://registri.nipp.hr/izvori/1138",
+        "licence": "OD",
+        "verified": "opened · anonymous HTTP 206 ZIP header and first compressed member, Building.gml.",
+        "role": "alternative",
+        "notes": "Topographic 2D buildings. Distinct from cadastral WFS.",
+        "feed": "https://geoportal.dgu.hr/services/atom/bu-core2d/xml",
+        "download": "https://geoportal.dgu.hr/services/atom/INSPIRE_Building_(BU-CORE2D).zip"
+      },
+      {
+        "dataset": "Zgrade iz digitalnog katastarskog plana - INSPIRE",
+        "publisher": "Državna geodetska uprava (DGU)",
+        "url": "https://registri.nipp.hr/izvori/1709",
+        "licence": "OD",
+        "verified": "opened · NIPP 1709 and 1711. WFS payload not checked, two timeouts.",
+        "role": "alternative",
+        "notes": "Anonymous feature access not established.",
+        "capabilities": "https://api.uredjenazemlja.hr/services/inspire/bu/wfs?request=GetCapabilities&service=WFS"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Download OpenStreetMap for Croatia | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/croatia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened · anonymous full PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Places, islands and islets. Preserve Croatian names and local aliases.",
+        "download": "https://download.geofabrik.de/europe/croatia/croatia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Upravne jedinice INSPIRE",
+        "publisher": "Državna geodetska uprava (DGU)",
+        "url": "https://registri.nipp.hr/izvori/446",
+        "licence": "OD",
+        "verified": "opened · anonymous 206 AdministrativeUnit.gml and ZIP directory.",
+        "role": "cross-check",
+        "notes": "RPJ administrative units. Feed extent is metadata. Geometries not used for boxes.",
+        "feed": "https://geoportal.dgu.hr/services/atom/au/xml",
+        "download": "https://geoportal.dgu.hr/services/atom/INSPIRE_Administrative_Units_(AU).zip"
+      },
+      {
+        "dataset": "Registar geografskih imena - ATOM INSPIRE",
+        "publisher": "Državna geodetska uprava",
+        "url": "https://transformiraj.nipp.hr/services/bsp/org.9.1b49fe7f-bc6d-4049-beb4-78db1ea67734/service/atom/id_predefined_dataset",
+        "feed": "https://transformiraj.nipp.hr/services/bsp/org.9.1b49fe7f-bc6d-4049-beb4-78db1ea67734/service/atom/id_predefined_dataset/dataset/dataset1",
+        "metadata": "https://transformiraj.nipp.hr/services/bsp/org.9.1b49fe7f-bc6d-4049-beb4-78db1ea67734/md/dataset/dataset1",
+        "download": "https://transformiraj.nipp.hr/services/bsp/org.9.1b49fe7f-bc6d-4049-beb4-78db1ea67734/service/atom/id_predefined_dataset/dataset/dataset1/data/1b49fe7f-bc6d-4049-beb4-78db1ea67734.NamedPlace+%282%29?FORMAT=application%2Fgml%2Bxml&CRS=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F3765",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened · anonymous GML sample, 206, EPSG:3765. General OD statement at DGU, specific conditions unknown in the feed and metadata.",
+        "notes": "NamedPlace points, names, language, status and type per description. Confirm reuse terms before adoption."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Download OpenStreetMap for Croatia | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/croatia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened · anonymous full PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Street network, bridge, connecting roads and ferries. Check continuity explicitly.",
+        "download": "https://download.geofabrik.de/europe/croatia/croatia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Prometne mreže iz Temeljne topografske baze - INSPIRE",
+        "publisher": "Državna geodetska uprava (DGU)",
+        "url": "https://registri.nipp.hr/izvori/1142",
+        "licence": "OD",
+        "verified": "opened · anonymous HTTP 206 RoadArea.gml.",
+        "role": "cross-check",
+        "notes": "Transport data. Routing topology not checked.",
+        "feed": "https://geoportal.dgu.hr/services/atom/tn/xml",
+        "download": "https://geoportal.dgu.hr/services/atom/INSPIRE_Road_Transport_Network_(TN-RO).zip"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Adrese INSPIRE",
+        "publisher": "Državna geodetska uprava (DGU)",
+        "url": "https://registri.nipp.hr/izvori/447",
+        "licence": "OD",
+        "verified": "opened · anonymous 200 full ZIP. OD in NIPP and CKAN, conflicting ATOM access restriction.",
+        "role": "hold for clarification",
+        "notes": "RPJ. Do not redistribute until Article 13(1)(e) conflict is resolved. Counted members and checked sample XLinks. EPSG:3035.",
+        "feed": "https://geoportal.dgu.hr/services/atom/ad/xml",
+        "download": "https://geoportal.dgu.hr/services/atom/INSPIRE_Addresses_(AD).zip",
+        "bytes": 90192367,
+        "sha256": "be67cef280a0a3ba39ed4e8ad8589fa86f8bed3c47644fa2e9a3ee096544ea79",
+        "catalogue": "https://data.gov.hr/ckan/en/dataset/adrese-inspire",
+        "members": {
+          "Address": 1684554,
+          "AdminUnitName": 6760,
+          "ThoroughfareName": 54480,
+          "PostalDescriptor": 900
+        }
+      },
+      {
+        "dataset": "Download OpenStreetMap for Croatia | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/croatia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened · anonymous full PBF, see osm_extract",
+        "role": "fallback",
+        "notes": "addr:street or addr:place with house number. Partial, no complete address index in pilot.",
+        "download": "https://download.geofabrik.de/europe/croatia/croatia-261227.osm.pbf"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Download OpenStreetMap for Croatia | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/croatia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened · anonymous full PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Use existing regional filters. Ferry terminals and AEDs counted separately, not selected by those tags.",
+        "download": "https://download.geofabrik.de/europe/croatia/croatia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Stanice - HGSS - Hrvatska gorska služba spašavanja",
+        "publisher": "HGSS",
+        "url": "https://hgss.hr/stanice/",
+        "licence": "not-specified",
+        "verified": "opened · public station directory. No open bulk licence verified.",
+        "role": "not usable as found",
+        "notes": "25 stations, no availability inferred. Contact page confirms 112.",
+        "contact": "https://hgss.hr/kontakt/"
+      },
+      {
+        "dataset": "HZHM | Mreža AVD uređaja u Republici Hrvatskoj",
+        "publisher": "Hrvatski zavod za hitnu medicinu",
+        "url": "https://www.hzhm.hr/mreza-avd-uredaja-u-republici-hrvatskoj/",
+        "licence": "not-specified",
+        "verified": "opened · public map and usage terms.",
+        "role": "not usable as found",
+        "notes": "Commercial restrictions. No verified open bulk export.",
+        "terms": "https://www.hzhm.hr/uvjeti-koristenja/"
+      },
+      {
+        "dataset": "Ravnateljstvo civilne zaštite - Sustav 112",
+        "publisher": "Ravnateljstvo civilne zaštite",
+        "url": "https://civilna-zastita.gov.hr/podrucja-djelovanja/zastita-i-spasavanje/sustav-112/112",
+        "licence": "not-specified",
+        "verified": "opened · public information page.",
+        "role": "reference only",
+        "notes": "Emergency number 112. No POI licence inferred."
+      }
+    ]
+  },
+  "addressing": {
+    "format": "Recipient, settlement if different, street and number, five digits and delivery office. Accept HR- for incoming mail. Keep settlement and postal town distinct.",
+    "postcodes": [
+      "10000 Zagreb",
+      "21000 Split",
+      "20000 Dubrovnik"
+    ],
+    "numbers": "Preserve 45A and 117/1. Keep floor and apartment separate. bb or b.b. means bez broja, no numbered match.",
+    "names": "Keep Unicode including č ć đ š ž and attested bilingual names. Secondary keys for c c d s z and an additional dj alias for đ.",
+    "current": "At a6f85ba the US parser expects number first. German order accepts Ilica 12 but targets only de-1. Both normalizers break Jelačića into jela i a. No hr-1 dispatcher. The Overture builder always filters US.",
+    "proposed": "hr-1, street or settlement first, complete locator, optional five-digit postcode, place aliases. Place fallback for unnumbered and postcode-only input.",
+    "verified": "opened · postal and numbering references, municipal bilingual example, sampled AD joins and local parser probes.",
+    "sources": [
+      "https://www.posta.hr/primjeri-pravilnog-adresiranja/274",
+      "https://www.posta.hr/UserDocsImages/posta/Dokumenti/2021/HP_pravilno%20adresiranje_a4_v04.pdf",
+      "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/hrvEn.pdf",
+      "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_10_117_1798.html",
+      "https://www.rovinj-rovigno.hr/wp-content/uploads/2025/04/Rjesenje-o-odredivanju-birackih-mjesta.pdf",
+      "https://glas-slavonije.hr/osijek/2018/11/27/nije-b-b-ali-je-ipak-bez-broja-38130/"
+    ],
+    "sample": "Address.2010882620 joins Brežna ulica 33 in Andraševec to postal office 49243 Oroslavje. Address.2010883020 separates 45 and A. Address.2010883900 separates 117 and 1 in 117/1.",
+    "number_extension_occurrences": 288174
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen HRV ADM1 (HRV-ADM1-27960609)",
+    "publisher": "geoBoundaries, from OpenStreetMap / Wambacher",
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/HRV/ADM1/geoBoundaries-HRV-ADM1.geojson",
+    "metadata": "https://www.geoboundaries.org/api/current/gbOpen/HRV/ADM1/",
+    "licence": "ODbL-1.0",
+    "verified": "opened · full-resolution GeoJSON and API metadata, no account.",
+    "sha256": "a9c6bb8040cdfad51dfb5693b9a3209626a02136e4436e8af159b28a1dc821fd",
+    "bytes": 6643071,
+    "year_represented": 2017,
+    "build_date": "2026-11-06",
+    "features": 21,
+    "polygons": 107,
+    "coordinate_pairs": 238909,
+    "method": "Take the min/max of every CRS84 longitude and latitude, including all rings and components grouped by shapeISO. Subtract 0.15 degrees west/south and add east/north, then floor west/south and ceil east/north to 0.01 using decimals. Country and groups use the unpadded member envelopes once.",
+    "cross_check": {
+      "dataset": "Natural Earth 1:10m Admin 0 Countries",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "licence": "public-domain",
+      "verified": "opened · ADM0_A3 = HRV, all vertices. A generalised comparison.",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "bbox": {
+        "west": 13.501475,
+        "south": 42.416327,
+        "east": 19.407838,
+        "north": 46.546979
+      }
+    },
+    "official_feed_extent": {
+      "url": "https://geoportal.dgu.hr/services/atom/au/xml",
+      "verified": "opened · declared ATOM polygon only, not a computed envelope",
+      "bbox": {
+        "west": 13.2858,
+        "south": 42.3982,
+        "east": 19.6392,
+        "north": 46.5321
+      }
+    }
+  },
+  "country": {
+    "code": "HR",
+    "name": "Croatia",
+    "name_hr": "Hrvatska",
+    "admin_level": "country",
+    "packaging_id": "eu-hr",
+    "members": [
+      "HR-01",
+      "HR-02",
+      "HR-03",
+      "HR-04",
+      "HR-05",
+      "HR-06",
+      "HR-07",
+      "HR-08",
+      "HR-09",
+      "HR-10",
+      "HR-11",
+      "HR-12",
+      "HR-13",
+      "HR-14",
+      "HR-15",
+      "HR-16",
+      "HR-17",
+      "HR-18",
+      "HR-19",
+      "HR-20",
+      "HR-21"
+    ],
+    "polygons_in_source": 107,
+    "bbox": {
+      "west": 13.4896679,
+      "south": 42.3921674,
+      "east": 19.4470842,
+      "north": 46.555029
+    },
+    "bbox_with_margin": {
+      "west": 13.33,
+      "south": 42.24,
+      "east": 19.6,
+      "north": 46.71
+    },
+    "layers": "country_layers"
+  },
+  "grouped": [
+    {
+      "name": "Inland",
+      "members": [
+        "HR-01",
+        "HR-02",
+        "HR-03",
+        "HR-04",
+        "HR-05",
+        "HR-06",
+        "HR-07",
+        "HR-10",
+        "HR-11",
+        "HR-12",
+        "HR-14",
+        "HR-16",
+        "HR-20",
+        "HR-21"
+      ],
+      "bbox": {
+        "west": 14.9634785,
+        "south": 44.8498014,
+        "east": 19.4470842,
+        "north": 46.555029
+      },
+      "bbox_with_margin": {
+        "west": 14.81,
+        "south": 44.69,
+        "east": 19.6,
+        "north": 46.71
+      }
+    },
+    {
+      "name": "Adriatic",
+      "members": [
+        "HR-08",
+        "HR-09",
+        "HR-13",
+        "HR-15",
+        "HR-17",
+        "HR-18",
+        "HR-19"
+      ],
+      "bbox": {
+        "west": 13.4896679,
+        "south": 42.3921674,
+        "east": 18.5338663,
+        "north": 45.6729436
+      },
+      "bbox_with_margin": {
+        "west": 13.33,
+        "south": 42.24,
+        "east": 18.69,
+        "north": 45.83
+      }
+    }
+  ],
+  "boundary_notes": {
+    "overlap": "42 of 210 pairs of raw boxes and 63 padded pairs have a positive-area intersection. Two non-ISO groups test coastal vs inland counties.",
+    "geography": "Neum interrupts the coastal land route. Retain the Pelješac bridge and island links. No adjudication of borders. Polygon components are not an island inventory.",
+    "verified": "opened · ministry, European Commission, island programme and historical border references",
+    "sources": [
+      "https://mpudt.gov.hr/sustav-lokalne-i-podrucne-regionalne-samouprave-23640/23640",
+      "https://ec.europa.eu/regional_policy/whats-new/newsroom/27-07-2022-bridging-gaps-with-eu-funds-the-inauguration-of-the-peljesac-bridge-in-croatia_en",
+      "https://hrvatskiotocniproizvod.gov.hr/en",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2014_343_R_0001",
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A62018CJ0457_RES"
+    ]
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Croatia | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/europe/croatia/croatia-261227.osm.pbf",
+    "verified": "opened · whole PBF, checked MD5 against publisher and calculated SHA-256",
+    "sha256": "014844180c58cb6c479552fd7f490d5a09a4b9ba6a8196305e2c2668dd10e464",
+    "bytes": 203296238,
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "extent_url": "https://download.geofabrik.de/europe/croatia/croatia.geojson",
+    "extent": {
+      "west": 13.08916,
+      "south": 42.16483,
+      "east": 19.45997,
+      "north": 46.55756
+    },
+    "packaging_box": {
+      "west": 13.0892,
+      "south": 42.1648,
+      "east": 19.46,
+      "north": 46.5576
+    },
+    "licence": "ODbL-1.0"
+  },
+  "osm_counts": {
+    "verified": "opened · raw objects in entire dated PBF including fringe, not unique sites or filtered POI counts. with_* require addr:housenumber. bb is case-insensitive after removing dots and trimming. bus shelter means shelter_type=public_transport.",
+    "counts": {
+      "amenity=doctors": 538,
+      "amenity=ferry_terminal": 325,
+      "addr:housenumber": 277326,
+      "with_street": 236728,
+      "with_postcode": 121211,
+      "amenity=fuel": 982,
+      "with_place": 37859,
+      "waterway=weir": 321,
+      "amenity=drinking_water": 1091,
+      "amenity=pharmacy": 920,
+      "amenity=shelter": 1861,
+      "bb": 274,
+      "amenity=fire_station": 688,
+      "amenity=clinic": 320,
+      "amenity=police": 295,
+      "water=reservoir": 283,
+      "amenity=hospital": 90,
+      "emergency=ambulance_station": 28,
+      "waterway=dam": 172,
+      "landuse=vineyard": 13108,
+      "bus shelter": 1208,
+      "emergency=defibrillator": 109,
+      "landuse=orchard": 34802,
+      "man_made=dyke": 50
+    }
+  },
+  "trial_build": {
+    "tool": "tools/build_places_region.py",
+    "revision": "a6f85ba",
+    "region": "Croatia",
+    "scope": "Whole extract, no bbox. After SQLite deduplication. Retested each stored point against the country and alternative padded rectangles. Histogram keys give number of enclosing boxes. Total counts one copy per matching box. raw uses the single unpadded country envelope.",
+    "tables": {
+      "place": {
+        "country": {
+          "total": 26947,
+          "rows": 26947,
+          "outside": 0,
+          "repeated": 0,
+          "maximum": 1,
+          "histogram": {
+            "1": 26947
+          }
+        },
+        "counties": {
+          "total": 68000,
+          "rows": 26947,
+          "outside": 18,
+          "repeated": 22173,
+          "maximum": 6,
+          "histogram": {
+            "0": 18,
+            "1": 4756,
+            "2": 9341,
+            "3": 7951,
+            "4": 3766,
+            "5": 1045,
+            "6": 70
+          }
+        },
+        "coast_inland": {
+          "total": 34988,
+          "rows": 26947,
+          "outside": 0,
+          "repeated": 8041,
+          "maximum": 2,
+          "histogram": {
+            "1": 18906,
+            "2": 8041
+          }
+        },
+        "raw": {
+          "total": 26938,
+          "rows": 26947,
+          "outside": 9,
+          "repeated": 0,
+          "maximum": 1,
+          "histogram": {
+            "0": 9,
+            "1": 26938
+          }
+        },
+        "bytes": 4481024,
+        "classes": {
+          "archipelago": 15,
+          "city": 14,
+          "farm": 9,
+          "hamlet": 13376,
+          "island": 171,
+          "islet": 904,
+          "isolated_dwelling": 749,
+          "locality": 3450,
+          "neighbourhood": 850,
+          "quarter": 691,
+          "suburb": 225,
+          "town": 114,
+          "village": 6379
+        }
+      },
+      "poi": {
+        "country": {
+          "total": 13869,
+          "rows": 13869,
+          "outside": 0,
+          "repeated": 0,
+          "maximum": 1,
+          "histogram": {
+            "1": 13869
+          }
+        },
+        "counties": {
+          "total": 37934,
+          "rows": 13869,
+          "outside": 0,
+          "repeated": 11244,
+          "maximum": 6,
+          "histogram": {
+            "1": 2625,
+            "2": 4428,
+            "3": 2891,
+            "4": 1872,
+            "5": 2026,
+            "6": 27
+          }
+        },
+        "coast_inland": {
+          "total": 18512,
+          "rows": 13869,
+          "outside": 0,
+          "repeated": 4643,
+          "maximum": 2,
+          "histogram": {
+            "1": 9226,
+            "2": 4643
+          }
+        },
+        "raw": {
+          "total": 13869,
+          "rows": 13869,
+          "outside": 0,
+          "repeated": 0,
+          "maximum": 1,
+          "histogram": {
+            "1": 13869
+          }
+        },
+        "bytes": 1421312,
+        "classes": {
+          "ambulance_station": 25,
+          "camp_site": 577,
+          "clinic": 320,
+          "community_centre": 540,
+          "dentist": 282,
+          "doctors": 538,
+          "doityourself": 181,
+          "drinking_water": 1090,
+          "fire_station": 688,
+          "fuel": 982,
+          "hardware": 239,
+          "hospital": 89,
+          "pharmacy": 920,
+          "police": 295,
+          "ranger_station": 5,
+          "shelter": 307,
+          "social_facility": 231,
+          "supermarket": 4773,
+          "toilets": 1751,
+          "water_point": 27,
+          "water_tank": 9
+        }
+      }
+    },
+    "bytes": 5902336,
+    "omitted_by_county_boxes": {
+      "islet": 15,
+      "archipelago": 2,
+      "isolated_dwelling": 1,
+      "examples": [
+        "Mala Palagruža",
+        "Jabuka",
+        "Palagruža"
+      ]
+    },
+    "fts_checks": "Direct place_fts queries for Cakovec and Zupanja matched Čakovec and Županja. Only Đakovo matched, not Dakovo or Djakovo.",
+    "environment": "Python 3.13, osmium 4.4.0, SQLite quick_check and integrity_check passed on both databases."
+  },
+  "pilot": {
+    "region": "HR",
+    "map_id": "eu-hr",
+    "input": "osm_extract",
+    "include": [
+      "places.sqlite",
+      "national.sqlite (poi only)",
+      "source and coverage receipts"
+    ],
+    "expected_bytes": 5902336,
+    "exclude": "No full road network, address index, DEM, overlays, Setup or publication."
+  },
+  "national_sources": {
+    "publisher": "Državna geodetska uprava",
+    "dataset": "Državna geodetska uprava - Otvoreni podaci",
+    "url": "https://dgu.gov.hr/otvoreni-podaci/6596",
+    "licence": "OD",
+    "verified": "opened · High-value datasets and OD terms. Check each ATOM entry separately.",
+    "catalogue": "https://geoportal.dgu.hr/services/atom/xml",
+    "rpj": "https://registri.nipp.hr/izvori/8",
+    "rpj_wfs": {
+      "url": "https://registri.nipp.hr/izvori/414",
+      "verified": "opened · Requires public-authority agreement. Not usable as found."
+    },
+    "ortho": {
+      "dataset": "Digitalni ortofoto 2025./26. – WMS za anonimne korisnike",
+      "url": "https://registri.nipp.hr/izvori/1988",
+      "licence": "OD",
+      "capabilities": "https://geoportal.dgu.hr/services/inspire/orthophoto_2025_2026/wms?service=WMS&request=GetCapabilities",
+      "verified": "opened · anonymous WMS capabilities only. Bulk imagery not checked."
+    }
+  },
+  "regions": [
+    {
+      "code": "HR-01",
+      "name": "Zagreb County",
+      "name_hr": "Zagrebačka županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 15.3227524,
+        "south": 45.4653678,
+        "east": 16.7108588,
+        "north": 46.0695048
+      },
+      "bbox_with_margin": {
+        "west": 15.17,
+        "south": 45.31,
+        "east": 16.87,
+        "north": 46.22
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B38772394949462",
+      "margin_box_contains": [
+        "HR-21"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-02",
+      "name": "Krapina-Zagorje",
+      "name_hr": "Krapinsko-zagorska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 15.5961165,
+        "south": 45.9038397,
+        "east": 16.2527709,
+        "north": 46.2783206
+      },
+      "bbox_with_margin": {
+        "west": 15.44,
+        "south": 45.75,
+        "east": 16.41,
+        "north": 46.43
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B56351017883583",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-03",
+      "name": "Sisak-Moslavina",
+      "name_hr": "Sisačko-moslavačka županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 15.7675521,
+        "south": 44.9956636,
+        "east": 17.1928593,
+        "north": 45.6704006
+      },
+      "bbox_with_margin": {
+        "west": 15.61,
+        "south": 44.84,
+        "east": 17.35,
+        "north": 45.83
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B22901197758589",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-04",
+      "name": "Karlovac",
+      "name_hr": "Karlovačka županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 14.9634785,
+        "south": 44.8866602,
+        "east": 15.9250366,
+        "north": 45.7625465
+      },
+      "bbox_with_margin": {
+        "west": 14.81,
+        "south": 44.73,
+        "east": 16.08,
+        "north": 45.92
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B19965518381645",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-05",
+      "name": "Varaždin",
+      "name_hr": "Varaždinska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 15.8715045,
+        "south": 46.0097384,
+        "east": 16.7619043,
+        "north": 46.4052022
+      },
+      "bbox_with_margin": {
+        "west": 15.72,
+        "south": 45.85,
+        "east": 16.92,
+        "north": 46.56
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B77748153160451",
+      "margin_box_contains": [
+        "HR-20"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-06",
+      "name": "Koprivnica-Križevci",
+      "name_hr": "Koprivničko-križevačka županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 16.3416995,
+        "south": 45.8841833,
+        "east": 17.3062389,
+        "north": 46.3552104
+      },
+      "bbox_with_margin": {
+        "west": 16.19,
+        "south": 45.73,
+        "east": 17.46,
+        "north": 46.51
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B42477591474793",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-07",
+      "name": "Bjelovar-Bilogora",
+      "name_hr": "Bjelovarsko-bilogorska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 16.4890336,
+        "south": 45.4706157,
+        "east": 17.498959,
+        "north": 46.0905172
+      },
+      "bbox_with_margin": {
+        "west": 16.33,
+        "south": 45.32,
+        "east": 17.65,
+        "north": 46.25
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B61435151319217",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-08",
+      "name": "Primorje-Gorski Kotar",
+      "name_hr": "Primorsko-goranska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 17,
+      "bbox": {
+        "west": 14.107188,
+        "south": 44.4406776,
+        "east": 15.2277504,
+        "north": 45.6729436
+      },
+      "bbox_with_margin": {
+        "west": 13.95,
+        "south": 44.29,
+        "east": 15.38,
+        "north": 45.83
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B11106490836175",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-09",
+      "name": "Lika-Senj",
+      "name_hr": "Ličko-senjska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 14.7322121,
+        "south": 44.2704727,
+        "east": 16.1411255,
+        "north": 45.1236372
+      },
+      "bbox_with_margin": {
+        "west": 14.58,
+        "south": 44.12,
+        "east": 16.3,
+        "north": 45.28
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B98529903349666",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-10",
+      "name": "Virovitica-Podravina",
+      "name_hr": "Virovitičko-podravska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 17.1139238,
+        "south": 45.4725567,
+        "east": 18.0732689,
+        "north": 45.9960781
+      },
+      "bbox_with_margin": {
+        "west": 16.96,
+        "south": 45.32,
+        "east": 18.23,
+        "north": 46.15
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B44621704912163",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-11",
+      "name": "Požega-Slavonia",
+      "name_hr": "Požeško-slavonska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 16.9288964,
+        "south": 45.1823804,
+        "east": 18.1115591,
+        "north": 45.5814187
+      },
+      "bbox_with_margin": {
+        "west": 16.77,
+        "south": 45.03,
+        "east": 18.27,
+        "north": 45.74
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B23297644769428",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-12",
+      "name": "Brod-Posavina",
+      "name_hr": "Brodsko-posavska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 17.076453,
+        "south": 45.0436482,
+        "east": 18.5723722,
+        "north": 45.3928924
+      },
+      "bbox_with_margin": {
+        "west": 16.92,
+        "south": 44.89,
+        "east": 18.73,
+        "north": 45.55
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B28391940023517",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-13",
+      "name": "Zadar County",
+      "name_hr": "Zadarska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 26,
+      "bbox": {
+        "west": 14.5822937,
+        "south": 43.8456715,
+        "east": 16.2192131,
+        "north": 44.5386184
+      },
+      "bbox_with_margin": {
+        "west": 14.43,
+        "south": 43.69,
+        "east": 16.37,
+        "north": 44.69
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B22947218853156",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-14",
+      "name": "Osijek-Baranja",
+      "name_hr": "Osječko-baranjska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 17.8841419,
+        "south": 45.209935,
+        "east": 19.1023716,
+        "north": 45.9180493
+      },
+      "bbox_with_margin": {
+        "west": 17.73,
+        "south": 45.05,
+        "east": 19.26,
+        "north": 46.07
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B96515887411853",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-15",
+      "name": "Šibenik-Knin",
+      "name_hr": "Šibensko-kninska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 18,
+      "bbox": {
+        "west": 15.2204848,
+        "south": 43.4867718,
+        "east": 16.5447328,
+        "north": 44.2197912
+      },
+      "bbox_with_margin": {
+        "west": 15.07,
+        "south": 43.33,
+        "east": 16.7,
+        "north": 44.37
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B2739070191620",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-16",
+      "name": "Vukovar-Syrmia",
+      "name_hr": "Vukovarsko-srijemska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 18.4955241,
+        "south": 44.8498014,
+        "east": 19.4470842,
+        "north": 45.4891528
+      },
+      "bbox_with_margin": {
+        "west": 18.34,
+        "south": 44.69,
+        "east": 19.6,
+        "north": 45.64
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B91393345169260",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-17",
+      "name": "Split-Dalmatia",
+      "name_hr": "Splitsko-dalmatinska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 12,
+      "bbox": {
+        "west": 15.725228,
+        "south": 42.9534249,
+        "east": 17.4490613,
+        "north": 43.974109
+      },
+      "bbox_with_margin": {
+        "west": 15.57,
+        "south": 42.8,
+        "east": 17.6,
+        "north": 44.13
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B66558805034122",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-18",
+      "name": "Istria",
+      "name_hr": "Istarska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 5,
+      "bbox": {
+        "west": 13.4896679,
+        "south": 44.766083,
+        "east": 14.2285548,
+        "north": 45.5199807
+      },
+      "bbox_with_margin": {
+        "west": 13.33,
+        "south": 44.61,
+        "east": 14.38,
+        "north": 45.67
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B78128465472925",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-19",
+      "name": "Dubrovnik-Neretva",
+      "name_hr": "Dubrovačko-neretvanska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 12,
+      "bbox": {
+        "west": 16.4871692,
+        "south": 42.3921674,
+        "east": 18.5338663,
+        "north": 43.1774762
+      },
+      "bbox_with_margin": {
+        "west": 16.33,
+        "south": 42.24,
+        "east": 18.69,
+        "north": 43.33
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B17332035414986",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-20",
+      "name": "Međimurje",
+      "name_hr": "Međimurska županija",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "county",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 16.2408179,
+        "south": 46.2907027,
+        "east": 16.8532044,
+        "north": 46.555029
+      },
+      "bbox_with_margin": {
+        "west": 16.09,
+        "south": 46.14,
+        "east": 17.01,
+        "north": 46.71
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B88841376316079",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "HR-21",
+      "name": "City of Zagreb",
+      "name_hr": "Grad Zagreb",
+      "country": "Croatia",
+      "country_iso": "HR",
+      "admin_level": "city with county status",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 15.7736053,
+        "south": 45.6142055,
+        "east": 16.2269382,
+        "north": 45.9691466
+      },
+      "bbox_with_margin": {
+        "west": 15.62,
+        "south": 45.46,
+        "east": 16.38,
+        "north": 46.12
+      },
+      "bbox_source": "bbox_source",
+      "shape_id": "27960609B76540875123137",
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    }
+  ]
+}

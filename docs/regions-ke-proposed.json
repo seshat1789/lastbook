@@ -1,0 +1,3223 @@
+{
+  "about": "Proposed detailed map for Kenya, with a box for each of the 47 counties. For discussion in docs/REGIONS-KE.md. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "28 December 2026 UTC. Opened means the identified page, metadata, file or sample was read. Search only means snippet evidence. Not checked identifies unresolved access, content or terms. No account or API key used.",
+  "codes": {
+    "proposal": "KE for one national map. Keep all 47 ISO 3166-2:KE identifiers KE-01 through KE-47 intact for county cuts and for the KE-28 pilot.",
+    "why": "KE and all full county codes are absent from both STATE_CODES (engine/address_search.py) and NAMES (packaging/state_maps.py). Both contain the same 52 US keys at 7abe0b4. Numeric suffixes alone lose the country.",
+    "index_names": "Maps allow hyphenated IDs. The address-index check in engine/setup/manifest.py and carry-over in engine/setup/install.py require two capital letters. KE fits, KE-28 does not.",
+    "verified": "opened — PCGN pages 4–5, geoBoundaries shapeISO and secondary ISO table. ISO OBP not checked — 403 and a JavaScript-only shell. Checked all 47 HDX names against the First Schedule and ISO list with punctuation and Nairobi City variants.",
+    "iso_url": "https://www.iso.org/obp/ui/#iso:code:3166:KE",
+    "sources": [
+      {
+        "dataset": "The Constitution of Kenya, 2010 Online – Ministry of Defence – Kenya",
+        "publisher": "Ministry of Defence, Kenya",
+        "url": "https://www.mod.go.ke/the-constitution-of-kenya-2010-online/",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "Articles 6 and 7, First Schedule. Schedule position agrees with the HDX numeric suffix."
+      },
+      {
+        "dataset": "TOPONYMIC FACTFILE — Kenya",
+        "publisher": "UK Permanent Committee on Geographical Names",
+        "url": "https://assets.publishing.service.gov.uk/media/6981e0e9015e2ba11991bb6a/Kenya_Toponymic_Factfile.pdf",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "January 2026. ISO codes, names, language and Ilemi Triangle."
+      },
+      {
+        "dataset": "ISO 3166-2:KE - Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2:KE",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "Secondary list for English ISO forms, including Elgeyo/Marakwet."
+      },
+      {
+        "dataset": "Orodha ya Kaunti na Kaunti Ndogo za Kenya",
+        "publisher": "AfroCave",
+        "url": "https://blog.afro.co.ke/sw/orodha-ya-kaunti/",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "Swahili usage for name_sw, matched by county number. Display forms, not certified translations."
+      }
+    ]
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "copyright_url": "https://www.openstreetmap.org/copyright",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "share_alike": true,
+      "conditions": "Show the credit and ODbL link, retain notices and supply the licence or URI with the database and documentation. For public use of a derivative database offer it or a complete machine-readable set or method of changes under the applicable share-alike terms.",
+      "verified": "opened — licence §§4.2–4.6, OSM copyright and OSMF attribution guidelines. The credit is an accepted form."
+    },
+    "CC-BY-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "legalcode": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "attribution": "Kenya - Subnational Administrative Boundaries (COD-AB v01). Source IEBC, via OCHA ROSEA and OCHA FISS / HDX. Adapted by Lastbook to county envelopes with ISO codes and margins.",
+      "share_alike": false,
+      "conditions": "Proposed credit. Preserve the title, credits and notices, link the source and licence, identify modifications, avoid endorsement and add no restrictions.",
+      "verified": "opened — HDX dataset, package_show license_id cc-by-igo, HDX Data Licenses and linked legal code §§3–4. No mandatory sentence found."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "attribution_original": "Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "conditions": "Use the matching original or modified credit and the liability statement. Pass these obligations on and avoid implying endorsement.",
+      "verified": "opened — pages 22–24, especially Article 6, and the collection and AWS pages."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legalcode": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "conditions": "Map credit for WorldCover 2021. Cite Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200, https://doi.org/10.5281/zenodo.7254221. Retain supplied credits and notices, link the licence, mark changes and impose no extra restrictions.",
+      "verified": "opened — WorldCover data page, Zenodo record, CC deed and legal code."
+    },
+    "CDLA-Permissive-2.0": {
+      "name": "Community Data License Agreement – Permissive, Version 2.0",
+      "url": "https://cdla.dev/permissive-2-0/",
+      "attribution": "Microsoft Global ML Building Footprints (2026-11-12)",
+      "share_alike": false,
+      "conditions": "Suggested credit only. Include the agreement text with shared data, including modifications. Applies here to the direct Microsoft release only.",
+      "verified": "opened — Microsoft README and linked CDLA §2.1. Repository LICENSE spells the acronym CLDA."
+    },
+    "gbOpen-KEN": {
+      "name": "geoBoundaries gbOpen KEN ADM1, source marked Public Domain",
+      "url": "https://www.geoboundaries.org/#usage",
+      "attribution": "geoBoundaries (https://www.geoboundaries.org/), from RCMRD GeoPortal, Africa GeoPortal. County envelopes derived from KEN-ADM1-32016919.",
+      "share_alike": null,
+      "conditions": "Credit geoBoundaries prominently with URL in help or credits. Use as a cross-check only. Original item terms unresolved.",
+      "verified": "opened — API boundaryLicense and project guidance. Original licence not checked — the Africa Geoportal link returned a JavaScript shell and the Hub API gave 403."
+    },
+    "public-domain-NE": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened — optional short credit on Terms of Use. Extent check only."
+    },
+    "CC-BY-NC-4.0": {
+      "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "legalcode": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+      "attribution": null,
+      "share_alike": false,
+      "conditions": "Noncommercial. Retain supplied notices, credit author, link licence and identify modifications. No set phrase.",
+      "verified": "opened — separate KNBS repository default unless superseded. No evidence that it applies to the census workbook."
+    },
+    "not-specified": {
+      "name": "No verified redistribution grant for this input",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked — terms unresolved for the reasons in the individual rows. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public (2021 release)",
+        "publisher": "European Union / ESA, DLR and Airbus",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened — anonymous AWS index and two HTTP 206 TIFF headers",
+        "role": "primary",
+        "notes": "Surface including vegetation and buildings. Data Space downloads require registration. Pixel quality not checked.",
+        "collection_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "index_url": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "sample_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S05_00_E039_00_DEM/Copernicus_DSM_COG_10_S05_00_E039_00_DEM.tif"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM rivers, streams and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/kenya/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — full anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Keep intermittent and seasonal tags. Water shapes confer no drinking-water status.",
+        "download_url": "https://download.geofabrik.de/africa/kenya/kenya-261228.osm.pbf"
+      },
+      {
+        "dataset": "Surface Water Assesment & Monitoring – Water Resources Authority",
+        "publisher": "Water Resources Authority",
+        "url": "https://wra.go.ke/surface-water-assesment-monitoring/",
+        "licence": "not-specified",
+        "verified": "opened — service page and charter",
+        "role": "not usable as found",
+        "notes": "Written request and fee for thematic maps and register copies. No verified open bulk file.",
+        "terms_url": "https://wra.go.ke/service-charter/"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, weirs, reservoirs and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/kenya/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — full anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Keep structures distinct from impoundments. No defence standard, condition or flood extent inferred.",
+        "download_url": "https://download.geofabrik.de/africa/kenya/kenya-261228.osm.pbf"
+      },
+      {
+        "dataset": "Public Portal on Kenya Dams",
+        "publisher": "Water Resources Authority",
+        "url": "http://kenyadams.wra.go.ke:96/",
+        "licence": "not-specified",
+        "verified": "not checked — portal timed out. WRA link and service charter opened.",
+        "role": "not usable as found",
+        "notes": "Dam searches by written request and fee. No bulk permission verified.",
+        "landing_url": "https://wra.go.ke/"
+      },
+      {
+        "dataset": "Murang'a Dams",
+        "publisher": "RCMRD Geoportal",
+        "url": "https://geoportal.rcmrd.org/api/v2/datasets/288",
+        "licence": "not-specified",
+        "verified": "opened — anonymous metadata and Shapefile ZIP, licence not_specified",
+        "role": "not usable as found",
+        "notes": "Two records. Same SHP and DBF CRCs as item 289.",
+        "download_url": "https://geoportal.rcmrd.org/datasets/geonode:muranga_dam/dataset_download"
+      },
+      {
+        "dataset": "Murang'a Dams",
+        "publisher": "RCMRD Geoportal",
+        "url": "https://geoportal.rcmrd.org/api/v2/datasets/289",
+        "licence": "not-specified",
+        "verified": "opened — anonymous metadata and Shapefile ZIP, licence not_specified",
+        "role": "not usable as found",
+        "notes": "Two records. Do not add to item 288.",
+        "download_url": "https://geoportal.rcmrd.org/datasets/geonode:muranga_dams/dataset_download"
+      },
+      {
+        "dataset": "Africa Dams",
+        "publisher": "RCMRD Geoportal",
+        "url": "https://geoportal.rcmrd.org/api/v2/datasets/121",
+        "licence": "not-specified",
+        "verified": "opened — anonymous metadata and Shapefile ZIP, licence not_specified",
+        "role": "not usable as found",
+        "notes": "14 of 1,138 DBF rows labelled Kenya. FAO origin. Generic public-domain note links to a broken FAQ.",
+        "download_url": "https://geoportal.rcmrd.org/datasets/geonode:africa_dams/dataset_download"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened — anonymous AWS listings and two HTTP 206 TIFF headers",
+        "role": "primary",
+        "notes": "11 classes. Class 40 is annual cropland. Trees and shrubs can include perennial crops. Viewer download requires registration.",
+        "doi": "https://doi.org/10.5281/zenodo.7254221",
+        "manual_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+        "sample_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S06E039_Map.tif"
+      },
+      {
+        "dataset": "Kenya_Sentinel2_LULC2016",
+        "publisher": "RCMRD Geoportal",
+        "url": "https://geoportal.rcmrd.org/api/v2/datasets/568",
+        "licence": "not-specified",
+        "verified": "opened — metadata. Raster not checked — HTTP 500 Download Limits Exceeded.",
+        "role": "not usable as found",
+        "notes": "Licence not_specified, attribution null.",
+        "download_url": "https://geoportal.rcmrd.org/datasets/geonode:Kenya_Sentinel2_LULC2016/dataset_download"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Overture buildings 2026-12-16.0",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/buildings/",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous STAC, GeoParquet header and two PMTiles samples",
+        "role": "primary",
+        "notes": "XYZ z14 9867/8250 had 4,387 building features and 167 parts. 9996/8376 had 5,685 building features. Tile features can repeat or be clipped. Check all source notices before use.",
+        "attribution_url": "https://docs.overturemaps.org/attribution/",
+        "attribution_example": "© OpenStreetMap contributors, Overture Maps Foundation",
+        "collection_url": "https://stac.overturemaps.org/2026-12-16.0/buildings/building/collection.json",
+        "tiles_url": "https://tiles.overturemaps.org/2026-12-16.0/buildings.pmtiles"
+      },
+      {
+        "dataset": "Global ML Building Footprints",
+        "publisher": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "licence": "CDLA-Permissive-2.0",
+        "verified": "opened — README, licence, anonymous CSV and three gzip reads",
+        "role": "alternative",
+        "notes": "129 distinct Kenya quadkeys in 30,108 index rows globally. Polygon records decoded from tiles 122332001, 300110102 and 300111202. Overture lists Microsoft under ODbL in its own distribution.",
+        "index_url": "https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv",
+        "index_sha256": "b3e3e9966cdfd3e3cef4aeed43a36c6d144e96d537501506a669ded68b127612"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/kenya/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — full anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Preserve name, name:en and name:sw. The existing builder omits the Swahili key.",
+        "download_url": "https://download.geofabrik.de/africa/kenya/kenya-261228.osm.pbf"
+      },
+      {
+        "dataset": "Kenya - Subnational Administrative Boundaries",
+        "publisher": "IEBC via OCHA ROSEA and OCHA FISS / HDX",
+        "url": "https://data.humdata.org/dataset/cod-ab-ken",
+        "licence": "CC-BY-IGO",
+        "verified": "opened — HDX page, API and complete anonymous archive",
+        "role": "boundaries",
+        "notes": "Operational COD-AB v01. The 47 counties provide the boxes. XIT is separate.",
+        "api_url": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-ken",
+        "download_url": "https://data.humdata.org/dataset/2c0b7571-4bef-4347-9b81-b2174c13f9ef/resource/ca8be64b-a1cc-435e-827e-61f329ed66d8/download/ken_admin_boundaries.geojson.zip"
+      },
+      {
+        "dataset": "Population in urban centers by Sex* and Urban Center",
+        "publisher": "Kenya National Bureau of Statistics",
+        "url": "https://www.knbs.or.ke/reports/kenya-census-2019/",
+        "licence": "not-specified",
+        "verified": "opened — anonymous census page and workbook",
+        "role": "not usable as found",
+        "notes": "307 urban centre entries, no coordinates. The separate repository has its own default terms.",
+        "download_url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Population-in-urban-centers-by-sex-and-urban-center.xlsx",
+        "repository_url": "https://repository.knbs.or.ke/"
+      },
+      {
+        "dataset": "Kenya Open Data",
+        "publisher": "Government of Kenya",
+        "url": "https://www.opendata.go.ke/",
+        "licence": "not-specified",
+        "verified": "opened — ArcGIS Hub shell. Catalogue not checked — 401 SB_0006.",
+        "role": "not usable as found",
+        "notes": "Bare domain timed out. Subscription cancelled. Access and licence unresolved.",
+        "api_url": "https://www.opendata.go.ke/api/search/v1/collections/dataset/items?limit=1"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads and base features",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/kenya/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — full anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Use the same dated PBF. Retain road class, surface, access and ferry links where mapped.",
+        "download_url": "https://download.geofabrik.de/africa/kenya/kenya-261228.osm.pbf"
+      },
+      {
+        "dataset": "Sale of Various Maps & Atlases | State Department for Lands",
+        "publisher": "Survey of Kenya / State Department for Lands",
+        "url": "https://www.lands.go.ke/sale-various-maps-atlases",
+        "licence": "not-specified",
+        "verified": "search only — HTTP 502",
+        "role": "not usable as found",
+        "notes": "Map sales listing. Digital bulk access, account needs and rights unresolved."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:* sample",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/kenya/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — full anonymous PBF, see osm_extract",
+        "role": "coverage check",
+        "notes": "Only 1,231 objects with both addr:housenumber and addr:street, 241 also with a five-digit postcode. No address index proposed.",
+        "download_url": "https://download.geofabrik.de/africa/kenya/kenya-261228.osm.pbf"
+      },
+      {
+        "dataset": "Overture addresses 2026-12-16.0",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "licence": "not-specified",
+        "verified": "opened — guide, attribution, anonymous STAC and PMTiles directory",
+        "role": "not usable as found",
+        "notes": "Source-specific terms. No KE in 41 listed rows. Excluding the global box, none of 64 partition envelopes intersects [33, -5.5, 42.5, 6]. Two city tile keys absent. No Kenya file verified.",
+        "collection_url": "https://stac.overturemaps.org/2026-12-16.0/addresses/address/collection.json",
+        "tiles_url": "https://tiles.overturemaps.org/2026-12-16.0/addresses.pmtiles",
+        "attribution_url": "https://docs.overturemaps.org/attribution/"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM amenities and help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/kenya/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — full anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Measure actual output after shelter and water filters. No emergency=defibrillator objects in this extract. No inference about real AED availability.",
+        "download_url": "https://download.geofabrik.de/africa/kenya/kenya-261228.osm.pbf"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "County, locality, estate or neighbourhood, road, plot or building, floor and unit. Store landmarks separately from postal routing.",
+    "order": "UPU example order: addressee / P O Box number – delivery office / postcode / town / KENYA. Posta also combines the box and code on one line.",
+    "postal_code": {
+      "format": "Five digits stored as text. First digit postal region, second distribution centre, last three delivery office.",
+      "example_pattern": "00100",
+      "example": "Nairobi GPO",
+      "source": {
+        "dataset": "Kenya",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/kenEn.pdf",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "September 2004 sheet. Compare current Posta usage."
+      }
+    },
+    "sources": [
+      {
+        "dataset": "Mail Services – Postal Corporation of Kenya",
+        "publisher": "Postal Corporation of Kenya",
+        "url": "https://posta.co.ke/services/services/",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "Private boxes and bags, office postcodes."
+      },
+      {
+        "dataset": "Contact – Postal Corporation of Kenya",
+        "publisher": "Postal Corporation of Kenya",
+        "url": "https://posta.co.ke/contact/",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "Posta House and its mailing address."
+      },
+      {
+        "dataset": "NATIONAL ADDRESSING POLICY FINAL DRAFT",
+        "publisher": "Communications Authority of Kenya, host",
+        "url": "https://www.ca.go.ke/sites/default/files/CA/NASK/Draft%20National%20Addressing%20Policy.pdf",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "April 2023 §2.1, estates and mixed forms."
+      },
+      {
+        "dataset": "Kenya Moves Towards a National Addressing System as Stakeholders Support Bill | Communications Authority of Kenya",
+        "publisher": "Communications Authority of Kenya",
+        "url": "https://www.ca.go.ke/kenya-moves-towards-national-addressing-system-stakeholders-support-bill",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "17 June 2026. Bill discussion, no point file verified."
+      },
+      {
+        "dataset": "NAIROBI CITY COUNTY PROPERTY ADDRESSING AND STREET NAMING POLICY",
+        "publisher": "Nairobi City County",
+        "url": "https://nairobiassembly.go.ke/ncca/wp-content/uploads/paperlaid/2021/THE-SESSIONAL-PAPER-NO.-2-OF-2021-ON-THE-NAIROBI-CITY-COUNTY-PROPERTY-ADDRESSING-AND-STREET-NAMING-POLICY..pdf",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "August 2021 §§3.1.1–3.1.3. Numbers, suffixes and alphanumeric units. Rollout not checked."
+      },
+      {
+        "dataset": "County Coordinators - National Land Commission",
+        "publisher": "National Land Commission",
+        "url": "https://landcommission.go.ke/county-coordinators/",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "Mombasa office room, floor and box."
+      },
+      {
+        "dataset": "Stanbic bank branches, atms and agents | Stanbic Bank Kenya",
+        "publisher": "Stanbic Bank Kenya",
+        "url": "https://www.stanbicbank.co.ke/kenya/personal/contact-us/branch-and-atms",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "Estate, road and landmark examples."
+      },
+      {
+        "dataset": "Contact Us - Kenya Industrial Estates",
+        "publisher": "Kenya Industrial Estates",
+        "url": "https://kenyaindustrialestates.go.ke/contact-us/",
+        "licence": "n/a",
+        "verified": "opened — reference only, no data ingestion",
+        "notes": "Mombasa building on Moi Avenue."
+      }
+    ],
+    "notes": "Keep P.O. boxes out of street matches. Preserve Unicode, spelling variants, Swahili and English. The engine routes only us and de-1, treats 00100 Nairobi as house 00100 and can parse a box as a German street. tools/build_addresses.py filters US, requires both street and number and truncates region to two characters."
+  },
+  "bbox_source": {
+    "dataset": "Kenya - Subnational Administrative Boundaries (COD-AB version 01)",
+    "publisher": "IEBC via OCHA ROSEA and OCHA FISS / HDX",
+    "url": "https://data.humdata.org/dataset/cod-ab-ken",
+    "page_title": "Kenya - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+    "api_url": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-ken",
+    "download_url": "https://data.humdata.org/dataset/2c0b7571-4bef-4347-9b81-b2174c13f9ef/resource/ca8be64b-a1cc-435e-827e-61f329ed66d8/download/ken_admin_boundaries.geojson.zip",
+    "licence": "CC-BY-IGO",
+    "verified": "opened — anonymous page, API, linked licence and GeoJSON archive",
+    "archive": "ken_admin_boundaries.geojson.zip",
+    "archive_bytes": 6063088,
+    "archive_sha256": "d5c801f6f383569c050d080fd1bc453c3ee0082fd4317370f0eff1d8ef824286",
+    "file": "ken_admin1.geojson",
+    "bytes": 3876063,
+    "sha256": "9849e745d31c6683951a4fee9ac8e42f18662a0cf3e94ce2abb3f1771edabe24",
+    "features": 48,
+    "polygons": 86,
+    "county_features": 47,
+    "county_polygons": 85,
+    "crs": "OGC:CRS84",
+    "source_date": "2018-07-03",
+    "valid_from": "2019-10-31",
+    "reviewed": "2025-01-28",
+    "updated": "2026-12-18",
+    "method": "Select adm0_pcode KEN, level 1, adm1_pcode KEN.001 through KEN.047. For each county use extrema of all vertices of all rings, longitude then latitude. Subtract 0.15 degrees west and south and add 0.15 east and north. Floor minima and ceil maxima to 0.01 degree using decimal arithmetic on the original coordinates. The region field bbox_source names this exact file. geoboundaries_check is the alternate source only.",
+    "caveat": "Humanitarian operational layer derived by dissolving ADM2 after topology repairs. HDX disclaims official national status. County assignment needs a polygon or a source field, never just a box."
+  },
+  "cross_checks": {
+    "hdx_adm0": {
+      "dataset": "ken_admin0.geojson",
+      "url": "https://data.humdata.org/dataset/2c0b7571-4bef-4347-9b81-b2174c13f9ef/resource/ca8be64b-a1cc-435e-827e-61f329ed66d8/download/ken_admin_boundaries.geojson.zip",
+      "licence": "CC-BY-IGO",
+      "verified": "opened — KEN record matches the 47-county envelope exactly. XIT is separate at both levels.",
+      "sha256": "703c9721421c0a4a53d91938e3430a4ed7371a04d5d291a72747b41346b66eb4",
+      "bbox": {
+        "west": 33.910180619000016,
+        "south": -4.680314882,
+        "east": 41.910119,
+        "north": 4.620225272000027
+      }
+    },
+    "geoboundaries": {
+      "dataset": "geoBoundaries gbOpen KEN ADM1",
+      "publisher": "William & Mary geoLab from RCMRD GeoPortal, Africa GeoPortal",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/KEN/ADM1/",
+      "boundaryID": "KEN-ADM1-32016919",
+      "source_url": "https://rcmrd.africageoportal.com/datasets/africageoportal::kenya-county-boundaries/about",
+      "download_url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/KEN/ADM1/geoBoundaries-KEN-ADM1.geojson",
+      "licence": "gbOpen-KEN",
+      "verified": "opened — anonymous API and full resolution GeoJSON. Upstream licence not checked — JS shell and failed API.",
+      "year": "2020",
+      "built": "Nov 02, 2026",
+      "bytes": 7955858,
+      "sha256": "5daff5ae86c21c1b1ade354d03e33941cb248e67f460c5d74aaa4290a4bc6112",
+      "features": 47,
+      "polygons": 165,
+      "bbox": {
+        "west": 33.91181945760195,
+        "south": -4.702270507977516,
+        "east": 41.906257629386118,
+        "north": 5.430648327058691
+      },
+      "bbox_with_margin": {
+        "west": 33.76,
+        "south": -4.86,
+        "east": 42.06,
+        "north": 5.59
+      },
+      "notes": "Same box method. Joined by shapeISO and checked names. Turkana sets the north edge. Diagnostic only."
+    },
+    "natural_earth": {
+      "dataset": "Natural Earth 1:10m Admin 0 – Countries 5.1.1",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "download_url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+      "licence": "public-domain-NE",
+      "verified": "opened — anonymous S3 ZIP and terms. ADMIN Kenya, ISO_A3 KEN, Shapefile record 17. Different treatment of the north.",
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "bbox": {
+        "west": 33.890468384000144,
+        "south": -4.677504164999959,
+        "east": 41.885019165000074,
+        "north": 5.030375822607695
+      }
+    },
+    "geofabrik": {
+      "dataset": "Kenya extract polygon",
+      "url": "https://download.geofabrik.de/africa/kenya/kenya.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened — download footprint only. Not an administrative outline.",
+      "bbox": {
+        "west": 33.8679,
+        "south": -4.816276,
+        "east": 41.97685,
+        "north": 4.629931
+      }
+    }
+  },
+  "country": {
+    "code": "KE",
+    "name": "Kenya",
+    "name_en": "Kenya",
+    "name_sw": "Kenya",
+    "admin_level": "country",
+    "members": [
+      "KE-01",
+      "KE-02",
+      "KE-03",
+      "KE-04",
+      "KE-05",
+      "KE-06",
+      "KE-07",
+      "KE-08",
+      "KE-09",
+      "KE-10",
+      "KE-11",
+      "KE-12",
+      "KE-13",
+      "KE-14",
+      "KE-15",
+      "KE-16",
+      "KE-17",
+      "KE-18",
+      "KE-19",
+      "KE-20",
+      "KE-21",
+      "KE-22",
+      "KE-23",
+      "KE-24",
+      "KE-25",
+      "KE-26",
+      "KE-27",
+      "KE-28",
+      "KE-29",
+      "KE-30",
+      "KE-31",
+      "KE-32",
+      "KE-33",
+      "KE-34",
+      "KE-35",
+      "KE-36",
+      "KE-37",
+      "KE-38",
+      "KE-39",
+      "KE-40",
+      "KE-41",
+      "KE-42",
+      "KE-43",
+      "KE-44",
+      "KE-45",
+      "KE-46",
+      "KE-47"
+    ],
+    "polygons_in_source": 85,
+    "bbox": {
+      "west": 33.910180619000016,
+      "south": -4.680314882,
+      "east": 41.910119,
+      "north": 4.620225272000027
+    },
+    "bbox_with_margin": {
+      "west": 33.76,
+      "south": -4.84,
+      "east": 42.07,
+      "north": 4.78
+    },
+    "bbox_source": "bbox_source",
+    "layers": "country_layers"
+  },
+  "excluded_features": [
+    {
+      "name": "Ilemi Triangle",
+      "adm1_pcode": "XIT",
+      "adm0_pcode": "XIT",
+      "level": 0,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.37846,
+        "south": 4.62,
+        "east": 35.508736188,
+        "north": 5.02305
+      },
+      "bbox_with_margin": {
+        "west": 34.22,
+        "south": 4.47,
+        "east": 35.66,
+        "north": 5.18
+      },
+      "bbox_source": "bbox_source",
+      "note": "Separate source record, excluded from the county list and country calculation. The margin can include points across any line. No judgement on sovereignty."
+    }
+  ],
+  "boundary_notes": [
+    "All coordinates in west, south, east, north order. HDX gives 48 ADM1-file features, including XIT at level 0. Keep it separate.",
+    "Kwale, Lamu and Mombasa have multiple polygons. No inner rings found among the 47 county features. Offshore completeness and legal status of outlying pieces not checked.",
+    "The padded boxes measure rectangular coverage, not jurisdiction. geoBoundaries, Natural Earth and the Geofabrik footprint differ especially in the north."
+  ],
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Kenya | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/africa/kenya/index.html",
+    "download_url": "https://download.geofabrik.de/africa/kenya/kenya-261228.osm.pbf",
+    "file": "kenya-261228.osm.pbf",
+    "bytes": 353430445,
+    "sha256": "040ecb0e4748b7d2cccc74d1a97bebe2854a8dafc85a0177052bd6bccf357a66",
+    "md5_url": "https://download.geofabrik.de/africa/kenya/kenya-261228.osm.pbf.md5",
+    "md5": "120bd3591f3696425a2132ebdd277948",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "licence": "ODbL-1.0",
+    "verified": "opened — public page, anonymous range, full dated PBF and matching publisher MD5",
+    "count_method": "Full extract. Count OSM nodes, ways and relations with each tag before clipping or deduplication. No counts imply current service, access or national completeness.",
+    "tag_counts": {
+      "addr:housenumber": 2201,
+      "addr:street": 13335,
+      "addr:unit": 154,
+      "name:sw": 153,
+      "waterway=dam": 276,
+      "waterway=weir": 103,
+      "water=reservoir": 3173,
+      "man_made=dyke": 24,
+      "amenity=fuel": 1828,
+      "amenity=police": 526,
+      "amenity=hospital": 1121,
+      "amenity=drinking_water": 3427,
+      "amenity=pharmacy": 765,
+      "amenity=clinic": 709,
+      "amenity=water_point": 5762,
+      "amenity=shelter": 1350,
+      "amenity=doctors": 30,
+      "amenity=fire_station": 16,
+      "waterway=stream": 36104,
+      "waterway=river": 6818,
+      "emergency=defibrillator": 0,
+      "emergency=ambulance_station": 0
+    },
+    "house_number_and_street": {
+      "total": 1231,
+      "number_contains_ascii_letter": 602,
+      "has_postcode": 289,
+      "five_digit_postcode": 241
+    },
+    "public_transport_shelters": 52
+  },
+  "trial_build": {
+    "verified": "opened — local SQLite counts after uniqueness constraints and integrity checks. No full map or app test.",
+    "tool": "tools/build_places_region.py at 7abe0b4, Python 3.13, osmium 4.4.0",
+    "method": "Scratch pass with pyosmium locations and areas. Forward nodes and areas with place, amenity, emergency, shop or tourism to the unchanged Extract and open_dbs helpers. Same inserts and FTS rebuild as main. Count by the stored point or centroid in each closed padded rectangle. No county membership implied.",
+    "country": {
+      "place": {
+        "rows": 11180,
+        "bytes": 1843200
+      },
+      "poi": {
+        "rows": 36947,
+        "bytes": 3301376
+      },
+      "poi_by_class": {
+        "camp_site": 429,
+        "clinic": 708,
+        "community_centre": 510,
+        "dentist": 33,
+        "doctors": 30,
+        "doityourself": 21,
+        "drinking_water": 3421,
+        "fire_station": 16,
+        "fuel": 1828,
+        "hardware": 219,
+        "hospital": 1116,
+        "pharmacy": 765,
+        "police": 525,
+        "ranger_station": 59,
+        "shelter": 517,
+        "social_facility": 80,
+        "supermarket": 1319,
+        "toilets": 19562,
+        "water_point": 5748,
+        "water_tank": 41
+      }
+    },
+    "pilot": {
+      "code": "KE-28",
+      "region": "Mombasa",
+      "place": {
+        "rows": 252,
+        "bytes": 86016
+      },
+      "poi": {
+        "rows": 442,
+        "bytes": 69632
+      },
+      "poi_by_class": {
+        "camp_site": 8,
+        "clinic": 19,
+        "community_centre": 18,
+        "dentist": 2,
+        "doctors": 2,
+        "drinking_water": 16,
+        "fire_station": 3,
+        "fuel": 148,
+        "hardware": 19,
+        "hospital": 47,
+        "pharmacy": 20,
+        "police": 27,
+        "ranger_station": 1,
+        "shelter": 21,
+        "social_facility": 3,
+        "supermarket": 56,
+        "toilets": 27,
+        "water_point": 1,
+        "water_tank": 4
+      },
+      "verified": "opened — the unmodified command-line builder reproduced the same logical place and POI rows and both file sizes. Both databases passed PRAGMA integrity_check.",
+      "rows_outside_county": {
+        "place": 112,
+        "poi": 154
+      },
+      "outside_method": "Even–odd ray crossing at the stored point or centroid against all four HDX exterior rings.",
+      "expected_size": "About 0.2 MiB for both databases with aliases. Measured baseline 152 KiB. No complete pack estimate.",
+      "alias_test": {
+        "osm_node": 10243346427,
+        "name": "Old Town",
+        "name_en": "Old Town",
+        "name_sw": "Mji wa Kale",
+        "place_fts_sw_hits": 0
+      }
+    },
+    "overlapping_box_pairs": 244,
+    "sum_county_box_rows": {
+      "place": 37166,
+      "poi": 89265
+    },
+    "mombasa_raw_box_rows": {
+      "place": 156,
+      "poi": 338
+    },
+    "scope": "Only places.sqlite and the poi table plus builder metadata in national.sqlite. No roads, base geometry, buildings, address index, terrain, water database, land cover, AED integration or Setup changes.",
+    "rows_in_at_least_two_boxes": {
+      "place": 10298,
+      "poi": 18504
+    },
+    "measured": "2026-12-29 UTC, using the inputs checked on 28 December 2026 UTC"
+  },
+  "regions": [
+    {
+      "code": "KE-01",
+      "name": "Baringo",
+      "name_en": "Baringo",
+      "name_sw": "Baringo",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.030",
+      "adm1_srcid": "KE030",
+      "adm1_name": "Baringo",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 35.522920966000015,
+        "south": -0.203110219999985,
+        "east": 36.489664689999984,
+        "north": 1.656535689
+      },
+      "bbox_with_margin": {
+        "west": 35.37,
+        "south": -0.36,
+        "east": 36.64,
+        "north": 1.81
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 16,
+      "geoboundaries_check": {
+        "shapeName": "Baringo",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 35.522800444584902,
+          "south": -0.22638815608849,
+          "east": 36.488716125348958,
+          "north": 1.663618565444494
+        },
+        "bbox_with_margin": {
+          "west": 35.37,
+          "south": -0.38,
+          "east": 36.64,
+          "north": 1.82
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 2127,
+        "poi": 806
+      }
+    },
+    {
+      "code": "KE-02",
+      "name": "Bomet",
+      "name_en": "Bomet",
+      "name_sw": "Bomet",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.036",
+      "adm1_srcid": "KE036",
+      "adm1_name": "Bomet",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 35.011864804000027,
+        "south": -1.034959475,
+        "east": 35.587278035,
+        "north": -0.399200439000026
+      },
+      "bbox_with_margin": {
+        "west": 34.86,
+        "south": -1.19,
+        "east": 35.74,
+        "north": -0.24
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 10,
+      "geoboundaries_check": {
+        "shapeName": "Bomet",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 35.011837005673328,
+          "south": -1.033839225599706,
+          "east": 35.586650847558644,
+          "north": -0.365401982815229
+        },
+        "bbox_with_margin": {
+          "west": 34.86,
+          "south": -1.19,
+          "east": 35.74,
+          "north": -0.21
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 1197,
+        "poi": 231
+      }
+    },
+    {
+      "code": "KE-03",
+      "name": "Bungoma",
+      "name_en": "Bungoma",
+      "name_sw": "Bungoma",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.039",
+      "adm1_srcid": "KE039",
+      "adm1_name": "Bungoma",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.357985257999985,
+        "south": 0.421280704000026,
+        "east": 35.067572601,
+        "north": 1.133623468
+      },
+      "bbox_with_margin": {
+        "west": 34.20,
+        "south": 0.27,
+        "east": 35.22,
+        "north": 1.29
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 10,
+      "geoboundaries_check": {
+        "shapeName": "Bungoma",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.360527038292219,
+          "south": 0.419530988064707,
+          "east": 35.065982819051897,
+          "north": 1.150327205336282
+        },
+        "bbox_with_margin": {
+          "west": 34.21,
+          "south": 0.26,
+          "east": 35.22,
+          "north": 1.31
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 642,
+        "poi": 1405
+      }
+    },
+    {
+      "code": "KE-04",
+      "name": "Busia",
+      "name_en": "Busia",
+      "name_sw": "Busia",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.040",
+      "adm1_srcid": "KE040",
+      "adm1_name": "Busia",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 33.910180619000016,
+        "south": -0.027709632999972,
+        "east": 34.434631172000024,
+        "north": 0.784902026999987
+      },
+      "bbox_with_margin": {
+        "west": 33.76,
+        "south": -0.18,
+        "east": 34.59,
+        "north": 0.94
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 9,
+      "geoboundaries_check": {
+        "shapeName": "Busia",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 33.91181945760195,
+          "south": -0.026972249070013,
+          "east": 34.433700561831529,
+          "north": 0.778546332946974
+        },
+        "bbox_with_margin": {
+          "west": 33.76,
+          "south": -0.18,
+          "east": 34.59,
+          "north": 0.93
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 1110,
+        "poi": 2250
+      }
+    },
+    {
+      "code": "KE-05",
+      "name": "Elgeyo/Marakwet",
+      "name_en": "Elgeyo/Marakwet",
+      "name_sw": "Elgeyo-Marakwet",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.028",
+      "adm1_srcid": "KE028",
+      "adm1_name": "Elgeyo-Marakwet",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 35.151618894000023,
+        "south": 0.170152133999977,
+        "east": 35.722675797000022,
+        "north": 1.319187852000027
+      },
+      "bbox_with_margin": {
+        "west": 35.00,
+        "south": 0.02,
+        "east": 35.88,
+        "north": 1.47
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 12,
+      "geoboundaries_check": {
+        "shapeName": "Elgeyo-Marakwet",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 35.152141570876836,
+          "south": 0.16948769969764,
+          "east": 35.721668243594593,
+          "north": 1.319006561903336
+        },
+        "bbox_with_margin": {
+          "west": 35.00,
+          "south": 0.01,
+          "east": 35.88,
+          "north": 1.47
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 283,
+        "poi": 613
+      }
+    },
+    {
+      "code": "KE-06",
+      "name": "Embu",
+      "name_en": "Embu",
+      "name_sw": "Embu",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.014",
+      "adm1_srcid": "KE014",
+      "adm1_name": "Embu",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 37.266925812000011,
+        "south": -0.916017055999987,
+        "east": 37.936173915999973,
+        "north": -0.149574071000018
+      },
+      "bbox_with_margin": {
+        "west": 37.11,
+        "south": -1.07,
+        "east": 38.09,
+        "north": 0.01
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-15"
+      ],
+      "overlapping_margin_boxes": 12,
+      "geoboundaries_check": {
+        "shapeName": "Embu",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 37.265941620309604,
+          "south": -0.9146032929076,
+          "east": 37.936466217442046,
+          "north": -0.15107406711445
+        },
+        "bbox_with_margin": {
+          "west": 37.11,
+          "south": -1.07,
+          "east": 38.09,
+          "north": -0.00
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 170,
+        "poi": 399
+      }
+    },
+    {
+      "code": "KE-07",
+      "name": "Garissa",
+      "name_en": "Garissa",
+      "name_sw": "Garissa",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.007",
+      "adm1_srcid": "KE007",
+      "adm1_name": "Garissa",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 38.658762636,
+        "south": -2.035650819000011,
+        "east": 41.564494,
+        "north": 0.995885165
+      },
+      "bbox_with_margin": {
+        "west": 38.50,
+        "south": -2.19,
+        "east": 41.72,
+        "north": 1.15
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 9,
+      "geoboundaries_check": {
+        "shapeName": "Garissa",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 38.661621093638587,
+          "south": -2.032892942555179,
+          "east": 41.562240600223561,
+          "north": 0.994680701553193
+        },
+        "bbox_with_margin": {
+          "west": 38.51,
+          "south": -2.19,
+          "east": 41.72,
+          "north": 1.15
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 599,
+        "poi": 484
+      }
+    },
+    {
+      "code": "KE-08",
+      "name": "Homa Bay",
+      "name_en": "Homa Bay",
+      "name_sw": "Homa Bay",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.043",
+      "adm1_srcid": "KE043",
+      "adm1_name": "Homa Bay",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 33.925481592999972,
+        "south": -0.86624554399998,
+        "east": 35.021238686,
+        "north": -0.256758064
+      },
+      "bbox_with_margin": {
+        "west": 33.77,
+        "south": -1.02,
+        "east": 35.18,
+        "north": -0.10
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-16",
+        "KE-34"
+      ],
+      "overlapping_margin_boxes": 12,
+      "geoboundaries_check": {
+        "shapeName": "Homa Bay",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 33.919979095558858,
+          "south": -0.865385711281476,
+          "east": 35.02144241443591,
+          "north": -0.258051634175501
+        },
+        "bbox_with_margin": {
+          "west": 33.76,
+          "south": -1.02,
+          "east": 35.18,
+          "north": -0.10
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 1137,
+        "poi": 1057
+      }
+    },
+    {
+      "code": "KE-09",
+      "name": "Isiolo",
+      "name_en": "Isiolo",
+      "name_sw": "Isiolo",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.011",
+      "adm1_srcid": "KE011",
+      "adm1_name": "Isiolo",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.863765716999978,
+        "south": -0.086491767999973,
+        "east": 39.461921811000025,
+        "north": 2.099456261
+      },
+      "bbox_with_margin": {
+        "west": 36.71,
+        "south": -0.24,
+        "east": 39.62,
+        "north": 2.25
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-26"
+      ],
+      "overlapping_margin_boxes": 15,
+      "geoboundaries_check": {
+        "shapeName": "Isiolo",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.863887787191686,
+          "south": -0.084830439573068,
+          "east": 39.462245940997434,
+          "north": 2.097387790913842
+        },
+        "bbox_with_margin": {
+          "west": 36.71,
+          "south": -0.24,
+          "east": 39.62,
+          "north": 2.25
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 418,
+        "poi": 738
+      }
+    },
+    {
+      "code": "KE-10",
+      "name": "Kajiado",
+      "name_en": "Kajiado",
+      "name_sw": "Kajiado",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.034",
+      "adm1_srcid": "KE034",
+      "adm1_name": "Kajiado",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 35.999945282,
+        "south": -3.187099618,
+        "east": 37.937362439000026,
+        "north": -1.037254647
+      },
+      "bbox_with_margin": {
+        "west": 35.84,
+        "south": -3.34,
+        "east": 38.09,
+        "north": -0.88
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-30"
+      ],
+      "overlapping_margin_boxes": 12,
+      "geoboundaries_check": {
+        "shapeName": "Kajiado",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.000205993411896,
+          "south": -3.185665369361232,
+          "east": 37.939403533646214,
+          "north": -1.04936659359339
+        },
+        "bbox_with_margin": {
+          "west": 35.85,
+          "south": -3.34,
+          "east": 38.09,
+          "north": -0.89
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 1072,
+        "poi": 10889
+      }
+    },
+    {
+      "code": "KE-11",
+      "name": "Kakamega",
+      "name_en": "Kakamega",
+      "name_sw": "Kakamega",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.037",
+      "adm1_srcid": "KE037",
+      "adm1_name": "Kakamega",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.343409235000024,
+        "south": 0.091259923999985,
+        "east": 35.155378964000022,
+        "north": 0.90339314900001
+      },
+      "bbox_with_margin": {
+        "west": 34.19,
+        "south": -0.06,
+        "east": 35.31,
+        "north": 1.06
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-45"
+      ],
+      "overlapping_margin_boxes": 13,
+      "geoboundaries_check": {
+        "shapeName": "Kakamega",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.343315124093749,
+          "south": 0.093925759366357,
+          "east": 35.1541366565815,
+          "north": 0.90071499440154
+        },
+        "bbox_with_margin": {
+          "west": 34.19,
+          "south": -0.06,
+          "east": 35.31,
+          "north": 1.06
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 987,
+        "poi": 1898
+      }
+    },
+    {
+      "code": "KE-12",
+      "name": "Kericho",
+      "name_en": "Kericho",
+      "name_sw": "Kericho",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.035",
+      "adm1_srcid": "KE035",
+      "adm1_name": "Kericho",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 35.004489708,
+        "south": -0.661548736999976,
+        "east": 35.675036582000018,
+        "north": 0.027888496
+      },
+      "bbox_with_margin": {
+        "west": 34.85,
+        "south": -0.82,
+        "east": 35.83,
+        "north": 0.18
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 14,
+      "geoboundaries_check": {
+        "shapeName": "Kericho",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 35.0071830752388,
+          "south": -0.499632150103594,
+          "east": 35.672508240163211,
+          "north": 0.027345037143789
+        },
+        "bbox_with_margin": {
+          "west": 34.85,
+          "south": -0.65,
+          "east": 35.83,
+          "north": 0.18
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 2102,
+        "poi": 627
+      }
+    },
+    {
+      "code": "KE-13",
+      "name": "Kiambu",
+      "name_en": "Kiambu",
+      "name_sw": "Kiambu",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.022",
+      "adm1_srcid": "KE022",
+      "adm1_name": "Kiambu",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.490814209,
+        "south": -1.312167941999974,
+        "east": 37.362598268999989,
+        "north": -0.756628155999977
+      },
+      "bbox_with_margin": {
+        "west": 36.34,
+        "south": -1.47,
+        "east": 37.52,
+        "north": -0.60
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-30"
+      ],
+      "overlapping_margin_boxes": 13,
+      "geoboundaries_check": {
+        "shapeName": "Kiambu",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.488227843839979,
+          "south": -1.315209150082183,
+          "east": 37.362819671290822,
+          "north": -0.758491694835811
+        },
+        "bbox_with_margin": {
+          "west": 36.33,
+          "south": -1.47,
+          "east": 37.52,
+          "north": -0.60
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 971,
+        "poi": 9895
+      }
+    },
+    {
+      "code": "KE-14",
+      "name": "Kilifi",
+      "name_en": "Kilifi",
+      "name_sw": "Kilifi",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.003",
+      "adm1_srcid": "KE003",
+      "adm1_name": "Kilifi",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 39.087196318999986,
+        "south": -3.994929644000024,
+        "east": 40.240013601999976,
+        "north": -2.309112572
+      },
+      "bbox_with_margin": {
+        "west": 38.93,
+        "south": -4.15,
+        "east": 40.40,
+        "north": -2.15
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 7,
+      "geoboundaries_check": {
+        "shapeName": "Kilifi",
+        "polygons_in_source": 24,
+        "bbox": {
+          "west": 39.092285156135119,
+          "south": -3.992919921716975,
+          "east": 40.241088867557266,
+          "north": -2.310055970706458
+        },
+        "bbox_with_margin": {
+          "west": 38.94,
+          "south": -4.15,
+          "east": 40.40,
+          "north": -2.16
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 875,
+        "poi": 936
+      }
+    },
+    {
+      "code": "KE-15",
+      "name": "Kirinyaga",
+      "name_en": "Kirinyaga",
+      "name_sw": "Kirinyaga",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.020",
+      "adm1_srcid": "KE020",
+      "adm1_name": "Kirinyaga",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 37.143838247000019,
+        "south": -0.785282634999987,
+        "east": 37.496042252,
+        "north": -0.149574071000018
+      },
+      "bbox_with_margin": {
+        "west": 36.99,
+        "south": -0.94,
+        "east": 37.65,
+        "north": 0.01
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 11,
+      "geoboundaries_check": {
+        "shapeName": "Kirinyaga",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 37.143463134316221,
+          "south": -0.785334110680594,
+          "east": 37.495887756215041,
+          "north": -0.15107406711445
+        },
+        "bbox_with_margin": {
+          "west": 36.99,
+          "south": -0.94,
+          "east": 37.65,
+          "north": -0.00
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 133,
+        "poi": 315
+      }
+    },
+    {
+      "code": "KE-16",
+      "name": "Kisii",
+      "name_en": "Kisii",
+      "name_sw": "Kisii",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.045",
+      "adm1_srcid": "KE045",
+      "adm1_name": "Kisii",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.610465899000019,
+        "south": -0.971103937,
+        "east": 35.01282501999998,
+        "north": -0.501603937000027
+      },
+      "bbox_with_margin": {
+        "west": 34.46,
+        "south": -1.13,
+        "east": 35.17,
+        "north": -0.35
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-34"
+      ],
+      "overlapping_margin_boxes": 8,
+      "geoboundaries_check": {
+        "shapeName": "Kisii",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.618484497361692,
+          "south": -0.973187685063579,
+          "east": 35.0129585268146,
+          "north": -0.501332163748316
+        },
+        "bbox_with_margin": {
+          "west": 34.46,
+          "south": -1.13,
+          "east": 35.17,
+          "north": -0.35
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 258,
+        "poi": 284
+      }
+    },
+    {
+      "code": "KE-17",
+      "name": "Kisumu",
+      "name_en": "Kisumu",
+      "name_sw": "Kisumu",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.042",
+      "adm1_srcid": "KE042",
+      "adm1_name": "Kisumu",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.415065899000012,
+        "south": -0.414272223000012,
+        "east": 35.343108023000013,
+        "north": 0.025650061000022
+      },
+      "bbox_with_margin": {
+        "west": 34.26,
+        "south": -0.57,
+        "east": 35.50,
+        "north": 0.18
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 16,
+      "geoboundaries_check": {
+        "shapeName": "Kisumu",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.411426544599408,
+          "south": -0.415998547994548,
+          "east": 35.342212677373197,
+          "north": 0.023905311081307
+        },
+        "bbox_with_margin": {
+          "west": 34.26,
+          "south": -0.57,
+          "east": 35.50,
+          "north": 0.18
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 1531,
+        "poi": 1451
+      }
+    },
+    {
+      "code": "KE-18",
+      "name": "Kitui",
+      "name_en": "Kitui",
+      "name_sw": "Kitui",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.015",
+      "adm1_srcid": "KE015",
+      "adm1_name": "Kitui",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 37.595709852000027,
+        "south": -3.068450101999986,
+        "east": 39.075652634,
+        "north": -0.053206601999989
+      },
+      "bbox_with_margin": {
+        "west": 37.44,
+        "south": -3.22,
+        "east": 39.23,
+        "north": 0.10
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 17,
+      "geoboundaries_check": {
+        "shapeName": "Kitui",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 37.593978882019826,
+          "south": -3.068662643066489,
+          "east": 39.075111389379174,
+          "north": -0.051184862891034
+        },
+        "bbox_with_margin": {
+          "west": 37.44,
+          "south": -3.22,
+          "east": 39.23,
+          "north": 0.10
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 489,
+        "poi": 888
+      }
+    },
+    {
+      "code": "KE-19",
+      "name": "Kwale",
+      "name_en": "Kwale",
+      "name_sw": "Kwale",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.002",
+      "adm1_srcid": "KE002",
+      "adm1_name": "Kwale",
+      "polygons_in_source": 18,
+      "bbox": {
+        "west": 38.444930801,
+        "south": -4.680314882,
+        "east": 39.642683729,
+        "north": -3.564228355000012
+      },
+      "bbox_with_margin": {
+        "west": 38.29,
+        "south": -4.84,
+        "east": 39.80,
+        "north": -3.41
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-28"
+      ],
+      "overlapping_margin_boxes": 3,
+      "geoboundaries_check": {
+        "shapeName": "Kwale",
+        "polygons_in_source": 22,
+        "bbox": {
+          "west": 38.446472167956244,
+          "south": -4.702270507977516,
+          "east": 39.640686035432225,
+          "north": -3.562988280584648
+        },
+        "bbox_with_margin": {
+          "west": 38.29,
+          "south": -4.86,
+          "east": 39.80,
+          "north": -3.41
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 529,
+        "poi": 538
+      }
+    },
+    {
+      "code": "KE-20",
+      "name": "Laikipia",
+      "name_en": "Laikipia",
+      "name_sw": "Laikipia",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.031",
+      "adm1_srcid": "KE031",
+      "adm1_name": "Laikipia",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.226032782,
+        "south": -0.29313147,
+        "east": 37.395562171999984,
+        "north": 0.871326993000025
+      },
+      "bbox_with_margin": {
+        "west": 36.07,
+        "south": -0.45,
+        "east": 37.55,
+        "north": 1.03
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 14,
+      "geoboundaries_check": {
+        "shapeName": "Laikipia",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.183837890206519,
+          "south": -0.296194196105205,
+          "east": 37.395553589026974,
+          "north": 0.869399666361574
+        },
+        "bbox_with_margin": {
+          "west": 36.03,
+          "south": -0.45,
+          "east": 37.55,
+          "north": 1.02
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 1062,
+        "poi": 496
+      }
+    },
+    {
+      "code": "KE-21",
+      "name": "Lamu",
+      "name_en": "Lamu",
+      "name_sw": "Lamu",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.005",
+      "adm1_srcid": "KE005",
+      "adm1_name": "Lamu",
+      "polygons_in_source": 19,
+      "bbox": {
+        "west": 40.212176222999972,
+        "south": -2.466639115000021,
+        "east": 41.54622331500002,
+        "north": -1.660594703000015
+      },
+      "bbox_with_margin": {
+        "west": 40.06,
+        "south": -2.62,
+        "east": 41.70,
+        "north": -1.51
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 3,
+      "geoboundaries_check": {
+        "shapeName": "Lamu",
+        "polygons_in_source": 67,
+        "bbox": {
+          "west": 40.207935333348985,
+          "south": -2.467885091554116,
+          "east": 41.562072754354176,
+          "north": -1.658569336005996
+        },
+        "bbox_with_margin": {
+          "west": 40.05,
+          "south": -2.62,
+          "east": 41.72,
+          "north": -1.50
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 317,
+        "poi": 343
+      }
+    },
+    {
+      "code": "KE-22",
+      "name": "Machakos",
+      "name_en": "Machakos",
+      "name_sw": "Machakos",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.016",
+      "adm1_srcid": "KE016",
+      "adm1_name": "Machakos",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.878297805999978,
+        "south": -1.777768254000023,
+        "east": 37.868040561999976,
+        "north": -0.774464368999986
+      },
+      "bbox_with_margin": {
+        "west": 36.72,
+        "south": -1.93,
+        "east": 38.02,
+        "north": -0.62
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 11,
+      "geoboundaries_check": {
+        "shapeName": "Machakos",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.875980377192718,
+          "south": -1.780179499584165,
+          "east": 37.8682136537372,
+          "north": -0.773390591402631
+        },
+        "bbox_with_margin": {
+          "west": 36.72,
+          "south": -1.94,
+          "east": 38.02,
+          "north": -0.62
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 776,
+        "poi": 9778
+      }
+    },
+    {
+      "code": "KE-23",
+      "name": "Makueni",
+      "name_en": "Makueni",
+      "name_sw": "Makueni",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.017",
+      "adm1_srcid": "KE017",
+      "adm1_name": "Makueni",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 37.141288756999984,
+        "south": -2.991851285999985,
+        "east": 38.519542931999979,
+        "north": -1.515175043999989
+      },
+      "bbox_with_margin": {
+        "west": 36.99,
+        "south": -3.15,
+        "east": 38.67,
+        "north": -1.36
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 8,
+      "geoboundaries_check": {
+        "shapeName": "Makueni",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 37.141265869324457,
+          "south": -2.991049289792841,
+          "east": 38.519084930025542,
+          "north": -1.516931295642735
+        },
+        "bbox_with_margin": {
+          "west": 36.99,
+          "south": -3.15,
+          "east": 38.67,
+          "north": -1.36
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 351,
+        "poi": 599
+      }
+    },
+    {
+      "code": "KE-24",
+      "name": "Mandera",
+      "name_en": "Mandera",
+      "name_sw": "Mandera",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.009",
+      "adm1_srcid": "KE009",
+      "adm1_name": "Mandera",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 39.784317138,
+        "south": 2.176178778,
+        "east": 41.910119,
+        "north": 4.28516881500002
+      },
+      "bbox_with_margin": {
+        "west": 39.63,
+        "south": 2.02,
+        "east": 42.07,
+        "north": 4.44
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 1,
+      "geoboundaries_check": {
+        "shapeName": "Mandera",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 39.775260924552072,
+          "south": 2.176254033796681,
+          "east": 41.906257629386118,
+          "north": 4.283045292406371
+        },
+        "bbox_with_margin": {
+          "west": 39.62,
+          "south": 2.02,
+          "east": 42.06,
+          "north": 4.44
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 294,
+        "poi": 68
+      }
+    },
+    {
+      "code": "KE-25",
+      "name": "Marsabit",
+      "name_en": "Marsabit",
+      "name_sw": "Marsabit",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.010",
+      "adm1_srcid": "KE010",
+      "adm1_name": "Marsabit",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.049491881999984,
+        "south": 1.26343046300002,
+        "east": 39.345869908,
+        "north": 4.459163596
+      },
+      "bbox_with_margin": {
+        "west": 35.89,
+        "south": 1.11,
+        "east": 39.50,
+        "north": 4.61
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 7,
+      "geoboundaries_check": {
+        "shapeName": "Marsabit",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.049816131809109,
+          "south": 1.262880205756915,
+          "east": 39.346755981403476,
+          "north": 4.457536697560613
+        },
+        "bbox_with_margin": {
+          "west": 35.89,
+          "south": 1.11,
+          "east": 39.50,
+          "north": 4.61
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 366,
+        "poi": 153
+      }
+    },
+    {
+      "code": "KE-26",
+      "name": "Meru",
+      "name_en": "Meru",
+      "name_sw": "Meru",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.012",
+      "adm1_srcid": "KE012",
+      "adm1_name": "Meru",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 37.088079981000021,
+        "south": -0.213340685,
+        "east": 38.419865926,
+        "north": 0.671239948
+      },
+      "bbox_with_margin": {
+        "west": 36.93,
+        "south": -0.37,
+        "east": 38.57,
+        "north": 0.83
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 10,
+      "geoboundaries_check": {
+        "shapeName": "Meru",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 37.088100432988654,
+          "south": -0.216473356260337,
+          "east": 38.420703887974128,
+          "north": 0.667436599619407
+        },
+        "bbox_with_margin": {
+          "west": 36.93,
+          "south": -0.37,
+          "east": 38.58,
+          "north": 0.82
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 182,
+        "poi": 557
+      }
+    },
+    {
+      "code": "KE-27",
+      "name": "Migori",
+      "name_en": "Migori",
+      "name_sw": "Migori",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.044",
+      "adm1_srcid": "KE044",
+      "adm1_name": "Migori",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 33.931535481000026,
+        "south": -1.387972726999976,
+        "east": 34.730535143999987,
+        "north": -0.649314525000023
+      },
+      "bbox_with_margin": {
+        "west": 33.78,
+        "south": -1.54,
+        "east": 34.89,
+        "north": -0.49
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 8,
+      "geoboundaries_check": {
+        "shapeName": "Migori",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 33.928241730171749,
+          "south": -1.389030336580731,
+          "east": 34.730567932064446,
+          "north": -0.65173906080895
+        },
+        "bbox_with_margin": {
+          "west": 33.77,
+          "south": -1.54,
+          "east": 34.89,
+          "north": -0.50
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 171,
+        "poi": 257
+      }
+    },
+    {
+      "code": "KE-28",
+      "name": "Mombasa",
+      "name_en": "Mombasa",
+      "name_sw": "Mombasa",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.001",
+      "adm1_srcid": "KE001",
+      "adm1_name": "Mombasa",
+      "polygons_in_source": 4,
+      "bbox": {
+        "west": 39.564219670999989,
+        "south": -4.15244292,
+        "east": 39.762252808000028,
+        "north": -3.919444322
+      },
+      "bbox_with_margin": {
+        "west": 39.41,
+        "south": -4.31,
+        "east": 39.92,
+        "north": -3.76
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 2,
+      "geoboundaries_check": {
+        "shapeName": "Mombasa",
+        "polygons_in_source": 9,
+        "bbox": {
+          "west": 39.566101075404333,
+          "south": -4.155029297264207,
+          "east": 39.763916015611699,
+          "north": -3.918701171921498
+        },
+        "bbox_with_margin": {
+          "west": 39.41,
+          "south": -4.31,
+          "east": 39.92,
+          "north": -3.76
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 252,
+        "poi": 442
+      }
+    },
+    {
+      "code": "KE-29",
+      "name": "Murang'a",
+      "name_en": "Murang'a",
+      "name_sw": "Murang'a",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.021",
+      "adm1_srcid": "KE021",
+      "adm1_name": "Murang'a",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.705768584999987,
+        "south": -1.093485273999988,
+        "east": 37.42087555,
+        "north": -0.564384878
+      },
+      "bbox_with_margin": {
+        "west": 36.55,
+        "south": -1.25,
+        "east": 37.58,
+        "north": -0.41
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 12,
+      "geoboundaries_check": {
+        "shapeName": "Murang'a",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.701690673785606,
+          "south": -1.094736576032119,
+          "east": 37.420040130947314,
+          "north": -0.566429853554837
+        },
+        "bbox_with_margin": {
+          "west": 36.55,
+          "south": -1.25,
+          "east": 37.58,
+          "north": -0.41
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 364,
+        "poi": 1379
+      }
+    },
+    {
+      "code": "KE-30",
+      "name": "Nairobi City",
+      "name_en": "Nairobi City",
+      "name_sw": "Nairobi",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.047",
+      "adm1_srcid": "KE047",
+      "adm1_name": "Nairobi",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.663475037000012,
+        "south": -1.442147810999984,
+        "east": 37.10367012,
+        "north": -1.157977104
+      },
+      "bbox_with_margin": {
+        "west": 36.51,
+        "south": -1.60,
+        "east": 37.26,
+        "north": -1.00
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 8,
+      "geoboundaries_check": {
+        "shapeName": "Nairobi",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.659870147289496,
+          "south": -1.44406020601366,
+          "east": 37.104515075710253,
+          "north": -1.160105347583681
+        },
+        "bbox_with_margin": {
+          "west": 36.50,
+          "south": -1.60,
+          "east": 37.26,
+          "north": -1.01
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 563,
+        "poi": 9671
+      }
+    },
+    {
+      "code": "KE-31",
+      "name": "Nakuru",
+      "name_en": "Nakuru",
+      "name_sw": "Nakuru",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.032",
+      "adm1_srcid": "KE032",
+      "adm1_name": "Nakuru",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 35.413886581999975,
+        "south": -1.152578334,
+        "east": 36.599987030000023,
+        "north": 0.235752134
+      },
+      "bbox_with_margin": {
+        "west": 35.26,
+        "south": -1.31,
+        "east": 36.75,
+        "north": 0.39
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-35"
+      ],
+      "overlapping_margin_boxes": 18,
+      "geoboundaries_check": {
+        "shapeName": "Nakuru",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 35.412467956630962,
+          "south": -1.155906557741389,
+          "east": 36.595409393328907,
+          "north": 0.234663083734347
+        },
+        "bbox_with_margin": {
+          "west": 35.26,
+          "south": -1.31,
+          "east": 36.75,
+          "north": 0.39
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 3797,
+        "poi": 1388
+      }
+    },
+    {
+      "code": "KE-32",
+      "name": "Nandi",
+      "name_en": "Nandi",
+      "name_sw": "Nandi",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.029",
+      "adm1_srcid": "KE029",
+      "adm1_name": "Nandi",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.739652702,
+        "south": -0.108306625000012,
+        "east": 35.438104751000026,
+        "north": 0.563082222
+      },
+      "bbox_with_margin": {
+        "west": 34.58,
+        "south": -0.26,
+        "east": 35.59,
+        "north": 0.72
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 15,
+      "geoboundaries_check": {
+        "shapeName": "Nandi",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.739067077583627,
+          "south": -0.110338516908996,
+          "east": 35.437477111679414,
+          "north": 0.561479807147407
+        },
+        "bbox_with_margin": {
+          "west": 34.58,
+          "south": -0.27,
+          "east": 35.59,
+          "north": 0.72
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 1082,
+        "poi": 1306
+      }
+    },
+    {
+      "code": "KE-33",
+      "name": "Narok",
+      "name_en": "Narok",
+      "name_sw": "Narok",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.033",
+      "adm1_srcid": "KE033",
+      "adm1_name": "Narok",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.590065899000024,
+        "south": -2.104872252,
+        "east": 36.347782134999989,
+        "north": -0.454247866
+      },
+      "bbox_with_margin": {
+        "west": 34.44,
+        "south": -2.26,
+        "east": 36.50,
+        "north": -0.30
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-02",
+        "KE-16",
+        "KE-34"
+      ],
+      "overlapping_margin_boxes": 15,
+      "geoboundaries_check": {
+        "shapeName": "Narok",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.59032821697366,
+          "south": -2.10440587962762,
+          "east": 36.346176147711105,
+          "north": -0.456003576204012
+        },
+        "bbox_with_margin": {
+          "west": 34.44,
+          "south": -2.26,
+          "east": 36.50,
+          "north": -0.30
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 2530,
+        "poi": 829
+      }
+    },
+    {
+      "code": "KE-34",
+      "name": "Nyamira",
+      "name_en": "Nyamira",
+      "name_sw": "Nyamira",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.046",
+      "adm1_srcid": "KE046",
+      "adm1_name": "Nyamira",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.778615898999988,
+        "south": -0.887919668,
+        "east": 35.091285339000024,
+        "north": -0.409650856999974
+      },
+      "bbox_with_margin": {
+        "west": 34.62,
+        "south": -1.04,
+        "east": 35.25,
+        "north": -0.25
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 9,
+      "geoboundaries_check": {
+        "shapeName": "Nyamira",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.786174774146559,
+          "south": -0.889456570364359,
+          "east": 35.091136932223719,
+          "north": -0.41240471590487
+        },
+        "bbox_with_margin": {
+          "west": 34.63,
+          "south": -1.04,
+          "east": 35.25,
+          "north": -0.26
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 445,
+        "poi": 207
+      }
+    },
+    {
+      "code": "KE-35",
+      "name": "Nyandarua",
+      "name_en": "Nyandarua",
+      "name_sw": "Nyandarua",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.018",
+      "adm1_srcid": "KE018",
+      "adm1_name": "Nyandarua",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.200781194,
+        "south": -0.918584418000023,
+        "east": 36.736682891999976,
+        "north": 0.140240267000024
+      },
+      "bbox_with_margin": {
+        "west": 36.05,
+        "south": -1.07,
+        "east": 36.89,
+        "north": 0.30
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 11,
+      "geoboundaries_check": {
+        "shapeName": "Nyandarua",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.198436736965903,
+          "south": -0.919995963343013,
+          "east": 36.732635498229683,
+          "north": 0.140295192569113
+        },
+        "bbox_with_margin": {
+          "west": 36.04,
+          "south": -1.07,
+          "east": 36.89,
+          "north": 0.30
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 1689,
+        "poi": 535
+      }
+    },
+    {
+      "code": "KE-36",
+      "name": "Nyeri",
+      "name_en": "Nyeri",
+      "name_sw": "Nyeri",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.019",
+      "adm1_srcid": "KE019",
+      "adm1_name": "Nyeri",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.604038238999976,
+        "south": -0.644683676,
+        "east": 37.307811737,
+        "north": 0.015436302000012
+      },
+      "bbox_with_margin": {
+        "west": 36.45,
+        "south": -0.80,
+        "east": 37.46,
+        "north": 0.17
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 14,
+      "geoboundaries_check": {
+        "shapeName": "Nyeri",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.601150512386312,
+          "south": -0.643566906087813,
+          "east": 37.307785034551728,
+          "north": 0.009813352804031
+        },
+        "bbox_with_margin": {
+          "west": 36.45,
+          "south": -0.80,
+          "east": 37.46,
+          "north": 0.16
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 228,
+        "poi": 371
+      }
+    },
+    {
+      "code": "KE-37",
+      "name": "Samburu",
+      "name_en": "Samburu",
+      "name_sw": "Samburu",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.025",
+      "adm1_srcid": "KE025",
+      "adm1_name": "Samburu",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 36.288776064999979,
+        "south": 0.56683362299998,
+        "east": 38.08049410000001,
+        "north": 2.515847644000019
+      },
+      "bbox_with_margin": {
+        "west": 36.13,
+        "south": 0.41,
+        "east": 38.24,
+        "north": 2.67
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 6,
+      "geoboundaries_check": {
+        "shapeName": "Samburu",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 36.28633880659072,
+          "south": 0.565242051679377,
+          "east": 38.080924987698097,
+          "north": 2.516595840425737
+        },
+        "bbox_with_margin": {
+          "west": 36.13,
+          "south": 0.41,
+          "east": 38.24,
+          "north": 2.67
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 226,
+        "poi": 300
+      }
+    },
+    {
+      "code": "KE-38",
+      "name": "Siaya",
+      "name_en": "Siaya",
+      "name_sw": "Siaya",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.041",
+      "adm1_srcid": "KE041",
+      "adm1_name": "Siaya",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 33.950080969999988,
+        "south": -0.428403936999985,
+        "east": 34.559895744000016,
+        "north": 0.31348447900001
+      },
+      "bbox_with_margin": {
+        "west": 33.80,
+        "south": -0.58,
+        "east": 34.71,
+        "north": 0.47
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 12,
+      "geoboundaries_check": {
+        "shapeName": "Siaya",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 33.947662353235046,
+          "south": -0.425419003084471,
+          "east": 34.560752867550832,
+          "north": 0.315325945436086
+        },
+        "bbox_with_margin": {
+          "west": 33.79,
+          "south": -0.58,
+          "east": 34.72,
+          "north": 0.47
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 990,
+        "poi": 1811
+      }
+    },
+    {
+      "code": "KE-39",
+      "name": "Taita/Taveta",
+      "name_en": "Taita/Taveta",
+      "name_sw": "Taita-Taveta",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.006",
+      "adm1_srcid": "KE006",
+      "adm1_name": "Taita Taveta",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 37.583687610000027,
+        "south": -4.139235497000016,
+        "east": 39.219748956999979,
+        "north": -2.679587404000017
+      },
+      "bbox_with_margin": {
+        "west": 37.43,
+        "south": -4.29,
+        "east": 39.37,
+        "north": -2.52
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 6,
+      "geoboundaries_check": {
+        "shapeName": "Taita Taveta",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 37.58475875811024,
+          "south": -4.137211799385,
+          "east": 39.217807769912724,
+          "north": -2.679865360098233
+        },
+        "bbox_with_margin": {
+          "west": 37.43,
+          "south": -4.29,
+          "east": 39.37,
+          "north": -2.52
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 322,
+        "poi": 387
+      }
+    },
+    {
+      "code": "KE-40",
+      "name": "Tana River",
+      "name_en": "Tana River",
+      "name_sw": "Tana River",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.004",
+      "adm1_srcid": "KE004",
+      "adm1_name": "Tana River",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 38.419552872,
+        "south": -3.069262900000012,
+        "east": 40.736313199,
+        "north": -0.001544239
+      },
+      "bbox_with_margin": {
+        "west": 38.26,
+        "south": -3.22,
+        "east": 40.89,
+        "north": 0.15
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 10,
+      "geoboundaries_check": {
+        "shapeName": "Tana River",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 38.434150695997857,
+          "south": -3.072925806380795,
+          "east": 40.730617523080298,
+          "north": -0.015475102893618
+        },
+        "bbox_with_margin": {
+          "west": 38.28,
+          "south": -3.23,
+          "east": 40.89,
+          "north": 0.14
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 956,
+        "poi": 742
+      }
+    },
+    {
+      "code": "KE-41",
+      "name": "Tharaka-Nithi",
+      "name_en": "Tharaka-Nithi",
+      "name_sw": "Tharaka-Nithi",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.013",
+      "adm1_srcid": "KE013",
+      "adm1_name": "Tharaka-Nithi",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 37.307811737,
+        "south": -0.451542567,
+        "east": 38.309360503999983,
+        "north": 0.068584019000014
+      },
+      "bbox_with_margin": {
+        "west": 37.15,
+        "south": -0.61,
+        "east": 38.46,
+        "north": 0.22
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 10,
+      "geoboundaries_check": {
+        "shapeName": "Tharaka",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 37.307785034551728,
+          "south": -0.450470983848788,
+          "east": 38.309131623425742,
+          "north": 0.069114841876512
+        },
+        "bbox_with_margin": {
+          "west": 37.15,
+          "south": -0.61,
+          "east": 38.46,
+          "north": 0.22
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 136,
+        "poi": 272
+      }
+    },
+    {
+      "code": "KE-42",
+      "name": "Trans Nzoia",
+      "name_en": "Trans Nzoia",
+      "name_sw": "Trans-Nzoia",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.026",
+      "adm1_srcid": "KE026",
+      "adm1_name": "Trans Nzoia",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.59238794800001,
+        "south": 0.807500812,
+        "east": 35.362571055999979,
+        "north": 1.283823489999975
+      },
+      "bbox_with_margin": {
+        "west": 34.44,
+        "south": 0.65,
+        "east": 35.52,
+        "north": 1.44
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 9,
+      "geoboundaries_check": {
+        "shapeName": "Trans Nzoia",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.580768586401177,
+          "south": 0.804289341080278,
+          "east": 35.359626769959505,
+          "north": 1.284198642053752
+        },
+        "bbox_with_margin": {
+          "west": 34.43,
+          "south": 0.65,
+          "east": 35.51,
+          "north": 1.44
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 316,
+        "poi": 327
+      }
+    },
+    {
+      "code": "KE-43",
+      "name": "Turkana",
+      "name_en": "Turkana",
+      "name_sw": "Turkana",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.023",
+      "adm1_srcid": "KE023",
+      "adm1_name": "Turkana",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 33.99449,
+        "south": 0.912393913000017,
+        "east": 36.724673103999976,
+        "north": 4.620225272000027
+      },
+      "bbox_with_margin": {
+        "west": 33.84,
+        "south": 0.76,
+        "east": 36.88,
+        "north": 4.78
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-42",
+        "KE-47"
+      ],
+      "overlapping_margin_boxes": 12,
+      "geoboundaries_check": {
+        "shapeName": "Turkana",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 33.992813110636575,
+          "south": 0.918773829848419,
+          "east": 36.723712921314302,
+          "north": 5.430648327058691
+        },
+        "bbox_with_margin": {
+          "west": 33.84,
+          "south": 0.76,
+          "east": 36.88,
+          "north": 5.59
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 712,
+        "poi": 18038
+      }
+    },
+    {
+      "code": "KE-44",
+      "name": "Uasin Gishu",
+      "name_en": "Uasin Gishu",
+      "name_sw": "Uasin Gishu",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.027",
+      "adm1_srcid": "KE027",
+      "adm1_name": "Uasin Gishu",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.852139774000022,
+        "south": 0.008911581,
+        "east": 35.590579368000022,
+        "north": 0.946050863999972
+      },
+      "bbox_with_margin": {
+        "west": 34.70,
+        "south": -0.15,
+        "east": 35.75,
+        "north": 1.10
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KE-32"
+      ],
+      "overlapping_margin_boxes": 14,
+      "geoboundaries_check": {
+        "shapeName": "Uasin Gishu",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.850303648594547,
+          "south": 0.008547484179076,
+          "east": 35.589626312104656,
+          "north": 0.944353997738858
+        },
+        "bbox_with_margin": {
+          "west": 34.70,
+          "south": -0.15,
+          "east": 35.74,
+          "north": 1.10
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 850,
+        "poi": 1111
+      }
+    },
+    {
+      "code": "KE-45",
+      "name": "Vihiga",
+      "name_en": "Vihiga",
+      "name_sw": "Vihiga",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.038",
+      "adm1_srcid": "KE038",
+      "adm1_name": "Vihiga",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.533028252,
+        "south": -0.039850272000024,
+        "east": 34.925849662000019,
+        "north": 0.20851216
+      },
+      "bbox_with_margin": {
+        "west": 34.38,
+        "south": -0.19,
+        "east": 35.08,
+        "north": 0.36
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 10,
+      "geoboundaries_check": {
+        "shapeName": "Vihiga",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.534114837929451,
+          "south": -0.040110193030955,
+          "east": 34.925144195947951,
+          "north": 0.206822216272315
+        },
+        "bbox_with_margin": {
+          "west": 34.38,
+          "south": -0.20,
+          "east": 35.08,
+          "north": 0.36
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 770,
+        "poi": 1163
+      }
+    },
+    {
+      "code": "KE-46",
+      "name": "Wajir",
+      "name_en": "Wajir",
+      "name_sw": "Wajir",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.008",
+      "adm1_srcid": "KE008",
+      "adm1_name": "Wajir",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 38.887599944999977,
+        "south": 0.183551084999976,
+        "east": 40.99565,
+        "north": 3.695694267000022
+      },
+      "bbox_with_margin": {
+        "west": 38.73,
+        "south": 0.03,
+        "east": 41.15,
+        "north": 3.85
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 6,
+      "geoboundaries_check": {
+        "shapeName": "Wajir",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 38.888610839618593,
+          "south": 0.18376412961095,
+          "east": 40.992568969382489,
+          "north": 3.668095588940332
+        },
+        "bbox_with_margin": {
+          "west": 38.73,
+          "south": 0.03,
+          "east": 41.15,
+          "north": 3.82
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 542,
+        "poi": 456
+      }
+    },
+    {
+      "code": "KE-47",
+      "name": "West Pokot",
+      "name_en": "West Pokot",
+      "name_sw": "West Pokot",
+      "country": "Kenya",
+      "country_iso": "KE",
+      "admin_level": "county",
+      "adm1_pcode": "KEN.024",
+      "adm1_srcid": "KE024",
+      "adm1_name": "West Pokot",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 34.76976,
+        "south": 1.119952883,
+        "east": 35.790402804999985,
+        "north": 2.652656197
+      },
+      "bbox_with_margin": {
+        "west": 34.61,
+        "south": 0.96,
+        "east": 35.95,
+        "north": 2.81
+      },
+      "bbox_source": "ken_admin1.geojson",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": 8,
+      "geoboundaries_check": {
+        "shapeName": "West Pokot",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": 34.788452148048236,
+          "south": 1.116446853439584,
+          "east": 35.793159485421938,
+          "north": 2.651552915334833
+        },
+        "bbox_with_margin": {
+          "west": 34.63,
+          "south": 0.96,
+          "east": 35.95,
+          "north": 2.81
+        },
+        "bbox_source": "cross_checks.geoboundaries"
+      },
+      "rows_in_margin_box": {
+        "place": 247,
+        "poi": 575
+      }
+    }
+  ],
+  "opened_page_titles": {
+    "https://blog.afro.co.ke/sw/orodha-ya-kaunti/": "Orodha ya Kaunti na Kaunti Ndogo za Kenya",
+    "https://cdla.dev/permissive-2-0/": "Community Data License Agreement – Permissive, Version 2.0 - CDLA",
+    "https://creativecommons.org/licenses/by-nc/4.0/": "Deed - Attribution-NonCommercial 4.0 International - Creative Commons",
+    "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en": "Legal Code - Attribution-NonCommercial 4.0 International - Creative Commons",
+    "https://creativecommons.org/licenses/by/3.0/igo/": "Deed - Attribution 3.0 IGO - Creative Commons",
+    "https://creativecommons.org/licenses/by/3.0/igo/legalcode": "Legal Code - Attribution 3.0 IGO - Creative Commons",
+    "https://creativecommons.org/licenses/by/4.0/": "Deed - Attribution 4.0 International - Creative Commons",
+    "https://creativecommons.org/licenses/by/4.0/legalcode.en": "Legal Code - Attribution 4.0 International - Creative Commons",
+    "https://data.humdata.org/dataset/cod-ab-ken": "Kenya - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+    "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+    "https://docs.humdata.org/about/data-licenses": "Data Licenses | HDX Documentation v2",
+    "https://docs.overturemaps.org/attribution/": "Attribution and Licensing | Overture Documentation",
+    "https://docs.overturemaps.org/guides/addresses/": "Overview | Overture Documentation",
+    "https://docs.overturemaps.org/guides/buildings/": "Overview | Overture Documentation",
+    "https://download.geofabrik.de/africa/kenya/index.html": "Download OpenStreetMap for Kenya | Geofabrik Download Server",
+    "https://en.wikipedia.org/wiki/ISO_3166-2:KE": "ISO 3166-2:KE - Wikipedia",
+    "https://esa-worldcover.org/en/data-access": "DATA | WORLDCOVER",
+    "https://geoportal.rcmrd.org/": "RCMRD Geoportal",
+    "https://geoportal.rcmrd.org/api/v2/datasets/121": "Africa Dams",
+    "https://geoportal.rcmrd.org/api/v2/datasets/288": "Murang'a Dams",
+    "https://geoportal.rcmrd.org/api/v2/datasets/289": "Murang'a Dams",
+    "https://geoportal.rcmrd.org/api/v2/datasets/568": "Kenya_Sentinel2_LULC2016",
+    "https://github.com/microsoft/GlobalMLBuildingFootprints": "GitHub - microsoft/GlobalMLBuildingFootprints: Worldwide building footprints derived from satellite imagery · GitHub",
+    "https://opendatacommons.org/licenses/odbl/1-0/": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+    "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+    "https://rcmrd.africageoportal.com/datasets/africageoportal::kenya-county-boundaries/about": "RCMRD on Africa Geoportal",
+    "https://registry.opendata.aws/copernicus-dem/": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+    "https://repository.knbs.or.ke/": "KNBS National Statistical Repository :: Home",
+    "https://wra.go.ke/": "Water Resources Authority – Securing water resources, safeguarding our future",
+    "https://wra.go.ke/service-charter/": "Service Charter – Water Resources Authority",
+    "https://wra.go.ke/surface-water-assesment-monitoring/": "Surface Water Assesment & Monitoring – Water Resources Authority",
+    "https://www.geoboundaries.org/": "Open administrative boundary data | geoBoundaries",
+    "https://www.knbs.or.ke/": "Kenya National Bureau of Statistics - Kenya's Top Data Site",
+    "https://www.knbs.or.ke/reports/kenya-census-2019/": "2019 Population and Housing Census - Kenya National Bureau of Statistics",
+    "https://www.mod.go.ke/the-constitution-of-kenya-2010-online/": "The Constitution of Kenya, 2010 Online – Ministry of Defence – Kenya",
+    "https://www.naturalearthdata.com/about/terms-of-use/": "Natural Earth » Terms of Use - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+    "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/": "Natural Earth » Blog Archive » Admin 0 – Countries - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+    "https://www.opendata.go.ke/": "ArcGIS Hub",
+    "https://www.openstreetmap.org/copyright": "Copyright and License | OpenStreetMap"
+  }
+}

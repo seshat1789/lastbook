@@ -1,0 +1,2265 @@
+{
+  "about": "Discussion proposal for Romania (docs/REGIONS-RO.md). One RO map, with eight statistical groups and 42 county-level options for comparison. No code reads this file. Nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Anonymous GETs by an AI assistant. Opened means the stated page, API result, file or sample was read. Search only means a result without the source. Not checked identifies missing evidence. Counts are for the pinned files, not a census or a full map build.",
+  "codes": {
+    "proposal": "RO (România), mapped to the existing eu-ro packaging key. ISO 3166-2:RO subdivision IDs only in full. RO11, RO12, RO21, RO22, RO31, RO32, RO41 and RO42 are NUTS 2 statistical codes.",
+    "why": "Both STATE_CODES in engine/address_search.py and NAMES in packaging/state_maps.py have 52 entries. Neither includes RO, B, NT or any prefixed Romanian ID. Four bare suffixes collide in both.",
+    "collisions": {
+      "AR": "Arad / Arkansas",
+      "CT": "Constanța / Connecticut",
+      "IL": "Ialomița / Illinois",
+      "MS": "Mureș / Mississippi"
+    },
+    "verified": "opened PCGN pp. 4–6 and Eurostat pp. 129–130. ISO OBP search only (403). Joined upper-case source names by folding accents and matching SATU-MARE to Satu Mare.",
+    "source": {
+      "dataset": "TOPONYMIC FACTFILE — ROMANIA",
+      "url": "https://assets.publishing.service.gov.uk/media/694548d92f0261139350894f/Romania_Toponymic_Factfile.pdf",
+      "verified": "opened"
+    },
+    "nuts_source": {
+      "dataset": "Regions in the European Union Nomenclature of territorial units for statistics (NUTS) - 2024 edition",
+      "url": "https://ec.europa.eu/eurostat/documents/3859598/20625712/KS-GQ-23-010-EN-N.pdf/d3a2b361-4e86-93c6-044f-dacbe2e4643a?t=1734081446125&version=1.0",
+      "verified": "opened"
+    },
+    "other_references": [
+      {
+        "dataset": "Regional economic accounts (reg_eco10)",
+        "url": "https://ec.europa.eu/eurostat/cache/metadata/en/reg_eco10_esms_ro.htm",
+        "verified": "opened"
+      },
+      {
+        "dataset": "Correspondence tables - NUTS - Nomenclature of territorial units for statistics - Eurostat",
+        "url": "https://ec.europa.eu/eurostat/web/nuts/correspondence-tables",
+        "verified": "opened"
+      }
+    ],
+    "index_names": "Setup address index IDs and carry-over stems require [A-Z]{2}. RO fits. RO-B and RO-AB do not.",
+    "iso_checked": "search only at https://www.iso.org/obp/ui/#iso:code:3166:RO (403). All 42 codes checked against the opened PCGN list."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (US NID records today, dikes would need separate geometry)",
+    "crops": "crops.sqlite (land cover only if adapted)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "conditions": "Show the credit and licence on the map. Retain notices and include the ODbL or URI with data and documentation. Offer a publicly used derivative database or the qualifying changes under section 4.6.",
+      "verified": "opened ODbL §§4.2–4.6, OSM copyright and OSMF attribution guidelines",
+      "guidance": [
+        {
+          "title": "Copyright and License | OpenStreetMap",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        {
+          "title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+          "url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+        }
+      ]
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "Keep supplied author, attribution, copyright, licence and disclaimer notices. Link the source and licence and identify changes.",
+      "share_alike": false,
+      "verified": "opened deed, legal code and each named record. WorldCover provides a map credit. Other examples below are proposed credits, with source and licence URLs to accompany them.",
+      "worldcover_map": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "examples": {
+        "ANAR": "Administraţia Naţională Apele Române, Hidrografie v1.0, CC BY 4.0. Reprojected and clipped by Lastbook.",
+        "ANCPI": "Agenția Națională de Cadastru și Publicitate Imobiliară, Unități Administrativ Teritoriale 07.03.2024, CC BY 4.0. Coordinates transformed and extent calculated by Lastbook.",
+        "community": "ANCPI, processed by geo-spatial.org / Vasile Crăciunescu, Limite administrative - județe, România (poligon), CC BY 4.0.",
+        "ANCPI-AU": "Agenția Națională de Cadastru și Publicitate Imobiliară, Unitați Administrative (INSPIRE AU, 2026-05-20), CC BY 4.0. Envelopes and margins calculated by Lastbook."
+      }
+    },
+    "gbOpen-ROU": {
+      "name": "CC BY 4.0 per geoBoundaries ROU ADM1 metadata",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Credit geoBoundaries (https://www.geoboundaries.org/) and link the licence. The World Bank: Dataset name: Data source (if known).",
+      "share_alike": false,
+      "verified": "opened geoBoundaries record, credit guidance and World Bank dataset terms. Original ArcGIS item content not checked (JS shell, REST error 403). Do not assume its individual terms.",
+      "credit_url": "https://www.geoboundaries.org/",
+      "terms_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "conditions": "Prominent geoBoundaries link or app credit with full URL offline. World Bank credit format “The World Bank: Dataset name: Data source (if known).” Pass through the acknowledgement requirement via the terms URL. Confirm item terms before redistributing source geometry."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "verified": "opened licence pp. 22–24, article 6 and standalone PDF",
+      "standalone": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "conditions": "Modified product. Pass on credit and liability obligations. No endorsement."
+    },
+    "OGL-ROU-1.0": {
+      "name": "Licența pentru Guvernare Deschisă v1.0",
+      "url": "https://data.gov.ro/base/images/logoinst/OGL-ROU-1.0.pdf",
+      "attribution": "Conține informații publice în baza Licenței pentru Guvernare Deschisa v1.0",
+      "share_alike": false,
+      "verified": "opened portal policy and PDF C1, p. 3. Fallback only when no specific credit is provided. No proposed layer relies on this licence.",
+      "policy": "https://data.gov.ro/pages/licence"
+    },
+    "public-domain": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "None required",
+      "share_alike": false,
+      "verified": "opened Terms of Use, cross-check only"
+    },
+    "not-specified": {
+      "name": "No open redistribution licence verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked beyond the stated sources. Not usable as found."
+    }
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Romania | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/romania.html",
+    "file": "romania-261227.osm.pbf",
+    "download": "https://download.geofabrik.de/europe/romania/romania-261227.osm.pbf",
+    "bytes": 336717967,
+    "sha256": "e70b70cd5a0373df740aa8f8464fb70d0621a75721107ff323f936fc912de7b0",
+    "md5": "e6143734160e990ae1dc8843734523de",
+    "checksum_url": "https://download.geofabrik.de/europe/romania/romania-261227.osm.pbf.md5",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "licence": "ODbL-1.0",
+    "verified": "opened full PBF anonymously, checked published MD5 and header, scanned nodes, ways and relations without a polygon filter",
+    "tags": {
+      "highway": 1201076,
+      "settlement name:hu": 4962,
+      "settlement name:de": 883,
+      "settlement name:ro": 1679,
+      "addr:housenumber": 1100074,
+      "number+street": 970517,
+      "number+street+postcode": 232966,
+      "number+street+zero": 72526,
+      "amenity=police": 1783,
+      "amenity=hospital": 952,
+      "amenity=pharmacy": 4136,
+      "amenity=drinking_water": 2000,
+      "building": 2863664,
+      "waterway=dam": 644,
+      "amenity=shelter": 1840,
+      "amenity=fire_station": 301,
+      "number+street+name:hu": 731,
+      "emergency=ambulance_station": 84,
+      "emergency=defibrillator": 25,
+      "man_made=dyke": 206
+    },
+    "notes": "Counts of objects bearing keys, not unique entities. number+street requires addr:housenumber and addr:street. +zero means addr:postcode begins with 0. Settlement means place=city, town or village. No tag-value quality filter. Objects with a building or highway key need not be usable polygons or roads."
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public (2021 release)",
+        "publisher": "ESA / Airbus, distributed by Sinergise on AWS",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened dataset, readme, tile list, licence and one TIFF header",
+        "role": "primary",
+        "title": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "collection": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "readme": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+        "index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "sample": {
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N44_00_E026_00_DEM/Copernicus_DSM_COG_10_N44_00_E026_00_DEM.tif",
+          "file_bytes": 44026841,
+          "verified": "opened first 4096 bytes anonymously (206), TIFF header only"
+        },
+        "notes": "Surface model. 59 of 60 nominal tiles listed in padded rectangle. Missing N43E029 is clear of all component envelopes."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Hidrografie - Seturi de date - data.gov.ro",
+        "publisher": "Administraţia Naţională Apele Române (ANAR)",
+        "url": "https://data.gov.ro/dataset/hidrografie",
+        "licence": "CC-BY-4.0",
+        "verified": "opened HVD v1.0, CKAN and full Shapefile ZIPs without a key",
+        "role": "primary",
+        "api": "https://data.gov.ro/api/3/action/package_show?id=hidrografie",
+        "resources": [
+          {
+            "name": "Lacuri naturale",
+            "title": "Hidrografie - Lacuri naturale - data.gov.ro",
+            "url": "https://data.gov.ro/dataset/hidrografie/resource/a3e316f7-2392-41e4-9b85-1bf679835a11",
+            "download": "https://data.gov.ro/dataset/99886f1e-a89e-4d65-9a6c-2fd64a2d1713/resource/a3e316f7-2392-41e4-9b85-1bf679835a11/download/lacurinaturale.zip",
+            "bytes": 577904,
+            "sha256": "09491cb62fd160ed79f5b2df58555f4f2057d720cb99ea06da9fb095cbb25b00",
+            "last_modified": "2025-02-12T10:01:15.118373",
+            "dbf_rows": 387,
+            "deleted": 0,
+            "prj": "Pulkovo_1942_Adj_58_Stereo_70",
+            "geometry_types": {
+              "5": 387
+            },
+            "verified": "opened anonymously, counted geometry and DBF records"
+          },
+          {
+            "name": "Lacuri de acumulare",
+            "title": "Hidrografie - Lacuri de acumulare - data.gov.ro",
+            "url": "https://data.gov.ro/dataset/hidrografie/resource/9e0a1517-2889-41f1-95b4-485ee234768d",
+            "download": "https://data.gov.ro/dataset/99886f1e-a89e-4d65-9a6c-2fd64a2d1713/resource/9e0a1517-2889-41f1-95b4-485ee234768d/download/lacuriacumulare.zip",
+            "bytes": 3338075,
+            "sha256": "ef2651309f3ee60ceef052e729ff1a3bf984fd5007b7430839fd9a1c8df625a9",
+            "last_modified": "2025-02-12T10:04:55.584308",
+            "dbf_rows": 1933,
+            "deleted": 0,
+            "prj": "Pulkovo_1942_Adj_58_Stereo_70",
+            "geometry_types": {
+              "5": 1933
+            },
+            "verified": "opened anonymously, counted geometry and DBF records"
+          },
+          {
+            "name": "Cursuri de apa rauri",
+            "title": "Hidrografie - Cursuri de apa rauri - data.gov.ro",
+            "url": "https://data.gov.ro/dataset/hidrografie/resource/098b75e5-d68b-496b-be9d-a934606eb9fc",
+            "download": "https://data.gov.ro/dataset/99886f1e-a89e-4d65-9a6c-2fd64a2d1713/resource/098b75e5-d68b-496b-be9d-a934606eb9fc/download/cursuriaparauri.zip",
+            "bytes": 160142454,
+            "sha256": "3f4830e4301c8826749fd2bdffb14aaf77d1f20f04f4c154098e84da36b58240",
+            "last_modified": "2025-02-12T10:19:43.618153",
+            "dbf_rows": 4917,
+            "deleted": 0,
+            "prj": "Pulkovo_1942_Adj_58_Stereo_70",
+            "geometry_types": {
+              "3": 4917
+            },
+            "verified": "opened anonymously, counted geometry and DBF records"
+          }
+        ],
+        "notes": "Stereo 70. Counts are geometry records. Verify transformation before combining layers."
+      },
+      {
+        "dataset": "OSM waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/romania.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "role": "supplement"
+      },
+      {
+        "dataset": "Hidrografie TOPRO5 - eșantion zonă demonstrativă",
+        "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+        "url": "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/HY/HY_Download_MapServer/HY_Dataset.xml",
+        "licence": "not-specified",
+        "verified": "opened Atom feed dated 2026-05-20 and anonymous demonstration ZIP. Full data not checked.",
+        "role": "not usable as found",
+        "metadata": "https://geoportal.gov.ro/metadata_manager_v2/csw?service=CSW&request=GetRecordById&version=2.0.2&id=%7B96123DC5-A299-402C-83BD-88B7C03FFFDC%7D&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full",
+        "download": "https://geoportal.ancpi.ro/download_files/inspire/hy/hy.zip",
+        "bytes": 106666,
+        "notes": "Full download limited to public authorities under protocol."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Hidrografie - Seturi de date - data.gov.ro",
+        "publisher": "Administraţia Naţională Apele Române (ANAR)",
+        "url": "https://data.gov.ro/dataset/hidrografie",
+        "licence": "CC-BY-4.0",
+        "verified": "opened HVD v1.0, CKAN and full Shapefile ZIPs without a key",
+        "role": "primary",
+        "api": "https://data.gov.ro/api/3/action/package_show?id=hidrografie",
+        "resources": [
+          {
+            "name": "Diguri",
+            "title": "Hidrografie - Diguri - data.gov.ro",
+            "url": "https://data.gov.ro/dataset/hidrografie/resource/485a8d15-e4ce-47e6-98db-18da10cd782d",
+            "download": "https://data.gov.ro/dataset/99886f1e-a89e-4d65-9a6c-2fd64a2d1713/resource/485a8d15-e4ce-47e6-98db-18da10cd782d/download/diguri.zip",
+            "bytes": 2756496,
+            "sha256": "9390fdf58bd141dea4935035dd89f8ed53d13be506e99198756fb5abf8ef9580",
+            "last_modified": "2025-02-12T09:40:42.849509",
+            "dbf_rows": 3063,
+            "deleted": 0,
+            "prj": "Pulkovo_1942_Adj_58_Stereo_70",
+            "geometry_types": {
+              "13": 3063
+            },
+            "verified": "opened anonymously, counted geometry and DBF records"
+          },
+          {
+            "name": "Baraje",
+            "title": "Hidrografie - Baraje - data.gov.ro",
+            "url": "https://data.gov.ro/dataset/hidrografie/resource/aed09dfb-181d-40c1-b47e-dda8b45a2e3b",
+            "download": "https://data.gov.ro/dataset/99886f1e-a89e-4d65-9a6c-2fd64a2d1713/resource/aed09dfb-181d-40c1-b47e-dda8b45a2e3b/download/baraje.zip",
+            "bytes": 177732,
+            "sha256": "332a5c929a52e88d1a4088c7b4bd5bd90c5994cd4afcc5a9b571577dd5bc4561",
+            "last_modified": "2025-02-13T13:20:06.737357",
+            "dbf_rows": 2203,
+            "deleted": 0,
+            "prj": "Pulkovo_1942_Adj_58_Stereo_70",
+            "geometry_types": {
+              "1": 2203
+            },
+            "verified": "opened anonymously, counted geometry and DBF records"
+          }
+        ],
+        "notes": "Stereo 70. Counts are geometry records. Verify transformation before combining layers."
+      },
+      {
+        "dataset": "OSM waterway=dam and man_made=dyke",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/romania.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "role": "cross-check"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 2021 v200, 10 m",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened dataset, licence, manual table 3, S3 listing and one TIFF header",
+        "role": "land cover only",
+        "title": "DATA | WORLDCOVER",
+        "readme": "https://esa-worldcover.s3.amazonaws.com/readme.html",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+        "index": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_N4",
+        "sample": {
+          "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E024_Map.tif",
+          "file_bytes": 73278657,
+          "verified": "opened first 4096 bytes anonymously (206), TIFF header only"
+        },
+        "notes": "12 map tiles total 930036604 bytes. Class 40 is annual cropland. No crop-specific lookup."
+      },
+      {
+        "dataset": "Acoperirea terenului TOPRO5",
+        "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+        "url": "https://geoportal.gov.ro/metadata_manager_v2/csw?service=CSW&request=GetRecordById&version=2.0.2&id=%7B649BD1A7-A090-4ACE-B794-469EBE69E2B6%7D&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full",
+        "licence": "not-specified",
+        "verified": "opened metadata, viewer HTTP 404. Bulk rights and coverage not checked.",
+        "role": "not usable as found"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building polygons, heights where explicitly tagged",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/romania.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "role": "primary"
+      },
+      {
+        "dataset": "Construcţii E-terra - eșantion zonă demonstrativă",
+        "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+        "url": "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/BU/BU_Download_MapServer/BU_Dataset.xml",
+        "licence": "not-specified",
+        "verified": "opened Atom feed dated 2026-05-20 and anonymous demonstration ZIP. Full data not checked.",
+        "role": "not usable as found",
+        "metadata": "https://geoportal.gov.ro/metadata_manager_v2/csw?service=CSW&request=GetRecordById&version=2.0.2&id=%7B6846C67A-8D11-410F-B7A7-F23859EA2973%7D&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full",
+        "download": "https://geoportal.ancpi.ro/download_files/inspire/bu/bu.zip",
+        "bytes": 182356,
+        "notes": "Full data limited to requested works and restricted handling. Contact local OCPI."
+      },
+      {
+        "dataset": "Parcele cadastrale e-Terra - eșantion zonă demonstrativă",
+        "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+        "url": "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/CP/CP_Download_MapServer/CP_Dataset.xml",
+        "licence": "not-specified",
+        "verified": "opened Atom feed dated 2026-05-20 and anonymous demonstration ZIP. Full data not checked.",
+        "role": "not usable as found",
+        "metadata": "https://geoportal.gov.ro/metadata_manager_v2/csw?service=CSW&request=GetRecordById&version=2.0.2&id=%7B9D9A9AEE-1AAB-4DEA-A3AF-05B9CAEF1A9B%7D&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full",
+        "download": "https://geoportal.ancpi.ro/download_files/inspire/cp/cp.zip",
+        "bytes": 1310746,
+        "notes": "Parcels, not footprints. Restricted to requested works and limited internal use."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named settlements and local names",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/romania.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "role": "primary"
+      },
+      {
+        "dataset": "Unități Administrativ Teritoriale - Seturi de date - data.gov.ro",
+        "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+        "url": "https://data.gov.ro/dataset/unitati-administrativ-teritoriale-api",
+        "licence": "CC-BY-4.0",
+        "verified": "opened INSPIRE high-value dataset record, feed, full anonymous ZIP, ArcGIS JSON, count and one GeoJSON feature",
+        "role": "administrative context",
+        "feed": "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/AU/AU_Download_MapServer/AU_Dataset.xml",
+        "feed_title": "Unitați Administrative",
+        "download": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "bytes": 46401132,
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1",
+        "api_count": "https://services-eu1.arcgis.com/tt6hwS9xmcvnRjQC/arcgis/rest/services/AUAdministrativeUnitRomania/FeatureServer/1/query?where=1%3D1&returnCountOnly=true&f=json",
+        "sample": "https://services-eu1.arcgis.com/tt6hwS9xmcvnRjQC/arcgis/rest/services/AUAdministrativeUnitRomania/FeatureServer/1/query?where=1%3D1&outFields=*&resultRecordCount=1&outSR=4326&f=geojson",
+        "notes": "AU layer has 1 first-order, 42 second-order and 3186 third-order units. Only the second-order features supply boxes. Sample from separate ArcGIS UAT service, not used for county boxes.",
+        "arcgis_record": "https://www.arcgis.com/sharing/rest/content/items/34caa6c03a5442908871e35a977d643d?f=json"
+      },
+      {
+        "dataset": "Denumiri geografice TOPRO5 - eșantion zonă demonstrativă",
+        "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+        "url": "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/GN/GN_Download_MapServer/GN_Dataset.xml",
+        "licence": "not-specified",
+        "verified": "opened Atom feed dated 2026-05-20 and anonymous demonstration ZIP. Full data not checked.",
+        "role": "not usable as found",
+        "metadata": "https://geoportal.gov.ro/metadata_manager_v2/csw?service=CSW&request=GetRecordById&version=2.0.2&id=%7BECBE4738-D12D-4207-9F9E-3851E5419419%7D&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full",
+        "download": "https://geoportal.ancpi.ro/download_files/inspire/gn/gn.zip",
+        "bytes": 107188,
+        "notes": "Full download limited to public authorities under protocol."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM road network and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/romania.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "role": "primary"
+      },
+      {
+        "dataset": "Rețele de transport TOPRO5 - eșantion zonă demonstrativă",
+        "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+        "url": "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/TN/TN_Download_MapServer/TN_Dataset.xml",
+        "licence": "not-specified",
+        "verified": "opened Atom feed dated 2026-05-20 and anonymous demonstration ZIP. Full data not checked.",
+        "role": "not usable as found",
+        "metadata": "https://geoportal.gov.ro/metadata_manager_v2/csw?service=CSW&request=GetRecordById&version=2.0.2&id=%7B703647AD-AD6A-45D1-AFCC-42143FDC9781%7D&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full",
+        "download": "https://geoportal.ancpi.ro/download_files/inspire/tn/tn.zip",
+        "bytes": 186539,
+        "notes": "Full download limited to public authorities under protocol."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:housenumber plus addr:street",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/romania.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "role": "candidate, incomplete"
+      },
+      {
+        "dataset": "Adrese RENNS - eșantion zonă demonstrativă",
+        "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+        "url": "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/AD/AD_Download_MapServer/AD_Dataset.xml",
+        "licence": "not-specified",
+        "verified": "opened Atom feed dated 2026-05-20 and anonymous demonstration ZIP. Full data not checked.",
+        "role": "not usable as found",
+        "metadata": "https://geoportal.gov.ro/metadata_manager_v2/csw?service=CSW&request=GetRecordById&version=2.0.2&id=%7BAA3A39D5-B7D6-4297-8CB9-6BE9E470A1BE%7D&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full",
+        "download": "https://geoportal.ancpi.ro/download_files/inspire/ad/ad.zip",
+        "bytes": 233640,
+        "notes": "The feed refers users to the RENNS viewer for the full register. No open national bulk rights established. Conflicting geodatabase record counts for adAddress_position. No count inferred."
+      },
+      {
+        "dataset": "Attribution and Licensing | Overture Documentation",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "licence": "not-specified",
+        "verified": "opened address source list, no Romania entry. Parquet rows and per-source rights not checked.",
+        "role": "not usable as found"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points. Count AED tags separately. No current defibrillator class in build_places_region.py.",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/romania.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened full anonymous PBF, see osm_extract",
+        "role": "primary"
+      }
+    ]
+  },
+  "emergency_numbers": {
+    "number": "112",
+    "use": "Ambulance, police and fire",
+    "source": "Romania - European Civil Protection and Humanitarian Aid Operations",
+    "url": "https://civil-protection-humanitarian-aid.ec.europa.eu/what/civil-protection/national-disaster-management-system/romania_en",
+    "verified": "opened European Commission country page"
+  },
+  "addressing": {
+    "order": "Addressee, street type and name, number, block, staircase, floor and apartment as applicable. Postcode before locality. Include parent commune or town for villages, county or București sector where applicable.",
+    "postal_code": {
+      "format": "Six digits as text including leading zeros. Optional but recommended in domestic mail. UPU diagram groups postal region, district or Bucharest sector, and delivery area.",
+      "example_pattern": "010011",
+      "source": {
+        "dataset": "Condiţii generale privind furnizarea serviciilor poştale",
+        "url": "https://www.posta-romana.ro/cnpr-data/_editor/files/A_0_2026%2005%2001_%20Condi%C8%9Bii%20generale%20privind%20furnizarea%20serviciilor%20postale.pdf",
+        "verified": "opened",
+        "publisher": "Poșta Română",
+        "licence": "n/a",
+        "pages": "26, §§2.9.2–3"
+      },
+      "international": {
+        "dataset": "Romania",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/rouEn.pdf",
+        "verified": "opened"
+      }
+    },
+    "house_number": "Keep 12, 12A and 6-8 distinct. Parse nr. separately from bl., sc., et. and ap. A unit is not a new house point.",
+    "streets": "Preserve type and embedded numbers. Map Str./Strada, Bd./Bulevardul and Șos./Șoseaua as prefix variants. Keep Calea and Piața distinct.",
+    "letters": "Keep display text. NFC, case fold and convert ş ţ to ș ț before generating ASCII aliases ă â î ș ț → a a i s t. Index sourced name:ro, name:hu and name:de separately.",
+    "references": [
+      {
+        "dataset": "NOMENCLATORUL STRADAL AL MUNICIPIULUI ROMAN",
+        "url": "https://primariaroman.ro/wp-content/uploads/ConsLoc/HCL/2017/146_ANX_2017-07_aprobare_nomenclator_stradal.pdf",
+        "verified": "opened for examples only. Reuse licence not checked, not usable as found for data import."
+      },
+      {
+        "dataset": "Cum scrii corect adresa pe colet: cod poștal, stradă, bloc — Going Stellar",
+        "url": "https://goingstellar.ro/ro/cercetare/greseli-adrese-livrare-romania/",
+        "verified": "opened"
+      },
+      {
+        "dataset": "Norme tehnice din 27 aprilie 2017 privind procedurile de lucru specifice Registrului electronic național al nomenclaturilor stradale · Legislație",
+        "url": "https://legislatie.juridice.ro/act/d0f099971992",
+        "verified": "opened"
+      },
+      {
+        "dataset": "Chapter 7 – Unicode 17.0.0",
+        "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/",
+        "verified": "opened"
+      },
+      {
+        "dataset": "Country Compendium",
+        "url": "https://knowledge-centre-translation-interpretation.ec.europa.eu/sites/default/files/ckeditor5-files/styleguide_english_dgt_country_compendium_en_2.pdf",
+        "verified": "opened"
+      }
+    ],
+    "current_code": "Only us and de-1 index schemes are searched. A six-digit postcode can become the house number. Both normalizers split Romanian letters. tools/build_addresses.py filters US rows and keeps only five postcode characters."
+  },
+  "bbox_source": {
+    "dataset": "Unitați Administrative",
+    "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+    "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+    "catalogue": "https://data.gov.ro/dataset/unitati-administrativ-teritoriale-api",
+    "service": "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/AU/AU_Download_MapServer/Main_ATOM_AU.xml",
+    "feed": "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/AU/AU_Download_MapServer/AU_Dataset.xml",
+    "updated": "2026-05-20T00:00:00Z",
+    "licence": "CC-BY-4.0",
+    "verified": "opened full anonymous ZIP and explicit CC BY 4.0 in Atom feed",
+    "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1",
+    "bytes": 46401132,
+    "layer": "INSPIRE_AU_ETRS.gdb/auAdmUnitS",
+    "crs": "EPSG:4258, longitude then latitude in degrees",
+    "features": 42,
+    "polygons": 42,
+    "vertices": 692099,
+    "method": "Filter nationalLevel = 2ndOrder (41 counties and București). Match IFCID to auAdmUnitS_name.RID. GDAL 3.12.4 via pyogrio 0.13.0. Extrema over all vertices, including inner rings. For larger sets merge raw extents first. Subtract 0.15 west/south and add 0.15 east/north, then floor minima and ceil maxima to 0.01 degree.",
+    "cross_check": "See boundary_checks. Bounds describe source geometry, not an opinion on legal limits.",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.ro"
+  },
+  "boundary_checks": [
+    {
+      "dataset": "geoBoundaries gbOpen ROU ADM1 (ROU-ADM1-60013409)",
+      "publisher": "geoBoundaries / World Bank",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/ROU/ADM1/",
+      "licence": "gbOpen-ROU",
+      "verified": "opened full 2017 CRS84 GeoJSON, build 2026-11-06, anonymous",
+      "role": "cross-check",
+      "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ROU/ADM1/geoBoundaries-ROU-ADM1.geojson",
+      "sha256": "646f26fa9afc168ddc3575168102973c54cffcf5cb05cea84fc91c03497b31cb",
+      "polygons": 44,
+      "notes": "Blank shapeISO. Two additional Tulcea pieces. Original item inaccessible.",
+      "original": "https://www.arcgis.com/home/item.html?id=361134ff4ff44e78a9aeec01af9a5175",
+      "original_api": "https://www.arcgis.com/sharing/rest/content/items/361134ff4ff44e78a9aeec01af9a5175?f=json",
+      "bbox": {
+        "west": 20.261942367380705,
+        "south": 43.61902364474219,
+        "east": 29.715253899173437,
+        "north": 48.26539301225157
+      }
+    },
+    {
+      "dataset": "Unități Administrativ Teritoriale 07.03.2024 - Unitate_administrativa_judet.zip - data.gov.ro",
+      "publisher": "Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)",
+      "url": "https://data.gov.ro/dataset/unitati-administrativ-teritoriale-07-03-2024/resource/d94e8e1a-297a-4061-ba09-85eff048a35f",
+      "licence": "CC-BY-4.0",
+      "verified": "opened Shapefile ZIP anonymously",
+      "role": "cross-check",
+      "download": "https://data.gov.ro/dataset/37639a5a-64d0-4682-b8ab-f7188a28ae8e/resource/d94e8e1a-297a-4061-ba09-85eff048a35f/download/unitate_administrativa_judet.zip",
+      "sha256": "bde384bbb5e967ed1695fc2d4bf592f6c94ba79748164caef1ce07de9ab177d0",
+      "notes": "42 features. Read Romania_double_stereo WKT using pyproj 3.8.0, always_xy=True to EPSG:4326, Pulkovo 1942 to WGS 84 (20). Approximate check only.",
+      "bbox": {
+        "west": 20.261959895361013,
+        "south": 43.61899554500958,
+        "east": 29.71523274126974,
+        "north": 48.265344977918566
+      }
+    },
+    {
+      "dataset": "Natural Earth » Blog Archive » Admin 0 – Countries - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+      "publisher": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "licence": "public-domain",
+      "verified": "opened 1:10m Admin 0 GeoJSON, ADM0_A3 = ROU, anonymously",
+      "role": "cross-check",
+      "download": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "bbox": {
+        "west": 20.242826,
+        "south": 43.65005,
+        "east": 29.699555,
+        "north": 48.274832
+      }
+    },
+    {
+      "dataset": "Geofabrik Romania extract polygon",
+      "publisher": "OpenStreetMap contributors via Geofabrik",
+      "url": "https://download.geofabrik.de/europe/romania/romania.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened anonymous GeoJSON and .poly",
+      "role": "extract only",
+      "poly": "https://download.geofabrik.de/europe/romania.poly",
+      "bbox": {
+        "west": 20.24181,
+        "south": 43.61247,
+        "east": 30.27896,
+        "north": 48.26948
+      }
+    },
+    {
+      "dataset": "Limite administrative - județe, România (poligon)",
+      "publisher": "geo-spatial.org / Vasile Crăciunescu from ANCPI",
+      "url": "https://www.geo-spatial.org/descarcare/date/administrative-boundaries/",
+      "licence": "CC-BY-4.0",
+      "verified": "opened catalogue, layer-level XML and first 229376 bytes of public GeoJSON. Full extent not checked.",
+      "role": "alternative",
+      "metadata": "https://services.geo-spatial.org/geonetwork/srv/api/records/0cf21019-7f4c-41ce-b1cb-3cac94a62d2e/formatters/xml",
+      "download": "https://services.geo-spatial.org/data/administrative_boundaries/county/ro_admin_county_polygon.geojson",
+      "guide": "https://www.geo-spatial.org/ghiduri/procesari-etl/administrative-boundaries/ro-admin-county-polygon/"
+    }
+  ],
+  "country": {
+    "code": "RO",
+    "name": "Romania",
+    "name_ro": "România",
+    "admin_level": "country",
+    "packaging_id": "eu-ro",
+    "members": [
+      "RO-AB",
+      "RO-AG",
+      "RO-AR",
+      "RO-B",
+      "RO-BC",
+      "RO-BH",
+      "RO-BN",
+      "RO-BR",
+      "RO-BT",
+      "RO-BV",
+      "RO-BZ",
+      "RO-CJ",
+      "RO-CL",
+      "RO-CS",
+      "RO-CT",
+      "RO-CV",
+      "RO-DB",
+      "RO-DJ",
+      "RO-GJ",
+      "RO-GL",
+      "RO-GR",
+      "RO-HD",
+      "RO-HR",
+      "RO-IF",
+      "RO-IL",
+      "RO-IS",
+      "RO-MH",
+      "RO-MM",
+      "RO-MS",
+      "RO-NT",
+      "RO-OT",
+      "RO-PH",
+      "RO-SB",
+      "RO-SJ",
+      "RO-SM",
+      "RO-SV",
+      "RO-TL",
+      "RO-TM",
+      "RO-TR",
+      "RO-VL",
+      "RO-VN",
+      "RO-VS"
+    ],
+    "bbox": {
+      "west": 20.261993972000027,
+      "south": 43.61901553800004,
+      "east": 29.715296987000045,
+      "north": 48.26538981500005
+    },
+    "bbox_with_margin": {
+      "west": 20.11,
+      "south": 43.46,
+      "east": 29.87,
+      "north": 48.42
+    },
+    "layers": "country_layers"
+  },
+  "grouped": [
+    {
+      "code": "RO11",
+      "code_system": "NUTS 2",
+      "name": "Nord-Vest",
+      "name_ro": "Nord-Vest",
+      "members": [
+        "RO-BH",
+        "RO-BN",
+        "RO-CJ",
+        "RO-MM",
+        "RO-SJ",
+        "RO-SM"
+      ],
+      "bbox": {
+        "west": 21.427662474000044,
+        "south": 46.38504465800003,
+        "east": 25.09505645300004,
+        "north": 48.12004325600003
+      },
+      "bbox_with_margin": {
+        "west": 21.27,
+        "south": 46.23,
+        "east": 25.25,
+        "north": 48.28
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO12",
+      "code_system": "NUTS 2",
+      "name": "Centru",
+      "name_ro": "Centru",
+      "members": [
+        "RO-AB",
+        "RO-BV",
+        "RO-CV",
+        "RO-HR",
+        "RO-MS",
+        "RO-SB"
+      ],
+      "bbox": {
+        "west": 22.663801001000024,
+        "south": 45.38109025600005,
+        "east": 26.44565608000005,
+        "north": 47.18385265900008
+      },
+      "bbox_with_margin": {
+        "west": 22.51,
+        "south": 45.23,
+        "east": 26.6,
+        "north": 47.34
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO21",
+      "code_system": "NUTS 2",
+      "name": "Nord-Est",
+      "name_ro": "Nord-Est",
+      "members": [
+        "RO-BC",
+        "RO-BT",
+        "RO-IS",
+        "RO-NT",
+        "RO-SV",
+        "RO-VS"
+      ],
+      "bbox": {
+        "west": 24.947109743000055,
+        "south": 46.00288715100004,
+        "east": 28.261000936000073,
+        "north": 48.26538981500005
+      },
+      "bbox_with_margin": {
+        "west": 24.79,
+        "south": 45.85,
+        "east": 28.42,
+        "north": 48.42
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO22",
+      "code_system": "NUTS 2",
+      "name": "Sud-Est",
+      "name_ro": "Sud-Est",
+      "members": [
+        "RO-BR",
+        "RO-BZ",
+        "RO-CT",
+        "RO-GL",
+        "RO-TL",
+        "RO-VN"
+      ],
+      "bbox": {
+        "west": 26.072724210000047,
+        "south": 43.73371726000005,
+        "east": 29.715296987000045,
+        "north": 46.206175194000025
+      },
+      "bbox_with_margin": {
+        "west": 25.92,
+        "south": 43.58,
+        "east": 29.87,
+        "north": 46.36
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO31",
+      "code_system": "NUTS 2",
+      "name": "Sud-Muntenia",
+      "name_ro": "Sud-Muntenia",
+      "members": [
+        "RO-AG",
+        "RO-CL",
+        "RO-DB",
+        "RO-GR",
+        "RO-IL",
+        "RO-PH",
+        "RO-TR"
+      ],
+      "bbox": {
+        "west": 24.42151141000005,
+        "south": 43.61901553800004,
+        "east": 28.11049456300003,
+        "north": 45.611204186000066
+      },
+      "bbox_with_margin": {
+        "west": 24.27,
+        "south": 43.46,
+        "east": 28.27,
+        "north": 45.77
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO32",
+      "code_system": "NUTS 2",
+      "name": "București-Ilfov",
+      "name_ro": "București-Ilfov",
+      "members": [
+        "RO-B",
+        "RO-IF"
+      ],
+      "bbox": {
+        "west": 25.824421871000027,
+        "south": 44.23449430200003,
+        "east": 26.45846996000006,
+        "north": 44.768926857000054
+      },
+      "bbox_with_margin": {
+        "west": 25.67,
+        "south": 44.08,
+        "east": 26.61,
+        "north": 44.92
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO41",
+      "code_system": "NUTS 2",
+      "name": "Sud-Vest Oltenia",
+      "name_ro": "Sud-Vest Oltenia",
+      "members": [
+        "RO-DJ",
+        "RO-GJ",
+        "RO-MH",
+        "RO-OT",
+        "RO-VL"
+      ],
+      "bbox": {
+        "west": 22.016142579000075,
+        "south": 43.68229811600003,
+        "east": 24.88656209000004,
+        "north": 45.59085861500006
+      },
+      "bbox_with_margin": {
+        "west": 21.86,
+        "south": 43.53,
+        "east": 25.04,
+        "north": 45.75
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO42",
+      "code_system": "NUTS 2",
+      "name": "Vest",
+      "name_ro": "Vest",
+      "members": [
+        "RO-AR",
+        "RO-CS",
+        "RO-HD",
+        "RO-TM"
+      ],
+      "bbox": {
+        "west": 20.261993972000027,
+        "south": 44.58530613100004,
+        "east": 23.60167552400003,
+        "north": 46.68087511300007
+      },
+      "bbox_with_margin": {
+        "west": 20.11,
+        "south": 44.43,
+        "east": 23.76,
+        "north": 46.84
+      },
+      "layers": "country_layers"
+    }
+  ],
+  "boundary_notes": [
+    "Ilfov has one interior ring coincident with the Bucharest exterior. Each source feature has one polygon.",
+    "Padded rectangles overlap in 179 of 861 county pairs and 14 of 28 statistical pairs. Membership needs an identifier or geometry.",
+    "Use these envelopes for comparison only. The existing eu-ro box follows a different extract."
+  ],
+  "regions": [
+    {
+      "code": "RO-AB",
+      "name": "Alba",
+      "name_ro": "Alba",
+      "source_name": "ALBA",
+      "national_code": "10",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO12",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.663801001000024,
+        "south": 45.455441904000054,
+        "east": 24.25164239700007,
+        "north": 46.57627745800005
+      },
+      "bbox_with_margin": {
+        "west": 22.51,
+        "south": 45.3,
+        "east": 24.41,
+        "north": 46.73
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-AG",
+      "name": "Argeș",
+      "name_ro": "Argeș",
+      "source_name": "ARGEŞ",
+      "national_code": "38",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO31",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 24.42151141000005,
+        "south": 44.37684900200003,
+        "east": 25.32588522900005,
+        "north": 45.611204186000066
+      },
+      "bbox_with_margin": {
+        "west": 24.27,
+        "south": 44.22,
+        "east": 25.48,
+        "north": 45.77
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-AR",
+      "name": "Arad",
+      "name_ro": "Arad",
+      "source_name": "ARAD",
+      "national_code": "29",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO42",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 20.705311064000057,
+        "south": 45.90191191000008,
+        "east": 22.74871911300005,
+        "north": 46.68087511300007
+      },
+      "bbox_with_margin": {
+        "west": 20.55,
+        "south": 45.75,
+        "east": 22.9,
+        "north": 46.84
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-B",
+      "name": "Bucharest",
+      "name_ro": "București",
+      "source_name": "BUCUREŞTI",
+      "national_code": "403",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "municipality",
+      "nuts_2": "RO32",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.96667530800005,
+        "south": 44.334245458000055,
+        "east": 26.22557538500007,
+        "north": 44.54140821400006
+      },
+      "bbox_with_margin": {
+        "west": 25.81,
+        "south": 44.18,
+        "east": 26.38,
+        "north": 44.7
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-BC",
+      "name": "Bacău",
+      "name_ro": "Bacău",
+      "source_name": "BACĂU",
+      "national_code": "47",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO21",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.97270930600007,
+        "south": 46.01683432600004,
+        "east": 27.51014853500004,
+        "north": 46.828766339000026
+      },
+      "bbox_with_margin": {
+        "west": 25.82,
+        "south": 45.86,
+        "east": 27.67,
+        "north": 46.98
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-BH",
+      "name": "Bihor",
+      "name_ro": "Bihor",
+      "source_name": "BIHOR",
+      "national_code": "56",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO11",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 21.427662474000044,
+        "south": 46.38504465800003,
+        "east": 22.819578161000038,
+        "north": 47.60009454400006
+      },
+      "bbox_with_margin": {
+        "west": 21.27,
+        "south": 46.23,
+        "east": 22.97,
+        "north": 47.76
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-BN",
+      "name": "Bistrița-Năsăud",
+      "name_ro": "Bistrița-Năsăud",
+      "source_name": "BISTRIŢA-NĂSAUD",
+      "national_code": "65",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO11",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 23.918612202000077,
+        "south": 46.74631868200004,
+        "east": 25.09505645300004,
+        "north": 47.60836224700006
+      },
+      "bbox_with_margin": {
+        "west": 23.76,
+        "south": 46.59,
+        "east": 25.25,
+        "north": 47.76
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-BR",
+      "name": "Brăila",
+      "name_ro": "Brăila",
+      "source_name": "BRĂILA",
+      "national_code": "92",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO22",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 27.066302437000047,
+        "south": 44.74968412800007,
+        "east": 28.197702035000077,
+        "north": 45.49166566700006
+      },
+      "bbox_with_margin": {
+        "west": 26.91,
+        "south": 44.59,
+        "east": 28.35,
+        "north": 45.65
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-BT",
+      "name": "Botoșani",
+      "name_ro": "Botoșani",
+      "source_name": "BOTOŞANI",
+      "national_code": "74",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO21",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 26.098379773000033,
+        "south": 47.43825832500005,
+        "east": 27.391387886000075,
+        "north": 48.26538981500005
+      },
+      "bbox_with_margin": {
+        "west": 25.94,
+        "south": 47.28,
+        "east": 27.55,
+        "north": 48.42
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-BV",
+      "name": "Brașov",
+      "name_ro": "Brașov",
+      "source_name": "BRAŞOV",
+      "national_code": "83",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO12",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 24.639245389000052,
+        "south": 45.38109025600005,
+        "east": 26.104673688000048,
+        "north": 46.19046113200005
+      },
+      "bbox_with_margin": {
+        "west": 24.48,
+        "south": 45.23,
+        "east": 26.26,
+        "north": 46.35
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-BZ",
+      "name": "Buzău",
+      "name_ro": "Buzău",
+      "source_name": "BUZĂU",
+      "national_code": "109",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO22",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 26.072724210000047,
+        "south": 44.73522834000005,
+        "east": 27.44173764800007,
+        "north": 45.80239574800004
+      },
+      "bbox_with_margin": {
+        "west": 25.92,
+        "south": 44.58,
+        "east": 27.6,
+        "north": 45.96
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-CJ",
+      "name": "Cluj",
+      "name_ro": "Cluj",
+      "source_name": "CLUJ",
+      "national_code": "127",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO11",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.637291849000064,
+        "south": 46.396703572000035,
+        "east": 24.22746064200004,
+        "north": 47.38021141000007
+      },
+      "bbox_with_margin": {
+        "west": 22.48,
+        "south": 46.24,
+        "east": 24.38,
+        "north": 47.54
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [
+        "RO-SJ"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-CL",
+      "name": "Călărași",
+      "name_ro": "Călărași",
+      "source_name": "CĂLĂRAŞI",
+      "national_code": "519",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO31",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 26.252518106000025,
+        "south": 44.033095923000076,
+        "east": 28.01740930300008,
+        "north": 44.595537085000046
+      },
+      "bbox_with_margin": {
+        "west": 26.1,
+        "south": 43.88,
+        "east": 28.17,
+        "north": 44.75
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-CS",
+      "name": "Caraș-Severin",
+      "name_ro": "Caraș-Severin",
+      "source_name": "CARAŞ-SEVERIN",
+      "national_code": "118",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO42",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 21.35296261900004,
+        "south": 44.58530613100004,
+        "east": 22.71285089500003,
+        "north": 45.668891108000025
+      },
+      "bbox_with_margin": {
+        "west": 21.2,
+        "south": 44.43,
+        "east": 22.87,
+        "north": 45.82
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-CT",
+      "name": "Constanța",
+      "name_ro": "Constanța",
+      "source_name": "CONSTANŢA",
+      "national_code": "136",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO22",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 27.271378415000072,
+        "south": 43.73371726000005,
+        "east": 28.99513288600008,
+        "north": 44.80389218200003
+      },
+      "bbox_with_margin": {
+        "west": 27.12,
+        "south": 43.58,
+        "east": 29.15,
+        "north": 44.96
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-CV",
+      "name": "Covasna",
+      "name_ro": "Covasna",
+      "source_name": "COVASNA",
+      "national_code": "145",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO12",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.450532159000034,
+        "south": 45.516311132000055,
+        "east": 26.44565608000005,
+        "north": 46.277043235000065
+      },
+      "bbox_with_margin": {
+        "west": 25.3,
+        "south": 45.36,
+        "east": 26.6,
+        "north": 46.43
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers",
+      "name_hu": "Kovászna"
+    },
+    {
+      "code": "RO-DB",
+      "name": "Dâmbovița",
+      "name_ro": "Dâmbovița",
+      "source_name": "DÂMBOVIŢA",
+      "national_code": "154",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO31",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.124697120000064,
+        "south": 44.403353466000056,
+        "east": 25.99201388000006,
+        "north": 45.441368311000076
+      },
+      "bbox_with_margin": {
+        "west": 24.97,
+        "south": 44.25,
+        "east": 26.15,
+        "north": 45.6
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-DJ",
+      "name": "Dolj",
+      "name_ro": "Dolj",
+      "source_name": "DOLJ",
+      "national_code": "163",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO41",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.838277877000053,
+        "south": 43.69956039600004,
+        "east": 24.263884517000065,
+        "north": 44.729674533000036
+      },
+      "bbox_with_margin": {
+        "west": 22.68,
+        "south": 43.54,
+        "east": 24.42,
+        "north": 44.88
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-GJ",
+      "name": "Gorj",
+      "name_ro": "Gorj",
+      "source_name": "GORJ",
+      "national_code": "181",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO41",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.558799032000024,
+        "south": 44.568254109000065,
+        "east": 23.85554524300005,
+        "north": 45.35378246400006
+      },
+      "bbox_with_margin": {
+        "west": 22.4,
+        "south": 44.41,
+        "east": 24.01,
+        "north": 45.51
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-GL",
+      "name": "Galați",
+      "name_ro": "Galați",
+      "source_name": "GALAŢI",
+      "national_code": "172",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO22",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 27.227045031000046,
+        "south": 45.39051761700006,
+        "east": 28.210799636000047,
+        "north": 46.16310686700007
+      },
+      "bbox_with_margin": {
+        "west": 27.07,
+        "south": 45.24,
+        "east": 28.37,
+        "north": 46.32
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-GR",
+      "name": "Giurgiu",
+      "name_ro": "Giurgiu",
+      "source_name": "GIURGIU",
+      "national_code": "528",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO31",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.425536630000067,
+        "south": 43.69002902200003,
+        "east": 26.428855552000073,
+        "north": 44.55353929100005
+      },
+      "bbox_with_margin": {
+        "west": 25.27,
+        "south": 43.54,
+        "east": 26.58,
+        "north": 44.71
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [
+        "RO-B"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-HD",
+      "name": "Hunedoara",
+      "name_ro": "Hunedoara",
+      "source_name": "HUNEDOARA",
+      "national_code": "207",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO42",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.336006670000074,
+        "south": 45.238352906000046,
+        "east": 23.60167552400003,
+        "north": 46.35267279300007
+      },
+      "bbox_with_margin": {
+        "west": 22.18,
+        "south": 45.08,
+        "east": 23.76,
+        "north": 46.51
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-HR",
+      "name": "Harghita",
+      "name_ro": "Harghita",
+      "source_name": "HARGHITA",
+      "national_code": "190",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO12",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 24.853682348000063,
+        "south": 46.10410346100008,
+        "east": 26.293046106000077,
+        "north": 47.18385265900008
+      },
+      "bbox_with_margin": {
+        "west": 24.7,
+        "south": 45.95,
+        "east": 26.45,
+        "north": 47.34
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers",
+      "name_hu": "Hargita"
+    },
+    {
+      "code": "RO-IF",
+      "name": "Ilfov",
+      "name_ro": "Ilfov",
+      "source_name": "ILFOV",
+      "national_code": "234",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO32",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.824421871000027,
+        "south": 44.23449430200003,
+        "east": 26.45846996000006,
+        "north": 44.768926857000054
+      },
+      "bbox_with_margin": {
+        "west": 25.67,
+        "south": 44.08,
+        "east": 26.61,
+        "north": 44.92
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [
+        "RO-B"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-IL",
+      "name": "Ialomița",
+      "name_ro": "Ialomița",
+      "source_name": "IALOMIŢA",
+      "national_code": "216",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO31",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 26.301844016000075,
+        "south": 44.334136784000066,
+        "east": 28.11049456300003,
+        "north": 44.856999692000045
+      },
+      "bbox_with_margin": {
+        "west": 26.15,
+        "south": 44.18,
+        "east": 28.27,
+        "north": 45.01
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-IS",
+      "name": "Iași",
+      "name_ro": "Iași",
+      "source_name": "IAŞI",
+      "national_code": "225",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO21",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 26.492984514000057,
+        "south": 46.80583242500006,
+        "east": 28.12658803800008,
+        "north": 47.58948759400005
+      },
+      "bbox_with_margin": {
+        "west": 26.34,
+        "south": 46.65,
+        "east": 28.28,
+        "north": 47.74
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-MH",
+      "name": "Mehedinți",
+      "name_ro": "Mehedinți",
+      "source_name": "MEHEDINŢI",
+      "national_code": "252",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO41",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.016142579000075,
+        "south": 44.098529290000045,
+        "east": 23.45504203300004,
+        "north": 45.11077413600003
+      },
+      "bbox_with_margin": {
+        "west": 21.86,
+        "south": 43.94,
+        "east": 23.61,
+        "north": 45.27
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-MM",
+      "name": "Maramureș",
+      "name_ro": "Maramureș",
+      "source_name": "MARAMUREŞ",
+      "national_code": "243",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO11",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.961436309000078,
+        "south": 47.320617749000064,
+        "east": 25.05643465000003,
+        "north": 48.01981904400003
+      },
+      "bbox_with_margin": {
+        "west": 22.81,
+        "south": 47.17,
+        "east": 25.21,
+        "north": 48.17
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-MS",
+      "name": "Mureș",
+      "name_ro": "Mureș",
+      "source_name": "MUREŞ",
+      "national_code": "261",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO12",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 23.959038390000046,
+        "south": 46.07635168200005,
+        "east": 25.318471044000034,
+        "north": 47.13655079600005
+      },
+      "bbox_with_margin": {
+        "west": 23.8,
+        "south": 45.92,
+        "east": 25.47,
+        "north": 47.29
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-NT",
+      "name": "Neamț",
+      "name_ro": "Neamț",
+      "source_name": "NEAMŢ",
+      "national_code": "270",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO21",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.65951900500005,
+        "south": 46.64170563700003,
+        "east": 27.243646537000075,
+        "north": 47.340322128000025
+      },
+      "bbox_with_margin": {
+        "west": 25.5,
+        "south": 46.49,
+        "east": 27.4,
+        "north": 47.5
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-OT",
+      "name": "Olt",
+      "name_ro": "Olt",
+      "source_name": "OLT",
+      "national_code": "289",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO41",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 23.88205440300004,
+        "south": 43.68229811600003,
+        "east": 24.88656209000004,
+        "north": 44.901488150000034
+      },
+      "bbox_with_margin": {
+        "west": 23.73,
+        "south": 43.53,
+        "east": 25.04,
+        "north": 45.06
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-PH",
+      "name": "Prahova",
+      "name_ro": "Prahova",
+      "source_name": "PRAHOVA",
+      "national_code": "298",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO31",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.452563122000072,
+        "south": 44.69484401400007,
+        "east": 26.609986607000053,
+        "north": 45.522569598000075
+      },
+      "bbox_with_margin": {
+        "west": 25.3,
+        "south": 44.54,
+        "east": 26.76,
+        "north": 45.68
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-SB",
+      "name": "Sibiu",
+      "name_ro": "Sibiu",
+      "source_name": "SIBIU",
+      "national_code": "323",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO12",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 23.588694857000064,
+        "south": 45.49332493000003,
+        "east": 24.965459580000072,
+        "north": 46.284130609000044
+      },
+      "bbox_with_margin": {
+        "west": 23.43,
+        "south": 45.34,
+        "east": 25.12,
+        "north": 46.44
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-SJ",
+      "name": "Sălaj",
+      "name_ro": "Sălaj",
+      "source_name": "SĂLAJ",
+      "national_code": "314",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO11",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.493309155000077,
+        "south": 46.853356088000055,
+        "east": 23.842165911000052,
+        "north": 47.45905396100005
+      },
+      "bbox_with_margin": {
+        "west": 22.34,
+        "south": 46.7,
+        "east": 24.0,
+        "north": 47.61
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-SM",
+      "name": "Satu Mare",
+      "name_ro": "Satu Mare",
+      "source_name": "SATU-MARE",
+      "national_code": "305",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO11",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.18082310500006,
+        "south": 47.33319852000005,
+        "east": 23.63985243700006,
+        "north": 48.12004325600003
+      },
+      "bbox_with_margin": {
+        "west": 22.03,
+        "south": 47.18,
+        "east": 23.79,
+        "north": 48.28
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-SV",
+      "name": "Suceava",
+      "name_ro": "Suceava",
+      "source_name": "SUCEAVA",
+      "national_code": "332",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO21",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 24.947109743000055,
+        "south": 47.07733391200003,
+        "east": 26.70476077400008,
+        "north": 47.98802073400003
+      },
+      "bbox_with_margin": {
+        "west": 24.79,
+        "south": 46.92,
+        "east": 26.86,
+        "north": 48.14
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-TL",
+      "name": "Tulcea",
+      "name_ro": "Tulcea",
+      "source_name": "TULCEA",
+      "national_code": "369",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO22",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 27.99484201100006,
+        "south": 44.61587896900005,
+        "east": 29.715296987000045,
+        "north": 45.46743685800004
+      },
+      "bbox_with_margin": {
+        "west": 27.84,
+        "south": 44.46,
+        "east": 29.87,
+        "north": 45.62
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-TM",
+      "name": "Timiș",
+      "name_ro": "Timiș",
+      "source_name": "TIMIŞ",
+      "national_code": "350",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO42",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 20.261993972000027,
+        "south": 45.19303511800007,
+        "east": 22.551453380000055,
+        "north": 46.189978488000065
+      },
+      "bbox_with_margin": {
+        "west": 20.11,
+        "south": 45.04,
+        "east": 22.71,
+        "north": 46.34
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-TR",
+      "name": "Teleorman",
+      "name_ro": "Teleorman",
+      "source_name": "TELEORMAN",
+      "national_code": "341",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO31",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 24.593716289000042,
+        "south": 43.61901553800004,
+        "east": 25.71382126900005,
+        "north": 44.51814821200003
+      },
+      "bbox_with_margin": {
+        "west": 24.44,
+        "south": 43.46,
+        "east": 25.87,
+        "north": 44.67
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-VL",
+      "name": "Vâlcea",
+      "name_ro": "Vâlcea",
+      "source_name": "VÂLCEA",
+      "national_code": "387",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO41",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 23.576120890000027,
+        "south": 44.490242410000064,
+        "east": 24.540533134000043,
+        "north": 45.59085861500006
+      },
+      "bbox_with_margin": {
+        "west": 23.42,
+        "south": 44.34,
+        "east": 24.7,
+        "north": 45.75
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-VN",
+      "name": "Vrancea",
+      "name_ro": "Vrancea",
+      "source_name": "VRANCEA",
+      "national_code": "396",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO22",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 26.371009575000073,
+        "south": 45.371196774000055,
+        "east": 27.558545450000054,
+        "north": 46.206175194000025
+      },
+      "bbox_with_margin": {
+        "west": 26.22,
+        "south": 45.22,
+        "east": 27.71,
+        "north": 46.36
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "RO-VS",
+      "name": "Vaslui",
+      "name_ro": "Vaslui",
+      "source_name": "VASLUI",
+      "national_code": "378",
+      "country": "Romania",
+      "country_iso": "RO",
+      "admin_level": "county",
+      "nuts_2": "RO21",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 27.188340598000025,
+        "south": 46.00288715100004,
+        "east": 28.261000936000073,
+        "north": 46.991682163000064
+      },
+      "bbox_with_margin": {
+        "west": 27.03,
+        "south": 45.85,
+        "east": 28.42,
+        "north": 47.15
+      },
+      "bbox_source": {
+        "url": "https://geoportal.ancpi.ro/download_files/inspire/au/au.zip",
+        "sha256": "abc5e2dde5f19243569f8040aa9598db232912a94cec7a503278483792c81ee1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    }
+  ],
+  "trial_build": {
+    "tool": "tools/build_places_region.py",
+    "revision": "a6f85ba650e38e68d003ee96525e3c247a9bf04d",
+    "region": "România",
+    "scope": "Full Geofabrik extract without --bbox. Only places and POIs. Counts from SQLite after insertion, no map pack.",
+    "bytes": 7086080,
+    "results": {
+      "place": {
+        "rows": 20702,
+        "bytes": 3510272,
+        "inside_au": 20329,
+        "padded_box_row_sums": {
+          "country": 20329,
+          "nuts_2": 35486,
+          "counties": 55383
+        },
+        "outside_au": 373
+      },
+      "poi": {
+        "rows": 35086,
+        "bytes": 3575808,
+        "inside_au": 34472,
+        "padded_box_row_sums": {
+          "country": 34472,
+          "nuts_2": 65562,
+          "counties": 94697
+        },
+        "classes": {
+          "ambulance_station": 84,
+          "camp_site": 596,
+          "clinic": 1297,
+          "community_centre": 860,
+          "dentist": 1095,
+          "doctors": 820,
+          "doityourself": 634,
+          "drinking_water": 1996,
+          "fire_station": 301,
+          "fuel": 3029,
+          "hardware": 465,
+          "hospital": 951,
+          "pharmacy": 4136,
+          "police": 1783,
+          "ranger_station": 10,
+          "shelter": 598,
+          "social_facility": 256,
+          "supermarket": 14681,
+          "toilets": 1430,
+          "water_point": 35,
+          "water_tank": 29
+        },
+        "outside_au": 614
+      }
+    },
+    "method": "Take each stored point intersecting at least one of the 42 ANCPI polygons once. Count it once per containing padded rectangle in each scheme, inclusive edges. Treat EPSG:4258 and OSM lon/lat as coincident for this comparison only.",
+    "versions": {
+      "Python": "3.13.13",
+      "osmium": "4.4.0",
+      "Shapely": "2.2.0"
+    },
+    "search_checks": {
+      "Bucuresti": "București found",
+      "București": "București found",
+      "Kolozsvár": "no rows",
+      "Hermannstadt": "no rows"
+    }
+  },
+  "pilot": "One RO place and help-point build from the pinned OSM extract. Use AU for boundary QA. Leave publication, address search, road detail, buildings, water imports, land cover, terrain and new emergency classes for later work."
+}

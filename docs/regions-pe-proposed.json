@@ -1,0 +1,1744 @@
+{
+  "about": "Proposal for discussion in docs/REGIONS-PE.md. Peru has 26 coded units here, with Lima and Callao grouped for delivery. No code reads this file. Nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "28 December 2026 in Peru. Anonymous direct downloads, public web pages and APIs. opened means read, search only means snippet only, not checked identifies missing evidence. Counts are of pinned inputs or scratch outputs, never a completeness estimate.",
+  "codes": {
+    "proposal": "Use all 26 PE-XXX identifiers. PE denotes the country. No ISO code assigned to the combined delivery group.",
+    "why": "Both STATE_CODES in engine/address_search.py and NAMES in packaging/state_maps.py have the same 52 keys. Neither PE, any full ID nor any three-letter suffix collides. Bare PE also denotes Prince Edward Island in Canada (CA-PE).",
+    "truncation_collisions": {
+      "AR": [
+        "ARE"
+      ],
+      "CA": [
+        "CAJ",
+        "CAL"
+      ],
+      "LA": [
+        "LAL",
+        "LAM"
+      ],
+      "MD": [
+        "MDD"
+      ],
+      "MO": [
+        "MOQ"
+      ],
+      "PA": [
+        "PAS"
+      ]
+    },
+    "verified": "opened ISO 3166-2 Newsletter II-2 (30 June 2010), pp. 54–55, and secondary ISO list. Local-language labels follow the historical table. Present ISO browser search only, blocked or script-only response. Use PE-LMA without the printed asterisk.",
+    "iso_newsletter": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf",
+    "iso_browser": "https://www.iso.org/obp/ui/#iso:code:3166:PE",
+    "secondary": "https://en.wikipedia.org/wiki/ISO_3166-2:PE",
+    "canada": "https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/introduction",
+    "lima_scope": "https://www.inei.gob.pe/peru_en_cifras/",
+    "index_names": "Setup accepts hyphenated map IDs. Address-index IDs and carried-over filenames require two uppercase letters at 7abe0b4.",
+    "sources": [
+      {
+        "title": "ISO 3166-2 Newsletter II-2",
+        "url": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf",
+        "verified": "opened via web reader, pp. 54–55"
+      },
+      {
+        "title": "ISO 3166-2:PE - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2:PE",
+        "verified": "opened"
+      },
+      {
+        "title": "PERÚ Instituto Nacional de Estadística e Informática",
+        "url": "https://www.inei.gob.pe/peru_en_cifras/",
+        "verified": "opened"
+      },
+      {
+        "title": "Standard Geographical Classification (SGC) 2021 – Introduction",
+        "url": "https://www.statcan.gc.ca/en/subjects/standard/sgc/2021/introduction",
+        "verified": "opened"
+      }
+    ],
+    "names": "Spanish, Quechua and Aymara given as name_es, name_qu and name_ay. Preserve Cuzco as a variant and use Áncash for display."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (US NID portion)",
+    "crops": "crops.sqlite (land cover only if the schema can describe it)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OpenStreetMap)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODC-By-1.0": {
+      "name": "Open Data Commons Attribution License (ODC-By) v1.0",
+      "url": "https://opendatacommons.org/licenses/by/1-0/",
+      "attribution": "Contains information from Limites Departamentales which is made available under the ODC Attribution License.",
+      "share_alike": false,
+      "verified": "opened",
+      "conditions": "Section 4.3 example adapted to the dataset. Link dataset and licence, or print both URLs. Name IGN and INEI. Section 4.2 requires the licence or URI and existing notices in distributed databases, derivatives and documentation. No ODbL-style source offer. Database grant only.",
+      "postal_workbook_attribution": "Contains information from MTC - CODIGO POSTAL PERU which is made available under the ODC Attribution License.",
+      "page_title": "Open Data Commons Attribution License (ODC-By) v1.0 — Open Data Commons: legal tools for open data"
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened",
+      "conditions": "Accepted form. Make ODbL clear on the map. Include licence or URI and notices with the database and documentation. Public use of a derivative database requires share-alike and machine-readable access to the derivative or reconstruction material under §§4.4–4.6. Keep unrelated datasets separate.",
+      "osm_copyright": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "inei_attribution": "Contains information from INEI, Ubigeos (Códigos de Ubicación Geográfica), which is made available here under the Open Database License (ODbL).",
+      "page_title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "guidelines_title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+      "osm_title": "Copyright and License | OpenStreetMap"
+    },
+    "CC-BY-3.0-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "attribution": "Peru - Subnational Administrative Boundaries (COD-AB v01), Instituto Geográfico Nacional - IGN via OCHA ROLAC and OCHA FISS, HDX, CC BY 3.0 IGO. Extents calculated from GeoJSON.",
+      "share_alike": false,
+      "verified": "opened",
+      "conditions": "Proposed credit, no mandatory sentence found. Retain notices, give source and licence links, describe adaptations and avoid endorsement or extra restrictions. Record says cc-by-igo despite isopen=false. Cross-check only.",
+      "page_title": "Legal Code - Attribution 3.0 IGO - Creative Commons"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "verified": "opened",
+      "conditions": "Article 6, p. 23. Include the liability sentence for either version, pass obligations to downstream redistributors and imply no endorsement.",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "document_title": "COPERNICUS CONTRIBUTING MISSION DATA ACCESS LICENCE BETWEEN ESA AND COPERNICUS USER"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened",
+      "conditions": "Use the supplied map credit. Keep notices and source and licence links, identify edits and cite Zanaga et al. (2022), DOI 10.5281/zenodo.7254221.",
+      "deed": "https://creativecommons.org/licenses/by/4.0/",
+      "page_title": "Legal Code - Attribution 4.0 International - Creative Commons"
+    },
+    "gbOpen-PER": {
+      "name": "Public Domain (underlying image) and geoBoundaries attribution guidance",
+      "url": "https://commons.wikimedia.org/wiki/File:Peru_Provinces.png",
+      "attribution": "geoBoundaries — https://www.geoboundaries.org/",
+      "share_alike": false,
+      "verified": "opened",
+      "conditions": "PER metadata labels the source Public Domain. Commons confirms the image dedication. Credit geoBoundaries with URL in app credits or help. Only used for comparison.",
+      "guidance": "https://www.geoboundaries.org/",
+      "page_title": "File:Peru Provinces.png - Wikimedia Commons",
+      "guidance_title": "Open administrative boundary data | geoBoundaries"
+    },
+    "ANA-permission": {
+      "name": "ANA publication notice, page 2",
+      "url": "https://www.ana.gob.pe/sites/default/files/publication/files/inventario_de_presas.pdf",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened via web reader, direct request timed out",
+      "conditions": "Permission and author/source credit required. No open licence verified. Not usable as found."
+    },
+    "not-specified": {
+      "name": "No verified redistribution grant",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked for any separate permission",
+      "conditions": "Not usable as found. An accessible service or blank restrictions field does not confer redistribution rights."
+    }
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Peru | Geofabrik Download Server",
+    "publisher": "Geofabrik GmbH, OpenStreetMap contributors",
+    "url": "https://download.geofabrik.de/south-america/peru/index.html",
+    "licence": "ODbL-1.0",
+    "verified": "opened",
+    "latest": "https://download.geofabrik.de/south-america/peru/peru-latest.osm.pbf",
+    "download": "https://download.geofabrik.de/south-america/peru/peru-261228.osm.pbf",
+    "bytes": 260130874,
+    "sha256": "8bce52098e3624880f3e84c308f8a5812e06c4d5b42e56a2ab1882d359008d12",
+    "md5_url": "https://download.geofabrik.de/south-america/peru/peru-261228.osm.pbf.md5",
+    "md5": "6bb26b4b70d718f254ff1aec3310cb1f",
+    "replication_timestamp": "2026-12-28T21:21:02Z",
+    "listing_timestamp": "2026-12-27T21:21:36Z",
+    "notes": "The moving listing and dated PBF header differed. The header dates the data counted here. The PBF can include border context. Counts are raw tagged nodes, ways and relations. house+street requires both nonempty fields. zip5 adds five ASCII digits. Sites were not deduplicated.",
+    "tag_counts": {
+      "addr:block": 28832,
+      "addr:housenumber": 369624,
+      "addr:place": 35865,
+      "addr:postcode": 326575,
+      "addr:street": 100608,
+      "addr:unit": 78,
+      "amenity=clinic": 3088,
+      "amenity=doctors": 5551,
+      "amenity=drinking_water": 490,
+      "amenity=ferry_terminal": 250,
+      "amenity=fire_station": 229,
+      "amenity=fuel": 3399,
+      "amenity=hospital": 726,
+      "amenity=pharmacy": 4490,
+      "amenity=police": 1512,
+      "amenity=shelter": 617,
+      "place with name:ay": 4,
+      "building": 2883924,
+      "building:levels": 78816,
+      "amenity=shelter with shelter_type=public_transport": 32,
+      "emergency=ambulance_station": 9,
+      "emergency=defibrillator": 4,
+      "emergency=water_tank": 16,
+      "height": 75360,
+      "highway": 985637,
+      "house+street": 45159,
+      "house+street+zip5": 13552,
+      "man_made=dyke": 13,
+      "man_made=embankment": 45,
+      "name:ay": 14,
+      "name:es": 11613,
+      "name:qu": 275,
+      "natural=water": 32860,
+      "place": 97056,
+      "place with name:qu": 30,
+      "water=reservoir": 1643,
+      "waterway": 57918,
+      "waterway=dam": 556,
+      "waterway=river": 10713,
+      "waterway=stream": 38487
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30, 1 arc-second",
+        "publisher": "Airbus Defence and Space GmbH for EU / ESA, AWS mirror by Sinergise",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "2021 release per mirror. DSM in EGM2008 metres. AWS headers give 3600 × 3600 float32, PixelIsPoint. All 147 one-degree cells with positive IGN polygon area are listed. Pixel coverage not checked.",
+        "page_title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+        "registry": "https://registry.opendata.aws/copernicus-dem/",
+        "readme": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+        "inventory": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "access": "Anonymous on AWS. Copernicus Data Space bulk transfer requires registration and credentials.",
+        "header_probes": [
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S14_00_W072_00_DEM/Copernicus_DSM_COG_10_S14_00_W072_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S10_00_W078_00_DEM/Copernicus_DSM_COG_10_S10_00_W078_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S13_00_W078_00_DEM/Copernicus_DSM_COG_10_S13_00_W078_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W080_00_DEM/Copernicus_DSM_COG_10_S04_00_W080_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W081_00_DEM/Copernicus_DSM_COG_10_S04_00_W081_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S05_00_W080_00_DEM/Copernicus_DSM_COG_10_S05_00_W080_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S05_00_W081_00_DEM/Copernicus_DSM_COG_10_S05_00_W081_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S05_00_W082_00_DEM/Copernicus_DSM_COG_10_S05_00_W082_00_DEM.tif"
+        ],
+        "tumbes_offshore_404": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W082_00_DEM/Copernicus_DSM_COG_10_S04_00_W082_00_DEM.tif",
+        "registry_title": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "readme_title": "Copernicus Digital Elevation Model datasets"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/peru/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "Keep intermittent channels distinct and do not infer potable supplies.",
+        "page_title": "Download OpenStreetMap for Peru | Geofabrik Download Server",
+        "access": "Anonymous dated PBF, full download and checksum verified. See osm_extract."
+      },
+      {
+        "dataset": "Instituto Geográfico Nacional - Infraestructura de Datos Geoespaciales Fundamentales",
+        "publisher": "Instituto Geográfico Nacional (IGN)",
+        "url": "https://www.idep.gob.pe/wms/wms_ign.html",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "notes": "HIDROGRAFIA, 1:100,000. Anonymous WMS capabilities read, no open terms verified.",
+        "capabilities": "https://www.idep.gob.pe/geoportal/services/SERVICIOS_IGN/HIDROGRAFIA_100K/MapServer/WMSServer?SERVICE=WMS&REQUEST=GetCapabilities"
+      },
+      {
+        "dataset": "Instituto Geográfico Nacional - Infraestructura de Datos Geoespaciales Fundamentales",
+        "publisher": "Autoridad Nacional del Agua (ANA)",
+        "url": "https://www.idep.gob.pe/wms/wms_ana.html",
+        "licence": "not-specified",
+        "verified": "opened directory, service contents not checked",
+        "role": "not usable as found",
+        "notes": "Unidades Hidrográficas catchments. Service hostname did not resolve. No licensed bulk source verified.",
+        "capabilities": "http://geo.ana.gob.pe/arcgis/services/SERV_UNIDADES_HIDROGRAFICAS/MapServer/WMSServer?SERVICE=WMS&REQUEST=GetCapabilities"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, reservoirs and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/peru/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "556 waterway=dam, 1643 water=reservoir, 13 man_made=dyke. Do not equate reservoirs, barriers or flood safety.",
+        "page_title": "Download OpenStreetMap for Peru | Geofabrik Download Server",
+        "access": "Anonymous dated PBF, full download and checksum verified. See osm_extract."
+      },
+      {
+        "dataset": "INVENTARIO DE PRESAS EN EL PERÚ, Primera parte - 2015",
+        "publisher": "Autoridad Nacional del Agua (ANA)",
+        "url": "https://www.ana.gob.pe/sites/default/files/publication/files/inventario_de_presas.pdf",
+        "licence": "ANA-permission",
+        "verified": "opened via web reader, direct timeout",
+        "role": "not usable as found",
+        "notes": "Page 2 requires permission and credit."
+      },
+      {
+        "dataset": "Puntos Críticos - Conjunto de datos - CKAN",
+        "publisher": "Autoridad Nacional del Agua (ANA)",
+        "url": "https://catalogo.datosabiertos.gob.pe/dataset/puntos-criticos",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "notes": "Anonymous CKAN record. Flood, debris-flow and erosion hazards. Zero files and no licence."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200",
+        "publisher": "ESA WorldCover consortium / VITO",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "Class 40 is annual cropland. The 26 three-degree Map tiles intersecting IGN coverage total 806493731 bytes before clipping. Inventory and selected headers only. Full pixels not checked.",
+        "page_title": "DATA | WORLDCOVER",
+        "registry": "https://registry.opendata.aws/esa-worldcover-vito/index.html",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+        "inventory": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_S",
+        "access": "AWS anonymous. Terrascope download needs login.",
+        "header_probes": [
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S15W072_Map.tif",
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S15W078_Map.tif",
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S06W081_Map.tif",
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S06W084_Map.tif"
+        ],
+        "citation": "https://doi.org/10.5281/zenodo.7254221",
+        "citation_status": "opened on ESA page, DOI redirect failed TLS at Zenodo",
+        "registry_title": "ESA WorldCover - Registry of Open Data on AWS",
+        "manual_title": "Product User Manual"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building outlines and tagged heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/peru/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "Use valid closed footprints and building multipolygons. building:levels is a floor count. Height and footprint completeness not checked.",
+        "page_title": "Download OpenStreetMap for Peru | Geofabrik Download Server",
+        "access": "Anonymous dated PBF, full download and checksum verified. See osm_extract."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/peru/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "Preserve source labels. Include name:es, name:qu and name:ay when present. The existing builder omits the last two from local_name.",
+        "page_title": "Download OpenStreetMap for Peru | Geofabrik Download Server",
+        "access": "Anonymous dated PBF, full download and checksum verified. See osm_extract."
+      },
+      {
+        "dataset": "Limites Departamentales - Conjunto de datos - CKAN",
+        "publisher": "Instituto Geográfico Nacional (IGN)",
+        "url": "https://catalogo.datosabiertos.gob.pe/dataset/limites-departamentales",
+        "licence": "ODC-By-1.0",
+        "verified": "opened",
+        "role": "boundaries",
+        "notes": "Two anonymous WGS 84 reference files. See bbox_source.",
+        "download": "https://catalogo.datosabiertos.gob.pe/dataset/5fa6cdf8-4649-4428-b32e-e18834c67396/resource/4b23da27-29e2-4884-9e08-e0a303680f79/download/departamentos_limites.zip",
+        "district_download": "https://catalogo.datosabiertos.gob.pe/dataset/5fa6cdf8-4649-4428-b32e-e18834c67396/resource/2e5af59a-d9b6-4cce-970a-c4ecf813feb8/download/distritos_limites.zip"
+      },
+      {
+        "dataset": "Ubigeos (Códigos de Ubicación Geográfica) - [Instituto Nacional de Estadística e Informática - INEI] - Conjunto de datos - CKAN",
+        "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+        "url": "https://catalogo.datosabiertos.gob.pe/dataset/ubigeos-codigos-de-ubicacion-geografica-instituto-nacional-de-estadistica-e-informatica-in",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "administrative codes",
+        "notes": "Anonymous 2022 CSV in ZIP. Six digits in pairs identify department, province and district. 1891 distinct district IDs and 196 provinces. Historical crosswalk only.",
+        "download": "https://www.inei.gob.pe/media/DATOS_ABIERTOS/UBIGEOS/UBIGEOS_2022_1891_distritos.zip"
+      },
+      {
+        "dataset": "Dataset Centros Poblados - Conjunto de datos - CKAN",
+        "publisher": "Instituto Geográfico Nacional (IGN)",
+        "url": "https://catalogo.datosabiertos.gob.pe/dataset/dataset-centros-poblados",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "notes": "Anonymous ZIP contains 136587 DBF rows. No se especificó la licencia.",
+        "download": "https://catalogo.datosabiertos.gob.pe/dataset/70bda148-fb4c-4772-9fa9-e0a1c55c49f7/resource/9a441f48-e6ee-4556-a18b-5f461be690c1/download/ccpp.zip"
+      },
+      {
+        "dataset": "Peru - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "publisher": "Instituto Geográfico Nacional - IGN via OCHA ROLAC and OCHA Field Information Services Section (FISS)",
+        "url": "https://data.humdata.org/dataset/cod-ab-per",
+        "licence": "CC-BY-3.0-IGO",
+        "verified": "opened",
+        "role": "cross-check",
+        "notes": "COD-AB v01. Metadata gives 24 July 2015 boundaries, reviewed 30 October 2025, flagged needs_update. GeoJSON updated 18 December 2026. 25 ADM1, 196 ADM2, 1873 ADM3. ADM1 PER.015 includes Metropolitan Lima. PER.015.001 at ADM2 isolates Lima province.",
+        "api": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-per",
+        "access": "Anonymous ZIP via redirect",
+        "download": "https://data.humdata.org/dataset/54fc7f4d-f4c0-4892-91f6-2fe7c1ecf363/resource/760d9671-f602-4e77-86ae-7c05ebb1d86b/download/per_admin_boundaries.geojson.zip",
+        "sha256": "6afa22abb4aa6a59bade919bdb63993695ace6ca6f0e6c6b6e0320c3fbb0e6c1",
+        "adm1_sha256": "340ce86140770e884b44234f4597d92e0c4120a9f49c6734c5d0248f07441716",
+        "adm2_sha256": "ad5f28ae7cdfbe6b29c8bdb1ce725c34b4536fe2a62a6dd42548f7fd3aade5f1",
+        "bbox": {
+          "west": -81.32823049000001,
+          "south": -18.352311107,
+          "east": -68.652329,
+          "north": -0.038777
+        }
+      },
+      {
+        "dataset": "geoBoundaries gbOpen PER ADM1 (PER-ADM1-1875124)",
+        "publisher": "William & Mary geoLab, from Wikimedia Commons",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/PER/ADM1/",
+        "licence": "gbOpen-PER",
+        "verified": "opened",
+        "role": "cross-check",
+        "notes": "2008 reference year, built 2 November 2026. 26 features, 29 exterior polygons. PE-LMA* occurs literally. Three parts for Callao, two for Ica. No geometry merged into IGN.",
+        "access": "Anonymous full GeoJSON",
+        "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/PER/ADM1/geoBoundaries-PER-ADM1.geojson",
+        "sha256": "979cbfd1987e676391e43b16aa00e841713a4b7ee755868d6b3d8d846d57f4e7",
+        "bbox": {
+          "west": -81.3276984651909,
+          "south": -18.359439638481717,
+          "east": -68.64281794578261,
+          "north": -0.014090115964791
+        },
+        "source_url": "https://en.wikipedia.org/wiki/Administrative_divisions_of_Peru"
+      },
+      {
+        "dataset": "Layer: Límite Provincial (ID: 4)",
+        "publisher": "Instituto Geográfico Nacional (IGN)",
+        "url": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/L%C3%8DMITES/MapServer/4",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "notes": "Anonymous GeoJSON, extent comparison only. No express licence verified for this service.",
+        "query": "https://www.idep.gob.pe/geoportal/rest/services/DATOS_GEOESPACIALES/L%C3%8DMITES/MapServer/4/query?where=NOMBDEP%3D%27LIMA%27&outFields=*&outSR=4326&f=geojson"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM highways and paths",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/peru/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "National extract. A highway key can represent a point. Filter by geometry and type, keeping paths distinct.",
+        "page_title": "Download OpenStreetMap for Peru | Geofabrik Download Server",
+        "access": "Anonymous dated PBF, full download and checksum verified. See osm_extract."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:* tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/peru/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "candidate",
+        "notes": "Candidate only. 45159 objects have both street and house number. No countrywide address index proposed.",
+        "page_title": "Download OpenStreetMap for Peru | Geofabrik Download Server",
+        "access": "Anonymous dated PBF, full download and checksum verified. See osm_extract."
+      },
+      {
+        "dataset": "MTC - CODIGO POSTAL PERU - Conjunto de datos - CKAN",
+        "publisher": "Independientes on the national catalogue, author Desconocido",
+        "url": "https://catalogo.datosabiertos.gob.pe/dataset/mtc-codigo-postal-peru",
+        "licence": "ODC-By-1.0",
+        "verified": "opened",
+        "role": "locality reference only",
+        "notes": "Anonymous 2018 workbook. Settlement codes, no positions or streets. The CKAN attribution to MTC in the title does not establish authorship.",
+        "api": "https://catalogo.datosabiertos.gob.pe/api/3/action/package_show?id=mtc-codigo-postal-peru",
+        "download": "https://catalogo.datosabiertos.gob.pe/dataset/bc7630f8-a386-4430-b663-e798e935a977/resource/9e844356-6670-48e7-86a7-4cd0fdd58e33/download/codigo_postal.xlsx",
+        "mirror": "https://www.datosabiertos.gob.pe/sites/default/files/codigo_postal.xlsx",
+        "sha256": "42864abe006eaa4e79110bfd81d0d6f434571e9fefa8e6c6669b834f692e306a"
+      },
+      {
+        "dataset": "Overture addresses",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "licence": "n/a",
+        "verified": "opened guide and attribution, Parquet not checked",
+        "role": "none identified",
+        "notes": "Peru absent from 41 listed countries and territories. No Peruvian release or licence inferred.",
+        "attribution_page": "https://docs.overturemaps.org/attribution/",
+        "page_title": "Overview | Overture Documentation",
+        "attribution_title": "Attribution and Licensing | Overture Documentation"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM amenities and emergency tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/peru/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "Preserve shelter type, access and water warnings. Four emergency=defibrillator objects in the PBF. The existing regional builder has no AED class. No availability or coverage checks.",
+        "page_title": "Download OpenStreetMap for Peru | Geofabrik Download Server",
+        "access": "Anonymous dated PBF, full download and checksum verified. See osm_extract."
+      }
+    ]
+  },
+  "national_terms": {
+    "guide": "GUÍA PARA PUBLICAR DATOS ABIERTOS: ENTIDADES PÚBLICAS",
+    "url": "https://cdn.www.gob.pe/uploads/document/file/6134846/5419541-guia-para-publicar-datos-abiertos_entidadespublicas_2024.pdf",
+    "verified": "opened, page 49",
+    "notes": "PCM instructs publishers to choose the Open Data Commons Attribution License. Check each record. The national catalogue also contains ODbL and unspecified licences.",
+    "catalogue": "https://catalogo.datosabiertos.gob.pe/",
+    "idep": "https://www.idep.gob.pe/",
+    "metadata_guidance": "https://guias.servicios.gob.pe/creacion-servicios-digitales/apertura-datos/pasos",
+    "idep_title": "INFRAESTRUCTURA NACIONAL DE INFORMACIÓN GEOESPACIAL FUNDAMENTAL DEL PERÚ",
+    "idep_status": "opened, no blanket open grant verified",
+    "metadata_title": "Estándares y guías para la digitalización"
+  },
+  "addressing": {
+    "levels": "Department or Callao, province, district, settlement or urbanización, street or block and lot.",
+    "order": "Recipient / Av. Larco 1301, Miraflores / 15074 / LIMA / PERU. Use Nº between a numbered street and the house number.",
+    "postal_code": {
+      "format": "Five digits stored as text. UPU splits 15074 into department 15, postal zone 0 and urban segment 74.",
+      "example_pattern": "15074",
+      "source": {
+        "dataset": "Peru",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/perEn.pdf",
+        "licence": "n/a",
+        "verified": "opened",
+        "role": "addressing sheet",
+        "notes": "January 2013, anonymous PDF."
+      },
+      "legacy": "Lima 01 is the old district designation for Cercado. Never expand it mechanically to 15001.",
+      "workbook": {
+        "sheet": "Listado CPN-MTC",
+        "rows": 98378,
+        "distinct_codes": 2669,
+        "distinct_settlement_ids": 97992,
+        "example": "01001",
+        "lima_settlement": "1501010001",
+        "lima_code_count": 13
+      }
+    },
+    "street_types": {
+      "Av.": "avenida",
+      "Jr.": "jirón",
+      "Ca.": "calle",
+      "Psje.": "pasaje",
+      "Urb.": "urbanización",
+      "Mz.": "manzana",
+      "Lt.": "lote"
+    },
+    "house_number": "Preserve letters, separators, S/N, interior, apartment, floor, kilometre and block/lot as separate data. Never invent a number.",
+    "names": "Store original Unicode with optional search aliases. Spanish, Quechua and Aymara labels are language-specific. Use accents, ñ, apostrophes and recorded variants such as Cusco, Cuzco, Qusqu and Kusku.",
+    "current_code": "7abe0b4. us and de-1 only. A leading 15001 becomes a house number. A final 15074 after Miraflores can become the German house number. US normalization maps av to ave and splits jirón. The US builder truncates state to two characters.",
+    "references": [
+      {
+        "title": "PERÚ Instituto Nacional de Estadística e Informática",
+        "url": "https://www.inei.gob.pe/peru_en_cifras/",
+        "verified": "opened"
+      },
+      {
+        "title": "DIRECTORIO DE LAS OFICINAS DEPARTAMENTALES DE LOS CENSOS NACIONALES 2017 – Censos Nacionales 2017",
+        "url": "https://censo2017.inei.gob.pe/directorio-de-oficinas-departamentales/",
+        "verified": "opened"
+      },
+      {
+        "title": ":::Ministerio de Transportes y Comunicaciones:::",
+        "url": "https://portal.mtc.gob.pe/comunicaciones/regulacion_internacional/contactenos.html",
+        "verified": "opened"
+      },
+      {
+        "title": "Sedes del Congreso - Parlamento Peruano",
+        "url": "https://www.congreso.gob.pe/blog/sedes/",
+        "verified": "opened"
+      },
+      {
+        "title": "Códigos postales antiguos de Lima (Lima 1, Lima 27…) y los actuales",
+        "url": "https://codigopostal.pe/guias/codigos-postales-antiguos-lima/",
+        "verified": "opened"
+      },
+      {
+        "title": "¿No sabes tu código postal? conoce aquí el de Lima, Callao y todo el país | Noticias | Diario Oficial El Peruano",
+        "url": "https://www.elperuano.pe/noticia/234087-no-sabes-tu-codigo-postal-conoce-aqui-el-de-lima-callao-y-todo-el-pais",
+        "verified": "opened"
+      },
+      {
+        "title": "No HTML title",
+        "section": "Encuesta Económica Anual de Manufactura 2017, chapter 01, items 7–15",
+        "url": "https://proyectos.inei.gob.pe/EEA/2017/formulario/registro/docs/ins11/index.htm",
+        "verified": "opened"
+      },
+      {
+        "url": "https://www.codigopostal.gob.pe/",
+        "verified": "not checked beyond connection timeout"
+      }
+    ]
+  },
+  "bbox_source": {
+    "dataset": "Limites Departamentales - Conjunto de datos - CKAN",
+    "publisher": "Instituto Geográfico Nacional (IGN) / INEI (FUENTE)",
+    "url": "https://catalogo.datosabiertos.gob.pe/dataset/limites-departamentales",
+    "licence": "ODC-By-1.0",
+    "verified": "opened",
+    "role": "boundaries",
+    "download": "https://catalogo.datosabiertos.gob.pe/dataset/5fa6cdf8-4649-4428-b32e-e18834c67396/resource/4b23da27-29e2-4884-9e08-e0a303680f79/download/departamentos_limites.zip",
+    "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+    "method": "WGS 84, every vertex in every ring, longitude first. Expand west and south by -0.15 and floor to hundredths. Expand east and north by +0.15 and ceil to hundredths. Use full precision before expansion. Regional sha256 identifies the entire ZIP. polygons_in_source counts exterior rings before merging. margin_box_contains compares each padded box to other raw envelopes.",
+    "files": {
+      "DEPARTAMENTOS.shp": {
+        "page_title": "Limites Departamentales - Límites Departamentales - CKAN",
+        "url": "https://catalogo.datosabiertos.gob.pe/dataset/limites-departamentales/resource/4b23da27-29e2-4884-9e08-e0a303680f79",
+        "download": "https://catalogo.datosabiertos.gob.pe/dataset/5fa6cdf8-4649-4428-b32e-e18834c67396/resource/4b23da27-29e2-4884-9e08-e0a303680f79/download/departamentos_limites.zip",
+        "bytes": 4039979,
+        "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+        "member_sha256": "133b2a63692a6f9fa75cc90af6e68cf1dfab1c7b0284e3c2a4124ac2f6fef4da",
+        "features": 25,
+        "verified": "opened"
+      },
+      "DISTRITOS.shp": {
+        "page_title": "Limites Departamentales - Limites Distritales - CKAN",
+        "url": "https://catalogo.datosabiertos.gob.pe/dataset/limites-departamentales/resource/2e5af59a-d9b6-4cce-970a-c4ecf813feb8",
+        "download": "https://catalogo.datosabiertos.gob.pe/dataset/5fa6cdf8-4649-4428-b32e-e18834c67396/resource/2e5af59a-d9b6-4cce-970a-c4ecf813feb8/download/distritos_limites.zip",
+        "bytes": 18752137,
+        "sha256": "6e305a08b5324f40095f9d77bcdcab3f313e890ca56dda1ff4813ad2564e1842",
+        "member_sha256": "961f03ebb549090e2c403b13f39772a74e5e838c75fd6f9dc3fc150edead8b46",
+        "features": 1891,
+        "verified": "opened"
+      }
+    },
+    "polygons_in_source": 34,
+    "holes_in_source": 6,
+    "vertices": 334429,
+    "cross_check": "HDX COD-AB ADM0 and combined ADM1 agree within 0.0014 degrees on each edge. Also compared with geoBoundaries. See country_layers.places."
+  },
+  "country": {
+    "code": "PE",
+    "name": "Peru",
+    "name_es": "Perú",
+    "admin_level": "country",
+    "members": [
+      "PE-AMA",
+      "PE-ANC",
+      "PE-APU",
+      "PE-ARE",
+      "PE-AYA",
+      "PE-CAJ",
+      "PE-CAL",
+      "PE-CUS",
+      "PE-HUV",
+      "PE-HUC",
+      "PE-ICA",
+      "PE-JUN",
+      "PE-LAL",
+      "PE-LAM",
+      "PE-LIM",
+      "PE-LMA",
+      "PE-LOR",
+      "PE-MDD",
+      "PE-MOQ",
+      "PE-PAS",
+      "PE-PIU",
+      "PE-PUN",
+      "PE-SAM",
+      "PE-TAC",
+      "PE-TUM",
+      "PE-UCA"
+    ],
+    "bbox": {
+      "west": -81.32823049084442,
+      "south": -18.350927736226026,
+      "east": -68.65227910359772,
+      "north": -0.03860596899022539
+    },
+    "bbox_with_margin": {
+      "west": -81.48,
+      "south": -18.51,
+      "east": -68.5,
+      "north": 0.12
+    },
+    "layers": "country_layers"
+  },
+  "lima_adm1": {
+    "coddep": "15",
+    "name": "Lima",
+    "polygons_in_source": 4,
+    "holes_in_source": 0,
+    "bbox": {
+      "west": -77.88631048723914,
+      "south": -13.323513731173705,
+      "east": -75.50749998533604,
+      "north": -10.27418560368261
+    },
+    "bbox_with_margin": {
+      "west": -78.04,
+      "south": -13.48,
+      "east": -75.35,
+      "north": -10.12
+    }
+  },
+  "grouped": [
+    {
+      "code": null,
+      "name": "Lima and Callao",
+      "members": [
+        "PE-LIM",
+        "PE-LMA",
+        "PE-CAL"
+      ],
+      "bbox": {
+        "west": -77.88631048699995,
+        "south": -13.323513730999935,
+        "east": -75.50749998499998,
+        "north": -10.274185602999978
+      },
+      "bbox_with_margin": {
+        "west": -78.04,
+        "south": -13.48,
+        "east": -75.35,
+        "north": -10.12
+      },
+      "layers": "country_layers"
+    }
+  ],
+  "boundary_notes": [
+    "Reference geometry only. IGN CODDEP 15 is split by district UBIGEO prefix 1501 versus 1502 through 1510. CODDEP 07 stays separate.",
+    "72 of 325 padded pairs intersect with positive area. Lima and Callao share one download. The remaining 23 departments have individual downloads.",
+    "The San Lorenzo mark in INEI Callao table 1.4 falls outside the IGN and HDX raw Callao rectangles but within both padded envelopes. Island coverage must be checked separately."
+  ],
+  "island_reference": {
+    "url": "https://prototipo.regioncallao.gob.pe/contenidos/contenidosGRC/DATAINTRANET/estadisticaNacional/CE%20Callao%202023-INEI-2_archivos/sheet006.htm",
+    "verified": "opened",
+    "publisher": "Instituto Nacional de Estadística e Informática (INEI)",
+    "table": "1.4",
+    "lon": -77.223889,
+    "lat": -12.089722
+  },
+  "regions": [
+    {
+      "code": "PE-AMA",
+      "name": "Amazonas",
+      "name_es": "Amazonas",
+      "name_qu": "Amarumayu",
+      "name_ay": "Amasunu",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "01",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -78.71228973848059,
+        "south": -6.9867593501638225,
+        "east": -77.13230273648207,
+        "north": -2.9861250959963286
+      },
+      "bbox_with_margin": {
+        "west": -78.87,
+        "south": -7.14,
+        "east": -76.98,
+        "north": -2.83
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 4,
+      "trial_in_margin_box": {
+        "places": 3220,
+        "help_points": 1124
+      }
+    },
+    {
+      "code": "PE-ANC",
+      "name": "Áncash",
+      "name_es": "Ancash",
+      "name_qu": "Anqash",
+      "name_ay": "Ankashu",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "02",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -78.65848048828389,
+        "south": -10.786449562996893,
+        "east": -76.72596973661399,
+        "north": -8.049707476618721
+      },
+      "bbox_with_margin": {
+        "west": -78.81,
+        "south": -10.94,
+        "east": -76.57,
+        "north": -7.89
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 8,
+      "trial_in_margin_box": {
+        "places": 3726,
+        "help_points": 3265
+      },
+      "aliases_es": [
+        "Ancash"
+      ]
+    },
+    {
+      "code": "PE-APU",
+      "name": "Apurímac",
+      "name_es": "Apurímac",
+      "name_qu": "Apurimaq",
+      "name_ay": "Apurimaq",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "03",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -73.84744598364517,
+        "south": -14.842729982102924,
+        "east": -72.05119998229333,
+        "north": -13.170714856005759
+      },
+      "bbox_with_margin": {
+        "west": -74.0,
+        "south": -15.0,
+        "east": -71.9,
+        "north": -13.02
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 4,
+      "trial_in_margin_box": {
+        "places": 7748,
+        "help_points": 2690
+      }
+    },
+    {
+      "code": "PE-ARE",
+      "name": "Arequipa",
+      "name_es": "Arequipa",
+      "name_qu": "Ariqipa",
+      "name_ay": "Arikipa",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "04",
+      "polygons_in_source": 1,
+      "holes_in_source": 1,
+      "bbox": {
+        "west": -75.07332610901267,
+        "south": -17.285007110289882,
+        "east": -70.80408473022607,
+        "north": -14.632744732483388
+      },
+      "bbox_with_margin": {
+        "west": -75.23,
+        "south": -17.44,
+        "east": -70.65,
+        "north": -14.48
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 7,
+      "trial_in_margin_box": {
+        "places": 10449,
+        "help_points": 2017
+      }
+    },
+    {
+      "code": "PE-AYA",
+      "name": "Ayacucho",
+      "name_es": "Ayacucho",
+      "name_qu": "Ayakuchu",
+      "name_ay": "Ayaquchu",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "05",
+      "polygons_in_source": 1,
+      "holes_in_source": 1,
+      "bbox": {
+        "west": -75.13982611078637,
+        "south": -15.630064983711975,
+        "east": -72.84682460716982,
+        "north": -12.167879979977045
+      },
+      "bbox_with_margin": {
+        "west": -75.29,
+        "south": -15.79,
+        "east": -72.69,
+        "north": -12.01
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 6,
+      "trial_in_margin_box": {
+        "places": 14295,
+        "help_points": 3514
+      }
+    },
+    {
+      "code": "PE-CAJ",
+      "name": "Cajamarca",
+      "name_es": "Cajamarca",
+      "name_qu": "Kashamarka",
+      "name_ay": "Qajamarka",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "06",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -79.45857086405408,
+        "south": -7.763460976542774,
+        "east": -77.74130161247939,
+        "north": -4.623873097865101
+      },
+      "bbox_with_margin": {
+        "west": -79.61,
+        "south": -7.92,
+        "east": -77.59,
+        "north": -4.47
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 7,
+      "trial_in_margin_box": {
+        "places": 5798,
+        "help_points": 1937
+      }
+    },
+    {
+      "code": "PE-CAL",
+      "name": "Callao",
+      "name_es": "El Callao",
+      "name_qu": "Qallaw",
+      "name_ay": "Kallao",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "constitutional province",
+      "coddep": "07",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -77.18796337151235,
+        "south": -12.079513759452368,
+        "east": -77.07773083241193,
+        "north": -11.817827054674808
+      },
+      "bbox_with_margin": {
+        "west": -77.34,
+        "south": -12.23,
+        "east": -76.92,
+        "north": -11.66
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 2,
+      "trial_in_margin_box": {
+        "places": 1442,
+        "help_points": 9902
+      }
+    },
+    {
+      "code": "PE-CUS",
+      "name": "Cusco",
+      "name_es": "Cusco",
+      "name_qu": "Qusqu",
+      "name_ay": "Kusku",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "08",
+      "polygons_in_source": 1,
+      "holes_in_source": 1,
+      "bbox": {
+        "west": -73.97399698387369,
+        "south": -15.458288233415203,
+        "east": -70.34507198008777,
+        "north": -11.212293479660332
+      },
+      "bbox_with_margin": {
+        "west": -74.13,
+        "south": -15.61,
+        "east": -70.19,
+        "north": -11.06
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "PE-APU"
+      ],
+      "other_margin_boxes_intersecting": 9,
+      "trial_in_margin_box": {
+        "places": 16787,
+        "help_points": 4418
+      },
+      "aliases_es": [
+        "Cuzco"
+      ]
+    },
+    {
+      "code": "PE-HUV",
+      "name": "Huancavelica",
+      "name_es": "Huancavelica",
+      "name_qu": "Wankawillka",
+      "name_ay": "Wankawelika",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "09",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -75.8096579853277,
+        "south": -14.129919982720992,
+        "east": -74.27129174521781,
+        "north": -11.98467985489134
+      },
+      "bbox_with_margin": {
+        "west": -75.96,
+        "south": -14.28,
+        "east": -74.12,
+        "north": -11.83
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 5,
+      "trial_in_margin_box": {
+        "places": 5841,
+        "help_points": 2824
+      }
+    },
+    {
+      "code": "PE-HUC",
+      "name": "Huánuco",
+      "name_es": "Huánuco",
+      "name_qu": "Wanuku",
+      "name_ay": "Wanuku",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "10",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -77.31748636220584,
+        "south": -10.488890728324407,
+        "east": -74.52535123407216,
+        "north": -8.305107378902392
+      },
+      "bbox_with_margin": {
+        "west": -77.47,
+        "south": -10.64,
+        "east": -74.37,
+        "north": -8.15
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 8,
+      "trial_in_margin_box": {
+        "places": 3849,
+        "help_points": 2252
+      }
+    },
+    {
+      "code": "PE-ICA",
+      "name": "Ica",
+      "name_es": "Ica",
+      "name_qu": "Ika",
+      "name_ay": "Ika",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "11",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -76.39836323667402,
+        "south": -15.443374983668491,
+        "east": -74.6462412340457,
+        "north": -12.964933355989558
+      },
+      "bbox_with_margin": {
+        "west": -76.55,
+        "south": -15.6,
+        "east": -74.49,
+        "north": -12.81
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 5,
+      "trial_in_margin_box": {
+        "places": 4440,
+        "help_points": 1335
+      }
+    },
+    {
+      "code": "PE-JUN",
+      "name": "Junín",
+      "name_es": "Junín",
+      "name_qu": "Hunin",
+      "name_ay": "Junin",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "12",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -76.51922661131903,
+        "south": -12.68371572989696,
+        "east": -73.35512948373866,
+        "north": -10.652894478996984
+      },
+      "bbox_with_margin": {
+        "west": -76.67,
+        "south": -12.84,
+        "east": -73.2,
+        "north": -10.5
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 10,
+      "trial_in_margin_box": {
+        "places": 4530,
+        "help_points": 2545
+      }
+    },
+    {
+      "code": "PE-LAL",
+      "name": "La Libertad",
+      "name_es": "La Libertad",
+      "name_qu": "Qispi kay",
+      "name_ay": "La Libertad",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "13",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -79.69062111407311,
+        "south": -8.97088985268448,
+        "east": -76.90124323628629,
+        "north": -6.941452724963256
+      },
+      "bbox_with_margin": {
+        "west": -79.85,
+        "south": -9.13,
+        "east": -76.75,
+        "north": -6.79
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 7,
+      "trial_in_margin_box": {
+        "places": 4277,
+        "help_points": 3554
+      }
+    },
+    {
+      "code": "PE-LAM",
+      "name": "Lambayeque",
+      "name_es": "Lambayeque",
+      "name_qu": "Lampalliqi",
+      "name_ay": "Lambayeque",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "14",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -80.62713286518954,
+        "south": -7.177126975729323,
+        "east": -79.12084773843236,
+        "north": -5.4803867238681505
+      },
+      "bbox_with_margin": {
+        "west": -80.78,
+        "south": -7.33,
+        "east": -78.97,
+        "north": -5.33
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 3,
+      "trial_in_margin_box": {
+        "places": 2328,
+        "help_points": 1036
+      }
+    },
+    {
+      "code": "PE-LIM",
+      "name": "Lima",
+      "name_es": "Lima",
+      "name_qu": "Lima",
+      "name_ay": "Lima",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "15",
+      "ubigeo_prefixes": [
+        "1502",
+        "1503",
+        "1504",
+        "1505",
+        "1506",
+        "1507",
+        "1508",
+        "1509",
+        "1510"
+      ],
+      "districts": 128,
+      "polygons_in_source": 128,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -77.88631048699995,
+        "south": -13.323513730999935,
+        "east": -75.50749998499998,
+        "north": -10.274185602999978
+      },
+      "bbox_with_margin": {
+        "west": -78.04,
+        "south": -13.48,
+        "east": -75.35,
+        "north": -10.12
+      },
+      "bbox_source": "DISTRITOS.shp",
+      "sha256": "6e305a08b5324f40095f9d77bcdcab3f313e890ca56dda1ff4813ad2564e1842",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "PE-CAL",
+        "PE-LMA"
+      ],
+      "other_margin_boxes_intersecting": 9,
+      "trial_in_margin_box": {
+        "places": 5251,
+        "help_points": 12930
+      },
+      "scope": "Nine provinces outside Lima province. The box also covers Lima Metropolitana and Callao."
+    },
+    {
+      "code": "PE-LMA",
+      "name": "Lima Metropolitana",
+      "name_es": "Municipalidad Metropolitana de Lima",
+      "name_qu": "Lima llaqta suyu",
+      "name_ay": "Lima hatun llaqta",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "metropolitan municipality",
+      "coddep": "15",
+      "ubigeo_prefixes": [
+        "1501"
+      ],
+      "districts": 43,
+      "polygons_in_source": 46,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -77.19880252699994,
+        "south": -12.519931604999954,
+        "east": -76.62082436099996,
+        "north": -11.57240696599996
+      },
+      "bbox_with_margin": {
+        "west": -77.35,
+        "south": -12.67,
+        "east": -76.47,
+        "north": -11.42
+      },
+      "bbox_source": "DISTRITOS.shp",
+      "sha256": "6e305a08b5324f40095f9d77bcdcab3f313e890ca56dda1ff4813ad2564e1842",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "PE-CAL"
+      ],
+      "other_margin_boxes_intersecting": 3,
+      "trial_in_margin_box": {
+        "places": 2196,
+        "help_points": 11053
+      }
+    },
+    {
+      "code": "PE-LOR",
+      "name": "Loreto",
+      "name_es": "Loreto",
+      "name_qu": "Luritu",
+      "name_ay": "Luritu",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "16",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -77.8259579874711,
+        "south": -8.715191383575473,
+        "east": -69.9490393553819,
+        "north": -0.03860596899022539
+      },
+      "bbox_with_margin": {
+        "west": -77.98,
+        "south": -8.87,
+        "east": -69.79,
+        "north": 0.12
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "PE-SAM"
+      ],
+      "other_margin_boxes_intersecting": 7,
+      "trial_in_margin_box": {
+        "places": 5923,
+        "help_points": 2381
+      }
+    },
+    {
+      "code": "PE-MDD",
+      "name": "Madre de Dios",
+      "name_es": "Madre de Dios",
+      "name_qu": "Mayutata",
+      "name_ay": "Madre de Dios",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "17",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -72.4287387326064,
+        "south": -13.341719981691767,
+        "east": -68.65227910359772,
+        "north": -9.873393333235697
+      },
+      "bbox_with_margin": {
+        "west": -72.58,
+        "south": -13.5,
+        "east": -68.5,
+        "north": -9.72
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 4,
+      "trial_in_margin_box": {
+        "places": 1100,
+        "help_points": 1631
+      }
+    },
+    {
+      "code": "PE-MOQ",
+      "name": "Moquegua",
+      "name_es": "Moquegua",
+      "name_qu": "Muqiwa",
+      "name_ay": "Moqwegwa",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "18",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -71.49079685618995,
+        "south": -17.82148286054553,
+        "east": -69.99505210577001,
+        "north": -15.975963609532926
+      },
+      "bbox_with_margin": {
+        "west": -71.65,
+        "south": -17.98,
+        "east": -69.84,
+        "north": -15.82
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 3,
+      "trial_in_margin_box": {
+        "places": 3467,
+        "help_points": 1475
+      }
+    },
+    {
+      "code": "PE-PAS",
+      "name": "Pasco",
+      "name_es": "Pasco",
+      "name_qu": "Pasqu",
+      "name_ay": "Pasqu",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "19",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -76.73024061161487,
+        "south": -11.155769979301056,
+        "east": -74.13098148460779,
+        "north": -9.445704477179845
+      },
+      "bbox_with_margin": {
+        "west": -76.89,
+        "south": -11.31,
+        "east": -73.98,
+        "north": -9.29
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 6,
+      "trial_in_margin_box": {
+        "places": 2832,
+        "help_points": 1327
+      }
+    },
+    {
+      "code": "PE-PIU",
+      "name": "Piura",
+      "name_es": "Piura",
+      "name_qu": "Piwra",
+      "name_ay": "Piura",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "20",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -81.32823049084442,
+        "south": -6.372080100716005,
+        "east": -79.2100401688187,
+        "north": -4.082921767125811
+      },
+      "bbox_with_margin": {
+        "west": -81.48,
+        "south": -6.53,
+        "east": -79.06,
+        "north": -3.93
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 3,
+      "trial_in_margin_box": {
+        "places": 4541,
+        "help_points": 1411
+      }
+    },
+    {
+      "code": "PE-PUN",
+      "name": "Puno",
+      "name_es": "Puno",
+      "name_qu": "Punu",
+      "name_ay": "Puno",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "21",
+      "polygons_in_source": 7,
+      "holes_in_source": 3,
+      "bbox": {
+        "west": -71.11809173164806,
+        "south": -17.295469984851877,
+        "east": -68.81421685432434,
+        "north": -13.003925856393096
+      },
+      "bbox_with_margin": {
+        "west": -71.27,
+        "south": -17.45,
+        "east": -68.66,
+        "north": -12.85
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 5,
+      "trial_in_margin_box": {
+        "places": 8750,
+        "help_points": 1426
+      }
+    },
+    {
+      "code": "PE-SAM",
+      "name": "San Martín",
+      "name_es": "San Martín",
+      "name_qu": "San Martin",
+      "name_ay": "San Martín",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "22",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -77.77567748722623,
+        "south": -8.785856711418035,
+        "east": -75.48676473510443,
+        "north": -5.406466849365586
+      },
+      "bbox_with_margin": {
+        "west": -77.93,
+        "south": -8.94,
+        "east": -75.33,
+        "north": -5.25
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 7,
+      "trial_in_margin_box": {
+        "places": 2822,
+        "help_points": 1396
+      }
+    },
+    {
+      "code": "PE-TAC",
+      "name": "Tacna",
+      "name_es": "Tacna",
+      "name_qu": "Taqna",
+      "name_ay": "Takna",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "23",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -71.13944148143918,
+        "south": -18.350927736226026,
+        "east": -69.4673163547659,
+        "north": -16.770431609131435
+      },
+      "bbox_with_margin": {
+        "west": -71.29,
+        "south": -18.51,
+        "east": -69.31,
+        "north": -16.62
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 3,
+      "trial_in_margin_box": {
+        "places": 2296,
+        "help_points": 894
+      }
+    },
+    {
+      "code": "PE-TUM",
+      "name": "Tumbes",
+      "name_es": "Tumbes",
+      "name_qu": "Tumpis",
+      "name_ay": "Tumbes",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "24",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -81.04191054943226,
+        "south": -4.231899973305076,
+        "east": -80.12679198985842,
+        "north": -3.381773346862417
+      },
+      "bbox_with_margin": {
+        "west": -81.2,
+        "south": -4.39,
+        "east": -79.97,
+        "north": -3.23
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 1,
+      "trial_in_margin_box": {
+        "places": 553,
+        "help_points": 256
+      }
+    },
+    {
+      "code": "PE-UCA",
+      "name": "Ucayali",
+      "name_es": "Ucayali",
+      "name_qu": "Ukayali",
+      "name_ay": "Ukayali",
+      "country": "Peru",
+      "country_iso": "PE",
+      "admin_level": "department",
+      "coddep": "25",
+      "polygons_in_source": 1,
+      "holes_in_source": 0,
+      "bbox": {
+        "west": -75.94788601862484,
+        "south": -11.448341980597888,
+        "east": -70.49441698015949,
+        "north": -7.262049475402932
+      },
+      "bbox_with_margin": {
+        "west": -76.1,
+        "south": -11.6,
+        "east": -70.34,
+        "north": -7.11
+      },
+      "bbox_source": "DEPARTAMENTOS.shp",
+      "sha256": "bcb056f4df23064f4ac8cd6adf99161c5715609a9b495d96d1fdd8e303ce58df",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "other_margin_boxes_intersecting": 8,
+      "trial_in_margin_box": {
+        "places": 3169,
+        "help_points": 1339
+      }
+    }
+  ],
+  "emergency_numbers": {
+    "dataset": "06_Turistas",
+    "publisher": "MINCETUR",
+    "url": "https://turismofen.mincetur.gob.pe/assets/cartillas/turistas.pdf",
+    "verified": "opened, p. 2",
+    "police": "105",
+    "fire": "116",
+    "civil_defence": "115",
+    "SAMU": "106 (subject to local coverage)",
+    "notes": "Context only. Local availability not checked."
+  },
+  "trial_build": {
+    "builder": "tools/build_places_region.py at 7abe0b4, pyosmium 4.4.0",
+    "verified": "opened PBF and measured SQLite results, no app run or complete map build",
+    "peru_extract": {
+      "places": 59584,
+      "help_points": 34491,
+      "places_bytes": 10145792,
+      "national_bytes": 3526656,
+      "total_bytes": 13672448
+    },
+    "tumbes": {
+      "places": 553,
+      "help_points": 256,
+      "places_bytes": 143360,
+      "national_bytes": 53248,
+      "total_bytes": 196608
+    },
+    "tumbes_classes": {
+      "camp_site": 6,
+      "clinic": 30,
+      "community_centre": 3,
+      "dentist": 2,
+      "doctors": 37,
+      "doityourself": 2,
+      "fire_station": 6,
+      "fuel": 17,
+      "hardware": 10,
+      "hospital": 3,
+      "pharmacy": 16,
+      "police": 37,
+      "social_facility": 1,
+      "supermarket": 82,
+      "toilets": 4
+    },
+    "tumbes_inside_ign": {
+      "places": 357,
+      "help_points": 134,
+      "examples": {
+        "inside": [
+          "Tumbes (city)",
+          "Zarumilla (town)"
+        ],
+        "outside": [
+          "Máncora (town)",
+          "Huaquillas (town at -80.2387968, -3.4799599)"
+        ]
+      }
+    },
+    "overlap": {
+      "places_in_multiple_boxes": 45466,
+      "help_points_in_multiple_boxes": 27121,
+      "sum_places_across_26_boxes": 131630,
+      "sum_help_across_26_boxes": 79932,
+      "places_outside_all_boxes": 4,
+      "help_points_outside_all_boxes": 0,
+      "help_rows_saved_by_grouping_lima_callao": 20955
+    },
+    "notes": "Padded rectangles applied to national place points and POI points, including area centroids. Counts include duplicates across rectangles. national.sqlite contains only POIs and builder metadata in these tests.",
+    "tumbes_fts": {
+      "Tumbes*": 553,
+      "name:Tumbes*": 1,
+      "notes": "Before LIMIT. The builder inserts the region string in every indexed detail line. Verify the city and coordinates."
+    }
+  },
+  "pilot": {
+    "code": "PE-TUM",
+    "pin": [
+      "bbox_source.files.DEPARTAMENTOS.shp",
+      "osm_extract"
+    ],
+    "include": [
+      "places.sqlite",
+      "national.sqlite (poi only)"
+    ],
+    "estimated_bytes": 196608,
+    "exclude": "Road rendering, addresses, buildings, elevation, land cover, dams, AED support, Setup, publishing and runtime changes."
+  }
+}

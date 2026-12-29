@@ -1,0 +1,1784 @@
+{
+  "about": "One detailed map of Hungary for discussion in docs/REGIONS-HU.md. No code reads this proposal and it does not ship. country is the recommendation, regions the 20 first-level alternatives and grouped the eight statistical alternatives. All use country_layers. The boxes share the source and hash under bbox_source.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Anonymous GETs. 'opened' means the identified page, file or indicated range was read. 'search only' means only a search result was readable. 'not checked' identifies a missing test or inaccessible source. File measurements refer to the named snapshots.",
+  "codes": {
+    "proposal": "HU (Magyarország) as the country code. Keep eu-hu for the existing packager. Preserve full ISO 3166-2:HU identifiers if split.",
+    "why": "HU is absent from both sets of 52 keys. Checked all 43 suffixes against STATE_CODES in engine/address_search.py and NAMES in packaging/state_maps.py at a6f85ba. Both yield the five collisions below.",
+    "collisions": {
+      "DE": "Debrecen / Delaware",
+      "MI": "Miskolc / Michigan",
+      "NY": "Nyíregyháza / New York",
+      "SD": "Szeged / South Dakota",
+      "VA": "Vas / Virginia"
+    },
+    "verified": "opened ISO Newsletter II-2 pp. 34–35 and Wikipedia via web reader (direct HTTP 403), and the pycountry table directly. Current ISO OBP not checked (HTTP 403). Codes agree, with Csongrád now Csongrád-Csanád. The KSH status list includes Baja and Esztergom as well as the 23 coded cities. No additional codes assumed.",
+    "sources": [
+      {
+        "title": "ISO 3166-2 Newsletter II-2 (2010-06-30)",
+        "url": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-2_2010-06-30.pdf",
+        "verified": "opened via web reader"
+      },
+      {
+        "title": "ISO 3166-2:HU - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2:HU",
+        "verified": "opened via web reader"
+      },
+      {
+        "title": "iso3166-2.json",
+        "url": "https://raw.githubusercontent.com/pycountry/pycountry/main/src/pycountry/databases/iso3166-2.json",
+        "verified": "opened 2026-12-28"
+      },
+      {
+        "title": "ISO Online Browsing Platform",
+        "url": "https://www.iso.org/obp/ui/#iso:code:3166:HU",
+        "verified": "not checked, 403 challenge"
+      },
+      {
+        "title": "Központi Statisztikai Hivatal",
+        "url": "https://www.ksh.hu/teruletiatlasz_megyek",
+        "verified": "opened. Területi atlasz – Megyék. 19 counties, the two naming changes in 2023 and 2026, Csongrád-Csanád, 23 Budapest districts. KSH CC BY 4.0."
+      },
+      {
+        "title": "Központi Statisztikai Hivatal",
+        "url": "https://www.ksh.hu/teruletiatlasz_regiok",
+        "verified": "opened. Területi atlasz – Régiók. Eight NUTS 2 planning regions and membership, Budapest and Pest separate from 2018. KSH CC BY 4.0."
+      },
+      {
+        "title": "8.1.2.2. A települések száma és népessége jogállás szerint, 2026. január 1.",
+        "url": "https://www.ksh.hu/stadat_files/fol/hu/fol0007.html",
+        "verified": "opened. KSH STADAT. 3,155 settlements and 26 in the combined column (25 cities with county rights plus Budapest). KSH CC BY 4.0."
+      },
+      {
+        "title": "A TERÜLETI SZÁMJELRENDSZERBEN ALKALMAZOTT NÓMENKLATÚRÁK",
+        "url": "https://www.ksh.hu/docs/osztalyozasok/teruleti_szamjel/tszj_tartalom_2026.pdf",
+        "verified": "opened. Területi számjelrendszer tartalom, 2026. Page 3 NUTS codes. KSH CC BY 4.0. First connection reset, direct retry succeeded. Web preview unavailable, direct GET worked."
+      },
+      {
+        "title": "Területi számjelrendszer struktúra elemei megnevezésekkel, 2026",
+        "url": "https://www.ksh.hu/docs/osztalyozasok/teruleti_szamjel/teruleti_szamjelrendszer_struktura_elemei_megnevezesekkel_2026.xlsx",
+        "verified": "opened. KSH CC BY 4.0. Anonymous XLSX, 284,318 bytes. 25 Megyei jogú város rows including Baja and Esztergom. First connection reset, direct retry succeeded."
+      }
+    ],
+    "cities_with_county_rights_in_code_list": {
+      "HU-BC": "Békéscsaba",
+      "HU-DE": "Debrecen",
+      "HU-DU": "Dunaújváros",
+      "HU-EG": "Eger",
+      "HU-ER": "Érd",
+      "HU-GY": "Győr",
+      "HU-HV": "Hódmezővásárhely",
+      "HU-KM": "Kecskemét",
+      "HU-KV": "Kaposvár",
+      "HU-MI": "Miskolc",
+      "HU-NK": "Nagykanizsa",
+      "HU-NY": "Nyíregyháza",
+      "HU-PS": "Pécs",
+      "HU-SD": "Szeged",
+      "HU-SF": "Székesfehérvár",
+      "HU-SH": "Szombathely",
+      "HU-SK": "Szolnok",
+      "HU-SN": "Sopron",
+      "HU-SS": "Szekszárd",
+      "HU-ST": "Salgótarján",
+      "HU-TB": "Tatabánya",
+      "HU-VM": "Veszprém",
+      "HU-ZE": "Zalaegerszeg"
+    },
+    "current_names": "Forrás: KSH. County term megye until 2022, vármegye from 1 January 2023, megye again from 1 October 2026. Budapest is the capital. The other cities remain in their counties.",
+    "index_names": "The manifest and carry-over patterns for address indexes accept HU but exclude HU-BU. Two uppercase letters select the US state branch in build_packs.py. The separate eu-hu country is not enabled for publication."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "conditions": "Show the map credit and link OSM copyright. Name and link ODbL with the data, keep notices and offer publicly used derivative databases under ODbL with machine-readable access to the database or all changes under §4.6.",
+      "verified": "opened 2026-12-28",
+      "sources": [
+        {
+          "title": "Copyright and License | OpenStreetMap",
+          "url": "https://www.openstreetmap.org/copyright",
+          "verified": "opened 2026-12-28"
+        },
+        {
+          "title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+          "url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+          "verified": "opened 2026-12-28"
+        },
+        {
+          "title": "GEOFABRIK // Downloads",
+          "url": "https://www.geofabrik.de/en/data/download.html",
+          "verified": "opened 2026-12-28"
+        }
+      ]
+    },
+    "CC-BY-4.0-Lechner": {
+      "name": "Creative Commons Attribution 4.0 International (Lechner)",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Deed - Attribution 4.0 International - Creative Commons",
+      "attribution": "Data Source: © Lechner Knowledge Center. Licensed under CC BY 4.0.",
+      "share_alike": false,
+      "conditions": "The administrative and name records give separate wording for derived material. Use the actual modifier and contact. Credit DDM25 under CC BY and use the hydrography feed’s own wording. Check each release independently.",
+      "verified": "opened 2026-12-28",
+      "licence_text": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "terms": "Retain supplied credits, copyright, licence and disclaimer notices and source links. Link the licence and indicate changes, including previous changes. No endorsement.",
+      "derived_template": "Based on geospatial data provided by Lechner Knowledge Center, modified by [Name your company and contact]. Licensed under CC BY 4.0.",
+      "boxes_credit": "Based on geospatial data provided by Lechner Knowledge Center, modified by Lastbook (hello@lastbook.org). Licensed under CC BY 4.0.",
+      "hydrography_credit": "Creative Commons Attribution 4.0 International (CC BY 4.0). Source: Lechner Knowledge Center Nonprofit Ltd.",
+      "records": [
+        {
+          "title": "INSPIRE Theme Annex I Administrative units -  Dataset of Hungary - Administrative units (2025)",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=au2025_md_0feb6e36-9642-40ba-9c73-33e98d2cb42f",
+          "verified": "opened — national HVD, CC BY 4.0 and credits. 15 m in abstract but 25 m in access text."
+        },
+        {
+          "title": "INSPIRE Theme Annex I Geographical Names -  Dataset of Hungary(2026)",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=gn2026_md_c382b316-f3b0-4439-a4ed-94eb06e1f3c5",
+          "verified": "opened — national HVD, CC BY 4.0 and credits, no fees."
+        },
+        {
+          "title": "INSPIRE Annex II Elevation - Digital Elevation Model (DEM25, 25 m) - Dataset of Hungary",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=ddm25md-8def1182-149f-49fd-b0b0-3ce27cc2601e",
+          "verified": "opened — national high-value dataset, 25 m terrain grid, CC BY 4.0, public access. 5 m source offered commercially."
+        },
+        {
+          "title": "INSPIRE Annex I – Hydrography – National Geospatial Map of Hungary (NGMHu)",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=hydrog_md-fc10775c-f07b-4557-b26f-3237c625b5be",
+          "verified": "opened – Lechner Knowledge Center, dataset HU.HY.NGMHu, published 2026-09-10. No limitations on public access. CC BY 4.0."
+        },
+        {
+          "title": "INSPIRE NGMHu Hydrography Download Service",
+          "url": "https://inspire.lechnerkozpont.hu/inspire/atom/DS_Hydrog.xml",
+          "verified": "opened – “Creative Commons Attribution 4.0 International (CC BY 4.0). Source: Lechner Knowledge Center Nonprofit Ltd.”"
+        },
+        {
+          "title": "INSPIRE dataset Theme Annex III - Buildings 2D - Mesterszállás",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=9umta8-xdmpup-pikwhd-qh7cz9",
+          "verified": "opened — CC BY 4.0 and credit limited to published Mesterszállás pilot. National terms separate."
+        }
+      ]
+    },
+    "CC-BY-4.0-KSH": {
+      "name": "Creative Commons Attribution 4.0 International (public KSH tables)",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Deed - Attribution 4.0 International - Creative Commons",
+      "attribution": "Forrás: KSH",
+      "share_alike": false,
+      "conditions": "KSH §§2 and 3.2 require visible adjacent credit. Alternative www.ksh.hu, with active link online. Excludes custom extracts.",
+      "verified": "opened 2026-12-28",
+      "licence_text": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "terms": "Retain supplied credits, copyright, licence and disclaimer notices and source links. Link the licence and indicate changes, including previous changes. No endorsement.",
+      "source": {
+        "title": "Központi Statisztikai Hivatal",
+        "url": "https://www.ksh.hu/copyright",
+        "verified": "opened. Copyright: Központi Statisztikai Hivatal. Sections 2 and 3.2 require visible “Forrás: KSH” or “www.ksh.hu” with public data, CC BY 4.0. 3.3 excludes custom extracts. First connection reset, direct retry succeeded."
+      }
+    },
+    "CC-BY-4.0-WorldCover": {
+      "name": "Creative Commons Attribution 4.0 International (ESA WorldCover)",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Deed - Attribution 4.0 International - Creative Commons",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "conditions": "Map credit for 2021 v200. Cite Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200.",
+      "verified": "opened 2026-12-28",
+      "licence_text": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "terms": "Retain supplied credits, copyright, licence and disclaimer notices and source links. Link the licence and indicate changes, including previous changes. No endorsement.",
+      "source": {
+        "title": "DATA | WORLDCOVER",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "verified": "opened — 2021 v200, CC BY 4.0, credit and citation. Viewer and Terrascope require login. S3 allows unsigned access."
+      },
+      "doi": "https://doi.org/10.5281/zenodo.7254221"
+    },
+    "OVF-terms": {
+      "name": "OVF data terms, 17 December 2026",
+      "url": "https://www.ovf.hu/kozerdeku/tajekoztatas-adatok-elerhetosegerol--es-felhasznalhatosagarol",
+      "title": "Tájékoztatás adatok elérhetőségéről és felhasználhatóságáról - Országos Vízügyi Főigazgatóság",
+      "attribution": "az adatok az Országos Vízügyi Főigazgatóságtól, mint közfeladatot ellátó szervtől származnak",
+      "share_alike": false,
+      "conditions": "For unchanged data. No commercial sale or onward commercial supply of raw data. For derivatives identify independent processing and disclaim OVF liability for content, accuracy, use and conclusions. No express share-alike found. Exclude from the pack.",
+      "verified": "opened 2026-12-28"
+    },
+    "GISCO-statistical-units": {
+      "name": "Eurostat GISCO statistical units",
+      "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units",
+      "title": "Statistical units - GISCO - Eurostat",
+      "attribution": "© EuroGeographics for the administrative boundaries",
+      "share_alike": false,
+      "conditions": "Non-commercial, non-transferable. Credit in legend and introductory page. Comparison only. Excluded from the pack.",
+      "verified": "opened 2026-12-28"
+    },
+    "CC0-1.0": {
+      "name": "CC0 1.0 Universal (as declared in gbOpen metadata)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "title": "Legal Code - CC0 1.0 Universal - Creative Commons",
+      "attribution": "geoBoundaries — https://www.geoboundaries.org/",
+      "share_alike": false,
+      "conditions": "No credit required by CC0 itself. geoBoundaries requests credit in the product. Original Wikimedia evidence links malformed, underlying grant not checked. Comparison only.",
+      "verified": "opened 2026-12-28",
+      "source": {
+        "title": "Open administrative boundary data | geoBoundaries",
+        "url": "https://www.geoboundaries.org/index.html",
+        "verified": "opened 2026-12-28"
+      }
+    },
+    "not-specified": {
+      "name": "No open redistribution licence verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "No open licence verified in the material opened. Terms behind failed requests not checked. Not usable as found."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Copernicus WorldDEM-30",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "title": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "conditions": "Use the modified notice for tiles, original notice for unmodified data. Pass Article 6 obligations on, including the liability notice and no endorsement. See also Article 7.",
+      "verified": "opened 2026-12-28",
+      "original": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+    }
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/hungary.html",
+    "listing": "https://download.geofabrik.de/europe/hungary/index.html",
+    "licence": "ODbL-1.0",
+    "verified": "opened 2026-12-28",
+    "access": "Anonymous, no API key. Full dated public PBF and MD5 read.",
+    "download": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf",
+    "checksum_url": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf.md5",
+    "bytes": 334080399,
+    "sha256": "958fc745c5653068ce12215d2992cff653dc6c427f7504e53161031bf0fcfe5e",
+    "md5": "80054e948cad0adfc68896db84df6e4f",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "counts_scope": "All tagged objects across nodes, ways and relations in the uncut extract, including any border spill. No deduplication. addr counts test tag presence on the same object. Missing tags do not establish lack of access or coverage.",
+    "counts": {
+      "addr:housenumber": 795042,
+      "with_street": 787532,
+      "with_street_city_and_postcode": 786887,
+      "waterway=dam": 574,
+      "waterway=weir": 361,
+      "man_made=dyke": 512,
+      "landuse=vineyard": 5369,
+      "landuse=orchard": 5052,
+      "emergency=defibrillator": 345,
+      "aed_with_access_key": 43,
+      "aed_with_opening_hours_key": 21,
+      "amenity=hospital": 346,
+      "amenity=pharmacy": 2305,
+      "amenity=drinking_water": 15293,
+      "amenity=fire_station": 372,
+      "amenity=police": 640,
+      "amenity=shelter": 4371,
+      "shelters_with_public_transport_type": 1670,
+      "emergency=ambulance_station": 183
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Digital Elevation Model 25 m (DDM25) - Hungary",
+        "publisher": "Lechner Knowledge Center",
+        "url": "https://inspire.lechnerkozpont.hu/inspire/atom/DS_DEM25.xml",
+        "licence": "CC-BY-4.0-Lechner",
+        "verified": "opened 2026-12-28",
+        "role": "primary",
+        "notes": "National DEM25. Anonymous range GETs read first 65,536 bytes of each ZIP including a TIFF header and XYZ samples. Full rasters and coverage not checked. Do not substitute the commercial 5 m source.",
+        "metadata": {
+          "title": "INSPIRE Annex II Elevation - Digital Elevation Model (DEM25, 25 m) - Dataset of Hungary",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=ddm25md-8def1182-149f-49fd-b0b0-3ce27cc2601e",
+          "verified": "opened — national high-value dataset, 25 m terrain grid, CC BY 4.0, public access. 5 m source offered commercially."
+        },
+        "hvd": {
+          "title": "ddm25_hvd.jsonld",
+          "url": "https://inspire.lechnerkozpont.hu/inspire/hvd/ddm25/ddm25_hvd.jsonld",
+          "verified": "opened — national HVD JSON-LD, CC BY 4.0 on GeoTIFF and XYZ."
+        },
+        "downloads": [
+          {
+            "title": "out_25m.zip",
+            "url": "https://inspire.lechnerkozpont.hu/inspire/atom/data/ddm/out_25m.zip",
+            "verified": "opened — anonymous bytes 0–65535 of 372,436,382. First member 99-4_ddm25.tif has 960 × 640 samples and 25 × 25 scale. CC BY 4.0. Rest not checked."
+          },
+          {
+            "title": "out_xyz.zip",
+            "url": "https://inspire.lechnerkozpont.hu/inspire/atom/data/ddm/out_xyz.zip",
+            "verified": "opened — anonymous bytes 0–65535 of 841,089,313, first member 99-4_ddm25.xyz sample rows read. CC BY 4.0. Rest not checked."
+          }
+        ]
+      },
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "Copernicus / ESA, Airbus and DLR via Sinergise",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened 2026-12-28",
+        "role": "alternative",
+        "notes": "GLO-30 Public (2021), surface heights including buildings and tree canopy. All 36 candidate tile names present. Unsigned S3 index and one 4 KiB header opened. Other tiles not checked. CDSE download requires registration.",
+        "source": {
+          "title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "verified": "opened after one connection reset — Copernicus GLO-30 terms and notices. Registration for CDSE downloads."
+        },
+        "index": {
+          "title": "tileList.txt",
+          "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/tileList.txt",
+          "verified": "opened — public GLO-30 index lists every 1° tile N45–48, E015–023. WorldDEM-30."
+        },
+        "sample": {
+          "title": "Copernicus_DSM_COG_10_N47_00_E019_00_DEM.tif",
+          "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E019_00_DEM/Copernicus_DSM_COG_10_N47_00_E019_00_DEM.tif",
+          "verified": "opened — unsigned bytes 0–4095 of 44,234,408. TIFF header only. WorldDEM-30."
+        }
+      }
+    ],
+    "water": [
+      {
+        "dataset": "NGMHu Hydrography Dataset Feed",
+        "publisher": "Lechner Knowledge Center",
+        "url": "https://inspire.lechnerkozpont.hu/inspire/atom/DLS_Hydrog.xml",
+        "licence": "CC-BY-4.0-Lechner",
+        "verified": "opened 2026-12-28",
+        "role": "primary",
+        "notes": "Use all three EPSG:23700 Shapefile sets together. Anonymous ZIPs read in full, CRC checked. DBF headers count records, not distinct bodies of water.",
+        "metadata": {
+          "title": "INSPIRE Annex I – Hydrography – National Geospatial Map of Hungary (NGMHu)",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=hydrog_md-fc10775c-f07b-4557-b26f-3237c625b5be",
+          "verified": "opened – Lechner Knowledge Center, dataset HU.HY.NGMHu, published 2026-09-10. No limitations on public access. CC BY 4.0."
+        },
+        "rights": {
+          "title": "INSPIRE NGMHu Hydrography Download Service",
+          "url": "https://inspire.lechnerkozpont.hu/inspire/atom/DS_Hydrog.xml",
+          "verified": "opened – “Creative Commons Attribution 4.0 International (CC BY 4.0). Source: Lechner Knowledge Center Nonprofit Ltd.”"
+        },
+        "hvd": {
+          "title": "INSPIRE Annex I – Hydrography – National Geospatial Map of Hungary (NGMHu)",
+          "url": "https://inspire.lechnerkozpont.hu/inspire/hvd/hydrog/hydrog_hvd.jsonld",
+          "verified": "opened – HVD JSON-LD, public national data, three distributions. CC BY 4.0 in CSW and Atom."
+        },
+        "downloads": [
+          {
+            "title": "Lakes - polygon Shapefile package",
+            "url": "https://inspire.lechnerkozpont.hu/inspire/hydrography/lakes_poly.zip",
+            "verified": "opened – anonymous SHP type 5 and 31,992 DBF records. Resumed after timeout, ZIP CRC checked. Lechner CC BY 4.0."
+          },
+          {
+            "title": "Waterways - line Shapefile package",
+            "url": "https://inspire.lechnerkozpont.hu/inspire/hydrography/waterways_line.zip",
+            "verified": "opened – anonymous SHP type 3 and 185,125 DBF records. Resumed after timeout, ZIP CRC checked. Lechner CC BY 4.0."
+          },
+          {
+            "title": "Waterways - polygon Shapefile package",
+            "url": "https://inspire.lechnerkozpont.hu/inspire/hydrography/waterways_poly.zip",
+            "verified": "opened – anonymous SHP type 5 and 12,289 DBF records, ZIP CRC checked. Lechner CC BY 4.0."
+          }
+        ],
+        "catalogue": {
+          "title": "Vízrajz adatbázis | Lechner Tudásközpont",
+          "url": "https://lechnerkozpont.hu/node/1979",
+          "verified": "opened – live national hydrography page links free INSPIRE dataset, superseding older search snippets quoting fees. See CSW for licence."
+        }
+      },
+      {
+        "dataset": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/hungary.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-28",
+        "role": "alternative",
+        "notes": "Anonymous public PBF. Keep separate from any official full-resolution data.",
+        "content": "Mapped water and waterways",
+        "download": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf"
+      },
+      {
+        "dataset": "VGT3 elfogadott – VIZEINK.HU",
+        "publisher": "Országos Vízügyi Főigazgatóság (OVF)",
+        "url": "https://vizeink.hu/vizgyujto-gazdalkodasi-terv-2019-2021/vgt3-elfogadott/",
+        "licence": "OVF-terms",
+        "verified": "opened 2026-12-28",
+        "role": "not usable as found",
+        "notes": "Read public VGT3 water body ZIPs without a key. Restrictions on onward use.",
+        "downloads": [
+          {
+            "title": "Állóvíz víztestek",
+            "url": "https://vizeink.hu/wp-content/uploads/2024/11/AllovizVT.zip",
+            "verified": "opened – anonymous VGT3 standing water polygon SHP and DBF (186 records) after TLS error. OVF terms."
+          },
+          {
+            "title": "Vízfolyás víztestek",
+            "url": "https://vizeink.hu/wp-content/uploads/2024/11/VizfolyasVT.zip",
+            "verified": "opened – VGT3 PolyLine SHP, DBF (921 records). ZIP passed CRC after TLS error and truncated transfer. OVF terms."
+          }
+        ]
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/hungary.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-28",
+        "role": "partial",
+        "notes": "Anonymous PBF. Separate structures, mapped segments and reservoirs. No inference about protection or completeness.",
+        "content": "Dams, weirs and dykes",
+        "download": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf"
+      },
+      {
+        "dataset": "3-9. Völgyzárógátak, fenékküszöbök, tározók, töltések",
+        "publisher": "Országos Vízügyi Főigazgatóság (OVF)",
+        "url": "https://vizeink.hu/wp-content/uploads/2022/10/VGT3/terkepmellekletek/orsz_0309.pdf",
+        "licence": "OVF-terms",
+        "verified": "opened 2026-12-28",
+        "role": "not usable as found",
+        "notes": "Anonymous map PDF and workbook, no redistributable national structure register verified.",
+        "source": {
+          "title": "VGT3 elfogadott – VIZEINK.HU",
+          "url": "https://vizeink.hu/vizgyujto-gazdalkodasi-terv-2019-2021/vgt3-elfogadott/",
+          "verified": "opened – VGT3 plan, GIS downloads and maps. OVF terms apply."
+        },
+        "workbook": {
+          "title": "3-8. Hidromorfológia",
+          "url": "https://vizeink.hu/wp-content/uploads/2022/10/VGT3/mellekletek/3_8_melleklet_Hidromorfologia.xlsx",
+          "verified": "opened – workbook after TLS failures. Water body sheets Vízfolyás and Állóvizek. OVF terms."
+        }
+      },
+      {
+        "dataset": "Közadatkataszter (JSON)",
+        "publisher": "OVF via Nemzeti Közadatportál",
+        "url": "https://opendata.gov.hu/publicdata_api",
+        "licence": "not-specified",
+        "verified": "opened 2026-12-28",
+        "role": "not usable as found",
+        "notes": "Anonymous catalogue JSON, record 15796019-000005 describes flood mapping. Data on request, no open download verified.",
+        "record": "15796019-000005"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/hungary.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-28",
+        "role": "partial",
+        "notes": "Anonymous PBF. Partial polygons only. No inference of specific berry crops.",
+        "content": "Mapped orchards and vineyards",
+        "download": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf"
+      },
+      {
+        "dataset": "DATA | WORLDCOVER",
+        "publisher": "ESA WorldCover consortium via VITO",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0-WorldCover",
+        "verified": "opened 2026-12-28",
+        "role": "land cover",
+        "notes": "2021 v200, 10 m, 11 classes. Public S3 index lists six intersecting tiles. Read first 4 KiB of one without login. Viewer and Terrascope require login. Full files not checked. Generic cropland cannot identify crop types.",
+        "registry": {
+          "title": "ESA WorldCover - Registry of Open Data on AWS",
+          "url": "https://registry.opendata.aws/esa-worldcover-vito/index.html",
+          "verified": "opened — ESA WorldCover v200, VITO public S3. CC BY 4.0."
+        },
+        "index": {
+          "title": "ListBucketResult (S3, ESA_WorldCover_10m_2021_v200_N4)",
+          "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_N4",
+          "verified": "opened — lists 6 WorldCover Map tiles across N45/48 × E015/018/021 (516,338,017 bytes). CC BY 4.0."
+        },
+        "sample": {
+          "title": "ESA_WorldCover_10m_2021_v200_N45E018_Map.tif",
+          "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E018_Map.tif",
+          "verified": "opened — unsigned bytes 0–4095 of 75,430,355. TIFF header only. CC BY 4.0."
+        }
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/hungary.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-28",
+        "role": "primary",
+        "notes": "Anonymous PBF. Coverage and height quality not checked.",
+        "content": "Building footprints and heights where tagged",
+        "download": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf"
+      },
+      {
+        "dataset": "Ingatlan-nyilvántartási térképi adatbázis – épületek | Nemzeti Téradat-ökoszisztéma",
+        "publisher": "Lechner Knowledge Center",
+        "url": "https://data.lechnerkozpont.hu/adatkor/ingatlan-nyilvantartasi-terkepi-adatbazis-epuletek",
+        "licence": "not-specified",
+        "verified": "opened 2026-12-28",
+        "role": "not usable as found",
+        "notes": "National registered footprints without heights. Paid request. No open national bulk file verified."
+      },
+      {
+        "dataset": "Buildings 2D of Mesterszállás",
+        "publisher": "Lechner Knowledge Center",
+        "url": "https://inspire.lechnerkozpont.hu/inspire/atom/DS_Buildings.xml",
+        "licence": "CC-BY-4.0-Lechner",
+        "verified": "opened 2026-12-28",
+        "role": "local sample",
+        "notes": "Mesterszállás only. Read public SHP archive (921 DBF records), no login.",
+        "metadata": {
+          "title": "INSPIRE dataset Theme Annex III - Buildings 2D - Mesterszállás",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=9umta8-xdmpup-pikwhd-qh7cz9",
+          "verified": "opened — CC BY 4.0 and credit limited to published Mesterszállás pilot. National terms separate."
+        },
+        "download": {
+          "title": "Buildings.zip",
+          "url": "https://inspire.lechnerkozpont.hu/inspire/atom/data/Buildings.zip",
+          "verified": "opened — anonymous, 188,064 B, DBF header 921 rows. CC BY 4.0 for pilot."
+        }
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/hungary.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-28",
+        "role": "primary",
+        "notes": "Public PBF. The existing regional builder handles nodes and areas.",
+        "content": "Named places",
+        "download": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf"
+      },
+      {
+        "dataset": "Geographical Names of Hungary (2026)",
+        "publisher": "Lechner Knowledge Center",
+        "url": "https://inspire.lechnerkozpont.hu/inspire/atom/DS_GeographicalNames2026.xml",
+        "licence": "CC-BY-4.0-Lechner",
+        "verified": "opened 2026-12-28",
+        "role": "supplement",
+        "notes": "Anonymous full GeoJSON ZIP. 90,463 EPSG:23700 points, 312 nonblank minority_language_name fields. Includes landforms. Keep separate from the paid FNT1 offering.",
+        "metadata": {
+          "title": "INSPIRE Theme Annex I Geographical Names -  Dataset of Hungary(2026)",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=gn2026_md_c382b316-f3b0-4439-a4ed-94eb06e1f3c5",
+          "verified": "opened — national HVD, CC BY 4.0 and credits, no fees."
+        },
+        "download": "https://inspire.lechnerkozpont.hu/inspire/atom/data/GeographicalNames.2026.geojson.zip",
+        "sha256": "c64e8884550c99d3aeb6c984367cb655f2b7c2f74a2f5f8d8c180df477db9013",
+        "separate_product": {
+          "title": "Magyarország Földrajzinév-tára | Lechner Tudásközpont",
+          "url": "https://lechnerkozpont.hu/oldal/magyarorszag-foldrajzinev-tara",
+          "verified": "opened — FNT1 sold by record, ministerial permission discussed. No open licence established for that product. Distinguish the GN 2026 distribution."
+        }
+      },
+      {
+        "dataset": "Magyarország helységnévtára",
+        "publisher": "Központi Statisztikai Hivatal (KSH)",
+        "url": "https://www.ksh.hu/apps/hntr.egyeb?p_lang=HU&p_sablon=LETOLTES",
+        "licence": "CC-BY-4.0-KSH",
+        "verified": "opened 2026-12-28",
+        "role": "cross-check",
+        "notes": "Forrás: KSH. Public 2026 workbook and signed minority-name list. Settlement identifiers and postal notes, no point geometry.",
+        "download": "https://www.ksh.hu/docs/helysegnevtar/hnt_letoltes_2026.xlsx",
+        "sha256": "bd21f7e80f721093d2d471e4037ffc846c29fbb1d393e4edbd7058259417702d",
+        "aliases": {
+          "title": "Magyarország helységnévtára",
+          "url": "https://www.ksh.hu/apps/hntr.nemzetisegi?p_lang=HU",
+          "verified": "opened. A helységek – helységnévtáblára kiírt – nemzetiségi neveinek listája. KSH CC BY 4.0. Includes Aljmaš and Almasch for Bácsalmás. Web preview unavailable, direct GET worked."
+        }
+      },
+      {
+        "dataset": "Administrative Units 2025",
+        "publisher": "Lechner Knowledge Center",
+        "url": "https://inspire.lechnerkozpont.hu/inspire/atom/DS_AdministrativeUnits2025.xml",
+        "licence": "CC-BY-4.0-Lechner",
+        "verified": "opened 2026-12-28",
+        "role": "boundaries",
+        "notes": "Public 2025 GeoJSON ZIP, all 20 county-level units. See bbox_source. Separate paid catalogue product has different conditions.",
+        "download": "https://inspire.lechnerkozpont.hu/inspire/atom/data/AdministrativeUnits2025.geojson.zip",
+        "metadata": {
+          "title": "INSPIRE Theme Annex I Administrative units -  Dataset of Hungary - Administrative units (2025)",
+          "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=au2025_md_0feb6e36-9642-40ba-9c73-33e98d2cb42f",
+          "verified": "opened — national HVD, CC BY 4.0 and credits. 15 m in abstract but 25 m in access text."
+        },
+        "separate_product": {
+          "title": "Magyar közigazgatási határok | Lechner Tudásközpont",
+          "url": "https://lechnerkozpont.hu/oldal/magyar-kozigazgatasi-hatarok",
+          "verified": "opened — separately priced administrative polygons by resolution and level. Do not apply those terms to the INSPIRE distribution."
+        }
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/hungary.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-28",
+        "role": "primary",
+        "notes": "Use the public PBF at build time. Road rendering is outside the two-table pilot.",
+        "content": "Roads and paths",
+        "download": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/hungary.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-28",
+        "role": "candidate",
+        "notes": "Public PBF. Future partial index from points and mapped buildings after geometry, duplication and spelling checks. No address index built.",
+        "content": "addr:housenumber, addr:street, addr:city, addr:postcode",
+        "download": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf"
+      },
+      {
+        "dataset": "Elérési hely adatbázis (EHA) | Lechner Tudásközpont",
+        "publisher": "Lechner Knowledge Center",
+        "url": "https://lechnerkozpont.hu/oldal/eleresi-hely-adatbazis-eha",
+        "licence": "not-specified",
+        "verified": "opened 2026-12-28",
+        "role": "not usable as found",
+        "notes": "EHA points in EOV, paid per record. Neither a public bulk file nor permission to redistribute verified."
+      },
+      {
+        "dataset": "A központi címregiszter kialakítása | Lechner Tudásközpont",
+        "publisher": "Lechner Knowledge Center",
+        "url": "https://lechnerkozpont.hu/oldal/cimregiszter",
+        "licence": "not-specified",
+        "verified": "opened 2026-12-28",
+        "role": "not usable as found",
+        "notes": "Public central address register project description. Anonymous bulk data and licence not verified."
+      },
+      {
+        "dataset": "Magyar Posta Zrt. - Partner_Extra",
+        "publisher": "Magyar Posta Zrt.",
+        "url": "https://secure.posta.hu/partnerextra",
+        "licence": "not-specified",
+        "verified": "opened 2026-12-28",
+        "role": "not usable as found",
+        "notes": "Anonymous XML downloads, reference for spellings and four-digit text only. No verified right to redistribute. No house points.",
+        "description": {
+          "title": "Magyar Posta Zrt. - Partner Extra leírás",
+          "url": "https://www.posta.hu/partnerextra_leiras",
+          "verified": "opened. XML layouts, §§4.2–4.4. Daily updates, §6. No open licence verified. Connection reset on first attempt, HTTP 200 on retry."
+        },
+        "files": [
+          {
+            "title": "StreetNames.xml",
+            "url": "https://httpmegosztas.posta.hu/PartnerExtra/Out/StreetNames.xml",
+            "verified": "opened. Initial partial transfer timed out. Full HTTP 200 on retry, 124,137 street records, 3,072 distinct postcodes from 1007 to 9985, no house numbers or coordinates. No open licence verified."
+          },
+          {
+            "title": "ZipCodes.xml",
+            "url": "https://httpmegosztas.posta.hu/PartnerExtra/Out/ZipCodes.xml",
+            "verified": "opened. 3,818 distinct four-digit codes, 0750–9985, 341 rows with multiple city names separated by a vertical bar. No open licence verified. Connection reset on first attempt, HTTP 200 on retry."
+          },
+          {
+            "title": "StreetTypes.xml",
+            "url": "https://httpmegosztas.posta.hu/PartnerExtra/Out/StreetTypes.xml",
+            "verified": "opened. Includes utca, út, tér, körút and sétány. No open licence verified. Connection reset on first attempt, HTTP 200 on retry."
+          }
+        ]
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/hungary.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-28",
+        "role": "primary",
+        "notes": "Public PBF. The regional builder filters transport shelters and keeps ambulance stations distinct. It does not import emergency=defibrillator. Access and hours need separate handling.",
+        "content": "Help points, including hospitals, pharmacies and drinking water",
+        "download": "https://download.geofabrik.de/europe/hungary/hungary-261227.osm.pbf"
+      },
+      {
+        "dataset": "Már elérhető az Életmentő alkalmazás legújabb verziója - ORSZÁGOS MENTŐSZOLGÁLAT",
+        "url": "https://www.mentok.hu/mar-elerheto-az-eletmento-alkalmazas-legujabb-verzioja/",
+        "publisher": "Országos Mentőszolgálat",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "search only, direct connections timed out",
+        "notes": "Search result describes the ÉletMentő locator. No anonymous export or reuse terms verified."
+      }
+    ]
+  },
+  "emergency": {
+    "number": "112",
+    "source": {
+      "title": "Mi a 112-es segélyhívószám? | A Rendőrség hivatalos honlapja",
+      "url": "https://www.police.hu/hu/112",
+      "verified": "opened 2026-12-28"
+    },
+    "note": "Hungarian police guidance. Reference only."
+  },
+  "addressing": {
+    "order": "Single line: postcode, locality, street name and type, house number. KSH gives 1024 Budapest, Keleti Károly utca 5–7. On a domestic letter the recipient precedes locality, street and number, then postcode last.",
+    "postal_code": {
+      "format": "Four digits as text. Do not enforce the observed endpoints. StreetNames.xml contains 1007–9985, ZipCodes.xml also has 0750. Several localities share 9982.",
+      "example_pattern": "^[0-9]{4}$",
+      "source": {
+        "title": "Hungary",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/hunEn.pdf",
+        "verified": "opened. UPU sheet 01/2012. Four digits, locality before street before postcode, floor and apartment example. Reference only.",
+        "dataset": "Hungary (01/2012)",
+        "publisher": "Universal Postal Union",
+        "licence": "n/a"
+      }
+    },
+    "sources": [
+      {
+        "title": "Központi Statisztikai Hivatal",
+        "url": "https://www.ksh.hu/elerhetoseg",
+        "verified": "opened. KSH contact page, “A Központi Statisztikai Hivatal elérhetőségei, ügyfélfogadási idő”. Single-line street number range, slash suffix and separate postal address. Reference only."
+      },
+      {
+        "title": "Magyar Posta Zrt. - Helyes címzés",
+        "url": "https://www.posta.hu/ugyfelszolgalat/helyes_cimzes",
+        "verified": "opened. Letter addressing guide, special codes and P.O. boxes. Reference only."
+      },
+      {
+        "title": "A Magyar Posta Zrt. Tájékoztatója a levélküldemények helyes címzéséről, feladásra történő előkészítéséről és a gépi feldolgozásra való alkalmasság feltételeiről, valamint a vonalkódos küldeményazonosítók, postai formanyomtatványok előállításáról",
+        "url": "https://www.posta.hu/static/internet/download/HU_Helyes_cimzes_2024_08.pdf",
+        "verified": "opened. v4.0, May 2026, §1.2.2 p.5. Domestic envelope order, street types and subunits. Reference only. Connection reset on first attempt, HTTP 200 on retry."
+      },
+      {
+        "title": "StreetNames.xml",
+        "url": "https://httpmegosztas.posta.hu/PartnerExtra/Out/StreetNames.xml",
+        "verified": "opened. Initial partial transfer timed out. Full HTTP 200 on retry, 124,137 street records, 3,072 distinct postcodes from 1007 to 9985, no house numbers or coordinates. No open licence verified."
+      },
+      {
+        "title": "ZipCodes.xml",
+        "url": "https://httpmegosztas.posta.hu/PartnerExtra/Out/ZipCodes.xml",
+        "verified": "opened. 3,818 distinct four-digit codes, 0750–9985, 341 rows with multiple city names separated by a vertical bar. No open licence verified. Connection reset on first attempt, HTTP 200 on retry."
+      },
+      {
+        "title": "StreetTypes.xml",
+        "url": "https://httpmegosztas.posta.hu/PartnerExtra/Out/StreetTypes.xml",
+        "verified": "opened. Includes utca, út, tér, körút and sétány. No open licence verified. Connection reset on first attempt, HTTP 200 on retry."
+      }
+    ],
+    "house_number": "Keep ranges, slash letters and separate building, stair, floor and door fields. Preserve district. A postal box gives no premises point.",
+    "letters": "Preserve Unicode names and aliases. Secondary Hungarian search keys fold á é í ó ö ő ú ü ű to a e i o o o u u u. Keep út and utca distinct.",
+    "current_code": "US number-first takes 1055 for a house. German-order lookup recognises only five-digit postcodes when present and can take a door number as the house. Both lose ő and ű. find_addresses uses us or de-1 only. Hungarian normalisation would need matching reader and writer changes."
+  },
+  "catalogues": [
+    {
+      "title": "geoportal.gov.hu",
+      "url": "https://geoportal.gov.hu/",
+      "verified": "not checked — DNS lookup failed for geoportal.gov.hu"
+    },
+    {
+      "title": "E-építés portál | Az építésügy portálja",
+      "url": "https://www.e-epites.hu/",
+      "verified": "opened — E-építés portal and service links. No redistribution grant established here."
+    },
+    {
+      "title": "kozadat.hu",
+      "url": "https://kozadat.hu/kereso/",
+      "verified": "opened — search interface asks for JavaScript, results not checked. No data licence inferred."
+    },
+    {
+      "title": "data.gov.hu",
+      "url": "https://data.gov.hu/",
+      "verified": "not checked — data.gov.hu connection timed out"
+    },
+    {
+      "title": "INSPIRE Magyarország",
+      "url": "https://inspire.gov.hu/",
+      "verified": "opened — national INSPIRE catalogue entry point. Terms checked per record."
+    },
+    {
+      "title": "Üdvözöljük - Nemzeti Közadatportál",
+      "url": "https://opendata.gov.hu/",
+      "verified": "opened — national portal, no site-wide reuse right inferred."
+    },
+    {
+      "title": "CKAN package_search — Lechner",
+      "url": "https://opendata.gov.hu/api/3/action/package_search?q=Lechner&rows=8",
+      "verified": "opened — anonymous CKAN query returned contracts and name samples, both license_id=notspecified."
+    },
+    {
+      "title": "Minták-Magyarország Földrajznév-tára - Adatkészlet - Nemzeti Közadatportál",
+      "url": "https://opendata.gov.hu/dataset/9bc02c81-be29-4150-af79-53e713172d6b",
+      "verified": "opened — phonetic sample PDF record says “License not specified”. Portal terms §II allow unrestricted use when no specific terms apply. No national dataset here. PDF not checked."
+    },
+    {
+      "title": "CKAN package_search — címregiszter",
+      "url": "https://opendata.gov.hu/api/3/action/package_search?q=c%C3%ADmregiszter&rows=10",
+      "verified": "opened — anonymous CKAN query for címregiszter returned zero hits. No general conclusion on availability."
+    },
+    {
+      "title": "403 Forbidden",
+      "url": "https://inspire.lechnerkozpont.hu/inspire/atom/",
+      "verified": "search only — directory listing seen in results, HTTP 403 directly. Individual XML feeds worked."
+    },
+    {
+      "title": "403 Forbidden",
+      "url": "https://inspire.lechnerkozpont.hu/inspire/atom/data/",
+      "verified": "search only — directory listing seen in results, HTTP 403 directly. Individual downloads worked."
+    }
+  ],
+  "bbox_source": {
+    "dataset": "Administrative Units 2025",
+    "publisher": "Lechner Knowledge Center",
+    "url": "https://inspire.lechnerkozpont.hu/inspire/atom/DS_AdministrativeUnits2025.xml",
+    "metadata": {
+      "title": "INSPIRE Theme Annex I Administrative units -  Dataset of Hungary - Administrative units (2025)",
+      "url": "https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&request=GetRecordById&version=2.0.2&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full&id=au2025_md_0feb6e36-9642-40ba-9c73-33e98d2cb42f",
+      "verified": "opened — national HVD, CC BY 4.0 and credits. 15 m in abstract but 25 m in access text."
+    },
+    "licence": "CC-BY-4.0-Lechner",
+    "attribution": "Based on geospatial data provided by Lechner Knowledge Center, modified by Lastbook (hello@lastbook.org). Licensed under CC BY 4.0.",
+    "verified": "opened 2026-12-28",
+    "access": "Anonymous GET, no account or API key. Archive length measured on download.",
+    "download": "https://inspire.lechnerkozpont.hu/inspire/atom/data/AdministrativeUnits2025.geojson.zip",
+    "archive_bytes": 8025146,
+    "archive_sha256": "411a2cabd8503b91dd2ef43d11421e09186ac883be650622e76784c006f21d82",
+    "file": "AU.AdministrativeUnits.2025.geojson",
+    "bytes": 30276644,
+    "sha256": "a4ce979ceed2d47b1924b64f5f955a0e2daa1b4f0016f88337c0f356530c8086",
+    "features": 3581,
+    "adm1_features": 20,
+    "adm1_polygons": 20,
+    "method": "Use gml_id HU.AU.CY.County and match namn to ISO names at that level. Country HU.AU.BR.1 equals the union. For NUTS 2 select localid Magyarország régiói. Transform every vertex EPSG:23700 to EPSG:4326, pyproj 3.8.0 / PROJ 9.8.1, always_xy, HD72 to WGS 84 (4). Take coordinate extrema, subtract 0.15 from west and south then floor to 0.01, add 0.15 to east and north then ceil to 0.01. No pre-rounding.",
+    "cross_check": "Eurostat GISCO NUTS 2024 level 3, 1:1 million, 20 HU features. All edges agree within 0.001°. Comparison only. © EuroGeographics for the administrative boundaries",
+    "comparisons": [
+      {
+        "title": "Territorial units for statistics (NUTS) - GISCO - Eurostat",
+        "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics",
+        "verified": "opened 2026-12-28",
+        "download": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_01M_2024_4326_LEVL_3.geojson",
+        "licence": "GISCO-statistical-units",
+        "role": "not usable as found",
+        "publisher": "Eurostat / GISCO"
+      },
+      {
+        "title": "Open administrative boundary data | geoBoundaries",
+        "url": "https://www.geoboundaries.org/index.html",
+        "verified": "opened 2026-12-28",
+        "dataset": "geoBoundaries gbOpen HUN-ADM1-22733592",
+        "metadata": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/HUN/ADM1/geoBoundaries-HUN-ADM1-metaData.json",
+        "download": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/HUN/ADM1/geoBoundaries-HUN-ADM1.geojson",
+        "sha256": "15c40159042264012cd200e0ceb4df892b0ee2514a584e25dc8f074b6763b13d",
+        "licence": "CC0-1.0",
+        "role": "not usable as found",
+        "notes": "Metadata reports 20 units. Only 19 features in the GeoJSON (also in the ZIP), no HU-BU. Excluded. Original CC0 source not checked because the metadata lacks a valid link.",
+        "archive": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/HUN/ADM1/geoBoundaries-HUN-ADM1-all.zip",
+        "publisher": "William & Mary geoLab"
+      },
+      {
+        "title": "Download OpenStreetMap for Hungary | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/europe/hungary.html",
+        "verified": "opened 2026-12-28",
+        "download": "https://download.geofabrik.de/europe/hungary/hungary.geojson",
+        "notes": "Clipping polygon only. The current packager uses the rounded Geofabrik extent.",
+        "bbox": {
+          "west": 16.10845,
+          "south": 45.73207,
+          "east": 22.90649,
+          "north": 48.58921
+        },
+        "publisher": "Geofabrik"
+      }
+    ],
+    "features_description": "3,581 MultiPolygons, including 20 county-level units. One polygon per county-level unit. Budapest appears as Budapest Vármegye in the source label. Use the KSH capital category.",
+    "reference_period": "2025-09-01 to 2025-12-31 (feature lifespan fields)",
+    "member_polygons": "One per feature at county level. The country polygon is counted separately.",
+    "credit_changes": "Selected features and projected EOV to geographic coordinates. Computed and padded envelopes and compared point locations."
+  },
+  "country": {
+    "code": "HU",
+    "name": "Hungary",
+    "name_hu": "Magyarország",
+    "admin_level": "country",
+    "inspire_id": "HU.AU.BR.1",
+    "polygons_in_source": 1,
+    "interior_rings": 0,
+    "bbox": {
+      "west": 16.113861298816808,
+      "south": 45.737111714190064,
+      "east": 22.896502678159667,
+      "north": 48.58524094969025
+    },
+    "bbox_with_margin": {
+      "west": 15.96,
+      "south": 45.58,
+      "east": 23.05,
+      "north": 48.74
+    },
+    "layers": "country_layers",
+    "members": [
+      "HU-BA",
+      "HU-BE",
+      "HU-BK",
+      "HU-BU",
+      "HU-BZ",
+      "HU-CS",
+      "HU-FE",
+      "HU-GS",
+      "HU-HB",
+      "HU-HE",
+      "HU-JN",
+      "HU-KE",
+      "HU-NO",
+      "HU-PE",
+      "HU-SO",
+      "HU-SZ",
+      "HU-TO",
+      "HU-VA",
+      "HU-VE",
+      "HU-ZA"
+    ],
+    "bbox_source": "bbox_source",
+    "packaging_id": "eu-hu"
+  },
+  "regions": [
+    {
+      "code": "HU-BA",
+      "name": "Baranya",
+      "name_hu": "Baranya megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.20",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 17.624762414524497,
+        "south": 45.737111714190064,
+        "east": 18.868299084760125,
+        "north": 46.41725936098449
+      },
+      "bbox_with_margin": {
+        "west": 17.47,
+        "south": 45.58,
+        "east": 19.02,
+        "north": 46.57
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU23",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-BE",
+      "name": "Békés",
+      "name_hu": "Békés megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.18",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.40756946049338,
+        "south": 46.24272642570451,
+        "east": 21.688956212556093,
+        "north": 47.23228989942254
+      },
+      "bbox_with_margin": {
+        "west": 20.25,
+        "south": 46.09,
+        "east": 21.84,
+        "north": 47.39
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU33",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-BK",
+      "name": "Bács-Kiskun",
+      "name_hu": "Bács-Kiskun megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.8",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.732790298195702,
+        "south": 45.90478182787808,
+        "east": 20.159956872907074,
+        "north": 47.13412719538722
+      },
+      "bbox_with_margin": {
+        "west": 18.58,
+        "south": 45.75,
+        "east": 20.31,
+        "north": 47.29
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU33",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-BU",
+      "name": "Budapest",
+      "name_hu": "Budapest",
+      "admin_level": "capital city",
+      "inspire_id": "HU.AU.CY.5",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.92609271319319,
+        "south": 47.34943649625631,
+        "east": 19.334497386971268,
+        "north": 47.61303366700739
+      },
+      "bbox_with_margin": {
+        "west": 18.77,
+        "south": 47.19,
+        "east": 19.49,
+        "north": 47.77
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU11",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-BZ",
+      "name": "Borsod-Abaúj-Zemplén",
+      "name_hu": "Borsod-Abaúj-Zemplén megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.6",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.051886064078506,
+        "south": 47.64267521425472,
+        "east": 22.129214170159926,
+        "north": 48.58524094969025
+      },
+      "bbox_with_margin": {
+        "west": 19.9,
+        "south": 47.49,
+        "east": 22.28,
+        "north": 48.74
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU31",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-CS",
+      "name": "Csongrád-Csanád",
+      "name_hu": "Csongrád-Csanád megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.12",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.638173444491642,
+        "south": 46.115793174703754,
+        "east": 20.775582625557035,
+        "north": 46.812023116042035
+      },
+      "bbox_with_margin": {
+        "west": 19.48,
+        "south": 45.96,
+        "east": 20.93,
+        "north": 46.97
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU33",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-FE",
+      "name": "Fejér",
+      "name_hu": "Fejér megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.11",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.033714079433903,
+        "south": 46.68721572594796,
+        "east": 18.967479746269873,
+        "north": 47.577066372886236
+      },
+      "bbox_with_margin": {
+        "west": 17.88,
+        "south": 46.53,
+        "east": 19.12,
+        "north": 47.73
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU21",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-GS",
+      "name": "Győr-Moson-Sopron",
+      "name_hu": "Győr-Moson-Sopron megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.9",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 16.421544929875026,
+        "south": 47.27223269029453,
+        "east": 17.936474887233143,
+        "north": 48.02245920005836
+      },
+      "bbox_with_margin": {
+        "west": 16.27,
+        "south": 47.12,
+        "east": 18.09,
+        "north": 48.18
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU22",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-HB",
+      "name": "Hajdú-Bihar",
+      "name_hu": "Hajdú-Bihar megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.3",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.823203645827284,
+        "south": 46.94122913286051,
+        "east": 22.12971962799281,
+        "north": 47.96486809482983
+      },
+      "bbox_with_margin": {
+        "west": 20.67,
+        "south": 46.79,
+        "east": 22.28,
+        "north": 48.12
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU32",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-HE",
+      "name": "Heves",
+      "name_hu": "Heves megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.2",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.570935650339884,
+        "south": 47.42046480051095,
+        "east": 20.771697494462632,
+        "north": 48.15384926727121
+      },
+      "bbox_with_margin": {
+        "west": 19.42,
+        "south": 47.27,
+        "east": 20.93,
+        "north": 48.31
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU31",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-JN",
+      "name": "Jász-Nagykun-Szolnok",
+      "name_hu": "Jász-Nagykun-Szolnok megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.10",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.651040863131794,
+        "south": 46.75448184891316,
+        "east": 21.030260031455498,
+        "north": 47.682588910039435
+      },
+      "bbox_with_margin": {
+        "west": 19.5,
+        "south": 46.6,
+        "east": 21.19,
+        "north": 47.84
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU32",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-KE",
+      "name": "Komárom-Esztergom",
+      "name_hu": "Komárom-Esztergom megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.13",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 17.870234827701218,
+        "south": 47.3329769082254,
+        "east": 18.941474779445677,
+        "north": 47.822751705333964
+      },
+      "bbox_with_margin": {
+        "west": 17.72,
+        "south": 47.18,
+        "east": 19.1,
+        "north": 47.98
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU21",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-NO",
+      "name": "Nógrád",
+      "name_hu": "Nógrád megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.4",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.927903850595687,
+        "south": 47.6877828241607,
+        "east": 20.093061499000687,
+        "north": 48.25007844079209
+      },
+      "bbox_with_margin": {
+        "west": 18.77,
+        "south": 47.53,
+        "east": 20.25,
+        "north": 48.41
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU31",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-PE",
+      "name": "Pest",
+      "name_hu": "Pest megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.7",
+      "polygons_in_source": 1,
+      "interior_rings": 1,
+      "bbox": {
+        "west": 18.688432579736038,
+        "south": 46.944133028048284,
+        "east": 20.112708595493874,
+        "north": 48.05868058052547
+      },
+      "bbox_with_margin": {
+        "west": 18.53,
+        "south": 46.79,
+        "east": 20.27,
+        "north": 48.21
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU12",
+      "margin_box_contains": [
+        "HU-BU"
+      ],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-SO",
+      "name": "Somogy",
+      "name_hu": "Somogy megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.14",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 16.875264825727587,
+        "south": 45.8480301296053,
+        "east": 18.21283753115481,
+        "north": 46.99730313232842
+      },
+      "bbox_with_margin": {
+        "west": 16.72,
+        "south": 45.69,
+        "east": 18.37,
+        "north": 47.15
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU23",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-SZ",
+      "name": "Szabolcs-Szatmár-Bereg",
+      "name_hu": "Szabolcs-Szatmár-Bereg megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.19",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.078973913546037,
+        "south": 47.59168458182562,
+        "east": 22.896502678159667,
+        "north": 48.42570315071282
+      },
+      "bbox_with_margin": {
+        "west": 20.92,
+        "south": 47.44,
+        "east": 23.05,
+        "north": 48.58
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU32",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-TO",
+      "name": "Tolna",
+      "name_hu": "Tolna megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.17",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.001369835913568,
+        "south": 46.10820715214952,
+        "east": 19.006245698482815,
+        "north": 46.86011136463933
+      },
+      "bbox_with_margin": {
+        "west": 17.85,
+        "south": 45.95,
+        "east": 19.16,
+        "north": 47.02
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU23",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-VA",
+      "name": "Vas",
+      "name_hu": "Vas megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.16",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 16.113861298816808,
+        "south": 46.71422029712553,
+        "east": 17.2954099072348,
+        "north": 47.46056258534737
+      },
+      "bbox_with_margin": {
+        "west": 15.96,
+        "south": 46.56,
+        "east": 17.45,
+        "north": 47.62
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU22",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-VE",
+      "name": "Veszprém",
+      "name_hu": "Veszprém megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.1",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 17.07298327985561,
+        "south": 46.74778839865931,
+        "east": 18.261663465345116,
+        "north": 47.485836497327476
+      },
+      "bbox_with_margin": {
+        "west": 16.92,
+        "south": 46.59,
+        "east": 18.42,
+        "north": 47.64
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU21",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU-ZA",
+      "name": "Zala",
+      "name_hu": "Zala megye",
+      "admin_level": "county",
+      "inspire_id": "HU.AU.CY.15",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 16.361849315476903,
+        "south": 46.29101627639626,
+        "east": 17.419069285608742,
+        "north": 47.048709942799036
+      },
+      "bbox_with_margin": {
+        "west": 16.21,
+        "south": 46.14,
+        "east": 17.57,
+        "north": 47.2
+      },
+      "layers": "country_layers",
+      "country": "Hungary",
+      "country_iso": "HU",
+      "nuts_2": "HU22",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    }
+  ],
+  "grouped": [
+    {
+      "code": "HU11",
+      "name": "Budapest",
+      "name_hu": "Budapest",
+      "admin_level": "NUTS 2",
+      "inspire_id": "HU.AU.RG.4",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.92609271319319,
+        "south": 47.34943649625631,
+        "east": 19.334497386971268,
+        "north": 47.61303366700739
+      },
+      "bbox_with_margin": {
+        "west": 18.77,
+        "south": 47.19,
+        "east": 19.49,
+        "north": 47.77
+      },
+      "layers": "country_layers",
+      "members": [
+        "HU-BU"
+      ],
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU12",
+      "name": "Pest",
+      "name_hu": "Pest",
+      "admin_level": "NUTS 2",
+      "inspire_id": "HU.AU.RG.8",
+      "polygons_in_source": 1,
+      "interior_rings": 1,
+      "bbox": {
+        "west": 18.688432579736038,
+        "south": 46.944133028048284,
+        "east": 20.112708595493874,
+        "north": 48.05868058052547
+      },
+      "bbox_with_margin": {
+        "west": 18.53,
+        "south": 46.79,
+        "east": 20.27,
+        "north": 48.21
+      },
+      "layers": "country_layers",
+      "members": [
+        "HU-PE"
+      ],
+      "margin_box_contains": [
+        "HU11"
+      ],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU21",
+      "name": "Közép-Dunántúl",
+      "name_hu": "Közép-Dunántúl",
+      "admin_level": "NUTS 2",
+      "inspire_id": "HU.AU.RG.2",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 17.07298327985561,
+        "south": 46.68721572594796,
+        "east": 18.967479746269873,
+        "north": 47.822751705333964
+      },
+      "bbox_with_margin": {
+        "west": 16.92,
+        "south": 46.53,
+        "east": 19.12,
+        "north": 47.98
+      },
+      "layers": "country_layers",
+      "members": [
+        "HU-FE",
+        "HU-KE",
+        "HU-VE"
+      ],
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU22",
+      "name": "Nyugat-Dunántúl",
+      "name_hu": "Nyugat-Dunántúl",
+      "admin_level": "NUTS 2",
+      "inspire_id": "HU.AU.RG.6",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 16.113861298816808,
+        "south": 46.29101627639626,
+        "east": 17.936474887233143,
+        "north": 48.02245920005836
+      },
+      "bbox_with_margin": {
+        "west": 15.96,
+        "south": 46.14,
+        "east": 18.09,
+        "north": 48.18
+      },
+      "layers": "country_layers",
+      "members": [
+        "HU-GS",
+        "HU-VA",
+        "HU-ZA"
+      ],
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU23",
+      "name": "Dél-Dunántúl",
+      "name_hu": "Dél-Dunántúl",
+      "admin_level": "NUTS 2",
+      "inspire_id": "HU.AU.RG.1",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 16.875264825727587,
+        "south": 45.737111714190064,
+        "east": 19.006245698482815,
+        "north": 46.99730313232842
+      },
+      "bbox_with_margin": {
+        "west": 16.72,
+        "south": 45.58,
+        "east": 19.16,
+        "north": 47.15
+      },
+      "layers": "country_layers",
+      "members": [
+        "HU-BA",
+        "HU-SO",
+        "HU-TO"
+      ],
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU31",
+      "name": "Észak-Magyarország",
+      "name_hu": "Észak-Magyarország",
+      "admin_level": "NUTS 2",
+      "inspire_id": "HU.AU.RG.5",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.927903850595687,
+        "south": 47.42046480051095,
+        "east": 22.129214170159926,
+        "north": 48.58524094969025
+      },
+      "bbox_with_margin": {
+        "west": 18.77,
+        "south": 47.27,
+        "east": 22.28,
+        "north": 48.74
+      },
+      "layers": "country_layers",
+      "members": [
+        "HU-BZ",
+        "HU-HE",
+        "HU-NO"
+      ],
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU32",
+      "name": "Észak-Alföld",
+      "name_hu": "Észak-Alföld",
+      "admin_level": "NUTS 2",
+      "inspire_id": "HU.AU.RG.7",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.651040863131794,
+        "south": 46.75448184891316,
+        "east": 22.896502678159667,
+        "north": 48.42570315071282
+      },
+      "bbox_with_margin": {
+        "west": 19.5,
+        "south": 46.6,
+        "east": 23.05,
+        "north": 48.58
+      },
+      "layers": "country_layers",
+      "members": [
+        "HU-HB",
+        "HU-JN",
+        "HU-SZ"
+      ],
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "HU33",
+      "name": "Dél-Alföld",
+      "name_hu": "Dél-Alföld",
+      "admin_level": "NUTS 2",
+      "inspire_id": "HU.AU.RG.3",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.732790298195702,
+        "south": 45.90478182787808,
+        "east": 21.688956212556093,
+        "north": 47.23228989942254
+      },
+      "bbox_with_margin": {
+        "west": 18.58,
+        "south": 45.75,
+        "east": 21.84,
+        "north": 47.39
+      },
+      "layers": "country_layers",
+      "members": [
+        "HU-BE",
+        "HU-BK",
+        "HU-CS"
+      ],
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source"
+    }
+  ],
+  "boundary_notes": [
+    "Country is one polygon without interior rings. No detached or overseas unit in this snapshot. Pest has the sole county hole, equal to Budapest. Each margin_box_contains entry denotes another whole padded rectangle.",
+    "The existing eu-hu clipping envelope is slightly larger than the official extent. A rectangle is not a membership test. An extract can include neighbouring objects and cannot supply all surrounding streets in the margin."
+  ],
+  "pilot": {
+    "region": "HU",
+    "scope": "Places and help points only. No app, pack or index built.",
+    "inputs": [
+      "osm_extract",
+      "bbox_source"
+    ],
+    "method": "tools/build_places_region.py at a6f85ba with pyosmium 4.4.0, --region Hungary, new output directory and no bbox filter. Lechner geometries used only in checks after the run. Both PRAGMA integrity_check results ok.",
+    "files": {
+      "places.sqlite": {
+        "bytes": 3559424,
+        "offered": 20356,
+        "rows": 20355,
+        "outside_country_polygon": 734,
+        "sha256": "cdeecfb8ca4391f09720cd08d0724463f2b502e67e4dd14018daeabf5829065c"
+      },
+      "national.sqlite": {
+        "bytes": 4386816,
+        "offered": 43679,
+        "rows": 43667,
+        "outside_country_polygon": 131,
+        "sha256": "903e0df7c246c695a3aa3afd7a71be1dbdb207979d333e47ac7fbd51755246b1"
+      }
+    },
+    "total_bytes": 7946240,
+    "notes": "Uncompressed scratch files. Stored row counts follow INSERT OR IGNORE. Two city rows for Budapest. Gyor matched Győr. Not checked: repeat build, installed UI and full pack size. Outside means the stored point did not intersect the transformed HU.AU.BR.1 geometry, including its boundary."
+  },
+  "overlap": {
+    "method": "Count each stored point once in each containing padded rectangle, edges inclusive. Counts for a group are summed over its maps. Each multi_box value counts source rows with two or more hits, once per source row.",
+    "country": {
+      "boxes": 1,
+      "places": 20355,
+      "pois": 43667
+    },
+    "regions": {
+      "boxes": 20,
+      "intersecting_pairs": 68,
+      "places": 55233,
+      "pois": 122896,
+      "multi_box_places": 18920,
+      "multi_box_pois": 40142
+    },
+    "grouped": {
+      "boxes": 8,
+      "intersecting_pairs": 18,
+      "places": 45169,
+      "pois": 106022,
+      "multi_box_places": 16028,
+      "multi_box_pois": 35528
+    }
+  }
+}

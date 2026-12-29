@@ -1,0 +1,1555 @@
+{
+  "about": "Colombia, one proposed map per department and one for the capital district. For discussion in docs/REGIONS-CO.md. No code reads this file and nothing ships. The country prefix is metadata only. Each region uses the common bbox_source and country_layers, with Bogotá supplements limited to CO-DC.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Anonymous publisher pages, service responses and files checked on 28 December 2026 UTC. 'opened' describes what was read, 'search only' an unconfirmed search result, 'not checked' a gap. A sampled response does not establish full coverage. Repository checks at 7abe0b4.",
+  "codes": {
+    "proposal": "ISO 3166-2:CO, 32 departments plus the capital district. Keep the entire hyphenated code.",
+    "why": "CO means Colorado and DC means District of Columbia in both engine/address_search.py STATE_CODES and packaging/state_maps.py NAMES. Only DC collides as an exact suffix. None of the 33 full codes collide. Never truncate to two letters.",
+    "index_names": "The manifest allows hyphenated map IDs. Address index IDs and carried-over index filenames still require two uppercase letters.",
+    "source": "DIAN, Anexo técnico del Documento Equivalente Electrónico v1.0, §16.15.2, page 1510",
+    "url": "https://www.dian.gov.co/impuestos/factura-electronica/Documents/Anexo-Tecnico-Documento-Equivalente-Electronico-V1-0-final.pdf#page=1510",
+    "comparison_url": "https://en.wikipedia.org/wiki/ISO_3166-2:CO",
+    "iso_url": "https://www.iso.org/obp/ui/#iso:code:3166:CO",
+    "verified": "opened DIAN and Wikipedia's ISO 3166-2:CO list. ISO OBP not checked (403). Joined by Spanish name, since every shapeISO says ADM1. Keep the two-digit Colombian department code as text."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID component)",
+    "crops": "crops.sqlite (land cover candidate only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (national.sqlite)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened ODbL §§4.2–4.6, OSM copyright and OSMF attribution guidance. Accepted credit, no single mandatory formulation.",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "copyright": "https://www.openstreetmap.org/copyright",
+      "conditions": "Display the credit, identify the ODbL and keep the text or link with the database. Offer publicly used derivative databases under the ODbL and provide machine-readable data or the complete changes as §4.6 permits."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Retain supplied credits, copyright, licence and disclaimer notices and the source URI where practicable. Link the licence and identify changes, including earlier modifications.",
+      "share_alike": false,
+      "verified": "opened deed and legal code §3. No universal credit sentence. See the individual sources.",
+      "legalcode": "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+    },
+    "CC-BY-4.0-geoBoundaries": {
+      "name": "CC BY 4.0, IGAC via geoBoundaries",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Boundaries adapted from Instituto Geográfico Agustín Codazzi - IGAC (2024), via geoBoundaries (https://www.geoboundaries.org/), COL-ADM1-41075838, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Envelopes calculated and padded by Lastbook.",
+      "share_alike": false,
+      "verified": "opened geoBoundaries usage guidance, ADM1 API and original source ZIP (meta.txt and licence image). Proposed credit. Name geoBoundaries in credits or help and give the full URL offline.",
+      "guidance": "https://www.geoboundaries.org/",
+      "source_evidence": "https://raw.githubusercontent.com/wmgeolab/geoBoundaries/main/sourceData/gbOpen/COL_ADM1.zip"
+    },
+    "CC-BY-SA-4.0": {
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Instituto de Hidrología, Meteorología y Estudios Ambientales - IDEAM, Bogotá D.C.",
+      "share_alike": true,
+      "verified": "opened IDEAM zoning attribution field, deed and legal code. Retain source and notices, link licence, flag changes and apply compatible share-alike terms to adaptations.",
+      "legalcode": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en"
+    },
+    "CC-BY-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "attribution": "Colombia - Subnational Administrative Boundaries, DANE / OCHA, COD-AB v01, via HDX. Extents calculated by Lastbook.",
+      "share_alike": false,
+      "verified": "opened HDX record and licence. Proposed wording. Credit the source and title, link data and licence, keep notices and identify adaptations. CKAN also reports isopen=false. Cross-check only."
+    },
+    "Natural-Earth": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened Terms of Use. Credit optional, used only for comparison."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "verified": "opened licence pp. 22–24, Article 6. Use the adapted notice for derived tiles, always carry the liability notice, pass obligations on and avoid implied endorsement.",
+      "unmodified_attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "liability_notice": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+    },
+    "CC-BY-4.0-WorldCover": {
+      "name": "CC BY 4.0, ESA WorldCover 2021",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened DATA | WORLDCOVER and licence. Published map credit. Cite Zanaga et al. (2022), link source and licence and describe resampling.",
+      "guidance": "https://esa-worldcover.org/en/data-access",
+      "citation": "https://doi.org/10.5281/zenodo.7254221"
+    },
+    "4-72": {
+      "name": "Cláusula de Licencia Abierta (OpenDefinition)",
+      "url": "https://visor.codigopostal.gov.co/472/visor/Clausula_Licencia_Abierta.pdf",
+      "attribution": "Fuente: MINTIC- Servicios Postales Nacionales 4-72 (Unidad Código Postal Colombia)",
+      "share_alike": false,
+      "verified": "opened linked PDF. Fixed credit. Redistribution and adaptation allowed. No express requirement to relicense under the same terms. Keep state data publicly accessible, retain update and usage metadata, state the last update where supplied, avoid distortion and protect personal data."
+    },
+    "not-specified": {
+      "name": "No verified grant for this dataset",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked or inconclusive as specified in each row. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM - Global and European Digital Elevation Model",
+        "publisher": "ESA / Airbus, distributed through AWS",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "licence": "Copernicus-WorldDEM-30",
+        "role": "primary",
+        "verified": "opened collection, licence, AWS registry, tile list and two anonymous TIFF headers (206)",
+        "notes": "GLO-30 public DSM, includes trees and buildings. Full Colombian tile coverage and raster contents not checked.",
+        "catalogue": "https://registry.opendata.aws/copernicus-dem/",
+        "listing": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "samples": [
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N04_00_W075_00_DEM/Copernicus_DSM_COG_10_N04_00_W075_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N12_00_W082_00_DEM/Copernicus_DSM_COG_10_N12_00_W082_00_DEM.tif"
+        ]
+      },
+      {
+        "dataset": "Modelo Digital de Elevación. Colombia. SRTM 30 Metros. Año 2011",
+        "publisher": "Instituto Geográfico Agustín Codazzi - IGAC",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/eaaa7800caf4462abb2e6f7f8144b4d5?f=json",
+        "licence": "CC-BY-4.0",
+        "role": "comparison only",
+        "verified": "opened catalogue and anonymous WMS capabilities. Raw grid access and original NASA/NGA terms not checked.",
+        "notes": "CC BY 4.0 on IGAC catalogue record, blank item licence. WMS west edge −79.622296 excludes San Andrés. Do not treat rendered images as heights.",
+        "catalogue": "https://datos-abiertos-igac-igac-oit.hub.arcgis.com/data.json",
+        "service": "https://mapas.igac.gov.co/server/services/relieve/srtm30metros/MapServer/WMSServer?SERVICE=WMS&REQUEST=GetCapabilities",
+        "attribution": "Instituto Geográfico Agustín Codazzi - IGAC"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM rivers and water bodies",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/colombia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened full anonymous Colombia PBF, see osm_extract",
+        "notes": "Keep waterways and water polygons separate from drinking-water points.",
+        "download": "https://download.geofabrik.de/south-america/colombia/colombia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Base de datos vectorial básica. Colombia. Escala 1:500.000. Año 2014",
+        "publisher": "Instituto Geográfico Agustín Codazzi - IGAC",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/b7bfa31d995d472aa98c48a2161cdbc9?f=json",
+        "licence": "CC-BY-4.0",
+        "role": "alternative",
+        "verified": "opened IGAC open catalogue, matching service and anonymous samples from layers 22 and 39",
+        "notes": "Drenaje_Sencillo line and Embalse de Chuza polygon returned. Coarse scale. Carto500000_Colombia_2016 is the service name despite the catalogue year. Confirm vintage before mixing.",
+        "catalogue": "https://datos-abiertos-igac-igac-oit.hub.arcgis.com/data.json",
+        "service": "https://mapas.igac.gov.co/server/rest/services/carto/carto500000colombia2016/MapServer?f=json",
+        "samples": [
+          "https://mapas.igac.gov.co/server/rest/services/carto/carto500000colombia2016/MapServer/22/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson",
+          "https://mapas.igac.gov.co/server/rest/services/carto/carto500000colombia2016/MapServer/39/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson"
+        ],
+        "attribution": "Instituto Geográfico Agustín Codazzi - IGAC"
+      },
+      {
+        "dataset": "Zonificación Hidrográfica Colombia | Portal Nacional de Datos Abiertos",
+        "publisher": "Instituto de Hidrología, Meteorología y Estudios Ambientales - IDEAM",
+        "url": "https://www.datos.gov.co/api/views/5kjg-nuda",
+        "licence": "CC-BY-SA-4.0",
+        "role": "context only",
+        "verified": "opened catalogue, legal code and one anonymous MultiPolygon",
+        "notes": "Hydrographic zones, not individual water bodies. Resolve the sensor disclaimer before any reuse. Separate from OSM.",
+        "sample": "https://www.datos.gov.co/resource/5kjg-nuda.json?$limit=1"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/colombia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened full anonymous Colombia PBF, see osm_extract",
+        "notes": "Keep waterway=dam apart from reservoir outlines and man_made=dyke. No completeness or hazard information.",
+        "download": "https://download.geofabrik.de/south-america/colombia/colombia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Listado de Embalses que sirven al Sistema Interconectado Nacional | Portal Nacional de Datos Abiertos",
+        "publisher": "XM Compañía de Expertos en Mercados S.A. E.S.P.",
+        "url": "https://www.datos.gov.co/api/views/tyjy-jp88",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened metadata with empty licence. Linked SIMEM detail returned 404.",
+        "notes": "Electricity-system reservoirs. Coordinates and coverage of dam structures not checked.",
+        "service": "https://www.simem.co/datadetail/a0cf2ac0-acea-4154-a4de-2928901cb5d0"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 2021 v200, 10 m",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0-WorldCover",
+        "role": "land cover only",
+        "verified": "opened DATA | WORLDCOVER, citation, licence and anonymous S3 TIFF prefix",
+        "notes": "11 classes. Cropland does not identify orchard, vineyard or berry crops. Terrascope download needs login.",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03W075_Map.tif"
+      },
+      {
+        "dataset": "Cobertura de la tierra 100K Periodo 2024 limite administrativo",
+        "publisher": "Instituto de Hidrología, Meteorología y Estudios Ambientales - IDEAM",
+        "url": "https://visualizador.ideam.gov.co/gisserver/rest/services/Estado_Cobertura_Tierra/FeatureServer/10",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "search only for layer, service and sample timed out. Download FAQ opened.",
+        "notes": "IDEAM describes CORINE adaptation. Licence and anonymous file access not checked.",
+        "faq": "https://www.ideam.gov.co/atencion-y-servicios-a-la-ciudadania/preguntas-frecuentes/se-puede-descargar-la-informacion-cartografica-de-coberturas-de-la"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building footprints and tagged heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/colombia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened full anonymous Colombia PBF, see osm_extract",
+        "notes": "Coverage and height accuracy vary. Exclude building=no and validate closed geometry.",
+        "download": "https://download.geofabrik.de/south-america/colombia/colombia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Construcción. Bogotá D.C - Conjunto de datos - Datos Abiertos Bogotá",
+        "publisher": "Unidad Administrativa Especial de Catastro Distrital - UAECD",
+        "url": "https://datosabiertos.bogota.gov.co/dataset/construccion",
+        "licence": "CC-BY-4.0",
+        "role": "supplement, CO-DC only",
+        "verified": "opened district catalogue, national metadata and anonymous ZIP prefix. Decompressed schema, full file not checked.",
+        "notes": "CONST polygon, urban and rural. CONNPISOS and CONALTURA present. Check units, coverage and nulls before use.",
+        "metadata": "https://www.datos.gov.co/api/views/3bic-iafs",
+        "download": "https://datosabiertos.bogota.gov.co/dataset/397ccbd8-e2c5-4700-b90e-b68d101ab0c5/resource/2e619105-f07a-45c9-944b-ecc8ee206ef1/download/const.gpkg.11.26.zip",
+        "content_length": 393272831,
+        "attribution": "Unidad Administrativa Especial de Catastro Distrital - UAECD"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/colombia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened full anonymous Colombia PBF, see osm_extract",
+        "notes": "Index local names, including non-Spanish variants where recorded.",
+        "download": "https://download.geofabrik.de/south-america/colombia/colombia-261227.osm.pbf"
+      },
+      {
+        "dataset": "carto/nombresgeograficos (MapServer)",
+        "publisher": "Instituto Geográfico Agustín Codazzi - IGAC",
+        "url": "https://mapas.igac.gov.co/server/rest/services/carto/nombresgeograficos/MapServer",
+        "licence": "CC-BY-4.0",
+        "role": "supplement",
+        "verified": "opened IGAC-owned service, anonymous count and point, Resolución 616 de 2020, arts. 2, 3 III and 7",
+        "notes": "342,113 records. Preserve NGNPrincip and usable NGNAlterno, discard the placeholder Sin información. The licence basis is the IGAC resolution covering its own open geographical names. Verify the terms for any jointly authored subset separately.",
+        "terms": "https://www.igac.gov.co/sites/default/files/transparencia/normograma/resolucion_616_de_2020.pdf",
+        "sample": "https://mapas.igac.gov.co/server/rest/services/carto/nombresgeograficos/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson",
+        "count_query": "https://mapas.igac.gov.co/server/rest/services/carto/nombresgeograficos/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "attribution": "IGAC"
+      },
+      {
+        "dataset": "geoBoundaries gbOpen COL ADM1",
+        "publisher": "William & Mary geoLab, from IGAC",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/COL/ADM1/",
+        "licence": "CC-BY-4.0-geoBoundaries",
+        "role": "boundaries",
+        "verified": "opened full anonymous GeoJSON and original licence evidence",
+        "notes": "See bbox_source.",
+        "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/COL/ADM1/geoBoundaries-COL-ADM1.geojson"
+      },
+      {
+        "dataset": "Colombia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "publisher": "OCHA, from DANE",
+        "url": "https://data.humdata.org/dataset/cod-ab-col",
+        "licence": "CC-BY-IGO",
+        "role": "cross-check",
+        "verified": "opened record, API, legal code and full anonymous ZIP",
+        "notes": "COD-AB v01. Compared ADM0 and ADM1 vertices. The HDX licence is specific to this publication.",
+        "download": "https://data.humdata.org/dataset/50ea7fee-f9af-45a7-8a52-abb9c790a0b6/resource/cf21f336-7924-465b-88ee-8739ee43d7f1/download/col_admin_boundaries.geojson.zip",
+        "metadata": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-col"
+      },
+      {
+        "dataset": "Marco Geoestadístico Nacional MGN integrado, versión 2025",
+        "publisher": "Departamento Administrativo Nacional de Estadística - DANE",
+        "url": "https://cdge.dane.gov.co/maps/798ecd3194794ed69653ea3f948a9f4b",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened Hub and national metadata, blank licence. Geoportal terms search only, service TLS failure.",
+        "notes": "Confirm release-specific permission before using statistical boundaries.",
+        "metadata": "https://www.datos.gov.co/api/views/kra4-6m7q",
+        "terms": "https://geoportal.dane.gov.co/acerca-del-geoportal/licencia-y-condiciones-de-uso/",
+        "service": "https://portalgis.dane.gov.co/mparcgis/rest/services/MGN2025/Serv_CapasMGN_2025/MapServer"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM highway network",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/colombia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened full anonymous Colombia PBF, see osm_extract",
+        "notes": "Clip geometry with border context and retain original source IDs.",
+        "download": "https://download.geofabrik.de/south-america/colombia/colombia-261227.osm.pbf"
+      },
+      {
+        "dataset": "Base de datos vectorial básica. Colombia. Escala 1:100.000. Año 2022",
+        "publisher": "Instituto Geográfico Agustín Codazzi - IGAC",
+        "url": "https://www.datos.gov.co/dataset/Base-de-datos-vectorial-b-sica-Colombia-Escala-1-1/dktp-7nb7",
+        "licence": "CC-BY-4.0",
+        "role": "alternative",
+        "verified": "opened national metadata and catalogue. Service attempts timed out.",
+        "notes": "Includes transport and hydrography. Bulk download and authentication not checked. Confirm vintage because service name includes 2019.",
+        "metadata": "https://www.datos.gov.co/api/views/dktp-7nb7",
+        "service": "https://mapas2.igac.gov.co/server/rest/services/carto/carto100000colombia2019/MapServer?f=json",
+        "attribution": "Instituto Geográfico Agustín Codazzi - IGAC"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Placa Domiciliaria. Bogotá D.C - Conjunto de datos - Datos Abiertos Bogotá",
+        "publisher": "Unidad Administrativa Especial de Catastro Distrital - UAECD",
+        "url": "https://datosabiertos.bogota.gov.co/dataset/placa-domiciliaria",
+        "licence": "CC-BY-4.0",
+        "role": "primary in urban CO-DC only",
+        "verified": "opened both catalogues and full anonymous ZIP. Counted PDOM points.",
+        "notes": "PDONVIAL and PDOTEXTO can be null, PDOCODIGO repeats, PDOTIPO distinguishes principal and additional plaques. No postcode field.",
+        "metadata": "https://www.datos.gov.co/api/views/kqy8-739h",
+        "download": "https://datosabiertos.bogota.gov.co/dataset/d4a31443-789c-478a-9db2-ff967e1d9a50/resource/d612e92f-1815-4db8-9756-23f877918c5f/download/pdom.gpkg.11.26.zip",
+        "bytes": 109246008,
+        "sha256": "4dd435b53dce19e60e91aa70c1d5a14671bfccd161945c9d3defe8b50fc08312",
+        "points": 1804478,
+        "distinct_non_null_codes": 1790772,
+        "attribution": "Unidad Administrativa Especial de Catastro Distrital - UAECD",
+        "null_road_labels": 1448,
+        "null_plaque_labels": 86,
+        "principal_points": 1120249
+      },
+      {
+        "dataset": "Nivel de direcciones del Marco Geoestadístico Nacional (MGN), 2025",
+        "publisher": "Departamento Administrativo Nacional de Estadística - DANE",
+        "url": "https://cdge.dane.gov.co/maps/f4da68d803fe4e998885f940cb92e283",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened DANE catalogue with blank licence. Geoportal terms search only, MapServer TLS failure.",
+        "notes": "No confirmed national address index input.",
+        "catalogue": "https://cdge.dane.gov.co/data.json",
+        "terms": "https://geoportal.dane.gov.co/acerca-del-geoportal/licencia-y-condiciones-de-uso/",
+        "service": "https://portalgis.dane.gov.co/mparcgis/rest/services/NIVEL_DE_DIRECCIONES/Serv_NivelDirecciones_2025/MapServer"
+      },
+      {
+        "dataset": "Codigos_Postales_Nacionales.csv",
+        "publisher": "MINTIC / Servicios Postales Nacionales 4-72",
+        "url": "https://visor.codigopostal.gov.co/472/visor/?hl=es",
+        "licence": "4-72",
+        "role": "postcode reference",
+        "verified": "opened visor, linked terms, anonymous CSV and ZIP signature",
+        "notes": "Zone reference only. Last-Modified header 16 March 2017, currency not checked.",
+        "download": "https://visor.codigopostal.gov.co/472/visor/Codigos_Postales_Nacionales.csv",
+        "shapefile": "https://visor.codigopostal.gov.co/472/visor/Shapefile_Codigo_Postal.zip",
+        "bytes": 871837,
+        "sha256": "fdfd886f58b904ff29236eaf24acabdc999cc4fd2992493a8c3d0bc2b52241c7"
+      },
+      {
+        "dataset": "OSM addr:housenumber",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/colombia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "sparse supplement",
+        "verified": "opened full anonymous Colombia PBF, see osm_extract",
+        "notes": "A tag alone does not establish a searchable street or location. Do not infer missing doors.",
+        "download": "https://download.geofabrik.de/south-america/colombia/colombia-261227.osm.pbf"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/colombia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened full anonymous Colombia PBF, see osm_extract",
+        "notes": "Retain hospital, clinic, pharmacy, police, fire and water distinctions. Filter bus shelters. Eight emergency=defibrillator nodes in extract, no support in the checked regional builder or map layer list.",
+        "download": "https://download.geofabrik.de/south-america/colombia/colombia-261227.osm.pbf"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Department or capital district, municipality, locality or barrio, road, entrance, optional unit. Allow rural vereda and municipality.",
+    "order": "Vía principal, vía generadora, placa, optional internal unit. Keep letters, Bis and quadrant on the correct road. Follow with locality, department where needed, postcode and country for international mail.",
+    "examples": [
+      "Calle 72 # 10-34",
+      "Carrera 7 No. 32-16",
+      "DG 59 SUR 17 59 ESTE",
+      "CL 4 71D 30 AP 103",
+      "KR 17H 66 06 SUR"
+    ],
+    "postal_code": {
+      "format": "Six digits as text in three pairs for department, postal zone and district. Allow omission in search.",
+      "example_pattern": "110111",
+      "source": {
+        "dataset": "Colombia (10/2022)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/colEn.pdf",
+        "licence": "n/a",
+        "verified": "opened PDF, reference only"
+      },
+      "csv_check": "460 of 3,681 values required a leading zero. All padded prefixes match the corresponding two-digit department. 110111 is an example in Usaquén, not a city-wide code."
+    },
+    "references": [
+      {
+        "title": "STANDARDIZED ADDRESS FORMAT DESCRIPTION (SAFD) / COLOMBIA",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/s42/colEn.pdf",
+        "verified": "opened, reference only"
+      },
+      {
+        "title": "Nomenclatura vial y domiciliaria en Bogotá que es y más información | Bogota.gov.co",
+        "url": "https://bogota.gov.co/mi-ciudad/hacienda/nomenclatura-vial-y-domiciliaria-en-bogota-que-es-y-mas-informacion",
+        "verified": "opened, reference only"
+      },
+      {
+        "title": "Expediciones IGAC - San Andrés",
+        "url": "https://expediciones.igac.gov.co/san_andres/",
+        "verified": "opened, reference only"
+      },
+      {
+        "title": "Nuestro Archipiélago – Occre",
+        "url": "https://occre.gov.co/terms-of-service/",
+        "verified": "opened, reference only"
+      }
+    ],
+    "notes": "Keep Spanish spelling and original local names. Use accent-tolerant search keys without dropping letters. Support alternative names in English and Raizal Creole. The US parser requires a leading number and the German parser can read a unit or postcode as the house. No Colombian normalization scheme exists in the checked code."
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen COL ADM1 (Departamentos)",
+    "publisher": "William & Mary geoLab, from Instituto Geográfico Agustín Codazzi - IGAC",
+    "boundaryID": "COL-ADM1-41075838",
+    "year": 2024,
+    "build_date": "2026-11-06",
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/COL/ADM1/geoBoundaries-COL-ADM1.geojson",
+    "metadata": "https://www.geoboundaries.org/api/current/gbOpen/COL/ADM1/",
+    "original": "https://www.colombiaenmapas.gov.co/?e=-100.75804154869174,-5.984010205931133,-62.39378373620192,19.997396869787522,4686&b=igac&l=659&u=0&t=29&servicio=609",
+    "source_archive": "https://raw.githubusercontent.com/wmgeolab/geoBoundaries/main/sourceData/gbOpen/COL_ADM1.zip",
+    "source_archive_sha256": "901ebbee4c71545528de51625f7ec1fefee3d210afc4a67455fad68e1e30b67e",
+    "licence": "CC-BY-4.0-geoBoundaries",
+    "verified": "opened full-resolution GeoJSON and original ZIP evidence. Live IGAC viewer opened, service detail timed out. No account needed for either archive or GeoJSON.",
+    "bytes": 37386481,
+    "sha256": "541dc1948a9fe40b1f7cc7c39e64d6afe4a62a3dcc77718cfe60a34aa462dc70",
+    "features": 33,
+    "polygons": 35,
+    "coordinate_pairs": 850259,
+    "method": "Min/max longitude and latitude of every coordinate in all rings. WGS 84, west, south, east, north. Preserve source decimal precision. Subtract 0.15 degrees west/south and floor to hundredths. Add 0.15 east/north and ceil to hundredths. margin_box_contains lists other complete raw envelopes inside this padded box.",
+    "cross_checks": [
+      {
+        "dataset": "Colombia - Subnational Administrative Boundaries",
+        "url": "https://data.humdata.org/dataset/50ea7fee-f9af-45a7-8a52-abb9c790a0b6/resource/cf21f336-7924-465b-88ee-8739ee43d7f1/download/col_admin_boundaries.geojson.zip",
+        "licence": "CC-BY-IGO",
+        "verified": "opened ADM0 and ADM1 in anonymous GeoJSON ZIP. Both give this extent.",
+        "sha256": "81880da222cd9098811ab9a70c77f13d496e480cdc7a96c9081cdb2df841ab3a",
+        "bbox": {
+          "west": -81.73562053299997,
+          "south": -4.22711,
+          "east": -66.84631228799998,
+          "north": 13.394727761000013
+        }
+      },
+      {
+        "dataset": "Natural Earth, Admin 0 – Countries, 1:10m v5.1.1",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+        "download": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+        "licence": "Natural-Earth",
+        "verified": "opened ZIP and terms. Shapefile record with ADM0_A3=COL.",
+        "bbox": {
+          "west": -81.72370357999995,
+          "south": -4.236484476999905,
+          "east": -66.87506058799994,
+          "north": 13.57835521000004
+        }
+      }
+    ],
+    "malpelo_check": {
+      "url": "https://intranet.parquesnacionales.gov.co/wp-content/uploads/2016/05/Porta.InvestiSFFMalpelo.pdf",
+      "verified": "opened via web, p. 3, reference only. Direct HTTP 403.",
+      "longitude_dms": "81°36′31″ W",
+      "latitude_dms": "4°00′08″ N"
+    }
+  },
+  "country": {
+    "code": "CO",
+    "name": "Colombia",
+    "name_es": "Colombia",
+    "admin_level": "country",
+    "note": "Extent comparison only. CO is reserved for Colorado in Lastbook.",
+    "members": [
+      "CO-AMA",
+      "CO-ANT",
+      "CO-ARA",
+      "CO-ATL",
+      "CO-BOL",
+      "CO-BOY",
+      "CO-CAL",
+      "CO-CAQ",
+      "CO-CAS",
+      "CO-CAU",
+      "CO-CES",
+      "CO-CHO",
+      "CO-COR",
+      "CO-CUN",
+      "CO-DC",
+      "CO-GUA",
+      "CO-GUV",
+      "CO-HUI",
+      "CO-LAG",
+      "CO-MAG",
+      "CO-MET",
+      "CO-NAR",
+      "CO-NSA",
+      "CO-PUT",
+      "CO-QUI",
+      "CO-RIS",
+      "CO-SAN",
+      "CO-SAP",
+      "CO-SUC",
+      "CO-TOL",
+      "CO-VAC",
+      "CO-VAU",
+      "CO-VID"
+    ],
+    "bbox": {
+      "west": -81.735620510228813,
+      "south": -4.225938439236973,
+      "east": -66.856889584196452,
+      "north": 13.39472775853611
+    },
+    "bbox_with_margin": {
+      "west": -81.89,
+      "south": -4.38,
+      "east": -66.70,
+      "north": 13.55
+    },
+    "excluding_CO_SAP": {
+      "bbox": {
+        "west": -79.010210971270112,
+        "south": -4.225938439236973,
+        "east": -66.856889584196452,
+        "north": 12.459443308151183
+      },
+      "bbox_with_margin": {
+        "west": -79.17,
+        "south": -4.38,
+        "east": -66.70,
+        "north": 12.61
+      }
+    },
+    "overlapping_box_pairs": {
+      "raw": 94,
+      "with_margin": 122,
+      "of": 528
+    },
+    "layers": "country_layers"
+  },
+  "boundary_notes": [
+    "Keep CO-SAP separate. Its three polygons and 32 other single polygons describe only what this file includes.",
+    "The 2024 source notes say the compiler assigned a disputed Huila–Cauca tract to Huila. This records the source's choice only.",
+    "Malpelo lies outside all 33 padded boxes. Do not infer sovereignty or maritime limits from data coverage."
+  ],
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Colombia | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/south-america/colombia/index.html",
+    "download": "https://download.geofabrik.de/south-america/colombia/colombia-261227.osm.pbf",
+    "licence": "ODbL-1.0",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "bytes": 336566530,
+    "sha256": "ec5e35511c7bd812db5a94677832e179b99ba6addcb20a5d3b0912684a7e9177",
+    "verified": "opened anonymous PBF, MD5 matched published value. Timestamp from Geofabrik listing. Counted raw tags across the extract, including border spill and possible duplicates. No national completeness claim.",
+    "counts": {
+      "highway": {
+        "nodes": 82977,
+        "ways": 1169864,
+        "relations": 357
+      },
+      "building": {
+        "nodes": 2306,
+        "ways": 3630877,
+        "relations": 6476
+      },
+      "addr:housenumber": {
+        "nodes": 19748,
+        "ways": 28126,
+        "relations": 357
+      },
+      "waterway=dam": {
+        "nodes": 26,
+        "ways": 94,
+        "relations": 5
+      },
+      "waterway=river": {
+        "nodes": 27,
+        "ways": 15332,
+        "relations": 98
+      },
+      "natural=water": {
+        "nodes": 56,
+        "ways": 41395,
+        "relations": 1735
+      },
+      "man_made=dyke": {
+        "nodes": 0,
+        "ways": 9,
+        "relations": 0
+      },
+      "amenity=hospital": {
+        "nodes": 1010,
+        "ways": 1130,
+        "relations": 61
+      },
+      "amenity=clinic": {
+        "nodes": 568,
+        "ways": 582,
+        "relations": 13
+      },
+      "amenity=drinking_water": {
+        "nodes": 323,
+        "ways": 0,
+        "relations": 0
+      },
+      "amenity=pharmacy": {
+        "nodes": 3671,
+        "ways": 649,
+        "relations": 1
+      },
+      "amenity=police": {
+        "nodes": 776,
+        "ways": 981,
+        "relations": 18
+      },
+      "amenity=shelter": {
+        "nodes": 237,
+        "ways": 1072,
+        "relations": 0
+      },
+      "amenity=fire_station": {
+        "nodes": 187,
+        "ways": 175,
+        "relations": 4
+      },
+      "emergency=defibrillator": {
+        "nodes": 8,
+        "ways": 0,
+        "relations": 0
+      }
+    }
+  },
+  "emergency": {
+    "number": "123",
+    "source": "INICIO | Policía Nacional de Colombia",
+    "url": "https://www.policia.gov.co/inicio",
+    "verified": "opened, reference only. Availability of individual services not checked."
+  },
+  "pilot": {
+    "code": "CO-SAP",
+    "inputs": [
+      "bbox_source",
+      "osm_extract"
+    ],
+    "scope": "Isolated place finder and help points, including areas. No address index, setup, publication or full base map.",
+    "node_only_probe": {
+      "place_rows": 86,
+      "poi_rows": 47,
+      "places_bytes": 45056,
+      "national_bytes": 20480,
+      "verified": "Measured using the regional builder's rules and schema on nodes only. Plain region detail, no language additions. Three offshore dispute markers were included as localities."
+    },
+    "size_estimate": "Allow 1 MiB for both SQLite files after area processing. Planning estimate only."
+  },
+  "regions": [
+    {
+      "code": "CO-AMA",
+      "name": "Amazonas",
+      "name_es": "Amazonas",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "91",
+      "shapeID": "41075838B63634611882570",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -74.387629469507417,
+        "south": -4.225938439236973,
+        "east": -69.396652297802106,
+        "north": 0.09725685586113
+      },
+      "bbox_with_margin": {
+        "west": -74.54,
+        "south": -4.38,
+        "east": -69.24,
+        "north": 0.25
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-ANT",
+      "name": "Antioquia",
+      "name_es": "Antioquia",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "05",
+      "shapeID": "41075838B78432873823706",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -77.127831971108662,
+        "south": 5.41855838783132,
+        "east": -73.881282102037346,
+        "north": 8.873973717755353
+      },
+      "bbox_with_margin": {
+        "west": -77.28,
+        "south": 5.26,
+        "east": -73.73,
+        "north": 9.03
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-ARA",
+      "name": "Arauca",
+      "name_es": "Arauca",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "81",
+      "shapeID": "41075838B87458192953526",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -72.366623897258279,
+        "south": 6.036227818221397,
+        "east": -69.428848741400287,
+        "north": 7.103147242495962
+      },
+      "bbox_with_margin": {
+        "west": -72.52,
+        "south": 5.88,
+        "east": -69.27,
+        "north": 7.26
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-ATL",
+      "name": "Atlántico",
+      "name_es": "Atlántico",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "08",
+      "shapeID": "41075838B36952728093806",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -75.249521041480591,
+        "south": 10.253286071235431,
+        "east": -74.71833017092321,
+        "north": 11.105370385599858
+      },
+      "bbox_with_margin": {
+        "west": -75.40,
+        "south": 10.10,
+        "east": -74.56,
+        "north": 11.26
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-BOL",
+      "name": "Bolívar",
+      "name_es": "Bolívar",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "13",
+      "shapeID": "41075838B99170819392105",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -75.703252292087754,
+        "south": 6.999159856273339,
+        "east": -73.745780084357222,
+        "north": 10.80146703190448
+      },
+      "bbox_with_margin": {
+        "west": -75.86,
+        "south": 6.84,
+        "east": -73.59,
+        "north": 10.96
+      },
+      "margin_box_contains": [
+        "CO-SUC"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-BOY",
+      "name": "Boyacá",
+      "name_es": "Boyacá",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "15",
+      "shapeID": "41075838B1396899028748",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -74.66496042787459,
+        "south": 4.655195693097538,
+        "east": -71.949597064005104,
+        "north": 7.055557178872601
+      },
+      "bbox_with_margin": {
+        "west": -74.82,
+        "south": 4.50,
+        "east": -71.79,
+        "north": 7.21
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-CAL",
+      "name": "Caldas",
+      "name_es": "Caldas",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "17",
+      "shapeID": "41075838B41157624329038",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -75.922510117880037,
+        "south": 4.799699846762252,
+        "east": -74.627455959700384,
+        "north": 5.779181504239115
+      },
+      "bbox_with_margin": {
+        "west": -76.08,
+        "south": 4.64,
+        "east": -74.47,
+        "north": 5.93
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-CAQ",
+      "name": "Caquetá",
+      "name_es": "Caquetá",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "18",
+      "shapeID": "41075838B31320800385230",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -76.306221262311098,
+        "south": -0.705840043703976,
+        "east": -71.253845904344004,
+        "north": 2.938333515926092
+      },
+      "bbox_with_margin": {
+        "west": -76.46,
+        "south": -0.86,
+        "east": -71.10,
+        "north": 3.09
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-CAS",
+      "name": "Casanare",
+      "name_es": "Casanare",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "85",
+      "shapeID": "41075838B24581690338181",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -73.077768524934072,
+        "south": 4.287475985734717,
+        "east": -69.835909922183689,
+        "north": 6.346110867604943
+      },
+      "bbox_with_margin": {
+        "west": -73.23,
+        "south": 4.13,
+        "east": -69.68,
+        "north": 6.50
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-CAU",
+      "name": "Cauca",
+      "name_es": "Cauca",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "19",
+      "shapeID": "41075838B25962477776437",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -77.928338152773904,
+        "south": 0.95802846443836,
+        "east": -75.747824247229246,
+        "north": 3.32894115776049
+      },
+      "bbox_with_margin": {
+        "west": -78.08,
+        "south": 0.80,
+        "east": -75.59,
+        "north": 3.48
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-CES",
+      "name": "Cesar",
+      "name_es": "Cesar",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "20",
+      "shapeID": "41075838B48661643357854",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -74.139159990205471,
+        "south": 7.674350063878475,
+        "east": -72.885765555964539,
+        "north": 10.867787984324513
+      },
+      "bbox_with_margin": {
+        "west": -74.29,
+        "south": 7.52,
+        "east": -72.73,
+        "north": 11.02
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-CHO",
+      "name": "Chocó",
+      "name_es": "Chocó",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "27",
+      "shapeID": "41075838B80195643586917",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -77.883776300582397,
+        "south": 3.9648832126257,
+        "east": -76.001845701913993,
+        "north": 8.677729527627635
+      },
+      "bbox_with_margin": {
+        "west": -78.04,
+        "south": 3.81,
+        "east": -75.85,
+        "north": 8.83
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-COR",
+      "name": "Córdoba",
+      "name_es": "Córdoba",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "23",
+      "shapeID": "41075838B27336926216333",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -76.514530128256624,
+        "south": 7.347087268220046,
+        "east": -74.780945392767634,
+        "north": 9.447748100977051
+      },
+      "bbox_with_margin": {
+        "west": -76.67,
+        "south": 7.19,
+        "east": -74.63,
+        "north": 9.60
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-CUN",
+      "name": "Cundinamarca",
+      "name_es": "Cundinamarca",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "25",
+      "shapeID": "41075838B15768355672222",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -74.890628905002472,
+        "south": 3.73012900422002,
+        "east": -73.052556956990472,
+        "north": 5.837257538725557
+      },
+      "bbox_with_margin": {
+        "west": -75.05,
+        "south": 3.58,
+        "east": -72.90,
+        "north": 5.99
+      },
+      "margin_box_contains": [
+        "CO-DC"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-DC",
+      "name": "Distrito Capital de Bogotá",
+      "name_es": "Distrito Capital de Bogotá",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "capital district",
+      "divipola": "11",
+      "shapeID": "41075838B54268705431651",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -74.450850372184334,
+        "south": 3.730633098019784,
+        "east": -73.986125793891119,
+        "north": 4.837009201416252
+      },
+      "bbox_with_margin": {
+        "west": -74.61,
+        "south": 3.58,
+        "east": -73.83,
+        "north": 4.99
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-GUA",
+      "name": "Guainía",
+      "name_es": "Guainía",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "94",
+      "shapeID": "41075838B87389972079092",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -70.94249237967648,
+        "south": 1.165486926964241,
+        "east": -66.856889584196452,
+        "north": 4.041949328825133
+      },
+      "bbox_with_margin": {
+        "west": -71.10,
+        "south": 1.01,
+        "east": -66.70,
+        "north": 4.20
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-GUV",
+      "name": "Guaviare",
+      "name_es": "Guaviare",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "95",
+      "shapeID": "41075838B87842186022334",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -73.663908802777016,
+        "south": 0.655412581289207,
+        "east": -69.995107001795432,
+        "north": 2.924986712838062
+      },
+      "bbox_with_margin": {
+        "west": -73.82,
+        "south": 0.50,
+        "east": -69.84,
+        "north": 3.08
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-HUI",
+      "name": "Huila",
+      "name_es": "Huila",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "41",
+      "shapeID": "41075838B5888720694588",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -76.624662646709339,
+        "south": 1.552133559836467,
+        "east": -74.413031792844208,
+        "north": 3.843208042773385
+      },
+      "bbox_with_margin": {
+        "west": -76.78,
+        "south": 1.40,
+        "east": -74.26,
+        "north": 4.00
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-LAG",
+      "name": "La Guajira",
+      "name_es": "La Guajira",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "44",
+      "shapeID": "41075838B7613798255956",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -73.66492733777433,
+        "south": 10.396759352268544,
+        "east": -71.112958395013393,
+        "north": 12.459443308151183
+      },
+      "bbox_with_margin": {
+        "west": -73.82,
+        "south": 10.24,
+        "east": -70.96,
+        "north": 12.61
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-MAG",
+      "name": "Magdalena",
+      "name_es": "Magdalena",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "47",
+      "shapeID": "41075838B48931259252912",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -74.946599659434909,
+        "south": 8.936489178171698,
+        "east": -73.541837907637586,
+        "north": 11.348912069919958
+      },
+      "bbox_with_margin": {
+        "west": -75.10,
+        "south": 8.78,
+        "east": -73.39,
+        "north": 11.50
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-MET",
+      "name": "Meta",
+      "name_es": "Meta",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "50",
+      "shapeID": "41075838B32284903449514",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -74.935513002012115,
+        "south": 1.617731944145716,
+        "east": -71.077525696263834,
+        "north": 4.899101333818455
+      },
+      "bbox_with_margin": {
+        "west": -75.09,
+        "south": 1.46,
+        "east": -70.92,
+        "north": 5.05
+      },
+      "margin_box_contains": [
+        "CO-DC"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-NAR",
+      "name": "Nariño",
+      "name_es": "Nariño",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "52",
+      "shapeID": "41075838B21288491361924",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -79.010210971270112,
+        "south": 0.362419750879662,
+        "east": -76.833680537232382,
+        "north": 2.683898069134446
+      },
+      "bbox_with_margin": {
+        "west": -79.17,
+        "south": 0.21,
+        "east": -76.68,
+        "north": 2.84
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-NSA",
+      "name": "Norte de Santander",
+      "name_es": "Norte de Santander",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "54",
+      "shapeID": "41075838B79796140118251",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -73.63379185885077,
+        "south": 6.872201237993377,
+        "east": -72.047591330919829,
+        "north": 9.291287658663146
+      },
+      "bbox_with_margin": {
+        "west": -73.79,
+        "south": 6.72,
+        "east": -71.89,
+        "north": 9.45
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-PUT",
+      "name": "Putumayo",
+      "name_es": "Putumayo",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "86",
+      "shapeID": "41075838B22160363499972",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -77.186805731742609,
+        "south": -0.552700553901248,
+        "east": -73.841317933427334,
+        "north": 1.467315267273541
+      },
+      "bbox_with_margin": {
+        "west": -77.34,
+        "south": -0.71,
+        "east": -73.69,
+        "north": 1.62
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-QUI",
+      "name": "Quindío",
+      "name_es": "Quindío",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "63",
+      "shapeID": "41075838B40958267274244",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -75.895795625705503,
+        "south": 4.07531068839265,
+        "east": -75.383171706937873,
+        "north": 4.72136040510382
+      },
+      "bbox_with_margin": {
+        "west": -76.05,
+        "south": 3.92,
+        "east": -75.23,
+        "north": 4.88
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-RIS",
+      "name": "Risaralda",
+      "name_es": "Risaralda",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "66",
+      "shapeID": "41075838B99278202395544",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -76.211426568767564,
+        "south": 4.66317252915018,
+        "east": -75.375499069974694,
+        "north": 5.567753970943398
+      },
+      "bbox_with_margin": {
+        "west": -76.37,
+        "south": 4.51,
+        "east": -75.22,
+        "north": 5.72
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-SAN",
+      "name": "Santander",
+      "name_es": "Santander",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "68",
+      "shapeID": "41075838B1614408679248",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -74.528954321626273,
+        "south": 5.70753603166437,
+        "east": -72.477058707404765,
+        "north": 8.145010135053132
+      },
+      "bbox_with_margin": {
+        "west": -74.68,
+        "south": 5.55,
+        "east": -72.32,
+        "north": 8.30
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-SAP",
+      "name": "San Andrés, Providencia y Santa Catalina",
+      "name_es": "San Andrés, Providencia y Santa Catalina",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "88",
+      "shapeID": "41075838B42563802751816",
+      "polygons_in_source": 3,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -81.735620510228813,
+        "south": 12.480357937244305,
+        "east": -81.349095041392019,
+        "north": 13.39472775853611
+      },
+      "bbox_with_margin": {
+        "west": -81.89,
+        "south": 12.33,
+        "east": -81.19,
+        "north": 13.55
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers",
+      "local_names_note": "Preserve English and Raizal Creole names alongside Spanish where supplied. Old Providence is a name for Providencia island, not the entire department."
+    },
+    {
+      "code": "CO-SUC",
+      "name": "Sucre",
+      "name_es": "Sucre",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "70",
+      "shapeID": "41075838B91937815789065",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -75.704425601588639,
+        "south": 8.277881790654495,
+        "east": -74.53259760183694,
+        "north": 10.145482636435627
+      },
+      "bbox_with_margin": {
+        "west": -75.86,
+        "south": 8.12,
+        "east": -74.38,
+        "north": 10.30
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-TOL",
+      "name": "Tolima",
+      "name_es": "Tolima",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "73",
+      "shapeID": "41075838B7603497255007",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -76.105741400035143,
+        "south": 2.871080699054481,
+        "east": -74.474824904449079,
+        "north": 5.319341614239199
+      },
+      "bbox_with_margin": {
+        "west": -76.26,
+        "south": 2.72,
+        "east": -74.32,
+        "north": 5.47
+      },
+      "margin_box_contains": [
+        "CO-QUI"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-VAC",
+      "name": "Valle del Cauca",
+      "name_es": "Valle del Cauca",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "76",
+      "shapeID": "41075838B94772154177879",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -77.549772843437353,
+        "south": 3.091238523557305,
+        "east": -75.707235696055193,
+        "north": 5.047393612344787
+      },
+      "bbox_with_margin": {
+        "west": -77.70,
+        "south": 2.94,
+        "east": -75.55,
+        "north": 5.20
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-VAU",
+      "name": "Vaupés",
+      "name_es": "Vaupés",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "97",
+      "shapeID": "41075838B86522326794464",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -72.033192222599993,
+        "south": -1.227884199157974,
+        "east": -69.118631341964488,
+        "north": 2.080401059186513
+      },
+      "bbox_with_margin": {
+        "west": -72.19,
+        "south": -1.38,
+        "east": -68.96,
+        "north": 2.24
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "CO-VID",
+      "name": "Vichada",
+      "name_es": "Vichada",
+      "country": "Colombia",
+      "country_iso": "CO",
+      "admin_level": "department",
+      "divipola": "99",
+      "shapeID": "41075838B31260348074372",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": -71.077931045135784,
+        "south": 2.737109026321002,
+        "east": -67.423656262981339,
+        "north": 6.322565361231635
+      },
+      "bbox_with_margin": {
+        "west": -71.23,
+        "south": 2.58,
+        "east": -67.27,
+        "north": 6.48
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    }
+  ]
+}

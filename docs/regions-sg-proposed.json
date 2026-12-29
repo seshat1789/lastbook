@@ -1,0 +1,1247 @@
+{
+  "about": "Proposed detailed map of Singapore (docs/REGIONS-SG.md). No code reads this file and nothing ships. The country object describes the single proposed map. The regions array lists the five alternative districts, as in the UAE proposal.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Opened means a page, response or file was read. Search only means only an indexed result was available. Not checked identifies missing evidence. Anonymous checks, with range and coverage limits stated per source.",
+  "codes": {
+    "proposal": "SG for the whole city-state. SG-01 to SG-05 only as district alternatives.",
+    "why": "SG is absent from both sets of 52 keys in engine/address_search.py STATE_CODES and packaging/state_maps.py NAMES. The two-letter address filename fits. build_packs.py still routes SG to a US state cut.",
+    "verified": "opened",
+    "sources": [
+      {
+        "title": "ISO 3166-2 NEWSLETTER",
+        "url": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/newsletter_i-9.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "The Five Districts | CDC Singapore",
+        "url": "https://www.cdc.gov.sg/about-us/five-districts/",
+        "verified": "opened"
+      },
+      {
+        "title": "ISO 3166-2:SG - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2:SG",
+        "verified": "opened"
+      },
+      {
+        "title": "Dashboard - UNGEGN WGN Public Dashboard",
+        "url": "https://ungegn.un.org/dashboard/countries/details?id=702",
+        "verified": "opened"
+      }
+    ],
+    "district_boxes": "OSM relations 3831712–3831716 in the shared PBF. Polygonise all outer ways. Count components, take vertex extrema and apply the same rounding as bbox_source. District names in Chinese use OSM name:zh. No Malay or Tamil district labels found on these relations."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover only, class mapping undecided)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "SODL-1.0": {
+      "name": "Singapore Open Data Licence version 1.0",
+      "url": "https://data.gov.sg/open-data-licence",
+      "page_title": "data.gov.sg",
+      "attribution": "Contains information from Master Plan 2025 Region Boundary (No Sea) accessed on 28 December 2026 from Urban Redevelopment Authority (https://data.gov.sg/datasets/d_4ce0038f7ac689652350bb91b7fb92ed/view) which is made available under the terms of the Singapore Open Data Licence version 1.0 https://data.gov.sg/open-data-licence",
+      "share_alike": false,
+      "verified": "opened",
+      "conditions": "Illustrative notice for the boundary. Adapt title, date and source per dataset. Prominent acknowledgement and current licence link required. Worldwide perpetual royalty-free commercial and non-commercial reuse, adaptation and distribution. No endorsement. Personal data, unauthorised third-party rights, patents, trademarks and designs excluded. Only necessary app/site-user sublicences. No grant to downstream sub-licensees. Refer further users directly to the licence. Indemnity, termination for breach and revised terms on continued use."
+    },
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "page_title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened",
+      "conditions": "Name OpenStreetMap and link its copyright page and ODbL. Keep notices. On public use of a derivative database or its output, offer the database or complete change set under ODbL, free online. Keep unrelated datasets separate.",
+      "credit_sources": [
+        {
+          "title": "Copyright and License | OpenStreetMap",
+          "url": "https://www.openstreetmap.org/copyright",
+          "verified": "opened"
+        },
+        {
+          "title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+          "url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+          "verified": "opened"
+        }
+      ]
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30 (COP-DEM-GLO-30-F, free and open)",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "For modified data: \"produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved\". Anyone redistributing must also carry: \"The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30\", and pass these obligations on.",
+      "share_alike": false,
+      "verified": "opened",
+      "page_title": "Licence for the use of the Copernicus WorldDEM-30",
+      "conditions": "Arts. 3–7. Copying, combining, adapting and redistribution allowed. Retain the notices, bind recipients to the same notice duties and imply no endorsement."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "page_title": "Deed - Attribution 4.0 International - Creative Commons",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened",
+      "conditions": "ESA map credit. Cite Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200. Link the source and licence, retain notices, mark changes and impose no additional restrictions.",
+      "legal_code": {
+        "title": "Legal Code - Attribution 4.0 International - Creative Commons",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+        "verified": "opened"
+      },
+      "citation": {
+        "title": "ESA WorldCover 10 m 2021 v200 | Zenodo",
+        "url": "https://doi.org/10.5281/zenodo.7254221",
+        "verified": "opened"
+      }
+    },
+    "Natural-Earth": {
+      "name": "Public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "page_title": "Natural Earth » Terms of Use - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+      "attribution": "No credit required. Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened",
+      "conditions": "Cross-check only. Terms opened through the web reader after direct HTTP 406."
+    },
+    "OneMap-site": {
+      "name": "SLA OneMap site terms",
+      "url": "https://www.onemap.gov.sg/legal/termsofuse.html",
+      "page_title": "OneMap | Terms Of Use",
+      "attribution": "OneMap © contributors | Singapore Land Authority",
+      "share_alike": null,
+      "verified": "opened",
+      "conditions": "Logo and linked basemap credit, no permission established for an offline tile mirror or bulk search index. Site §§3 and 6 restrict storage, redistribution and integration, with erasure upon termination. API terms separately refer to SODL for offered datasets. No blanket ban on all API caching identified.",
+      "related": [
+        {
+          "title": "OneMap | Default Map",
+          "url": "https://www.onemap.gov.sg/docs/maps/",
+          "verified": "opened"
+        },
+        {
+          "title": "HTML attribution snippet",
+          "url": "https://www.onemap.gov.sg/docs/maps/resources/code-attr.txt",
+          "verified": "opened"
+        },
+        {
+          "title": "OneMap | API Terms of Service",
+          "url": "https://www.onemap.gov.sg/legal/apitermsofservice.html",
+          "verified": "opened"
+        },
+        {
+          "title": "OneMap | Open Data Licence",
+          "url": "https://www.onemap.gov.sg/legal/opendatalicence.html",
+          "verified": "opened"
+        },
+        {
+          "title": "Instant Address Lookup with Geolocation and Coordinates | OneMap API",
+          "url": "https://www.onemap.gov.sg/apidocs/search",
+          "verified": "opened"
+        },
+        {
+          "title": "Secure Access Token Generation for API Requests | OneMap API",
+          "url": "https://www.onemap.gov.sg/apidocs/authentication",
+          "verified": "opened"
+        },
+        {
+          "title": "Register for OneMap API Access | OneMap API",
+          "url": "https://www.onemap.gov.sg/apidocs/register",
+          "verified": "opened"
+        }
+      ]
+    },
+    "unresolved": {
+      "name": "Redistribution rights unresolved",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked",
+      "conditions": "No reliable grant for redistribution of this exact input established. Not usable as found. See each source for the checks made."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "ESA / Airbus Defence and Space GmbH, hosted on AWS by Sinergise",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "GLO-30 Public, 30 m surface model including buildings and trees. Do not infer bare ground or flood safety. N01 covers the proposed box. N00 checked for edge interpolation.",
+        "documentation": [
+          {
+            "title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+            "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+            "verified": "opened"
+          },
+          {
+            "title": "Copernicus Digital Elevation Model datasets",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+            "verified": "opened"
+          }
+        ],
+        "tiles": [
+          {
+            "title": "Copernicus_DSM_COG_10_N01_00_E103_00_DEM",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N01_00_E103_00_DEM/Copernicus_DSM_COG_10_N01_00_E103_00_DEM.tif",
+            "verified": "opened",
+            "access": "WorldDEM-30, anonymous bytes 0–4095, TIFF header, 31871871 total bytes"
+          },
+          {
+            "title": "Copernicus_DSM_COG_10_N01_00_E104_00_DEM",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N01_00_E104_00_DEM/Copernicus_DSM_COG_10_N01_00_E104_00_DEM.tif",
+            "verified": "opened",
+            "access": "WorldDEM-30, anonymous bytes 0–4095, TIFF header, 12044289 total bytes"
+          },
+          {
+            "title": "Copernicus_DSM_COG_10_N00_00_E103_00_DEM",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N00_00_E103_00_DEM/Copernicus_DSM_COG_10_N00_00_E103_00_DEM.tif",
+            "verified": "opened",
+            "access": "WorldDEM-30, anonymous bytes 0–4095, TIFF header, 25925478 total bytes"
+          },
+          {
+            "title": "Copernicus_DSM_COG_10_N00_00_E104_00_DEM",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N00_00_E104_00_DEM/Copernicus_DSM_COG_10_N00_00_E104_00_DEM.tif",
+            "verified": "opened",
+            "access": "WorldDEM-30, anonymous bytes 0–4095, TIFF header, 7431012 total bytes"
+          }
+        ],
+        "access": "Anonymous AWS HTTP 206 TIFF headers only. Full rasters and elevations not checked. CDSE portal downloads require registration."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways, water areas and reservoirs",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "Separate waterways from drinking-water points. Completeness not checked.",
+        "download": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf"
+      },
+      {
+        "dataset": "ABC Waters Completed",
+        "publisher": "PUB, Singapore's national water agency",
+        "url": "https://data.gov.sg/datasets/d_b5f239cc954bb7920245a7b8ad95dde8/view",
+        "page_title": "ABC Waters Completed | PUB | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "supplement",
+        "updated": "2026-12-16",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_b5f239cc954bb7920245a7b8ad95dde8/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 75,
+        "bytes": 348489,
+        "sha256": "1bf3556a85006ca2ea40348943ebde735b574a56d9a9d75344e5709b032a6a80",
+        "notes": "Project footprints, including reservoir sites. 69 polygons and 6 multipolygon features."
+      },
+      {
+        "dataset": "ABC Waters Sites",
+        "publisher": "PUB, Singapore's national water agency",
+        "url": "https://data.gov.sg/datasets/d_b76264072198a51af7f7a8b8e1005591/view",
+        "page_title": "ABC Waters Sites | PUB | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "cross-check",
+        "updated": "2024-06-06",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_b76264072198a51af7f7a8b8e1005591/poll-download",
+        "access": "Anonymous poll-download and returned file opened. First poll returned HTTP 429, retry succeeded.",
+        "format": "GeoJSON",
+        "rows": 38,
+        "bytes": 178878,
+        "sha256": "1f4d6f427866712c0b12aaf9facddb5588ba41fd62e2f3dad0478f41bd300048",
+        "notes": "36 polygon and 2 multipolygon features for projects. No continuous water network."
+      },
+      {
+        "dataset": "Our Reservoirs and Waterways | PUB, Singapore's National Water Agency",
+        "publisher": "PUB, Singapore's national water agency",
+        "url": "https://www.pub.gov.sg/public/places-of-interest/our-reservoirs-and-waterways",
+        "licence": "unresolved",
+        "verified": "opened",
+        "role": "not usable as found",
+        "notes": "Web reader opened the list after HTTP 403. No bulk reuse grant verified for the site map."
+      },
+      {
+        "dataset": "Water from Local Catchment | PUB, Singapore's National Water Agency",
+        "publisher": "PUB, Singapore's national water agency",
+        "url": "https://www.pub.gov.sg/Public/WaterLoop/OurWaterStory/Local-Catchment-Water",
+        "licence": "unresolved",
+        "verified": "opened",
+        "role": "not usable as found",
+        "notes": "Web reader opened after HTTP 403. Seventeen reservoirs, with canals, drains and rivers. Context only."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM waterway=dam and other mapped barriers",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "candidate",
+        "notes": "Check barrages, weirs and dykes individually. No complete inventory or engineering attributes verified.",
+        "download": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf"
+      },
+      {
+        "dataset": "Flood Prone Areas",
+        "publisher": "PUB, Singapore's national water agency",
+        "url": "https://data.gov.sg/datasets/d_c4aed98f1533eb3a66f65dbb1a30da46/view",
+        "page_title": "Flood Prone Areas | PUB | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "context",
+        "updated": "2026-05-25",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_c4aed98f1533eb3a66f65dbb1a30da46/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "CSV",
+        "rows": 4,
+        "bytes": 52,
+        "sha256": "1d0296f619a5a059c8b271c7c36c6c8622abab7004fb67503489bf3a3a44111f",
+        "notes": "Annual hectares only, 2022–2025. No locations or defence structures."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "DATA | WORLDCOVER",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened",
+        "role": "land cover only",
+        "notes": "WorldCover 2021 v200, 10 m, 11 broad classes. Do not translate cropland into specific orchard, vineyard or berry types.",
+        "download": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N00E102_Map.tif",
+        "access": "Anonymous HTTP 206, bytes 0–4095 of 36,505,930. TIFF header opened. Raster values not checked."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building outlines and tagged heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "Preserve missing heights. Coverage not checked.",
+        "download": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf"
+      },
+      {
+        "dataset": "HDB Property Information",
+        "publisher": "Housing & Development Board",
+        "url": "https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view",
+        "page_title": "HDB Property Information | HDB | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "cross-check",
+        "updated": "2026-10-08",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/poll-download",
+        "access": "Anonymous poll-download and returned file opened. First poll returned HTTP 429, retry succeeded.",
+        "format": "CSV",
+        "rows": 13392,
+        "bytes": 948464,
+        "sha256": "d528ea2d6fc3f57ab4c8199ed15ea5eaac0109fe659e09ef91910dfe417af2eb",
+        "notes": "Block, street, maximum floor level and year. No footprints, coordinates or postcode. The publisher refers postcode enquiries to SingPost, possibly for a fee."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "Preserve name and all available language variants, including name:zh, name:ms, name:ta and name:en.",
+        "download": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf"
+      },
+      {
+        "dataset": "Master Plan 2025 Region Boundary (No Sea)",
+        "publisher": "Urban Redevelopment Authority",
+        "url": "https://data.gov.sg/datasets/d_4ce0038f7ac689652350bb91b7fb92ed/view",
+        "page_title": "Master Plan 2025 Region Boundary (No Sea) | URA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "boundary",
+        "updated": "2025-12-29",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_4ce0038f7ac689652350bb91b7fb92ed/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 5,
+        "bytes": 1538413,
+        "sha256": "532ab664dcb20c277e9800682a8383ca722e295a7819e377af302cbcd11f5c89",
+        "notes": "Five planning regions. See bbox_source."
+      },
+      {
+        "dataset": "Master Plan 2025 Planning Area Boundary (No Sea)",
+        "publisher": "Urban Redevelopment Authority",
+        "url": "https://data.gov.sg/datasets/d_2cc750190544007400b2cfd5d7f53209/view",
+        "page_title": "Master Plan 2025 Planning Area Boundary (No Sea) | URA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "planning areas",
+        "updated": "2025-12-29",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_2cc750190544007400b2cfd5d7f53209/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 55,
+        "bytes": 2191270,
+        "sha256": "e6ecc1743de5c39ec154a30b3b8037896fbc6c5f863e10c7dbfd77de12706c9c",
+        "notes": "55 features. Same envelope as the regions."
+      },
+      {
+        "dataset": "Master Plan 2025 Subzone Boundary (No Sea)",
+        "publisher": "Urban Redevelopment Authority",
+        "url": "https://data.gov.sg/datasets/d_704b5fbe9ee060fee8c73287ea023668/view",
+        "page_title": "Master Plan 2025 Subzone Boundary (No Sea) | URA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "subzones",
+        "updated": "2026-12-11",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_704b5fbe9ee060fee8c73287ea023668/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 332,
+        "bytes": 3339013,
+        "sha256": "b5cab26d72d49278a538f99f724099c74b91d327d6b6b7317a85bd5ae02b50cf",
+        "notes": "332 features. Check BSSZ01 before any polygon use."
+      },
+      {
+        "dataset": "Master Plan 2019 Planning Area Boundary (No Sea)",
+        "publisher": "Urban Redevelopment Authority",
+        "url": "https://data.gov.sg/datasets/d_4765db0e87b9c86336792efe8a1f7a66/view",
+        "page_title": "Master Plan 2019 Planning Area Boundary (No Sea) | URA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "comparison",
+        "updated": "2019-12-23",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_4765db0e87b9c86336792efe8a1f7a66/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 55,
+        "bytes": 2092229,
+        "sha256": "f23856251b467089f788d0fff72ef5a38e753f21aa69b4352401d7ed50d380cc",
+        "notes": "Earlier edition, 55 features."
+      },
+      {
+        "dataset": "Master Plan 2019 Subzone Boundary (No Sea)",
+        "publisher": "Urban Redevelopment Authority",
+        "url": "https://data.gov.sg/datasets/d_8594ae9ff96d0c708bc2af633048edfb/view",
+        "page_title": "Master Plan 2019 Subzone Boundary (No Sea) | URA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "comparison",
+        "updated": "2021-09-10",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_8594ae9ff96d0c708bc2af633048edfb/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 332,
+        "bytes": 3180569,
+        "sha256": "77e30aa02b1784b649d9b6f23e3b2ebb825af787de554f3a3fb76bbee3013c42",
+        "notes": "Earlier edition, 332 features."
+      },
+      {
+        "dataset": "Community Devt Councils",
+        "publisher": "People’s Association",
+        "url": "https://data.gov.sg/datasets/d_8e5abb957e8988af63b6bafcac6880c6/view",
+        "page_title": "Community Devt Councils | PA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "context",
+        "updated": "2019-06-28",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_8e5abb957e8988af63b6bafcac6880c6/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 5,
+        "bytes": 4050,
+        "sha256": "220e11dd8cbe8d4f4b9a9ef3b8442f61c34880a26d618f8c6cbc260fb1cd2d4c",
+        "notes": "Five council office points, no district outlines."
+      },
+      {
+        "dataset": "Total Land Area of Singapore",
+        "publisher": "Singapore Land Authority",
+        "url": "https://data.gov.sg/datasets/d_f74e5ee9575e98ba439bee67e8f9b097/view",
+        "page_title": "Total Land Area of Singapore | SLA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "context",
+        "updated": "2026-06-29",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_f74e5ee9575e98ba439bee67e8f9b097/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "CSV",
+        "rows": 66,
+        "bytes": 739,
+        "sha256": "6ccc03b84b864875fb718e93ddf359fb3360f2332c0dc4a9ef37ec1d260aa7ae",
+        "notes": "December 2024 and December 2025 land areas are 735.7 and 744.3 square kilometres respectively."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM highway network and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "Clip the shared PBF. Retain complete ways for assembly, then trim cross-border lines. Road counts and routing not checked.",
+        "download": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf"
+      },
+      {
+        "dataset": "LTA Gantry (GEOJSON)",
+        "publisher": "Land Transport Authority",
+        "url": "https://data.gov.sg/datasets/d_753090823cc9920ac41efaa6530c5893/view",
+        "page_title": "LTA Gantry (GEOJSON) | LTA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "cross-check",
+        "updated": "2024-06-06",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_753090823cc9920ac41efaa6530c5893/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 106,
+        "bytes": 63738,
+        "sha256": "065bc842dafc8330305d6c2145388240d7454d9a352503405489c6995ba99192",
+        "notes": "106 gantry LineStrings. No road network."
+      },
+      {
+        "dataset": "LTA Bus Stop",
+        "publisher": "Land Transport Authority",
+        "url": "https://data.gov.sg/datasets/d_3f172c6feb3f4f92a2f47d93eed2908a/view",
+        "page_title": "LTA Bus Stop | LTA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "supplement",
+        "updated": "2026-10-04",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_3f172c6feb3f4f92a2f47d93eed2908a/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 5205,
+        "bytes": 1886647,
+        "sha256": "ea16db2e53038b2b3352b57cb008e484c253091367b45bc3564b6cc3fe8d491b",
+        "notes": "5,205 bus stop points. Keep separate from civil defence shelters."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Attribution and Licensing | Overture Documentation",
+        "publisher": "Overture Maps Foundation / OpenAddresses / Singapore Land Authority",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "licence": "unresolved",
+        "verified": "opened",
+        "role": "not usable as found",
+        "notes": "Overture cites SODL via OneMap and OpenAddresses, accessed 2026-12-08. The December file instead records LicenseRef-Proprietary. Resolve before redistribution.",
+        "release": "2026-12-16.0",
+        "download": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=addresses/type=address/part-00056-fb8b1e3f-35c5-51c0-bddd-08eb8712af6a-c000.zstd.parquet",
+        "access": "Anonymous HTTP 206. Read footer and selected column ranges. Full file not checked.",
+        "evidence": [
+          {
+            "title": "Overview | Overture Documentation",
+            "url": "https://docs.overturemaps.org/guides/addresses/",
+            "verified": "opened"
+          },
+          {
+            "title": "SourceItem | Overture Documentation",
+            "url": "https://docs.overturemaps.org/schema/reference/common/source_item/",
+            "verified": "opened"
+          },
+          {
+            "title": "address",
+            "url": "https://stac.overturemaps.org/2026-12-16.0/addresses/address/collection.json",
+            "verified": "opened"
+          },
+          {
+            "title": "00056",
+            "url": "https://stac.overturemaps.org/2026-12-16.0/addresses/address/00056/00056.json",
+            "verified": "opened"
+          },
+          {
+            "title": "OneMap | Open Data Licence",
+            "url": "https://www.onemap.gov.sg/legal/opendatalicence.html",
+            "verified": "opened"
+          },
+          {
+            "title": "Overture Releases",
+            "url": "https://stac.overturemaps.org/catalog.json",
+            "verified": "opened"
+          },
+          {
+            "title": "2026-12-16.0",
+            "url": "https://stac.overturemaps.org/2026-12-16.0/catalog.json",
+            "verified": "opened"
+          },
+          {
+            "title": "addresses",
+            "url": "https://stac.overturemaps.org/2026-12-16.0/addresses/catalog.json",
+            "verified": "opened"
+          }
+        ],
+        "country_sg_rows": 142210,
+        "scope": "Item 00056, zero-based row groups 65–70. Country runs and statistics, not unique addresses. Dataset sg/countrywide and licence decoded in group 65. Licence min and max agree in 66–70."
+      },
+      {
+        "dataset": "SLA Dwelling Information",
+        "publisher": "Singapore Land Authority",
+        "url": "https://data.gov.sg/datasets/d_e4495201ba4f77fa2ef9855bad6d2cd1/view",
+        "page_title": "SLA Dwelling Information | SLA | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "limited sample",
+        "updated": "2026-12-13",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_e4495201ba4f77fa2ef9855bad6d2cd1/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 1420,
+        "bytes": 610849,
+        "sha256": "a520d2a54bf628c83a11c21ca63ee1cd46386fc0aadb896911133c0742150271",
+        "notes": "State properties for private residential use only. Point, block or house number, street and postcode."
+      },
+      {
+        "dataset": "OSM addr:*",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "partial fallback",
+        "notes": "6,665 nodes with house number, street and six-digit postcode in the URA union. Ways and address quality not checked.",
+        "download": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf"
+      },
+      {
+        "dataset": "OneMap | Terms Of Use",
+        "publisher": "Singapore Land Authority",
+        "url": "https://www.onemap.gov.sg/legal/termsofuse.html",
+        "licence": "OneMap-site",
+        "verified": "opened",
+        "role": "not usable as found",
+        "notes": "No public bulk authorisation established. Registered Search requires a token, anonymous example HTTP 401.",
+        "endpoint": "https://www.onemap.gov.sg/api/common/elastic/search?searchVal=200640&returnGeom=Y&getAddrDetails=Y&pageNum=1"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "notes": "See pilot. Distinguish general shelter from civil defence shelter. AED tags require separate handling.",
+        "download": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf"
+      },
+      {
+        "dataset": "Civil Defence Public Shelters",
+        "publisher": "Singapore Civil Defence Force",
+        "url": "https://data.gov.sg/datasets/d_291795a678b8cf82f108780a6235ce18/view",
+        "page_title": "Civil Defence Public Shelters | SCDF | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "candidate",
+        "updated": "2024-12-03",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_291795a678b8cf82f108780a6235ce18/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "CSV",
+        "rows": 589,
+        "bytes": 49615,
+        "sha256": "adf749b184c39ae9467292acef95266bddd3d54c82dcc33fd03e051509e32b49",
+        "notes": "589 rows with addresses, no coordinates. Seven five-digit codes. Check location and access."
+      },
+      {
+        "dataset": "AED Locations",
+        "publisher": "Singapore Civil Defence Force",
+        "url": "https://data.gov.sg/datasets/d_e8934d28896a1eceecfe86f42dd3c077/view",
+        "page_title": "AED Locations | SCDF | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "candidate",
+        "updated": "2024-12-19",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_e8934d28896a1eceecfe86f42dd3c077/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "CSV",
+        "rows": 11637,
+        "bytes": 736927,
+        "sha256": "8aa6aeb5bc998ecbfa5754e1a12b5b2d84a08f2b73b17a1d86af7021f8b1a595",
+        "notes": "11,637 rows, no coordinates. 550 five-digit codes. Access depends on opening hours. SCDF points to myResponder for current information."
+      },
+      {
+        "dataset": "Public Access AEDs",
+        "publisher": "Singapore Civil Defence Force",
+        "url": "https://data.gov.sg/datasets/d_4e6b82c58a8a832f6f1fee5dfa6d47ea/view",
+        "page_title": "Public Access AEDs | SCDF | data.gov.sg",
+        "licence": "SODL-1.0",
+        "verified": "opened",
+        "role": "historical only",
+        "updated": "2020-02-10",
+        "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_4e6b82c58a8a832f6f1fee5dfa6d47ea/poll-download",
+        "access": "Anonymous poll-download and returned file opened.",
+        "format": "GeoJSON",
+        "rows": 9644,
+        "bytes": 7248345,
+        "sha256": "e2ef793ffd0fd2dbe99ffdcfb21b38154c81fd0685d1f0fcc5b75a6d57205c02",
+        "notes": "9,644 points dated February 2020. Contains floor and hours fields. No live availability established."
+      },
+      {
+        "dataset": "myResponder App",
+        "publisher": "Singapore Civil Defence Force",
+        "url": "https://www.scdf.gov.sg/home/community-and-volunteers/community-resources/myresponder-app",
+        "licence": "unresolved",
+        "verified": "opened",
+        "role": "not usable as found",
+        "notes": "Nearby AEDs in myResponder. No open export verified for the current feed. App access and live status not checked."
+      }
+    ]
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Malaysia, Singapore, and Brunei | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei.html",
+    "licence": "ODbL-1.0",
+    "verified": "opened",
+    "download": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf",
+    "bytes": 255639586,
+    "sha256": "288f9f000af1c1c8111d3479a579736a8078ab5dd458105b4d0efe1b4d4d9bf4",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "access": "Anonymous full PBF. Malaysia, Singapore and Brunei share this file.",
+    "extent": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei.geojson",
+    "extent_sha256": "ebd2fa65e2844ffe9c23617c204e401bf5e502da90df0bad70f9de8c8dcfa810"
+  },
+  "bbox_source": {
+    "dataset": "Master Plan 2025 Region Boundary (No Sea)",
+    "publisher": "Urban Redevelopment Authority",
+    "url": "https://data.gov.sg/datasets/d_4ce0038f7ac689652350bb91b7fb92ed/view",
+    "page_title": "Master Plan 2025 Region Boundary (No Sea) | URA | data.gov.sg",
+    "licence": "SODL-1.0",
+    "verified": "opened",
+    "role": "boundary",
+    "updated": "2025-12-29",
+    "download": "https://api-open.data.gov.sg/v1/public/api/datasets/d_4ce0038f7ac689652350bb91b7fb92ed/poll-download",
+    "access": "Anonymous poll-download and returned file opened.",
+    "format": "GeoJSON",
+    "rows": 5,
+    "bytes": 1538413,
+    "sha256": "532ab664dcb20c277e9800682a8383ca722e295a7819e377af302cbcd11f5c89",
+    "notes": "Indicative planning envelope, excluding sea. No claim to a legal border.",
+    "method": "All exterior and interior ring vertices in longitude, latitude order. Count component polygons before union. Subtract 0.15 degrees west and south and add it east and north, then floor minima and ceil maxima to 0.01 degree.",
+    "features": 5,
+    "polygons_in_source": 51,
+    "polygons_after_union": 47,
+    "coordinate_pairs": 29746,
+    "cross_check": [
+      {
+        "dataset": "geoBoundaries gbOpen SGP ADM1",
+        "publisher": "William & Mary geoLab, derived from URA subzones",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/SGP/ADM1/",
+        "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SGP/ADM1/geoBoundaries-SGP-ADM1.geojson",
+        "boundary_id": "SGP-ADM1-49756563",
+        "verified": "opened",
+        "bytes": 1080509,
+        "sha256": "0c7e7843a2bba2afe291bf8e2b5b31a48516136a9fecd0024addc5cc11f84573",
+        "bbox": {
+          "west": 103.60570070513403,
+          "south": 1.158698700635259,
+          "east": 104.08848306516335,
+          "north": 1.470774832084762
+        },
+        "bbox_with_margin": {
+          "west": 103.45,
+          "south": 1.0,
+          "east": 104.24,
+          "north": 1.63
+        },
+        "polygons_in_source": 49,
+        "features": 5,
+        "licence": "unresolved",
+        "notes": "Represents 2016, build 2026-11-02. Five planning regions with blank shapeISO. Metadata names ODbL 1.0 but refers to Singapore Open Data Licence and a missing 2014 record. Not usable as found.",
+        "source_link": "https://data.gov.sg/dataset/master-plan-2014-subzone-boundary-no-sea"
+      },
+      {
+        "dataset": "Natural Earth » Blog Archive » Admin 0 – Countries - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+        "download": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+        "bytes": 13287234,
+        "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+        "licence": "Natural-Earth",
+        "verified": "opened",
+        "bbox": {
+          "west": 103.640391,
+          "south": 1.264309,
+          "east": 104.003429,
+          "north": 1.448635
+        },
+        "notes": "1:10m map generalisation. Both MYS and IDN polygons meet even the unpadded URA rectangle. Direct page and terms returned 406, both read through web reader."
+      },
+      {
+        "dataset": "OpenStreetMap relation 536780",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf",
+        "sha256": "288f9f000af1c1c8111d3479a579736a8078ab5dd458105b4d0efe1b4d4d9bf4",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "polygons_in_source": 3,
+        "bbox": {
+          "west": 103.5655797,
+          "south": 1.1266175,
+          "east": 104.5712337,
+          "north": 1.5143183
+        },
+        "bbox_with_margin": {
+          "west": 103.41,
+          "south": 0.97,
+          "east": 104.73,
+          "north": 1.67
+        },
+        "notes": "17 outer ways, 243 distinct nodes, three closed rings including water. Use for the OSM cut with separate offshore review. Do not clip it to the planning envelope first.",
+        "method": "Polygonise the 17 outer ways, requiring a closed result without dangles. Bounds include both detached eastern polygons.",
+        "access": "Anonymous full Geofabrik download. See osm_extract."
+      }
+    ]
+  },
+  "country": {
+    "code": "SG",
+    "name": "Singapore",
+    "name_en": "Singapore",
+    "name_zh": "新加坡",
+    "name_ms": "Singapura",
+    "name_ta": "சிங்கப்பூர்",
+    "country": "Singapore",
+    "country_iso": "SG",
+    "admin_level": "country",
+    "members": [
+      "SG-01",
+      "SG-02",
+      "SG-03",
+      "SG-04",
+      "SG-05"
+    ],
+    "polygons_in_source": 51,
+    "bbox": {
+      "west": 103.60570070513404,
+      "south": 1.1586987006322145,
+      "east": 104.08855774623707,
+      "north": 1.4707748320860872
+    },
+    "bbox_with_margin": {
+      "west": 103.45,
+      "south": 1.0,
+      "east": 104.24,
+      "north": 1.63
+    },
+    "bbox_source": "bbox_source",
+    "sha256": "532ab664dcb20c277e9800682a8383ca722e295a7819e377af302cbcd11f5c89",
+    "layers": "country_layers"
+  },
+  "regions": [
+    {
+      "code": "SG-01",
+      "name": "Central Singapore",
+      "name_zh": "中区",
+      "country": "Singapore",
+      "country_iso": "SG",
+      "admin_level": "CDC district",
+      "role": "alternative only",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 103.7711989,
+        "south": 1.1803027,
+        "east": 103.9184897,
+        "north": 1.4454088
+      },
+      "bbox_with_margin": {
+        "west": 103.62,
+        "south": 1.03,
+        "east": 104.07,
+        "north": 1.6
+      },
+      "bbox_source": {
+        "dataset": "OSM boundary=political",
+        "relation": 3831712,
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf",
+        "sha256": "288f9f000af1c1c8111d3479a579736a8078ab5dd458105b4d0efe1b4d4d9bf4",
+        "licence": "ODbL-1.0",
+        "verified": "opened"
+      },
+      "margin_box_contains": [
+        "SG-03",
+        "SG-04"
+      ],
+      "places_in_margin_box": 1227,
+      "layers": "country_layers"
+    },
+    {
+      "code": "SG-02",
+      "name": "North East",
+      "name_zh": "东北区",
+      "country": "Singapore",
+      "country_iso": "SG",
+      "admin_level": "CDC district",
+      "role": "alternative only",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 103.8568297,
+        "south": 1.2569573,
+        "east": 104.1305702,
+        "north": 1.4465999
+      },
+      "bbox_with_margin": {
+        "west": 103.7,
+        "south": 1.1,
+        "east": 104.29,
+        "north": 1.6
+      },
+      "bbox_source": {
+        "dataset": "OSM boundary=political",
+        "relation": 3831713,
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf",
+        "sha256": "288f9f000af1c1c8111d3479a579736a8078ab5dd458105b4d0efe1b4d4d9bf4",
+        "licence": "ODbL-1.0",
+        "verified": "opened"
+      },
+      "margin_box_contains": [
+        "SG-01",
+        "SG-03",
+        "SG-04"
+      ],
+      "places_in_margin_box": 1163,
+      "layers": "country_layers"
+    },
+    {
+      "code": "SG-03",
+      "name": "North West",
+      "name_zh": "西北区",
+      "country": "Singapore",
+      "country_iso": "SG",
+      "admin_level": "CDC district",
+      "role": "alternative only",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 103.7396002,
+        "south": 1.3072986,
+        "east": 103.8778899,
+        "north": 1.4787511
+      },
+      "bbox_with_margin": {
+        "west": 103.58,
+        "south": 1.15,
+        "east": 104.03,
+        "north": 1.63
+      },
+      "bbox_source": {
+        "dataset": "OSM boundary=political",
+        "relation": 3831714,
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf",
+        "sha256": "288f9f000af1c1c8111d3479a579736a8078ab5dd458105b4d0efe1b4d4d9bf4",
+        "licence": "ODbL-1.0",
+        "verified": "opened"
+      },
+      "margin_box_contains": [
+        "SG-01",
+        "SG-04"
+      ],
+      "places_in_margin_box": 1208,
+      "layers": "country_layers"
+    },
+    {
+      "code": "SG-04",
+      "name": "South East",
+      "name_zh": "东南区",
+      "country": "Singapore",
+      "country_iso": "SG",
+      "admin_level": "CDC district",
+      "role": "alternative only",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 103.8600404,
+        "south": 1.2181955,
+        "east": 104.0297834,
+        "north": 1.3557197
+      },
+      "bbox_with_margin": {
+        "west": 103.71,
+        "south": 1.06,
+        "east": 104.18,
+        "north": 1.51
+      },
+      "bbox_source": {
+        "dataset": "OSM boundary=political",
+        "relation": 3831715,
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf",
+        "sha256": "288f9f000af1c1c8111d3479a579736a8078ab5dd458105b4d0efe1b4d4d9bf4",
+        "licence": "ODbL-1.0",
+        "verified": "opened"
+      },
+      "margin_box_contains": [
+        "SG-01",
+        "SG-02",
+        "SG-03"
+      ],
+      "places_in_margin_box": 1139,
+      "layers": "country_layers"
+    },
+    {
+      "code": "SG-05",
+      "name": "South West",
+      "name_zh": "西南区",
+      "country": "Singapore",
+      "country_iso": "SG",
+      "admin_level": "CDC district",
+      "role": "alternative only",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 103.5655797,
+        "south": 1.1266175,
+        "east": 103.8264917,
+        "north": 1.4599673
+      },
+      "bbox_with_margin": {
+        "west": 103.41,
+        "south": 0.97,
+        "east": 103.98,
+        "north": 1.61
+      },
+      "bbox_source": {
+        "dataset": "OSM boundary=political",
+        "relation": 3831716,
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261227.osm.pbf",
+        "sha256": "288f9f000af1c1c8111d3479a579736a8078ab5dd458105b4d0efe1b4d4d9bf4",
+        "licence": "ODbL-1.0",
+        "verified": "opened"
+      },
+      "margin_box_contains": [
+        "SG-01",
+        "SG-03"
+      ],
+      "places_in_margin_box": 1189,
+      "layers": "country_layers"
+    }
+  ],
+  "planning_regions": [
+    {
+      "code": "CR",
+      "name": "CENTRAL REGION",
+      "polygons_in_source": 17,
+      "bbox": {
+        "west": 103.75022542652525,
+        "south": 1.2123257043550253,
+        "east": 103.91950883367147,
+        "north": 1.3679942230083093
+      },
+      "bbox_with_margin": {
+        "west": 103.6,
+        "south": 1.06,
+        "east": 104.07,
+        "north": 1.52
+      }
+    },
+    {
+      "code": "ER",
+      "name": "EAST REGION",
+      "polygons_in_source": 5,
+      "bbox": {
+        "west": 103.89349715360555,
+        "south": 1.2908681029711941,
+        "east": 104.08855774623707,
+        "north": 1.4019558602306779
+      },
+      "bbox_with_margin": {
+        "west": 103.74,
+        "south": 1.14,
+        "east": 104.24,
+        "north": 1.56
+      }
+    },
+    {
+      "code": "WR",
+      "name": "WEST REGION",
+      "polygons_in_source": 22,
+      "bbox": {
+        "west": 103.60570070513404,
+        "south": 1.1586987006322145,
+        "east": 103.80155489710526,
+        "north": 1.4350628038183897
+      },
+      "bbox_with_margin": {
+        "west": 103.45,
+        "south": 1.0,
+        "east": 103.96,
+        "north": 1.59
+      }
+    },
+    {
+      "code": "NR",
+      "name": "NORTH REGION",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 103.69301472826024,
+        "south": 1.3357874082650336,
+        "east": 103.87265186774286,
+        "north": 1.4707748320860872
+      },
+      "bbox_with_margin": {
+        "west": 103.54,
+        "south": 1.18,
+        "east": 104.03,
+        "north": 1.63
+      }
+    },
+    {
+      "code": "NER",
+      "name": "NORTH-EAST REGION",
+      "polygons_in_source": 5,
+      "bbox": {
+        "west": 103.81673594941455,
+        "south": 1.3335601707632472,
+        "east": 104.08848306516335,
+        "north": 1.4406979137114753
+      },
+      "bbox_with_margin": {
+        "west": 103.66,
+        "south": 1.18,
+        "east": 104.24,
+        "north": 1.6
+      }
+    }
+  ],
+  "boundary_notes": [
+    "CDC names and Chinese labels from OSM. ISO codes checked separately. No official delineation inferred. The five OSM district polygons cover the main ring only.",
+    "The five padded CDC rectangles share 1,094 of the 1,235 country place rows. The planning-region boxes are a separate comparison.",
+    "Johor Bahru is in the box. Northern Batam intersects the box geographically, but the shared extract outline does not intersect the Natural Earth Indonesian land there.",
+    "The planning envelope omits Pedra Branca. See the offshore discussion in the proposal."
+  ],
+  "geography_sources": [
+    {
+      "title": "Latest News & Data - Environment",
+      "url": "https://www.singstat.gov.sg/find-data/explore-data-themes/society/environment/latest-news-data",
+      "verified": "opened"
+    },
+    {
+      "title": "Pedra Branca | Ministry of Foreign Affairs",
+      "url": "https://www.mfa.gov.sg/about-mfa/key-issues/pedra-branca/",
+      "verified": "opened"
+    }
+  ],
+  "pilot": {
+    "region": "SG",
+    "scope": "Place finder and help points only. No app, pack or release test.",
+    "input": "osm_extract",
+    "mask_relation": 536780,
+    "method": "Scratch Python probe using the existing build_places_region classifiers, area centroids, database schema, FTS rebuild and INSERT OR IGNORE. Compare inclusive rectangle with point-in-polygon for nodes and area centroids. Counts include near duplicates.",
+    "snapshot_code": "a6f85ba650e38e68d003ee96525e3c247a9bf04d",
+    "rectangle": {
+      "places": 1865,
+      "pois": 6118
+    },
+    "relation": {
+      "places": 1235,
+      "pois": 4678,
+      "places_bytes": 286720,
+      "poi_database_bytes": 499712,
+      "integrity_check": "ok"
+    },
+    "expected_size": "About 0.75 MiB uncompressed for these two SQLite files only. Whole pack size not checked.",
+    "checks": [
+      "Exclude Johor Bahru and Indonesian control points.",
+      "Keep Pulau Ubin, Pulau Tekong, Sentosa and the named Pedra Branca islet. Review offshore outliers.",
+      "Check duplicate names and language aliases. Do not turn generic shelters into civil defence sites."
+    ],
+    "controls": [
+      {
+        "name": "Johor Bahru",
+        "lon": 103.7649059,
+        "lat": 1.4581986,
+        "source": "OSM node 254237831",
+        "in_raw_box": true,
+        "in_country_relation": false
+      },
+      {
+        "name": "Northern Batam",
+        "lon": 104.02,
+        "lat": 1.16,
+        "source": "Point checked against the Natural Earth IDN polygon",
+        "in_raw_box": true,
+        "in_country_relation": false
+      }
+    ]
+  },
+  "addressing": {
+    "order": "House or block number and street, optional #floor-unit and building, SINGAPORE followed by six digits.",
+    "postal_code": {
+      "format": "Two sector digits then four delivery-point digits. Preserve leading zeros. Building or house, not a flat identifier.",
+      "example_pattern": "NNNNNN",
+      "example": "238801",
+      "source": {
+        "dataset": "Singapore",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/sgpEn.pdf",
+        "licence": "n/a",
+        "verified": "opened"
+      }
+    },
+    "sources": [
+      {
+        "title": "IRAS | Apply for House and Unit Numbers",
+        "url": "https://www.iras.gov.sg/taxes/property-tax/property-professionals/architect/apply-for-house-and-unit-numbers",
+        "verified": "opened"
+      },
+      {
+        "title": "House and Unit Numbering Handbook",
+        "url": "https://www.iras.gov.sg/docs/default-source/uploadedfiles/pdf/hn-handbook.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "onePA | LAC",
+        "url": "https://www.onepa.gov.sg/passion-card/passion-merchants/lac",
+        "verified": "opened"
+      },
+      {
+        "title": "Polyglot | Hack for Public Good",
+        "url": "https://www.hack.gov.sg/2026/polyglot/",
+        "verified": "opened"
+      },
+      {
+        "title": "Constitution of the Republic of Singapore - Singapore Statutes Online",
+        "url": "https://sso.agc.gov.sg/Act/CONS1963?ProvIds=pr153A-&WiAl=1",
+        "verified": "search only"
+      },
+      {
+        "title": "Delivery Rates & Mailing Guidelines V202601",
+        "url": "https://www.singpost.com/dam/files/documents/2026-01/Delivery_Rates_and_Mailing_Guidelines_V202601_for_website.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Template_for_MailQualityGuide_V202012_RGB",
+        "url": "https://www.singpost.com/sites/default/files/2021-10/MailQualityGuide_V202012_RGB_%2024Dec20.pdf",
+        "verified": "search only"
+      }
+    ],
+    "languages": [
+      "English",
+      "Chinese",
+      "Malay",
+      "Tamil"
+    ],
+    "notes": "Keep street numbers, suffixes, punctuation in units, original scripts and optional folded aliases. Do not silently repair malformed codes. A future SG rule must handle Blk, postal-only and number-first queries. The present reader understands us and de-1 only.",
+    "current_code": {
+      "tested_at": "a6f85ba650e38e68d003ee96525e3c247a9bf04d",
+      "postal_only": "238801 passes neither address parser. Singapore 238801 is read by _parts_de as house 238801.",
+      "block": "Blk 123 Ang Mo Kio Ave 6 #04-567 fails the number-first check. _parts_de reads house 567.",
+      "unit": "123A Ang Mo Kio Avenue 6 #04-567 Singapore 238801 keeps house 123A but includes unit and postcode among street words.",
+      "normalization": "normalize maps 123 新加坡 சிங்கப்பூர் Café to 123 caf.",
+      "builder": "tools/build_addresses.py filters to country = 'US' and truncates postcodes to five characters."
+    }
+  },
+  "help_points_osm_counts": {
+    "verified": "opened",
+    "method": "Tagged nodes in the dissolved URA planning polygons, excluding areas. Raw tags, not unique facilities or operational status.",
+    "amenity=hospital": 12,
+    "amenity=clinic": 452,
+    "amenity=police": 96,
+    "amenity=fire_station": 17,
+    "amenity=pharmacy": 153,
+    "amenity=drinking_water": 227,
+    "emergency=defibrillator": 238
+  }
+}

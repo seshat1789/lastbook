@@ -1,0 +1,2230 @@
+{
+  "about": "Vietnam (Việt Nam). Proposal for discussion in docs/REGIONS-VN.md, one national map with 34 alternative cuts. No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "opened means read directly, including via a web reader. search only means a result without readable source content. not checked identifies missing evidence. Anonymous probes began on 28 December UTC and analysis continued on 29 December.",
+  "codes": {
+    "proposal": "VN for the country. Each region code is an ISO 3166-2:VN reference for the namesake predecessor, provisional for a modern map. Join current records by national_code and the pinned HDX p-code.",
+    "why": "VN and all full codes are absent from both STATE_CODES and NAMES (52 entries each at 7abe0b4). Bare CT means Connecticut. DN, HN, HP and SG do not collide. Never use a suffix alone.",
+    "verified": "opened — NSO and government directories for the 34 units, PCGN for VN/VNM and a secondary table for 63 predecessor codes. The secondary table draws on Wikipedia. Current ISO assignments not checked — the official browser requires acceptance of its terms. The code field is the first of iso_3166_2_predecessors, not a claim that ISO has reassigned its footprint.",
+    "sources": [
+      {
+        "title": "Thông tin tỉnh thành - Cổng Thông tin điện tử Chính phủ",
+        "url": "https://vanban.chinhphu.vn/thong-tin-tinh-thanh",
+        "verified": "opened"
+      },
+      {
+        "title": "Đơn vị hành chính",
+        "url": "https://danhmuchanhchinh.nso.gov.vn/TongHop.aspx",
+        "verified": "opened"
+      },
+      {
+        "title": "Bảng danh mục và mã số của 34 tỉnh thành mới, các đơn vị hành chính cấp xã mới",
+        "url": "https://xaydungchinhsach.chinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-cac-don-vi-hanh-chinh-cap-xa-moi-11925070418263625.htm",
+        "verified": "opened"
+      },
+      {
+        "title": "Vietnam Toponymic Factfile",
+        "url": "https://assets.publishing.service.gov.uk/media/6a3a740deaee00074150f25f/Vietnam_Toponymic_Factfile.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Vietnam (Việt Nam) in Other Languages: Names, Provinces",
+        "url": "https://www.geonames.de/couvn.html",
+        "verified": "opened"
+      },
+      {
+        "title": "ISO 3166-2:VN - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2:VN",
+        "verified": "opened"
+      },
+      {
+        "title": "Online Browsing Platform (OBP)",
+        "url": "https://www.iso.org/obp/ui/#iso:code:3166:VN",
+        "verified": "not checked — access conditions reached, no table"
+      }
+    ],
+    "index_names": "VN fits the two-letter address-index constraint. Regional codes do not. A syntactically valid map ID does not add a publisher, parser or installer."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite (land cover only here)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (national.sqlite)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "page_title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "conditions": "Show visible map credit and identify the ODbL. Carry the licence or URI with the database, preserve notices and offer the public derivative database or all changes in machine-readable form under ODbL terms. See §§4.2–4.6.",
+      "verified": "opened — legal text, OSM copyright page and OSMF attribution guidelines. This credit is an accepted form.",
+      "sources": [
+        {
+          "title": "Copyright and License | OpenStreetMap",
+          "url": "https://www.openstreetmap.org/copyright/en",
+          "verified": "opened"
+        },
+        {
+          "title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+          "url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+          "verified": "opened"
+        }
+      ]
+    },
+    "CC-BY-3.0-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "page_title": "Legal Code - Attribution 3.0 IGO - Creative Commons",
+      "attribution": "Viet Nam - Subnational Administrative Boundaries (18 February 2026). Vietnam Department of Surveying, Mapping and Geographic Information - Ministry of Agriculture and Environment, via FAO and OCHA Field Information Services Section (FISS) on HDX. Adapted into region boxes. CC BY 3.0 IGO.",
+      "share_alike": false,
+      "conditions": "Proposed wording. Keep copyright and disclaimer notices, credit the title and source, link the record and licence, describe changes, avoid endorsement and extra restrictions.",
+      "verified": "opened — dataset, CKAN licence ID cc-by-igo and linked legal code §4. No fixed credit found. The HDX site footer covers different material.",
+      "sources": [
+        {
+          "title": "Viet Nam - Subnational Administrative Boundaries",
+          "url": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-vnm",
+          "verified": "opened"
+        },
+        {
+          "title": "Data Licenses | HDX Documentation v2",
+          "url": "https://docs.humdata.org/about/data-licenses",
+          "verified": "opened"
+        },
+        {
+          "title": "HDX Terms of Service | HDX Documentation v2",
+          "url": "https://docs.humdata.org/about/hdx-terms-of-service",
+          "verified": "opened"
+        }
+      ]
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Copernicus WorldDEM-30",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "page_title": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified_attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "conditions": "Use the applicable credit and include the liability statement for either form. Pass Article 6 obligations to subsequent distributors. No implied endorsement.",
+      "verified": "opened — GLO-30-F licence on pp. 22–24, especially Article 6(a)–(e)."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "page_title": "Deed - Attribution 4.0 International - Creative Commons",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "conditions": "The map credit is specific to WorldCover. Retain supplied credits and notices, link the source and licence and state changes. Cite Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200, in documentation.",
+      "verified": "opened — WorldCover License and Citation, CC deed and legal code §3. The ministry's simulated ZIP has its own publisher.",
+      "sources": [
+        {
+          "title": "Legal Code - Attribution 4.0 International - Creative Commons",
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+          "verified": "opened"
+        },
+        {
+          "title": "ESA WorldCover 10 m 2021 v200 | Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.7254221",
+          "verified": "opened"
+        }
+      ]
+    },
+    "Public-domain": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "page_title": "Natural Earth » Terms of Use - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened — credit optional. Terms and catalogue read via web reader after direct HTTP 406. Used only for comparison."
+    },
+    "not-specified": {
+      "name": "No applicable open release verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked — no applicable grant established for these files. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public (2021 release on AWS)",
+        "publisher": "ESA / Airbus, distributed by Sinergise on AWS",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "role": "primary",
+        "verified": "opened — registry, collection, licence, tileList and three anonymous TIFF headers (HTTP 206). Full pixels and voids not checked.",
+        "notes": "A surface model including structures and canopy. All 63 one-degree cells containing a selected ADM1 vertex occur in the index. Use unsigned AWS reads. The Data Space route describes registered access.",
+        "sources": [
+          {
+            "title": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+            "url": "https://registry.opendata.aws/copernicus-dem/",
+            "verified": "opened"
+          },
+          {
+            "title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+            "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+            "verified": "opened"
+          },
+          {
+            "title": "Copernicus Digital Elevation Model datasets",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+            "verified": "opened"
+          },
+          {
+            "title": "tileList.txt",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+            "verified": "opened"
+          },
+          {
+            "title": "Copernicus_DSM_COG_10_N16_00_E107_00_DEM.tif",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N16_00_E107_00_DEM/Copernicus_DSM_COG_10_N16_00_E107_00_DEM.tif",
+            "verified": "opened — bytes 0–4095"
+          },
+          {
+            "title": "Copernicus_DSM_COG_10_N20_00_E106_00_DEM.tif",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_E106_00_DEM/Copernicus_DSM_COG_10_N20_00_E106_00_DEM.tif",
+            "verified": "opened — bytes 0–4095"
+          },
+          {
+            "title": "Copernicus_DSM_COG_10_N21_00_E105_00_DEM.tif",
+            "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_E105_00_DEM/Copernicus_DSM_COG_10_N21_00_E105_00_DEM.tif",
+            "verified": "opened — bytes 0–4095"
+          }
+        ]
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Water areas and waterways",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/vietnam.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the measured scope.",
+        "notes": "Keep rivers, deltas, canals, lakes and reservoirs distinct from potable sources. Verify seasonal and tidal features."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Dams, weirs, reservoirs and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/vietnam.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the measured scope.",
+        "notes": "Keep waterway=dam, waterway=weir, water=reservoir and man_made=dyke distinct. No surveyed completeness or flood protection rating."
+      },
+      {
+        "dataset": "Hồ chứa thủy lợi và thủy điện (cập nhật lần 226)",
+        "publisher": "Cục Quản lý tài nguyên nước on the MAE demo portal",
+        "url": "https://dulieu.mae.gov.vn/downloads/01a1b05b-ba0a-78b9-857c-33c9a8ed7e74",
+        "licence": "CC-BY-4.0",
+        "role": "not usable as found",
+        "verified": "opened — rendered SYNC-TNN-005 record labels the ZIP CC-BY-4.0 and explicitly says the data was simulated. ZIP not checked.",
+        "notes": "No real dam positions may be inferred. No account needed to read the record. Downloads require licence acceptance and API access requires approval."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "role": "land cover only",
+        "verified": "opened — data and attribution page, DOI, CC licence, AWS grid and three anonymous TIFF headers (HTTP 206). Pixel contents not checked.",
+        "notes": "All 14 three-degree cells with selected vertices occur in the grid. Cropland cannot identify rice, orchards or individual crops.",
+        "sources": [
+          {
+            "title": "DATA | WORLDCOVER",
+            "url": "https://esa-worldcover.org/en/data-access",
+            "verified": "opened"
+          },
+          {
+            "title": "ESA WorldCover - Registry of Open Data on AWS",
+            "url": "https://registry.opendata.aws/esa-worldcover-vito/",
+            "verified": "opened"
+          },
+          {
+            "title": "ESA WorldCover 10 m 2021 v200 | Zenodo",
+            "url": "https://doi.org/10.5281/zenodo.7254221",
+            "verified": "opened"
+          },
+          {
+            "title": "esa_worldcover_grid.geojson",
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/esa_worldcover_grid.geojson",
+            "verified": "opened"
+          },
+          {
+            "title": "ESA_WorldCover_10m_2021_v200_N15E105_Map.tif",
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N15E105_Map.tif",
+            "verified": "opened — bytes 0–4095"
+          },
+          {
+            "title": "ESA_WorldCover_10m_2021_v200_N18E105_Map.tif",
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E105_Map.tif",
+            "verified": "opened — bytes 0–4095"
+          },
+          {
+            "title": "ESA_WorldCover_10m_2021_v200_N21E105_Map.tif",
+            "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E105_Map.tif",
+            "verified": "opened — bytes 0–4095"
+          }
+        ]
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Building outlines, height and building:levels where present",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/vietnam.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the measured scope.",
+        "notes": "Counted building keys. Geometry quality and height coverage not checked. Do not infer buildings at missing addresses."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Named settlements, neighbourhoods and islands",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/vietnam.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the measured scope.",
+        "notes": "Keep Vietnamese display names and licensed aliases. Names and help points were tested in scratch."
+      },
+      {
+        "dataset": "Viet Nam - Subnational Administrative Boundaries",
+        "publisher": "OCHA Field Information Services Section (FISS) on HDX, via FAO from Vietnam Department of Surveying, Mapping and Geographic Information - Ministry of Agriculture and Environment",
+        "url": "https://data.humdata.org/dataset/cod-ab-vnm",
+        "licence": "CC-BY-3.0-IGO",
+        "role": "boundaries",
+        "verified": "opened — anonymous CKAN metadata, full GeoJSON archive and CC BY 3.0 IGO. No account or API key."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Vietnam road network",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/vietnam.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the measured scope.",
+        "notes": "Filter highway by type. The key also occurs on nodes and paths. Clip from a fixed PBF, never fetch tiles from the app."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:* objects",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/vietnam.html",
+        "licence": "ODbL-1.0",
+        "role": "candidate",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the measured scope.",
+        "notes": "Partial coverage only. Preserve compound house numbers and raw postcode strings. No nationwide index proposed for the pilot."
+      },
+      {
+        "dataset": "Addresses",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened — public attribution page has no Vietnam entry. Vietnamese rows and applicable source terms not checked in release files."
+      },
+      {
+        "dataset": "Mã bưu chính quốc gia",
+        "publisher": "Bộ Khoa học và Công nghệ",
+        "url": "https://mabuuchinh.vn/",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened — anonymous reference pages and 4096-byte PDF header only. No verified redistribution licence or house coordinates.",
+        "download": "https://mabuuchinh.vn/Images/danhbamabuuchinhquocgia.pdf"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Help points, including hospitals, clinics, police, fire, pharmacies and water",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/vietnam.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the measured scope.",
+        "notes": "Count raw defibrillators separately. The existing regional extractor does not emit that class. A hospital tag does not establish emergency care or opening hours."
+      }
+    ]
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Vietnam | Geofabrik Download Server",
+    "publisher": "Geofabrik GmbH, OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "url": "https://download.geofabrik.de/asia/vietnam.html",
+    "file": "vietnam-261227.osm.pbf",
+    "download": "https://download.geofabrik.de/asia/vietnam/vietnam-261227.osm.pbf",
+    "bytes": 336189633,
+    "sha256": "7eb1020ed70d97bca2144d09bf4667e01e95b8e7aa392aeb40fc713adcf88edd",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "md5": "50d612bfc492cbf55bf8ab5ad85904a1",
+    "checksum_url": "https://download.geofabrik.de/asia/vietnam/vietnam-261227.osm.pbf.md5",
+    "verified": "opened — public PBF fetched without credentials and MD5 matched. Latest URL redirected to this dated object. Taginfo returned 429.",
+    "scope": "Key counts or exact tag matches on all nodes, ways and relations in this PBF before clipping, including any spillover. Objects can overlap or duplicate real places.",
+    "key_counts": {
+      "place": 28756,
+      "name:vi": 24004,
+      "highway": 3255750,
+      "addr:housenumber": 86042,
+      "waterway=weir": 215,
+      "amenity=shelter": 998,
+      "addr:postcode": 5122,
+      "amenity=clinic": 761,
+      "building": 1285210,
+      "amenity=hospital": 1886,
+      "amenity=police": 1175,
+      "amenity=pharmacy": 2911,
+      "amenity=fire_station": 114,
+      "shelter_type=public_transport": 16,
+      "waterway=dam": 1284,
+      "amenity=drinking_water": 119,
+      "emergency=ambulance_station": 7,
+      "natural=water": 39632,
+      "emergency=defibrillator": 2,
+      "water=reservoir": 3351,
+      "man_made=dyke": 45
+    },
+    "nonempty_house_number_and_street": 76298,
+    "house_number_contains_slash": 7528,
+    "shelters_tagged_public_transport": 16,
+    "postcode_values": {
+      "five_ascii_digits": 2381,
+      "six_ascii_digits": 2323,
+      "other": 418
+    }
+  },
+  "bbox_source": {
+    "dataset": "Viet Nam - Subnational Administrative Boundaries",
+    "publisher": "OCHA Field Information Services Section (FISS) on HDX, via FAO from Vietnam Department of Surveying, Mapping and Geographic Information - Ministry of Agriculture and Environment",
+    "url": "https://data.humdata.org/dataset/cod-ab-vnm",
+    "licence": "CC-BY-3.0-IGO",
+    "role": "boundaries",
+    "verified": "opened — anonymous CKAN metadata, full GeoJSON archive and CC BY 3.0 IGO. No account or API key.",
+    "page_title": "Viet Nam - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+    "metadata": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-vnm",
+    "download": "https://data.humdata.org/dataset/3cb544a9-9d04-4f54-94e2-93230efd8ceb/resource/52e5c458-419a-4955-9c5e-5dbd8812d8b3/download/vnm_admin_boundaries.geojson.zip",
+    "archive_bytes": 77350905,
+    "archive_sha256": "c89c3c9b41bb5718646f029849d987807cde984f45d4fa0bcc599e86b5e8c40b",
+    "file": "vnm_admin1.geojson",
+    "bytes": 19955778,
+    "sha256": "3e120e9f5cde481fad37de0be01d2c93aa1c6d5bab7596f968c018251e68599a",
+    "crs": "OGC:CRS84",
+    "version": 1,
+    "valid_from": "2026-02-18",
+    "updated": "2026-12-18",
+    "features_in_file": 36,
+    "features_used": 34,
+    "polygons_used": 2089,
+    "coordinate_pairs": 758180,
+    "method": "Within this file select adm0_pcode = VNM and level = 1. Count Polygon members, not rings. Take coordinate extrema over all rings without simplifying. Pad every edge 0.15 degrees, floor west and south and ceil east and north to 0.01 degree. Country = extrema of the same selected features.",
+    "cross_check": {
+      "dataset": "Natural Earth Admin 0 – Countries, 1:10m v5.1.1",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "download": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "licence": "Public-domain",
+      "feature": "ADM0_A3 = VNM",
+      "bbox": {
+        "west": 102.11865523300008,
+        "south": 8.565578518000052,
+        "east": 109.47242272200003,
+        "north": 23.366275127000065
+      },
+      "verified": "opened — public SHP record envelope, dataset page and terms. South edge differs by about 0.157 degrees."
+    }
+  },
+  "boundary_notes": [
+    "FAO matched the national edge to GAUL. HDX ADM1 type is null. Use the Vietnamese register for current status and names.",
+    "Separate level 0 records XPI (6 polygons) and XSI (12) in the ADM1 file are excluded from all proposals and statistics for VNM. Their treatment here conveys no view on sovereignty, borders or maritime claims.",
+    "The HDX ADM2 file has 3,317 VNM records, not a verified current register of communes. Khánh Hòa has adm1_srcid 4221 and domestic code 56."
+  ],
+  "administration": {
+    "provinces": 25,
+    "centrally_governed_cities": 9,
+    "levels": [
+      "tỉnh / thành phố trực thuộc trung ương",
+      "xã / phường / đặc khu"
+    ],
+    "sources": [
+      {
+        "title": "Về việc sắp xếp đơn vị hành chính cấp tỉnh",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/202qh.signed.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Luật số 72/2025/QH15 Tổ chức chính quyền địa phương",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-so-72-2025-qh15-to-chuc-chinh-quyen-dia-phuong-119250618161434371.htm",
+        "verified": "opened"
+      },
+      {
+        "title": "Bảng danh mục và mã số của 34 tỉnh thành mới, các đơn vị hành chính cấp xã mới",
+        "url": "https://xaydungchinhsach.chinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-cac-don-vi-hanh-chinh-cap-xa-moi-11925070418263625.htm",
+        "verified": "opened"
+      },
+      {
+        "title": "Đơn vị hành chính",
+        "url": "https://danhmuchanhchinh.nso.gov.vn/TongHop.aspx",
+        "verified": "opened"
+      },
+      {
+        "title": "Thông tin tỉnh thành - Cổng Thông tin điện tử Chính phủ",
+        "url": "https://vanban.chinhphu.vn/thong-tin-tinh-thanh",
+        "verified": "opened"
+      },
+      {
+        "title": "Về việc thành lập thành phố Đồng Nai",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/nq30_nqthanhlaptpdongnai.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "TOÀN VĂN: Nghị quyết số 36/2026/QH16 thành lập THÀNH PHỐ QUẢNG NINH từ 1/9/2026",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-36-2026-qh16-thanh-lap-thanh-pho-quang-ninh-tu-1-9-2026-119260903082603583.htm",
+        "verified": "opened"
+      },
+      {
+        "title": "TOÀN VĂN: Nghị quyết số 39/2026/QH16 thành lập THÀNH PHỐ BẮC NINH từ 20/9/2026",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-39-2026-qh16-thanh-lap-thanh-pho-bac-ninh-tu-20-9-2026-11926090308214813.htm",
+        "verified": "opened"
+      },
+      {
+        "title": "THÀNH LẬP THÀNH PHỐ HUẾ TRỰC THUỘC TRUNG ƯƠNG TỪ 1/1/2025",
+        "url": "https://xaydungchinhsach.chinhphu.vn/thanh-lap-thanh-pho-hue-truc-thuoc-trung-uong-tu-1-1-2025-119241130091551714.htm",
+        "verified": "opened"
+      }
+    ]
+  },
+  "country": {
+    "code": "VN",
+    "name": "Vietnam",
+    "name_vi": "Việt Nam",
+    "admin_level": "country",
+    "members": [
+      "VN-HN",
+      "VN-04",
+      "VN-07",
+      "VN-71",
+      "VN-01",
+      "VN-05",
+      "VN-02",
+      "VN-69",
+      "VN-09",
+      "VN-13",
+      "VN-56",
+      "VN-68",
+      "VN-HP",
+      "VN-66",
+      "VN-18",
+      "VN-21",
+      "VN-22",
+      "VN-23",
+      "VN-25",
+      "VN-26",
+      "VN-DN",
+      "VN-29",
+      "VN-30",
+      "VN-34",
+      "VN-33",
+      "VN-35",
+      "VN-39",
+      "VN-SG",
+      "VN-37",
+      "VN-45",
+      "VN-49",
+      "VN-44",
+      "VN-CT",
+      "VN-59"
+    ],
+    "bbox": {
+      "west": 102.141422015999979,
+      "south": 8.408631292,
+      "east": 109.46924857099998,
+      "north": 23.392764170000021
+    },
+    "bbox_with_margin": {
+      "west": 101.99,
+      "south": 8.25,
+      "east": 109.62,
+      "north": 23.55
+    },
+    "polygons_in_source": 2089,
+    "bbox_source": "bbox_source",
+    "layers": "country_layers"
+  },
+  "national_sources": [
+    {
+      "title": null,
+      "url": "https://data.gov.vn/",
+      "verified": "not checked — direct DNS failure, no readable catalogue or licence",
+      "licence": "not-specified",
+      "role": "not usable as found"
+    },
+    {
+      "title": null,
+      "url": "https://monre.gov.vn/",
+      "verified": "not checked — certificate hostname mismatch, no data terms verified",
+      "licence": "not-specified",
+      "role": "not usable as found"
+    },
+    {
+      "title": "Bản đồ hành chính chi tiết 34 tỉnh, thành mới của Việt Nam",
+      "url": "https://dosmvn.mae.gov.vn/Pages/chi-tiet-tin-tuc.aspx?ItemID=2110",
+      "verified": "opened",
+      "publisher": "Cục Đo đạc, Bản đồ và Thông tin địa lý Việt Nam (DOSM), Bộ Nông nghiệp và Môi trường (MAE)",
+      "licence": "not-specified",
+      "role": "not usable as found",
+      "notes": "Online and PDF map announcement. No open vector release established. Separate from the licensed HDX file.",
+      "sources": [
+        {
+          "title": "Triển khai Đề án thành lập Bộ Nông nghiệp và Môi trường",
+          "url": "https://xaydungchinhsach.chinhphu.vn/trien-khai-de-an-thanh-lap-bo-nong-nghiep-va-moi-truong-119250220121252904.htm",
+          "verified": "opened"
+        },
+        {
+          "title": "Toàn văn Nghị định số 355/2026/NĐ-CP quy định chức năng, nhiệm vụ, quyền hạn, cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-355-2026-nd-cp-quy-dinh-chuc-nang-nhiem-vu-quyen-han-co-cau-to-chuc-cua-bo-nong-nghiep-va-moi-truong-119260913133014233.htm",
+          "verified": "opened"
+        },
+        {
+          "title": "Cục đo đạc, Bản đồ và Thông tin địa lý Việt Nam",
+          "url": "https://dosmvn.mae.gov.vn/en/Pages/lien-he.aspx",
+          "verified": "opened"
+        },
+        {
+          "title": "Quy định mới về thu phí sử dụng thông tin dữ liệu đo đạc và bản đồ",
+          "url": "https://dosmvn.mae.gov.vn/luat-do-dac-va-ban-do/quy-dinh-moi-ve-thu-phi-su-dung-thong-tin-du-lieu-do-dac-va-ban-do-2070.htm",
+          "verified": "opened"
+        },
+        {
+          "title": "Cổng thông tin không gian địa lý Việt Nam",
+          "url": "https://vnsdi.mae.gov.vn/home",
+          "verified": "not checked — JavaScript shell only"
+        }
+      ]
+    },
+    {
+      "title": "Dữ liệu | Cổng dữ liệu mở",
+      "url": "https://dulieu.mae.gov.vn/data?kind=Open",
+      "verified": "opened",
+      "licence": "not-specified",
+      "role": "not usable as found",
+      "notes": "The DEMO portal distinguishes licence acceptance for open downloads from approval for API credentials. Article 43 covers data released as open and calls for acknowledgement. No blanket licence assumed for the site, a dataset list or a viewer.",
+      "sources": [
+        {
+          "title": "Điều khoản sử dụng | Cổng dữ liệu mở",
+          "url": "https://dulieu.mae.gov.vn/terms",
+          "verified": "opened — demo preview pp. 2–5, relevant clauses"
+        },
+        {
+          "title": "Danh sách API | Cổng dữ liệu mở",
+          "url": "https://dulieu.mae.gov.vn/apis",
+          "verified": "opened"
+        },
+        {
+          "title": "Danh mục biểu phí khai thác dữ liệu | Cổng dữ liệu mở",
+          "url": "https://dulieu.mae.gov.vn/pricing",
+          "verified": "opened"
+        },
+        {
+          "title": "LUẬT GIAO DỊCH ĐIỆN TỬ",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/185-vbhn-vpqh.signed.pdf",
+          "verified": "opened"
+        },
+        {
+          "title": "CỤC CHUYỂN ĐỔI SỐ - BỘ NÔNG NGHIỆP VÀ MÔI TRƯỜNG",
+          "url": "https://dinre.mae.gov.vn/van-ban-446.htm",
+          "verified": "opened"
+        },
+        {
+          "title": "Về việc ban hành Danh mục dữ liệu mở và Dịch vụ dữ liệu mở của Bộ Nông nghiệp và Môi trường",
+          "url": "https://snn.quangngai.gov.vn/upload/2006768/20261106/2_DT_QD_ban_hanh_Danh_muc_du_lieu_mo_va_Dich_vu_du_lieu_mo_BNNMT_v3_3__6d21f.pdf",
+          "verified": "opened"
+        }
+      ]
+    }
+  ],
+  "addressing": {
+    "levels": "Province or centrally governed city, ward (phường), commune (xã) or special zone (đặc khu), smaller locality or street, alley chain, house and unit. Historical district (quận/huyện) retained as an alias when supplied.",
+    "order": "Addressee, optional room and block, số nhà, ngách/hẻm, ngõ/kiệt, đường/phố (or village/hamlet), phường/xã/đặc khu, tỉnh/thành phố and postcode. VIET NAM last for international mail.",
+    "postal_code": {
+      "format": "Five digits, as text, separated from the province or city by at least one space. Preserve leading zeros. Six digits are legacy input only. Never truncate or infer a new code. A merger can leave several valid codes.",
+      "example_pattern": "^[0-9]{5}$",
+      "source": {
+        "dataset": "Mã bưu chính quốc gia",
+        "publisher": "Bộ Khoa học và Công nghệ",
+        "url": "https://mabuuchinh.vn/default.aspx?newsid=10049&page=newsdetail",
+        "licence": "n/a",
+        "verified": "opened — formatting guidance, not a bulk licence."
+      },
+      "sources": [
+        {
+          "title": "Mã bưu chính quốc gia",
+          "url": "https://mabuuchinh.vn/default.aspx?newsid=9&page=newsdetail",
+          "verified": "opened"
+        },
+        {
+          "title": "Việt Nam – Nhật Bản trao đổi kinh nghiệm về mã bưu chính",
+          "url": "https://mst.gov.vn/viet-nam-nhat-ban-trao-doi-kinh-nghiem-ve-ma-buu-chinh-197136691.htm",
+          "verified": "opened"
+        },
+        {
+          "title": "Danh sách mã bưu chính các tỉnh thành mới ra năm 2018",
+          "url": "https://vnpost.vn/vi/hoat-dong-nganh/danh-sach-ma-buu-chinh-cac-tinh-thanh-moi-ra-nam-2018",
+          "verified": "opened"
+        },
+        {
+          "title": "Sửa đổi mã bưu chính quốc gia theo hệ thống đơn vị hành chính 2 cấp",
+          "url": "https://mst.gov.vn/sua-doi-ma-buu-chinh-quoc-gia-theo-he-thong-don-vi-hanh-chinh-2-cap-19725101515084996.htm",
+          "verified": "opened"
+        },
+        {
+          "title": "Văn bản hợp nhất số 34/VBHN-BKHCN của Bộ Khoa học và Công nghệ: Văn bản hợp nhất Thông tư quy định về Mã bưu chính quốc gia (Thông tư số 73/2026/TT-BKHCN với Thông tư số 07/2017/TT-BTTTT)",
+          "url": "https://mst.gov.vn/van-ban-phap-luat/25593.htm",
+          "verified": "opened"
+        },
+        {
+          "title": "Quy định về Mã bưu chính quốc gia",
+          "url": "https://mic.mediacdn.vn/document/2026/12/16/vbhn-thong-tu-07-2017-tt-bttttsigned-17973833131261604841378.pdf",
+          "verified": "opened"
+        }
+      ]
+    },
+    "house_number": "Preserve 20A, 20-1, slash paths such as 294/15, and floor–flat pairs like 21 – 05. Do not equate 12/3 with 123.",
+    "names": "Keep NFC display strings and exact matches. Index a second Vietnamese key by casefolding, mapping đ to d, decomposing (NFD), removing breve, circumflex, horn and the five tone marks (grave, acute, hook above, tilde, dot below), then normalizing spacing. Keep punctuation in house paths. Preserve other scripts separately.",
+    "current_code": "At 7abe0b4 normalize() loses Vietnamese letters. is_address_query() rejects Số and slash numbers. _parts() treats CT as Connecticut and only splits a final five-digit ZIP. Lookup uses us and de-1. tools/build_addresses.py filters US, takes five postcode characters and two region characters.",
+    "sources": [
+      {
+        "title": "Viet Nam",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/vnmEn.pdf",
+        "verified": "opened — 2021 examples predate the district change"
+      },
+      {
+        "title": "Bưu điện Việt Nam: Không gián đoạn, Không phát sinh chi phí cho người dân khi thay đổi địa giới hành chính",
+        "url": "https://vnpost.vn/en/hoat-dong-nganh/buu-dien-viet-nam-khong-gian-doan-khong-phat-sinh-chi-phi-cho-nguoi-dan-khi-thay-doi-dia-gioi-hanh-chinh",
+        "verified": "opened"
+      },
+      {
+        "title": "Thông tư 08/2024/TT-BXD quy định đánh số nhà",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-du-thao-thong-tu-quy-dinh-danh-so-va-gan-bien-so-nha-119240513214012937.htm",
+        "verified": "opened"
+      },
+      {
+        "title": "Quy định đánh số và gắn biển số nhà, công trình xây dựng",
+        "url": "https://moc.gov.vn/Images/FileVanBan/BXD_05-VBHN-BXD_13022026.pdf",
+        "verified": "opened — indexed text, direct TLS verification failed"
+      },
+      {
+        "title": "V/v sử dụng Mã bưu chính quốc gia trên phong bì bưu gửi",
+        "url": "https://daklak.gov.vn/documents/10181/1236505/952.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Vietnam Toponymic Factfile",
+        "url": "https://assets.publishing.service.gov.uk/media/6a3a740deaee00074150f25f/Vietnam_Toponymic_Factfile.pdf",
+        "verified": "opened"
+      }
+    ]
+  },
+  "emergency": {
+    "source": {
+      "title": "TỔNG ĐÀI 112 - Số điện thoại tiếp nhận thông tin SỰ CỐ, THIÊN TAI, THẢM HỌA, TÌNH HUỐNG NGUY CẤP",
+      "url": "https://xaydungchinhsach.chinhphu.vn/nhung-dieu-can-biet-ve-tong-dai-112-so-dien-thoai-tiep-nhan-thong-tin-va-noi-dung-thong-tin-ve-su-co-tham-hoa-119250714134442873.htm",
+      "verified": "opened"
+    },
+    "notes": "112 takes national emergency reports around the clock and forwards relevant calls to 113, 114 and 115. Separate from map coverage. No emergency content changes proposed."
+  },
+  "measurements": {
+    "method": "Scratch only. pyosmium 4.4.0 nodes and assembled areas with candidate keys, tools/build_places_region.py Extract, open_dbs and unique keys at 7abe0b4. National box first. Recount each stored point or area centroid in every padded box. Sample polygon tests use horizontal ray crossing. No road or tile build.",
+    "country_box": {
+      "places": 24022,
+      "pois": 24603,
+      "by_class": {
+        "ambulance_station": 6,
+        "camp_site": 183,
+        "clinic": 761,
+        "community_centre": 1629,
+        "dentist": 287,
+        "doctors": 225,
+        "doityourself": 70,
+        "drinking_water": 119,
+        "fire_station": 114,
+        "fuel": 5153,
+        "hardware": 154,
+        "hospital": 1884,
+        "pharmacy": 2910,
+        "police": 1174,
+        "ranger_station": 43,
+        "shelter": 141,
+        "social_facility": 93,
+        "supermarket": 8489,
+        "toilets": 1147,
+        "water_point": 18,
+        "water_tank": 3
+      },
+      "places_bytes": 4411392,
+      "poi_bytes": 2871296
+    },
+    "all_padded_boxes": {
+      "pairs": 561,
+      "intersecting_pairs": 102,
+      "raw_intersecting_pairs": 71,
+      "place_memberships": 66060,
+      "poi_memberships": 73810,
+      "places_in_multiple_boxes": 21089,
+      "pois_in_multiple_boxes": 22199,
+      "places_in_no_box": 7,
+      "pois_in_no_box": 0
+    },
+    "samples": {
+      "Huế": {
+        "padded_box": {
+          "places": 623,
+          "pois": 1449,
+          "by_class": {
+            "camp_site": 11,
+            "clinic": 10,
+            "community_centre": 28,
+            "dentist": 15,
+            "doctors": 14,
+            "doityourself": 4,
+            "drinking_water": 19,
+            "fire_station": 4,
+            "fuel": 246,
+            "hardware": 4,
+            "hospital": 90,
+            "pharmacy": 153,
+            "police": 39,
+            "ranger_station": 1,
+            "shelter": 7,
+            "social_facility": 3,
+            "supermarket": 645,
+            "toilets": 154,
+            "water_point": 2
+          },
+          "places_bytes": 155648,
+          "poi_bytes": 167936
+        },
+        "polygon": {
+          "places": 310,
+          "pois": 362,
+          "by_class": {
+            "camp_site": 6,
+            "clinic": 3,
+            "community_centre": 5,
+            "dentist": 1,
+            "doctors": 5,
+            "doityourself": 2,
+            "drinking_water": 10,
+            "fire_station": 3,
+            "fuel": 85,
+            "hardware": 2,
+            "hospital": 27,
+            "pharmacy": 38,
+            "police": 8,
+            "ranger_station": 1,
+            "shelter": 6,
+            "supermarket": 90,
+            "toilets": 69,
+            "water_point": 1
+          },
+          "places_bytes": 94208,
+          "poi_bytes": 57344
+        }
+      },
+      "Hưng Yên": {
+        "padded_box": {
+          "places": 2773,
+          "pois": 4989,
+          "by_class": {
+            "ambulance_station": 3,
+            "camp_site": 12,
+            "clinic": 194,
+            "community_centre": 641,
+            "dentist": 72,
+            "doctors": 28,
+            "doityourself": 21,
+            "drinking_water": 36,
+            "fire_station": 38,
+            "fuel": 643,
+            "hardware": 23,
+            "hospital": 415,
+            "pharmacy": 336,
+            "police": 414,
+            "ranger_station": 1,
+            "shelter": 12,
+            "social_facility": 21,
+            "supermarket": 1740,
+            "toilets": 338,
+            "water_point": 1
+          },
+          "places_bytes": 544768,
+          "poi_bytes": 610304
+        },
+        "polygon": {
+          "places": 423,
+          "pois": 530,
+          "by_class": {
+            "ambulance_station": 1,
+            "camp_site": 2,
+            "clinic": 25,
+            "community_centre": 76,
+            "dentist": 8,
+            "doctors": 2,
+            "doityourself": 16,
+            "drinking_water": 1,
+            "fire_station": 7,
+            "fuel": 90,
+            "hardware": 5,
+            "hospital": 56,
+            "pharmacy": 36,
+            "police": 18,
+            "social_facility": 3,
+            "supermarket": 152,
+            "toilets": 32
+          },
+          "places_bytes": 122880,
+          "poi_bytes": 90112
+        }
+      },
+      "Hà Nội": {
+        "padded_box": {
+          "places": 2535,
+          "pois": 5283,
+          "by_class": {
+            "ambulance_station": 3,
+            "camp_site": 28,
+            "clinic": 224,
+            "community_centre": 792,
+            "dentist": 80,
+            "doctors": 22,
+            "doityourself": 19,
+            "drinking_water": 37,
+            "fire_station": 50,
+            "fuel": 668,
+            "hardware": 19,
+            "hospital": 412,
+            "pharmacy": 320,
+            "police": 526,
+            "ranger_station": 1,
+            "shelter": 11,
+            "social_facility": 34,
+            "supermarket": 1747,
+            "toilets": 285,
+            "water_point": 2,
+            "water_tank": 3
+          },
+          "places_bytes": 516096,
+          "poi_bytes": 663552
+        },
+        "polygon": {
+          "places": 1296,
+          "pois": 3664,
+          "by_class": {
+            "ambulance_station": 2,
+            "camp_site": 24,
+            "clinic": 166,
+            "community_centre": 325,
+            "dentist": 60,
+            "doctors": 18,
+            "doityourself": 3,
+            "drinking_water": 28,
+            "fire_station": 35,
+            "fuel": 312,
+            "hardware": 13,
+            "hospital": 185,
+            "pharmacy": 260,
+            "police": 446,
+            "shelter": 9,
+            "social_facility": 27,
+            "supermarket": 1522,
+            "toilets": 226,
+            "water_tank": 3
+          },
+          "places_bytes": 286720,
+          "poi_bytes": 450560
+        }
+      }
+    }
+  },
+  "pilot": {
+    "name": "Huế",
+    "national_code": "46",
+    "adm1_pcode": "VNM.011",
+    "inputs": [
+      "bbox_source",
+      "osm_extract"
+    ],
+    "scope": "Build only places.sqlite and the poi table in an isolated national.sqlite. Use the padded box as a prefilter, then the pinned polygon for membership. No release pack or runtime changes.",
+    "expected_sqlite_bytes": 151552,
+    "baseline": "Measured for this snapshot and scratch SQLite writer only."
+  },
+  "regions": [
+    {
+      "code": "VN-HN",
+      "iso_3166_2_predecessors": [
+        "VN-HN"
+      ],
+      "name": "Hà Nội",
+      "name_vi": "Thành phố Hà Nội",
+      "name_ascii": "ha noi",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "centrally governed city",
+      "national_code": "01",
+      "adm1_pcode": "VNM.003",
+      "adm1_srcid": "VN01",
+      "adm1_name": "Hà Nội",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 105.285352,
+        "south": 20.564283,
+        "east": 106.020128,
+        "north": 21.385421
+      },
+      "bbox_with_margin": {
+        "west": 105.13,
+        "south": 20.41,
+        "east": 106.18,
+        "north": 21.54
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 11,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 2535,
+        "pois": 5283
+      }
+    },
+    {
+      "code": "VN-04",
+      "iso_3166_2_predecessors": [
+        "VN-04"
+      ],
+      "name": "Cao Bằng",
+      "name_vi": "Tỉnh Cao Bằng",
+      "name_ascii": "cao bang",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "04",
+      "adm1_pcode": "VNM.001",
+      "adm1_srcid": "VN04",
+      "adm1_name": "Cao Bằng",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 105.265716,
+        "south": 22.356642,
+        "east": 106.831797508000022,
+        "north": 23.119845
+      },
+      "bbox_with_margin": {
+        "west": 105.11,
+        "south": 22.2,
+        "east": 106.99,
+        "north": 23.27
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 4,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 574,
+        "pois": 292
+      }
+    },
+    {
+      "code": "VN-07",
+      "iso_3166_2_predecessors": [
+        "VN-07",
+        "VN-03"
+      ],
+      "name": "Tuyên Quang",
+      "name_vi": "Tỉnh Tuyên Quang",
+      "name_ascii": "tuyen quang",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "08",
+      "adm1_pcode": "VNM.033",
+      "adm1_srcid": "VN08",
+      "adm1_name": "Tuyên Quang",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 104.33423,
+        "south": 21.497579,
+        "east": 105.599155,
+        "north": 23.392764170000021
+      },
+      "bbox_with_margin": {
+        "west": 104.18,
+        "south": 21.34,
+        "east": 105.75,
+        "north": 23.55
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 7,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 977,
+        "pois": 737
+      }
+    },
+    {
+      "code": "VN-71",
+      "iso_3166_2_predecessors": [
+        "VN-71"
+      ],
+      "name": "Điện Biên",
+      "name_vi": "Tỉnh Điện Biên",
+      "name_ascii": "dien bien",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "11",
+      "adm1_pcode": "VNM.002",
+      "adm1_srcid": "VN11",
+      "adm1_name": "Điện Biên",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 102.141422015999979,
+        "south": 20.858889079999983,
+        "east": 103.598477,
+        "north": 22.548579790000019
+      },
+      "bbox_with_margin": {
+        "west": 101.99,
+        "south": 20.7,
+        "east": 103.75,
+        "north": 22.7
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 3,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 676,
+        "pois": 180
+      }
+    },
+    {
+      "code": "VN-01",
+      "iso_3166_2_predecessors": [
+        "VN-01"
+      ],
+      "name": "Lai Châu",
+      "name_vi": "Tỉnh Lai Châu",
+      "name_ascii": "lai chau",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "12",
+      "adm1_pcode": "VNM.005",
+      "adm1_srcid": "VN12",
+      "adm1_name": "Lai Châu",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 102.32067003100002,
+        "south": 21.685743,
+        "east": 103.985094,
+        "north": 22.814369082999974
+      },
+      "bbox_with_margin": {
+        "west": 102.17,
+        "south": 21.53,
+        "east": 104.14,
+        "north": 22.97
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 3,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 722,
+        "pois": 388
+      }
+    },
+    {
+      "code": "VN-05",
+      "iso_3166_2_predecessors": [
+        "VN-05"
+      ],
+      "name": "Sơn La",
+      "name_vi": "Tỉnh Sơn La",
+      "name_ascii": "son la",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "14",
+      "adm1_pcode": "VNM.009",
+      "adm1_srcid": "VN14",
+      "adm1_name": "Sơn La",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 103.18194993100002,
+        "south": 20.573602,
+        "east": 105.032913,
+        "north": 22.030504
+      },
+      "bbox_with_margin": {
+        "west": 103.03,
+        "south": 20.42,
+        "east": 105.19,
+        "north": 22.19
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 7,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 412,
+        "pois": 420
+      }
+    },
+    {
+      "code": "VN-02",
+      "iso_3166_2_predecessors": [
+        "VN-02",
+        "VN-06"
+      ],
+      "name": "Lào Cai",
+      "name_vi": "Tỉnh Lào Cai",
+      "name_ascii": "lao cai",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "15",
+      "adm1_pcode": "VNM.025",
+      "adm1_srcid": "VN15",
+      "adm1_name": "Lào Cai",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 103.530792024999982,
+        "south": 21.32594,
+        "east": 105.100413,
+        "north": 22.839641417
+      },
+      "bbox_with_margin": {
+        "west": 103.38,
+        "south": 21.17,
+        "east": 105.26,
+        "north": 22.99
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 7,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 629,
+        "pois": 778
+      }
+    },
+    {
+      "code": "VN-69",
+      "iso_3166_2_predecessors": [
+        "VN-69",
+        "VN-53"
+      ],
+      "name": "Thái Nguyên",
+      "name_vi": "Tỉnh Thái Nguyên",
+      "name_ascii": "thai nguyen",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "19",
+      "adm1_pcode": "VNM.031",
+      "adm1_srcid": "VN19",
+      "adm1_name": "Thái Nguyên",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 105.430832,
+        "south": 21.325724,
+        "east": 106.247189,
+        "north": 22.741266
+      },
+      "bbox_with_margin": {
+        "west": 105.28,
+        "south": 21.17,
+        "east": 106.4,
+        "north": 22.9
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 8,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 1173,
+        "pois": 1093
+      }
+    },
+    {
+      "code": "VN-09",
+      "iso_3166_2_predecessors": [
+        "VN-09"
+      ],
+      "name": "Lạng Sơn",
+      "name_vi": "Tỉnh Lạng Sơn",
+      "name_ascii": "lang son",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "20",
+      "adm1_pcode": "VNM.006",
+      "adm1_srcid": "VN20",
+      "adm1_name": "Lạng Sơn",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 106.095314,
+        "south": 21.325233001000015,
+        "east": 107.363961282,
+        "north": 22.461645
+      },
+      "bbox_with_margin": {
+        "west": 105.94,
+        "south": 21.17,
+        "east": 107.52,
+        "north": 22.62
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 7,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 675,
+        "pois": 609
+      }
+    },
+    {
+      "code": "VN-13",
+      "iso_3166_2_predecessors": [
+        "VN-13"
+      ],
+      "name": "Quảng Ninh",
+      "name_vi": "Thành phố Quảng Ninh",
+      "name_ascii": "quang ninh",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "centrally governed city",
+      "national_code": "22",
+      "adm1_pcode": "VNM.008",
+      "adm1_srcid": "VN22",
+      "adm1_name": "Quảng Ninh",
+      "polygons_in_source": 1550,
+      "bbox": {
+        "west": 106.438835,
+        "south": 20.68746549399998,
+        "east": 108.086939879999989,
+        "north": 21.6638284
+      },
+      "bbox_with_margin": {
+        "west": 106.28,
+        "south": 20.53,
+        "east": 108.24,
+        "north": 21.82
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 6,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 1491,
+        "pois": 870
+      }
+    },
+    {
+      "code": "VN-56",
+      "iso_3166_2_predecessors": [
+        "VN-56",
+        "VN-54"
+      ],
+      "name": "Bắc Ninh",
+      "name_vi": "Thành phố Bắc Ninh",
+      "name_ascii": "bac ninh",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "centrally governed city",
+      "national_code": "24",
+      "adm1_pcode": "VNM.013",
+      "adm1_srcid": "VN24",
+      "adm1_name": "Bắc Ninh",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 105.881138,
+        "south": 20.969346001000019,
+        "east": 107.03352,
+        "north": 21.626484
+      },
+      "bbox_with_margin": {
+        "west": 105.73,
+        "south": 20.81,
+        "east": 107.19,
+        "north": 21.78
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 10,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 2698,
+        "pois": 5213
+      }
+    },
+    {
+      "code": "VN-68",
+      "iso_3166_2_predecessors": [
+        "VN-68",
+        "VN-70",
+        "VN-14"
+      ],
+      "name": "Phú Thọ",
+      "name_vi": "Tỉnh Phú Thọ",
+      "name_ascii": "phu tho",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "25",
+      "adm1_pcode": "VNM.027",
+      "adm1_srcid": "VN25",
+      "adm1_name": "Phú Thọ",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 104.813866,
+        "south": 20.305121000999975,
+        "east": 105.858077,
+        "north": 21.719531
+      },
+      "bbox_with_margin": {
+        "west": 104.66,
+        "south": 20.15,
+        "east": 106.01,
+        "north": 21.87
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 12,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 2398,
+        "pois": 5096
+      }
+    },
+    {
+      "code": "VN-HP",
+      "iso_3166_2_predecessors": [
+        "VN-HP",
+        "VN-61"
+      ],
+      "name": "Hải Phòng",
+      "name_vi": "Thành phố Hải Phòng",
+      "name_ascii": "hai phong",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "centrally governed city",
+      "national_code": "31",
+      "adm1_pcode": "VNM.021",
+      "adm1_srcid": "VN31",
+      "adm1_name": "Hải Phòng",
+      "polygons_in_source": 233,
+      "bbox": {
+        "west": 106.124276,
+        "south": 20.123081618000015,
+        "east": 107.743094978999977,
+        "north": 21.237375
+      },
+      "bbox_with_margin": {
+        "west": 105.97,
+        "south": 19.97,
+        "east": 107.9,
+        "north": 21.39
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 10,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 2552,
+        "pois": 2253
+      }
+    },
+    {
+      "code": "VN-66",
+      "iso_3166_2_predecessors": [
+        "VN-66",
+        "VN-20"
+      ],
+      "name": "Hưng Yên",
+      "name_vi": "Tỉnh Hưng Yên",
+      "name_ascii": "hung yen",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "33",
+      "adm1_pcode": "VNM.022",
+      "adm1_srcid": "VN33",
+      "adm1_name": "Hưng Yên",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 105.893511,
+        "south": 20.242370504,
+        "east": 106.657245551000017,
+        "north": 21.00703
+      },
+      "bbox_with_margin": {
+        "west": 105.74,
+        "south": 20.09,
+        "east": 106.81,
+        "north": 21.16
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 8,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 2773,
+        "pois": 4989
+      }
+    },
+    {
+      "code": "VN-18",
+      "iso_3166_2_predecessors": [
+        "VN-18",
+        "VN-63",
+        "VN-67"
+      ],
+      "name": "Ninh Bình",
+      "name_vi": "Tỉnh Ninh Bình",
+      "name_ascii": "ninh binh",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "37",
+      "adm1_pcode": "VNM.026",
+      "adm1_srcid": "VN37",
+      "adm1_name": "Ninh Bình",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 105.542773,
+        "south": 19.888460366,
+        "east": 106.590980195999975,
+        "north": 20.703681
+      },
+      "bbox_with_margin": {
+        "west": 105.39,
+        "south": 19.73,
+        "east": 106.75,
+        "north": 20.86
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 8,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 1336,
+        "pois": 1246
+      }
+    },
+    {
+      "code": "VN-21",
+      "iso_3166_2_predecessors": [
+        "VN-21"
+      ],
+      "name": "Thanh Hóa",
+      "name_vi": "Tỉnh Thanh Hóa",
+      "name_ascii": "thanh hoa",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "38",
+      "adm1_pcode": "VNM.010",
+      "adm1_srcid": "VN38",
+      "adm1_name": "Thanh Hóa",
+      "polygons_in_source": 14,
+      "bbox": {
+        "west": 104.440391272,
+        "south": 19.286651045999974,
+        "east": 106.07595,
+        "north": 20.670085
+      },
+      "bbox_with_margin": {
+        "west": 104.29,
+        "south": 19.13,
+        "east": 106.23,
+        "north": 20.83
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 8,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 1576,
+        "pois": 1062
+      }
+    },
+    {
+      "code": "VN-22",
+      "iso_3166_2_predecessors": [
+        "VN-22"
+      ],
+      "name": "Nghệ An",
+      "name_vi": "Tỉnh Nghệ An",
+      "name_ascii": "nghe an",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "40",
+      "adm1_pcode": "VNM.007",
+      "adm1_srcid": "VN40",
+      "adm1_name": "Nghệ An",
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": 103.874629804,
+        "south": 18.552120001,
+        "east": 105.965978958,
+        "north": 20.000375626
+      },
+      "bbox_with_margin": {
+        "west": 103.72,
+        "south": 18.4,
+        "east": 106.12,
+        "north": 20.16
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 6,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 1236,
+        "pois": 593
+      }
+    },
+    {
+      "code": "VN-23",
+      "iso_3166_2_predecessors": [
+        "VN-23"
+      ],
+      "name": "Hà Tĩnh",
+      "name_vi": "Tỉnh Hà Tĩnh",
+      "name_ascii": "ha tinh",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "42",
+      "adm1_pcode": "VNM.004",
+      "adm1_srcid": "VN42",
+      "adm1_name": "Hà Tĩnh",
+      "polygons_in_source": 10,
+      "bbox": {
+        "west": 105.100515353999981,
+        "south": 17.913805,
+        "east": 106.510617880999973,
+        "north": 18.763190297
+      },
+      "bbox_with_margin": {
+        "west": 104.95,
+        "south": 17.76,
+        "east": 106.67,
+        "north": 18.92
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 2,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 639,
+        "pois": 436
+      }
+    },
+    {
+      "code": "VN-25",
+      "iso_3166_2_predecessors": [
+        "VN-25",
+        "VN-24"
+      ],
+      "name": "Quảng Trị",
+      "name_vi": "Tỉnh Quảng Trị",
+      "name_ascii": "quang tri",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "44",
+      "adm1_pcode": "VNM.029",
+      "adm1_srcid": "VN44",
+      "adm1_name": "Quảng Trị",
+      "polygons_in_source": 6,
+      "bbox": {
+        "west": 105.609695231999979,
+        "south": 16.299420473,
+        "east": 107.388633769000023,
+        "north": 18.090157
+      },
+      "bbox_with_margin": {
+        "west": 105.45,
+        "south": 16.14,
+        "east": 107.54,
+        "north": 18.25
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 3,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 642,
+        "pois": 439
+      }
+    },
+    {
+      "code": "VN-26",
+      "iso_3166_2_predecessors": [
+        "VN-26"
+      ],
+      "name": "Huế",
+      "name_vi": "Thành phố Huế",
+      "name_ascii": "hue",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "centrally governed city",
+      "national_code": "46",
+      "adm1_pcode": "VNM.011",
+      "adm1_srcid": "VN46",
+      "adm1_name": "Huế",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 107.034486,
+        "south": 15.994675,
+        "east": 108.19469654,
+        "north": 16.742230004000021
+      },
+      "bbox_with_margin": {
+        "west": 106.88,
+        "south": 15.84,
+        "east": 108.35,
+        "north": 16.9
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 2,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 623,
+        "pois": 1449
+      }
+    },
+    {
+      "code": "VN-DN",
+      "iso_3166_2_predecessors": [
+        "VN-DN",
+        "VN-27"
+      ],
+      "name": "Đà Nẵng",
+      "name_vi": "Thành phố Đà Nẵng",
+      "name_ascii": "da nang",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "centrally governed city",
+      "national_code": "48",
+      "adm1_pcode": "VNM.016",
+      "adm1_srcid": "VN48",
+      "adm1_name": "Đà Nẵng",
+      "polygons_in_source": 15,
+      "bbox": {
+        "west": 107.214500504,
+        "south": 14.951316,
+        "east": 108.73945555,
+        "north": 16.225759787000015
+      },
+      "bbox_with_margin": {
+        "west": 107.06,
+        "south": 14.8,
+        "east": 108.89,
+        "north": 16.38
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 4,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 682,
+        "pois": 1363
+      }
+    },
+    {
+      "code": "VN-29",
+      "iso_3166_2_predecessors": [
+        "VN-29",
+        "VN-28"
+      ],
+      "name": "Quảng Ngãi",
+      "name_vi": "Tỉnh Quảng Ngãi",
+      "name_ascii": "quang ngai",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "51",
+      "adm1_pcode": "VNM.028",
+      "adm1_srcid": "VN51",
+      "adm1_name": "Quảng Ngãi",
+      "polygons_in_source": 5,
+      "bbox": {
+        "west": 107.336405135,
+        "south": 13.925039691999984,
+        "east": 109.147415508,
+        "north": 15.433270714
+      },
+      "bbox_with_margin": {
+        "west": 107.18,
+        "south": 13.77,
+        "east": 109.3,
+        "north": 15.59
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 3,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 1898,
+        "pois": 727
+      }
+    },
+    {
+      "code": "VN-30",
+      "iso_3166_2_predecessors": [
+        "VN-30",
+        "VN-31"
+      ],
+      "name": "Gia Lai",
+      "name_vi": "Tỉnh Gia Lai",
+      "name_ascii": "gia lai",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "52",
+      "adm1_pcode": "VNM.020",
+      "adm1_srcid": "VN52",
+      "adm1_name": "Gia Lai",
+      "polygons_in_source": 21,
+      "bbox": {
+        "west": 107.448565952000024,
+        "south": 12.99602,
+        "east": 109.370950703,
+        "north": 14.703128
+      },
+      "bbox_with_margin": {
+        "west": 107.29,
+        "south": 12.84,
+        "east": 109.53,
+        "north": 14.86
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 5,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 2586,
+        "pois": 1104
+      }
+    },
+    {
+      "code": "VN-34",
+      "iso_3166_2_predecessors": [
+        "VN-34",
+        "VN-36"
+      ],
+      "name": "Khánh Hòa",
+      "name_vi": "Tỉnh Khánh Hòa",
+      "name_ascii": "khanh hoa",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "56",
+      "adm1_pcode": "VNM.023",
+      "adm1_srcid": "4221",
+      "adm1_name": "Khánh Hòa",
+      "polygons_in_source": 66,
+      "bbox": {
+        "west": 108.551542,
+        "south": 11.306938034999973,
+        "east": 109.46924857099998,
+        "north": 12.869069
+      },
+      "bbox_with_margin": {
+        "west": 108.4,
+        "south": 11.15,
+        "east": 109.62,
+        "north": 13.02
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 3,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 967,
+        "pois": 1239
+      }
+    },
+    {
+      "code": "VN-33",
+      "iso_3166_2_predecessors": [
+        "VN-33",
+        "VN-32"
+      ],
+      "name": "Đắk Lắk",
+      "name_vi": "Tỉnh Đắk Lắk",
+      "name_ascii": "dak lak",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "66",
+      "adm1_pcode": "VNM.017",
+      "adm1_srcid": "VN66",
+      "adm1_name": "Đắk Lắk",
+      "polygons_in_source": 10,
+      "bbox": {
+        "west": 107.48489642200002,
+        "south": 12.160547,
+        "east": 109.459013694000021,
+        "north": 13.695296
+      },
+      "bbox_with_margin": {
+        "west": 107.33,
+        "south": 12.01,
+        "east": 109.61,
+        "north": 13.85
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 5,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 3151,
+        "pois": 2012
+      }
+    },
+    {
+      "code": "VN-35",
+      "iso_3166_2_predecessors": [
+        "VN-35",
+        "VN-72",
+        "VN-40"
+      ],
+      "name": "Lâm Đồng",
+      "name_vi": "Tỉnh Lâm Đồng",
+      "name_ascii": "lam dong",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "68",
+      "adm1_pcode": "VNM.024",
+      "adm1_srcid": "VN68",
+      "adm1_name": "Lâm Đồng",
+      "polygons_in_source": 11,
+      "bbox": {
+        "west": 107.205378189999976,
+        "south": 10.483130145000018,
+        "east": 108.969444813,
+        "north": 12.812495
+      },
+      "bbox_with_margin": {
+        "west": 107.05,
+        "south": 10.33,
+        "east": 109.12,
+        "north": 12.97
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 5,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 4755,
+        "pois": 5051
+      }
+    },
+    {
+      "code": "VN-39",
+      "iso_3166_2_predecessors": [
+        "VN-39",
+        "VN-58"
+      ],
+      "name": "Đồng Nai",
+      "name_vi": "Thành phố Đồng Nai",
+      "name_ascii": "dong nai",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "centrally governed city",
+      "national_code": "75",
+      "adm1_pcode": "VNM.018",
+      "adm1_srcid": "VN75",
+      "adm1_name": "Đồng Nai",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 106.413239873,
+        "south": 10.579113,
+        "east": 107.577774,
+        "north": 12.298404461000018
+      },
+      "bbox_with_margin": {
+        "west": 106.26,
+        "south": 10.42,
+        "east": 107.73,
+        "north": 12.45
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 7,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 6181,
+        "pois": 7123
+      }
+    },
+    {
+      "code": "VN-SG",
+      "iso_3166_2_predecessors": [
+        "VN-SG",
+        "VN-43",
+        "VN-57"
+      ],
+      "name": "Hồ Chí Minh",
+      "name_vi": "Thành phố Hồ Chí Minh",
+      "name_ascii": "ho chi minh",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "centrally governed city",
+      "national_code": "79",
+      "adm1_pcode": "VNM.032",
+      "adm1_srcid": "VN79",
+      "adm1_name": "TP. Hồ Chí Minh",
+      "polygons_in_source": 14,
+      "bbox": {
+        "west": 106.326357,
+        "south": 8.628084229000024,
+        "east": 107.571928,
+        "north": 11.50104
+      },
+      "bbox_with_margin": {
+        "west": 106.17,
+        "south": 8.47,
+        "east": 107.73,
+        "north": 11.66
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 6,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 5790,
+        "pois": 7706
+      }
+    },
+    {
+      "code": "VN-37",
+      "iso_3166_2_predecessors": [
+        "VN-37",
+        "VN-41"
+      ],
+      "name": "Tây Ninh",
+      "name_vi": "Tỉnh Tây Ninh",
+      "name_ascii": "tay ninh",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "80",
+      "adm1_pcode": "VNM.030",
+      "adm1_srcid": "VN80",
+      "adm1_name": "Tây Ninh",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 105.500205372999972,
+        "south": 10.394556,
+        "east": 106.748357,
+        "north": 11.779625964
+      },
+      "bbox_with_margin": {
+        "west": 105.35,
+        "south": 10.24,
+        "east": 106.9,
+        "north": 11.93
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 6,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 4959,
+        "pois": 5476
+      }
+    },
+    {
+      "code": "VN-45",
+      "iso_3166_2_predecessors": [
+        "VN-45",
+        "VN-46"
+      ],
+      "name": "Đồng Tháp",
+      "name_vi": "Tỉnh Đồng Tháp",
+      "name_ascii": "dong thap",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "82",
+      "adm1_pcode": "VNM.019",
+      "adm1_srcid": "VN82",
+      "adm1_name": "Đồng Tháp",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 105.187492819999989,
+        "south": 10.134823,
+        "east": 106.808165825,
+        "north": 10.973252151
+      },
+      "bbox_with_margin": {
+        "west": 105.03,
+        "south": 9.98,
+        "east": 106.96,
+        "north": 11.13
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 6,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 4650,
+        "pois": 5376
+      }
+    },
+    {
+      "code": "VN-49",
+      "iso_3166_2_predecessors": [
+        "VN-49",
+        "VN-50",
+        "VN-51"
+      ],
+      "name": "Vĩnh Long",
+      "name_vi": "Tỉnh Vĩnh Long",
+      "name_ascii": "vinh long",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "86",
+      "adm1_pcode": "VNM.034",
+      "adm1_srcid": "VN86",
+      "adm1_name": "Vĩnh Long",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 105.681642,
+        "south": 9.529570159,
+        "east": 106.791908502000013,
+        "north": 10.34014
+      },
+      "bbox_with_margin": {
+        "west": 105.53,
+        "south": 9.37,
+        "east": 106.95,
+        "north": 10.5
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 7,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 665,
+        "pois": 1127
+      }
+    },
+    {
+      "code": "VN-44",
+      "iso_3166_2_predecessors": [
+        "VN-44",
+        "VN-47"
+      ],
+      "name": "An Giang",
+      "name_vi": "Tỉnh An Giang",
+      "name_ascii": "an giang",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "91",
+      "adm1_pcode": "VNM.012",
+      "adm1_srcid": "VN91",
+      "adm1_name": "An Giang",
+      "polygons_in_source": 106,
+      "bbox": {
+        "west": 103.186578455000017,
+        "south": 9.254900653,
+        "east": 105.57572,
+        "north": 10.961565683
+      },
+      "bbox_with_margin": {
+        "west": 103.03,
+        "south": 9.1,
+        "east": 105.73,
+        "north": 11.12
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 5,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 1586,
+        "pois": 710
+      }
+    },
+    {
+      "code": "VN-CT",
+      "iso_3166_2_predecessors": [
+        "VN-CT",
+        "VN-52",
+        "VN-73"
+      ],
+      "name": "Cần Thơ",
+      "name_vi": "Thành phố Cần Thơ",
+      "name_ascii": "can tho",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "centrally governed city",
+      "national_code": "92",
+      "adm1_pcode": "VNM.015",
+      "adm1_srcid": "VN92",
+      "adm1_name": "Cần Thơ",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 105.225759,
+        "south": 9.243690223999977,
+        "east": 106.325639593,
+        "north": 10.324991
+      },
+      "bbox_with_margin": {
+        "west": 105.07,
+        "south": 9.09,
+        "east": 106.48,
+        "north": 10.48
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 7,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 1300,
+        "pois": 1231
+      }
+    },
+    {
+      "code": "VN-59",
+      "iso_3166_2_predecessors": [
+        "VN-59",
+        "VN-55"
+      ],
+      "name": "Cà Mau",
+      "name_vi": "Tỉnh Cà Mau",
+      "name_ascii": "ca mau",
+      "country": "Vietnam",
+      "country_iso": "VN",
+      "admin_level": "province",
+      "national_code": "96",
+      "adm1_pcode": "VNM.014",
+      "adm1_srcid": "VN96",
+      "adm1_name": "Cà Mau",
+      "polygons_in_source": 5,
+      "bbox": {
+        "west": 104.705410535999988,
+        "south": 8.408631292,
+        "east": 105.860463,
+        "north": 9.637433
+      },
+      "bbox_with_margin": {
+        "west": 104.55,
+        "south": 8.25,
+        "east": 106.02,
+        "north": 9.79
+      },
+      "bbox_source": "bbox_source",
+      "other_padded_boxes_intersected": 3,
+      "layers": "country_layers",
+      "sample_rows_in_padded_box": {
+        "places": 553,
+        "pois": 139
+      }
+    }
+  ]
+}

@@ -1,0 +1,1605 @@
+{
+  "about": "Philippines offline maps, a proposal for discussion alongside docs/REGIONS-PH.md. One PH region recommended, with three island groups or 18 administrative regions for comparison. No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "AI assistants made anonymous requests and local measurements on 28 December 2026 UTC. The mark 'opened' means the named content was read. 'search only' means a snippet. 'not checked' identifies missing evidence. Counts are limited to the specified snapshots and filters.",
+  "codes": {
+    "proposal": "PH for the national map. Keep complete ISO 3166-2:PH identifiers where matched. PH-PSGC18 and PH-PSGC19 are local discussion keys only. Region PSGCs are ten-digit strings.",
+    "why": "STATE_CODES in engine/address_search.py and NAMES in packaging/state_maps.py have the same 52 keys. PH, the full codes and all 99 intact suffixes are disjoint from both. Truncating province suffixes to two letters hits 15 keys.",
+    "verified": "opened — PSA Q3 2026 list and two secondary ISO tables. ISO OBP contents not checked (JavaScript shell). The copies still name PH-14 as ARMM and have no NIR. Do not copy their province parents.",
+    "psgc": "https://psa.gov.ph/classification/psgc",
+    "psgc_as_of": "2026-09-30",
+    "membership_sources": [
+      "https://www.lawphil.net/statutes/repacts/ra2024/ra_12000_2024.html",
+      "https://lawphil.net/executive/execord/eo2025/eo_91_2025.html"
+    ],
+    "membership_verified": "opened — section 3 of each. NIR includes the two Negros provinces, Bacolod and Siquijor. Sulu is in IX.",
+    "iso": "https://www.iso.org/obp/ui/#iso:code:3166:PH",
+    "secondary": [
+      "https://en.wikipedia.org/wiki/ISO_3166-2:PH",
+      "https://raw.githubusercontent.com/ipregistry/iso3166/main/subdivisions.csv"
+    ],
+    "local_names": "Tagalog lookup forms from the region table and the Negros Island Region and Bangsamoro articles, opened. Additional NIR forms in Cebuano and Hiligaynon. Search aliases only.",
+    "local_name_sources": [
+      "https://en.wikipedia.org/wiki/ISO_3166-2:PH",
+      "https://en.wikipedia.org/wiki/Negros_Island_Region",
+      "https://en.wikipedia.org/wiki/Bangsamoro"
+    ],
+    "truncation_collisions": [
+      "AK",
+      "AL",
+      "CA",
+      "CO",
+      "IL",
+      "LA",
+      "MA",
+      "MD",
+      "MO",
+      "MS",
+      "NC",
+      "NE",
+      "PA",
+      "RI",
+      "SC"
+    ]
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite (land cover only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened — OSM copyright, OSMF guidelines and ODbL §§4.2–4.6. Display OpenStreetMap credit and identify the licence. Keep notices and the licence or URI with data and documentation. Offer the publicly used derivative database or reproducible changes, free online.",
+      "copyright": "https://www.openstreetmap.org/copyright/en",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+    },
+    "Overture-ODbL": {
+      "name": "ODbL 1.0, Overture Buildings",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "share_alike": true,
+      "verified": "opened — example credit from Overture. Keep relevant upstream credits and licence notices, identify ODbL and offer the derivative database or changes.",
+      "terms": "https://docs.overturemaps.org/attribution/"
+    },
+    "NOAH-ODbL": {
+      "name": "Project NOAH Open Data License (ODbL 1.0)",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "Project NOAH and its contributors",
+      "share_alike": true,
+      "verified": "opened — named parties required. Follow the specific product citations and ODbL obligations. No fixed sentence found. Limited to the downloadable NOAH products.",
+      "terms": "https://drive.usercontent.google.com/download?id=1z6MH_QI6gU_e2gNnhIMsKkENugHscNl9&export=download"
+    },
+    "CC-BY-3.0-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode.en",
+      "attribution": "Adapted from Philippines - Subnational Administrative Boundaries, NAMRIA and Philippine Statistics Authority, prepared by OCHA Philippines, via HDX. Regional assignments updated and bounding boxes computed by Lastbook.",
+      "share_alike": false,
+      "verified": "opened — HDX dataset field cc-by-igo and legal code §4. Proposed credit, no fixed wording. Include dataset and licence links, supplied notices, title, source and modifications.",
+      "terms": "https://data.humdata.org/dataset/cod-ab-phl"
+    },
+    "gbOpen-PHL": {
+      "name": "geoBoundaries PHL ADM1, CC BY 3.0 IGO per file metadata",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode.en",
+      "attribution": "geoBoundaries (https://www.geoboundaries.org/) — NAMRIA, PSA and OCHA Philippines, PHL ADM1 (2020). Extents calculated by Lastbook.",
+      "share_alike": false,
+      "verified": "opened — country metadata and site guidance. Include geoBoundaries in credits or help, with full URL if not clickable. This is suggested combined credit.",
+      "terms": "https://www.geoboundaries.org/"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International, WorldCover",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened — ESA map credit for 2021 v200 and legal code. Retain source, licence, notices and identify any additional changes.",
+      "terms": "https://esa-worldcover.org/en/data-access"
+    },
+    "PSA-CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International, PSA",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "Philippine Statistics Authority, Philippine Standard Geographic Code, 30 September 2026. Region and province codes regrouped for Lastbook.",
+      "share_alike": false,
+      "verified": "opened — proposed credit. Link PSA terms and licence, keep interpretive notes, identify changes and credit named source. Check exceptions on each record.",
+      "terms": "https://psa.gov.ph/terms-of-use"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "verified": "opened — articles 4–6. Modified copy credit above. Add the liability notice for all redistribution and pass the obligations on.",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+    },
+    "CDLA-Permissive-2.0": {
+      "name": "Community Data License Agreement – Permissive, Version 2.0",
+      "url": "https://cdla.dev/permissive-2-0/",
+      "attribution": "No fixed credit. Supply the entire agreement with shared data, modified or unchanged.",
+      "share_alike": false,
+      "verified": "opened — §2.1 and Microsoft README for direct downloads. The LICENSE stub spells it CLDA. Overture lists its own Microsoft input under ODbL."
+    },
+    "Natural-Earth": {
+      "name": "Public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened — optional short credit. Cross-check only."
+    },
+    "ODPH-policy": {
+      "name": "Open Data Philippines, Data Policy Statement",
+      "url": "https://data.gov.ph/index/terms-of-use",
+      "attribution": "Credit the supplying agency. No fixed wording found.",
+      "share_alike": null,
+      "verified": "opened — default reuse policy in the site script. Per-dataset terms take precedence. No specific licensed evacuation feed verified."
+    },
+    "not-specified": {
+      "name": "Open redistribution terms unverified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked — no applicable grant established. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "EU and ESA, DLR and Airbus via AWS",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened — GLO-30 Public (2021), unsigned object list and TIFF headers at N14E120 and N14E121. No full pixel check.",
+        "role": "primary",
+        "notes": "30 m surface model including structures and trees. CDSE route requires registration. No account or key for the tested AWS route.",
+        "sample": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N14_00_E120_00_DEM/Copernicus_DSM_COG_10_N14_00_E120_00_DEM.tif"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways and water polygons",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/philippines.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the pin and scope.",
+        "role": "primary",
+        "notes": "Read waterway, natural=water and water tags. Separate the ocean and intermittent flow. No inference of potability."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, reservoirs and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/philippines.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the pin and scope.",
+        "role": "primary",
+        "notes": "Keep structures separate from impoundments. No national engineering inventory or condition data verified."
+      },
+      {
+        "dataset": "NOAH Downloads – Google Drive, Flood / 5yr / Aklan.zip",
+        "publisher": "UP Project NOAH",
+        "url": "https://noah.up.edu.ph/",
+        "licence": "NOAH-ODbL",
+        "verified": "opened — public download folder, licence PDF and 14,254,384-byte shapefile ZIP. No key. National completeness not checked.",
+        "role": "separate flood scenarios only",
+        "notes": "PH060400000_FH_5yr is distinct from the 100-year methodology document. Do not treat it as a dam register, a forecast or a safe route.",
+        "folder": "https://drive.google.com/drive/folders/1ALE4-E9c-4AGjm1fqiPprWHrLUskeY9o",
+        "sample": "https://drive.usercontent.google.com/download?id=1L4HYZadgkBpHiRplOKcsOkO2H7Lni2bX&export=download"
+      },
+      {
+        "dataset": "Geoportal Philippines Data Inventory as of November 2026, Flood hazard 1:10,000",
+        "publisher": "NAMRIA / READY Project",
+        "url": "https://www.geoportal.gov.ph/resources/pdf/GP_DataInventory.pdf",
+        "licence": "not-specified",
+        "verified": "opened — inventory and guide. Contact data, purpose and terms before emailed link. File and grant not checked.",
+        "role": "not usable as found",
+        "guide": "https://www.geoportal.gov.ph/resources/pdf/How%20to%20Download%20data%20from%20Geoportal%20Philippines.pdf"
+      },
+      {
+        "dataset": "Hazard Maps | PHIVOLCS",
+        "publisher": "DOST-PHIVOLCS",
+        "url": "https://www.phivolcs.dost.gov.ph/hazard-maps-2/",
+        "licence": "not-specified",
+        "verified": "opened — KMZ instructions and GIS page via web reader. Direct GIS request timed out. File access and reuse not checked.",
+        "role": "not usable as found",
+        "notes": "Earthquake and volcano maps, outside the existing dam layer.",
+        "selector": "https://gisweb.phivolcs.dost.gov.ph/gisweb/earthquake-volcano-related-hazard-gis-information"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "DATA | WORLDCOVER",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened — 2021 v200, anonymous AWS list and N12E120 TIFF header. Full raster not checked.",
+        "role": "land cover only",
+        "notes": "10 m. Class 40 is annual cropland. Perennial woody crops can fall under trees or shrubs. No US crop kinds inferred.",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E120_Map.tif",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Global ML Building Footprints",
+        "publisher": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "licence": "CDLA-Permissive-2.0",
+        "verified": "opened — 2026-11-12 index and anonymous gzip for quadkey 132301122, 636 polygon features.",
+        "role": "primary",
+        "notes": "144 Philippine quadkeys, approximately 1.2 GB by rounded sizes. No claim about height or national completeness.",
+        "index": "https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv",
+        "sample": "https://bfppub.z5.web.core.windows.net/2026-11-12/global-buildings.geojsonl/RegionName=Philippines/quadkey=132301122/part-00002-4b4e6876-7466-49a9-940f-834dab87ccde.c000.csv.gz"
+      },
+      {
+        "dataset": "Overture Buildings, release 2026-12-16.0",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://stac.overturemaps.org/2026-12-16.0/buildings/building/collection.json",
+        "licence": "Overture-ODbL",
+        "verified": "opened — STAC, attribution and anonymous PMTiles ranges. GeoParquet and national counts not checked.",
+        "role": "alternative",
+        "notes": "Manila display tile 14/13697/7520 has 12,233 building features and 789 parts. Retain source credits. No addition to Microsoft totals.",
+        "sample": "https://tiles.overturemaps.org/2026-12-16.0/buildings.pmtiles"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places and islands",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/philippines.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the pin and scope.",
+        "role": "primary",
+        "notes": "Retain name, name:en, name:tl, name:fil, name:ceb and local aliases with parent context."
+      },
+      {
+        "dataset": "Philippines - Subnational Administrative Boundaries",
+        "publisher": "NAMRIA and Philippine Statistics Authority, prepared by OCHA Philippines, distributed by OCHA FISS on HDX",
+        "url": "https://data.humdata.org/dataset/cod-ab-phl",
+        "licence": "CC-BY-3.0-IGO",
+        "verified": "opened — HDX page, JSON API and GeoJSON archive anonymously.",
+        "role": "boundaries",
+        "notes": "See bbox_source. P-codes and geographic assignments are release specific."
+      },
+      {
+        "dataset": "Philippine Standard Geographic Code | Philippine Statistics Authority",
+        "publisher": "Philippine Statistics Authority",
+        "url": "https://psa.gov.ph/classification/psgc",
+        "licence": "PSA-CC-BY-4.0",
+        "verified": "opened — Q3 2026 web tables. Direct workbook blocked, not checked. API requires token.",
+        "role": "names and membership only",
+        "notes": "No polygon geometry inferred from this register.",
+        "regions": "https://psa.gov.ph/classification/psgc/regions",
+        "provinces": "https://psa.gov.ph/classification/psgc/provinces"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads, coastline and ferry links",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/philippines.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the pin and scope.",
+        "role": "primary",
+        "notes": "Keep piers, terminals and ferry routes distinct from continuous roads. No timetable or present passability inferred."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:* tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/philippines.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the pin and scope.",
+        "role": "partial",
+        "notes": "Candidate only with an explicit premise and usable locality. See osm_extract for co-occurrence counts. No national house index proposed."
+      },
+      {
+        "dataset": "Overview | Overture Documentation (Addresses)",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "licence": "n/a",
+        "verified": "opened — 41 entries, no Philippines. Release rows not checked.",
+        "role": "no PH source verified"
+      },
+      {
+        "dataset": "Zip Code Locator | PHLPost",
+        "publisher": "Philippine Postal Corporation",
+        "url": "https://phlpost.gov.ph/zip-code-locator/",
+        "licence": "not-specified",
+        "verified": "opened — public lookup. No point file or unambiguous grant for copying the table verified.",
+        "role": "not usable as found"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM amenities, shops and emergency tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/philippines.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous dated PBF and ODbL. See osm_extract for the pin and scope.",
+        "role": "primary",
+        "notes": "See help_points_osm_counts. Do not infer evacuation centres from shelters, schools or open spaces."
+      },
+      {
+        "dataset": "Map of Safe Open Spaces of Metro Manila",
+        "publisher": "NAMRIA Geoportal Philippines",
+        "url": "https://www.geoportal.gov.ph/",
+        "licence": "not-specified",
+        "verified": "opened — GP and inventory. Download on request. Open label alone did not establish redistribution terms.",
+        "role": "not usable as found",
+        "notes": "Safe open spaces and evacuation centres serve different purposes.",
+        "inventory": "https://www.geoportal.gov.ph/resources/pdf/GP_DataInventory.pdf"
+      },
+      {
+        "dataset": "Open Data Philippines",
+        "publisher": "Government of the Philippines",
+        "url": "https://data.gov.ph/",
+        "licence": "ODPH-policy",
+        "verified": "opened — JS shell and data policy in linked script. No specific licensed national shelter file verified.",
+        "role": "not usable as found"
+      },
+      {
+        "dataset": "Updated Master List of Evacuation center in the Philippines DILG-902947380736",
+        "publisher": "DILG via eFOI",
+        "url": "https://www.foi.gov.ph/agencies/dilg/updated-master-list-of-evacuation-center-in-the-philippines-dilg-902947380736/",
+        "licence": "not-specified",
+        "verified": "opened — web reader, direct 403. No consolidated geocoded file supplied in that response.",
+        "role": "not usable as found"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Region, province where applicable, city or municipality, barangay, then sitio, purok or subdivision where given.",
+    "order": "Unit, floor, building, house or block and lot, street, subdivision or village, barangay, city or municipality, province where applicable. Form ZIP last. On mail the ZIP precedes the destination locality or province.",
+    "postal_code": {
+      "format": "Four digits, kept as text. Examples from the postal sheet include 1008 MANILA and 2000 PAMPANGA.",
+      "example_pattern": "^[0-9]{4}$",
+      "source": {
+        "dataset": "Philippines (09/2004)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/phlEn.pdf",
+        "licence": "n/a",
+        "verified": "opened — page 1 format only. Do not use page 2 for current divisions.",
+        "role": "format only"
+      }
+    },
+    "forms": [
+      "https://region5.dilg.gov.ph/wp-content/uploads/2019/07/HRIS-Manual.pdf",
+      "https://www.sec.gov.ph/wp-content/uploads/2026/02/2026_HARBOR-User-Guide.pdf"
+    ],
+    "examples": [
+      "https://quezoncity.gov.ph/quezon-city-government-directory/",
+      "https://www.manila.gov.ph/wp-content/uploads/2020/05/7b-PLM-ARTA2020.pdf",
+      "https://eia.emb.gov.ph/wp-content/uploads/2023/04/Mandaue-115-_ESP-in-Cebuano-1.pdf"
+    ],
+    "verified": "opened — official form and language examples, for reference only. No directories proposed for copying.",
+    "notes": "Preserve Ñ/ñ in labels, fold to n in a second search key. Match Brgy. and Barangay. Keep unit, lot, block and number distinct. Use parent names to disambiguate. No PH norm exists in engine/address_search.py."
+  },
+  "bbox_source": {
+    "dataset": "Philippines - Subnational Administrative Boundaries",
+    "publisher": "NAMRIA and Philippine Statistics Authority, prepared by OCHA Philippines, distributed by OCHA FISS on HDX",
+    "url": "https://data.humdata.org/dataset/cod-ab-phl",
+    "api": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-phl",
+    "download": "https://data.humdata.org/dataset/caf116df-f984-4deb-85ca-41b349d3f313/resource/c1d7bcc8-4f94-4313-ae80-9c0b25d1674d/download/phl_admin_boundaries.geojson.zip",
+    "licence": "CC-BY-3.0-IGO",
+    "verified": "opened — no account or key. Archive updated 2026-12-18. Metadata review 2024-04-01. The files still use 17 PHL parents.",
+    "archive_bytes": 116419739,
+    "archive_sha256": "fee29003cf44e63e0de38753126d9747ab15ab45efba396544dfa7f20faf0799",
+    "sha256": "602d58cd771a4e795302c14c747bd4a0c5984d017694fd6f9ec9d69adfb52149",
+    "adm1": {
+      "file": "phl_admin1.geojson",
+      "bytes": 18600230,
+      "sha256": "602d58cd771a4e795302c14c747bd4a0c5984d017694fd6f9ec9d69adfb52149",
+      "features": 19,
+      "polygons": 923,
+      "phl_features": 17,
+      "phl_polygons": 905
+    },
+    "adm2": {
+      "file": "phl_admin2.geojson",
+      "bytes": 22831016,
+      "sha256": "03adfca618351dd97dd34a818951be960b5a922f078b9e72980961991b6d384d",
+      "features": 90,
+      "polygons": 984,
+      "phl_features": 88,
+      "phl_polygons": 966
+    },
+    "method": "Uncompressed GeoJSON file hashes. Filter adm0_pcode = PHL. Select by adm1_srcid or adm2_srcid as listed in source_ids. Extrema over every vertex, then subtract 0.15 west and south, add 0.15 east and north, round outward to hundredths. Polygon parts counted before any dissolve. Country uses all 17 PHL ADM1 records. Group boxes use the raw regional extents.",
+    "cross_check": {
+      "adm0": {
+        "file": "phl_admin0.geojson",
+        "bytes": 15722525,
+        "sha256": "bd1d20f1c9f16225d4ae3e727353cf5edfa1305c39210fbbcec24d532356505e",
+        "features": 3,
+        "polygons": 905,
+        "phl_features": 1,
+        "phl_polygons": 887,
+        "note": "PHL matches exactly."
+      },
+      "geoboundaries": {
+        "dataset": "geoBoundaries gbOpen PHL ADM1, PHL-ADM1-36201628",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/PHL/ADM1/",
+        "licence": "gbOpen-PHL",
+        "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/PHL/ADM1/geoBoundaries-PHL-ADM1.geojson",
+        "verified": "opened — full file, anonymous. 2020, built 2026-11-02. Shared NAMRIA, PSA and OCHA lineage.",
+        "sha256": "e4574f752c3bd07f24ee8598ace33c23305b557358b3de2170412915adb9c8b0",
+        "bytes": 497743520,
+        "features": 17,
+        "polygons": 3834,
+        "bbox": {
+          "west": 114.277892253,
+          "south": 4.587294497000073,
+          "east": 126.60496559600006,
+          "north": 21.12188547900007
+        },
+        "bbox_with_margin": {
+          "west": 114.12,
+          "south": 4.43,
+          "east": 126.76,
+          "north": 21.28
+        }
+      },
+      "natural_earth": {
+        "dataset": "Admin 0 – Countries, 1:10m v5.1.1",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+        "download": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+        "licence": "Natural-Earth",
+        "verified": "opened — web pages via web reader and anonymous ZIP, ADM0_A3 = PHL.",
+        "bbox": {
+          "west": 116.95492597700002,
+          "south": 4.65570709800005,
+          "east": 126.61768639400009,
+          "north": 21.122381903000075
+        }
+      }
+    },
+    "other_records": [
+      {
+        "code": "XSI",
+        "name": "Spratly Islands",
+        "polygons_in_source": 12,
+        "bbox": {
+          "west": 114.027870177999944,
+          "south": 9.679463387,
+          "east": 115.864106717000027,
+          "north": 11.117982864
+        },
+        "bbox_with_margin": {
+          "west": 113.87,
+          "south": 9.52,
+          "east": 116.02,
+          "north": 11.27
+        }
+      },
+      {
+        "code": "XSR",
+        "name": "Scarborough Reef",
+        "polygons_in_source": 6,
+        "bbox": {
+          "west": 117.709022522000055,
+          "south": 15.081323624,
+          "east": 117.848747253000056,
+          "north": 15.21015358
+        },
+        "bbox_with_margin": {
+          "west": 117.55,
+          "south": 14.93,
+          "east": 118.0,
+          "north": 15.37
+        }
+      }
+    ],
+    "superseded_extents": [
+      {
+        "source_id": "PH06",
+        "polygons_in_source": 49,
+        "bbox": {
+          "west": 121.344209456000044,
+          "south": 9.444193050000024,
+          "east": 123.571070601999963,
+          "north": 12.208809327999973
+        },
+        "bbox_with_margin": {
+          "west": 121.19,
+          "south": 9.29,
+          "east": 123.73,
+          "north": 12.36
+        }
+      },
+      {
+        "source_id": "PH07",
+        "polygons_in_source": 90,
+        "bbox": {
+          "west": 122.588917354000046,
+          "south": 9.038732529000015,
+          "east": 124.645374649000019,
+          "north": 11.523214885000016
+        },
+        "bbox_with_margin": {
+          "west": 122.43,
+          "south": 8.88,
+          "east": 124.8,
+          "north": 11.68
+        }
+      },
+      {
+        "source_id": "PH09",
+        "polygons_in_source": 26,
+        "bbox": {
+          "west": 121.874599857000021,
+          "south": 6.559809031999976,
+          "east": 123.666280745999984,
+          "north": 8.860214525
+        },
+        "bbox_with_margin": {
+          "west": 121.72,
+          "south": 6.4,
+          "east": 123.82,
+          "north": 9.02
+        }
+      },
+      {
+        "source_id": "PH19",
+        "polygons_in_source": 285,
+        "bbox": {
+          "west": 118.06431579599996,
+          "south": 4.614560666999978,
+          "east": 125.007743394000045,
+          "north": 8.163486509999984
+        },
+        "bbox_with_margin": {
+          "west": 117.91,
+          "south": 4.46,
+          "east": 125.16,
+          "north": 8.32
+        }
+      }
+    ]
+  },
+  "country": {
+    "code": "PH",
+    "name": "Philippines",
+    "name_fil": "Pilipinas",
+    "admin_level": "country",
+    "members": [
+      "PH-00",
+      "PH-15",
+      "PH-01",
+      "PH-02",
+      "PH-03",
+      "PH-40",
+      "PH-41",
+      "PH-05",
+      "PH-06",
+      "PH-PSGC18",
+      "PH-07",
+      "PH-08",
+      "PH-09",
+      "PH-10",
+      "PH-11",
+      "PH-12",
+      "PH-13",
+      "PH-PSGC19"
+    ],
+    "bbox": {
+      "west": 116.927326647999962,
+      "south": 4.614560666999978,
+      "east": 126.605770620000044,
+      "north": 21.121289981000018
+    },
+    "bbox_with_margin": {
+      "west": 116.77,
+      "south": 4.46,
+      "east": 126.76,
+      "north": 21.28
+    },
+    "bbox_source": "adm1",
+    "polygons_in_source": 905,
+    "layers": "country_layers",
+    "rows_in_margin_box": {
+      "places": 65677,
+      "pois": 75706
+    }
+  },
+  "grouped": [
+    {
+      "code": null,
+      "name": "Luzon",
+      "members": [
+        "PH-00",
+        "PH-15",
+        "PH-01",
+        "PH-02",
+        "PH-03",
+        "PH-40",
+        "PH-41",
+        "PH-05"
+      ],
+      "bbox": {
+        "west": 116.927326647999962,
+        "south": 7.506560155999978,
+        "east": 124.421842575000028,
+        "north": 21.121289981000018
+      },
+      "bbox_with_margin": {
+        "west": 116.77,
+        "south": 7.35,
+        "east": 124.58,
+        "north": 21.28
+      },
+      "rows_in_margin_box": {
+        "places": 45063,
+        "pois": 61529
+      }
+    },
+    {
+      "code": null,
+      "name": "Visayas",
+      "members": [
+        "PH-06",
+        "PH-PSGC18",
+        "PH-07",
+        "PH-08"
+      ],
+      "bbox": {
+        "west": 121.344209456000044,
+        "south": 9.038732529000015,
+        "east": 125.969138121000015,
+        "north": 12.695718006
+      },
+      "bbox_with_margin": {
+        "west": 121.19,
+        "south": 8.88,
+        "east": 126.12,
+        "north": 12.85
+      },
+      "rows_in_margin_box": {
+        "places": 18671,
+        "pois": 15901
+      }
+    },
+    {
+      "code": null,
+      "name": "Mindanao",
+      "members": [
+        "PH-09",
+        "PH-10",
+        "PH-11",
+        "PH-12",
+        "PH-13",
+        "PH-PSGC19"
+      ],
+      "bbox": {
+        "west": 118.06431579599996,
+        "south": 4.614560666999978,
+        "east": 126.605770620000044,
+        "north": 10.471326041
+      },
+      "bbox_with_margin": {
+        "west": 117.91,
+        "south": 4.46,
+        "east": 126.76,
+        "north": 10.63
+      },
+      "rows_in_margin_box": {
+        "places": 26713,
+        "pois": 19292
+      }
+    }
+  ],
+  "boundary_notes": [
+    "Country and island groups use PHL members. XSI and XSR are separate in HDX. Extents are retrieval filters without maritime or sovereignty implications. Test Kalayaan and Pag-asa separately before claiming coverage.",
+    "The 13 direct regional extents use ADM1. For five comparison boxes use ADM2, moving PH06045, PH07046 and PH07061 to PSGC 18, PH19066 to 09. The seven parts for NIR are components before dissolving. This does not certify current borders.",
+    "Three island groups are editorial alternatives without ISO identifiers. MIMAROPA including Palawan goes with Luzon. All three rectangles intersect one another.",
+    "Of 153 regional pairs, 33 intersect before padding and 41 after. Central Luzon and CALABARZON each cover the entire raw NCR box after padding."
+  ],
+  "regions": [
+    {
+      "code": "PH-00",
+      "iso_3166_2": "PH-00",
+      "psgc": "1300000000",
+      "name": "National Capital Region (NCR)",
+      "name_tl": "Pambansang Punong Rehiyon",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH13"
+      ],
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.905944020999982,
+        "south": 14.351729568,
+        "east": 121.135036413999956,
+        "north": 14.785291728
+      },
+      "bbox_with_margin": {
+        "west": 120.75,
+        "south": 14.2,
+        "east": 121.29,
+        "north": 14.94
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 5241,
+        "pois": 20523
+      }
+    },
+    {
+      "code": "PH-15",
+      "iso_3166_2": "PH-15",
+      "psgc": "1400000000",
+      "name": "Cordillera Administrative Region (CAR)",
+      "name_tl": "Rehiyon ng Administratibo ng Kordilyera",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-ABR",
+        "PH-BEN",
+        "PH-IFU",
+        "PH-KAL",
+        "PH-MOU",
+        "PH-APA"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH14"
+      ],
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.444614374000025,
+        "south": 16.180256139999983,
+        "east": 121.647230678000028,
+        "north": 18.544093042999975
+      },
+      "bbox_with_margin": {
+        "west": 120.29,
+        "south": 16.03,
+        "east": 121.8,
+        "north": 18.7
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 7019,
+        "pois": 5704
+      }
+    },
+    {
+      "code": "PH-01",
+      "iso_3166_2": "PH-01",
+      "psgc": "0100000000",
+      "name": "Ilocos Region",
+      "name_tl": "Rehiyon ng Iloko",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-ILN",
+        "PH-ILS",
+        "PH-LUN",
+        "PH-PAN"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH01"
+      ],
+      "polygons_in_source": 8,
+      "bbox": {
+        "west": 119.750074387000041,
+        "south": 15.617769571,
+        "east": 120.976453677,
+        "north": 18.650960922000024
+      },
+      "bbox_with_margin": {
+        "west": 119.6,
+        "south": 15.46,
+        "east": 121.13,
+        "north": 18.81
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 7404,
+        "pois": 7141
+      }
+    },
+    {
+      "code": "PH-02",
+      "iso_3166_2": "PH-02",
+      "psgc": "0200000000",
+      "name": "Cagayan Valley",
+      "name_tl": "Rehiyon ng Lambak ng Kagayan",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-BTN",
+        "PH-CAG",
+        "PH-ISA",
+        "PH-NUV",
+        "PH-QUI"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH02"
+      ],
+      "polygons_in_source": 16,
+      "bbox": {
+        "west": 120.768965908000041,
+        "south": 15.754418537,
+        "east": 122.528436661,
+        "north": 21.121289981000018
+      },
+      "bbox_with_margin": {
+        "west": 120.61,
+        "south": 15.6,
+        "east": 122.68,
+        "north": 21.28
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 5689,
+        "pois": 3898
+      }
+    },
+    {
+      "code": "PH-03",
+      "iso_3166_2": "PH-03",
+      "psgc": "0300000000",
+      "name": "Central Luzon",
+      "name_tl": "Rehiyon ng Gitnang Luson",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-BAN",
+        "PH-BUL",
+        "PH-NUE",
+        "PH-PAM",
+        "PH-TAR",
+        "PH-ZMB",
+        "PH-AUR"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH03"
+      ],
+      "polygons_in_source": 8,
+      "bbox": {
+        "west": 119.785850058000051,
+        "south": 14.407346725000025,
+        "east": 122.24194908100003,
+        "north": 16.509254778000013
+      },
+      "bbox_with_margin": {
+        "west": 119.63,
+        "south": 14.25,
+        "east": 122.4,
+        "north": 16.66
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 13906,
+        "pois": 33944
+      }
+    },
+    {
+      "code": "PH-40",
+      "iso_3166_2": "PH-40",
+      "psgc": "0400000000",
+      "name": "CALABARZON",
+      "name_tl": "Rehiyon ng Calabarzon",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-BTG",
+        "PH-CAV",
+        "PH-LAG",
+        "PH-QUE",
+        "PH-RIZ"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH04"
+      ],
+      "polygons_in_source": 18,
+      "bbox": {
+        "west": 120.56257036,
+        "south": 13.162710189999984,
+        "east": 122.792517997,
+        "north": 15.213960648000011
+      },
+      "bbox_with_margin": {
+        "west": 120.41,
+        "south": 13.01,
+        "east": 122.95,
+        "north": 15.37
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 12783,
+        "pois": 34387
+      }
+    },
+    {
+      "code": "PH-41",
+      "iso_3166_2": "PH-41",
+      "psgc": "1700000000",
+      "name": "MIMAROPA",
+      "name_tl": "Rehiyon ng Mimaropa",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-MAD",
+        "PH-MDC",
+        "PH-MDR",
+        "PH-PLW",
+        "PH-ROM"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH17"
+      ],
+      "polygons_in_source": 181,
+      "bbox": {
+        "west": 116.927326647999962,
+        "south": 7.506560155999978,
+        "east": 122.698255733,
+        "north": 13.898889542
+      },
+      "bbox_with_margin": {
+        "west": 116.77,
+        "south": 7.35,
+        "east": 122.85,
+        "north": 14.05
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 9842,
+        "pois": 10795
+      }
+    },
+    {
+      "code": "PH-05",
+      "iso_3166_2": "PH-05",
+      "psgc": "0500000000",
+      "name": "Bicol Region",
+      "name_tl": "Rehiyon ng Bikol",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-ALB",
+        "PH-CAN",
+        "PH-CAS",
+        "PH-CAT",
+        "PH-MAS",
+        "PH-SOR"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH05"
+      ],
+      "polygons_in_source": 62,
+      "bbox": {
+        "west": 122.298647796999944,
+        "south": 11.720506667999985,
+        "east": 124.421842575000028,
+        "north": 14.494575915999974
+      },
+      "bbox_with_margin": {
+        "west": 122.14,
+        "south": 11.57,
+        "east": 124.58,
+        "north": 14.65
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 5288,
+        "pois": 2710
+      }
+    },
+    {
+      "code": "PH-06",
+      "iso_3166_2": "PH-06",
+      "psgc": "0600000000",
+      "name": "Western Visayas",
+      "name_tl": "Rehiyon ng Kanlurang Bisaya",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-AKL",
+        "PH-ANT",
+        "PH-CAP",
+        "PH-ILI",
+        "PH-GUI"
+      ],
+      "bbox_source": "adm2",
+      "source_ids": [
+        "PH06004",
+        "PH06006",
+        "PH06019",
+        "PH06030",
+        "PH06079"
+      ],
+      "polygons_in_source": 49,
+      "bbox": {
+        "west": 121.344209456000044,
+        "south": 10.38629569,
+        "east": 123.359723594,
+        "north": 12.208809327999973
+      },
+      "bbox_with_margin": {
+        "west": 121.19,
+        "south": 10.23,
+        "east": 123.51,
+        "north": 12.36
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 5730,
+        "pois": 5851
+      }
+    },
+    {
+      "code": "PH-PSGC18",
+      "iso_3166_2": null,
+      "psgc": "1800000000",
+      "name": "Negros Island Region (NIR)",
+      "name_tl": "Rehiyon ng Pulo ng Negros",
+      "name_ceb": "Rehiyon sa Pulo sa Negros",
+      "name_hil": "Rehiyon sang Pulo sang Negros",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-NEC",
+        "PH-NER",
+        "PH-SIG"
+      ],
+      "bbox_source": "adm2",
+      "source_ids": [
+        "PH06045",
+        "PH07046",
+        "PH07061"
+      ],
+      "polygons_in_source": 7,
+      "bbox": {
+        "west": 122.377733230999979,
+        "south": 9.038732529000015,
+        "east": 123.701791274000016,
+        "north": 11.003046036
+      },
+      "bbox_with_margin": {
+        "west": 122.22,
+        "south": 8.88,
+        "east": 123.86,
+        "north": 11.16
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 5774,
+        "pois": 6651
+      }
+    },
+    {
+      "code": "PH-07",
+      "iso_3166_2": "PH-07",
+      "psgc": "0700000000",
+      "name": "Central Visayas",
+      "name_tl": "Rehiyon ng Gitnang Bisaya",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-BOH",
+        "PH-CEB"
+      ],
+      "bbox_source": "adm2",
+      "source_ids": [
+        "PH07012",
+        "PH07022"
+      ],
+      "polygons_in_source": 86,
+      "bbox": {
+        "west": 123.296365737999963,
+        "south": 9.412801742999989,
+        "east": 124.645374649000019,
+        "north": 11.523214885000016
+      },
+      "bbox_with_margin": {
+        "west": 123.14,
+        "south": 9.26,
+        "east": 124.8,
+        "north": 11.68
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 5600,
+        "pois": 6758
+      }
+    },
+    {
+      "code": "PH-08",
+      "iso_3166_2": "PH-08",
+      "psgc": "0800000000",
+      "name": "Eastern Visayas",
+      "name_tl": "Rehiyon ng Silangang Bisaya",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-EAS",
+        "PH-LEY",
+        "PH-NSA",
+        "PH-WSA",
+        "PH-SLE",
+        "PH-BIL"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH08"
+      ],
+      "polygons_in_source": 94,
+      "bbox": {
+        "west": 124.003122419999954,
+        "south": 9.894765763,
+        "east": 125.969138121000015,
+        "north": 12.695718006
+      },
+      "bbox_with_margin": {
+        "west": 123.85,
+        "south": 9.74,
+        "east": 126.12,
+        "north": 12.85
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 8256,
+        "pois": 6170
+      }
+    },
+    {
+      "code": "PH-09",
+      "iso_3166_2": "PH-09",
+      "psgc": "0900000000",
+      "name": "Zamboanga Peninsula",
+      "name_tl": "Rehiyon ng Tangway ng Sambuwangga",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-SLU",
+        "PH-ZAN",
+        "PH-ZAS",
+        "PH-ZSI"
+      ],
+      "bbox_source": "adm2",
+      "source_ids": [
+        "PH09072",
+        "PH09073",
+        "PH09083",
+        "PH09097",
+        "PH19066"
+      ],
+      "polygons_in_source": 147,
+      "bbox": {
+        "west": 119.919507980000049,
+        "south": 5.442065926,
+        "east": 123.666280745999984,
+        "north": 8.860214525
+      },
+      "bbox_with_margin": {
+        "west": 119.76,
+        "south": 5.29,
+        "east": 123.82,
+        "north": 9.02
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 3437,
+        "pois": 2298
+      }
+    },
+    {
+      "code": "PH-10",
+      "iso_3166_2": "PH-10",
+      "psgc": "1000000000",
+      "name": "Northern Mindanao",
+      "name_tl": "Rehiyon ng Hilagang Mindanaw",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-BUK",
+        "PH-CAM",
+        "PH-LAN",
+        "PH-MSC",
+        "PH-MSR"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH10"
+      ],
+      "polygons_in_source": 4,
+      "bbox": {
+        "west": 123.553826723000043,
+        "south": 7.400869114999978,
+        "east": 125.44348198800003,
+        "north": 9.258220744000027
+      },
+      "bbox_with_margin": {
+        "west": 123.4,
+        "south": 7.25,
+        "east": 125.6,
+        "north": 9.41
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 6246,
+        "pois": 3804
+      }
+    },
+    {
+      "code": "PH-11",
+      "iso_3166_2": "PH-11",
+      "psgc": "1100000000",
+      "name": "Davao Region",
+      "name_tl": "Rehiyon ng Dabaw",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-DAV",
+        "PH-DAS",
+        "PH-DAO",
+        "PH-COM",
+        "PH-DVO"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH11"
+      ],
+      "polygons_in_source": 6,
+      "bbox": {
+        "west": 125.046790032,
+        "south": 5.365734116,
+        "east": 126.605770620000044,
+        "north": 8.003247176
+      },
+      "bbox_with_margin": {
+        "west": 124.89,
+        "south": 5.21,
+        "east": 126.76,
+        "north": 8.16
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 9378,
+        "pois": 6625
+      }
+    },
+    {
+      "code": "PH-12",
+      "iso_3166_2": "PH-12",
+      "psgc": "1200000000",
+      "name": "SOCCSKSARGEN",
+      "name_tl": "Rehiyon ng Soccsksargen",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-NCO",
+        "PH-SCO",
+        "PH-SUK",
+        "PH-SAR"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH12"
+      ],
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": 124.01474715400002,
+        "south": 5.56858051,
+        "east": 125.538566382999988,
+        "north": 7.638289207000014
+      },
+      "bbox_with_margin": {
+        "west": 123.86,
+        "south": 5.41,
+        "east": 125.69,
+        "north": 7.79
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 8655,
+        "pois": 6023
+      }
+    },
+    {
+      "code": "PH-13",
+      "iso_3166_2": "PH-13",
+      "psgc": "1600000000",
+      "name": "Caraga",
+      "name_tl": "Rehiyon ng Karaga",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-AGN",
+        "PH-AGS",
+        "PH-SUN",
+        "PH-SUR",
+        "PH-DIN"
+      ],
+      "bbox_source": "adm1",
+      "source_ids": [
+        "PH16"
+      ],
+      "polygons_in_source": 53,
+      "bbox": {
+        "west": 125.169786476000013,
+        "south": 7.918842665999989,
+        "east": 126.459970619000046,
+        "north": 10.471326041
+      },
+      "bbox_with_margin": {
+        "west": 125.01,
+        "south": 7.76,
+        "east": 126.61,
+        "north": 10.63
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 3575,
+        "pois": 2069
+      }
+    },
+    {
+      "code": "PH-PSGC19",
+      "iso_3166_2": null,
+      "psgc": "1900000000",
+      "name": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "name_tl": "Rehiyong Awtonomo ng Bangsamoro sa Muslim Mindanao",
+      "country": "Philippines",
+      "country_iso": "PH",
+      "admin_level": "region",
+      "province_codes": [
+        "PH-BAS",
+        "PH-LAS",
+        "PH-TAW",
+        "PH-MGN",
+        "PH-MGS"
+      ],
+      "bbox_source": "adm2",
+      "source_ids": [
+        "PH19007",
+        "PH19036",
+        "PH19070",
+        "PH19087",
+        "PH19088",
+        "PH19099"
+      ],
+      "polygons_in_source": 178,
+      "bbox": {
+        "west": 118.06431579599996,
+        "south": 4.614560666999978,
+        "east": 125.007743394000045,
+        "north": 8.163486509999984
+      },
+      "bbox_with_margin": {
+        "west": 117.91,
+        "south": 4.46,
+        "east": 125.16,
+        "north": 8.32
+      },
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "places": 8639,
+        "pois": 5095
+      }
+    }
+  ],
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Philippines | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/asia/philippines.html",
+    "licence": "ODbL-1.0",
+    "download": "https://download.geofabrik.de/asia/philippines/philippines-261201.osm.pbf",
+    "outline": "https://download.geofabrik.de/asia/philippines/philippines.geojson",
+    "sha256": "ba568cc859b9b196d0aa6eaac75180ab71e881a6c3a3db8cd4149db3cbb250cd",
+    "bytes": 615786857,
+    "data_up_to": "2026-12-01T20:58:13Z",
+    "verified": "opened — whole dated PBF and publisher checksum. Latest file header only. Tag counts are objects in the whole extract before clipping, not distinct facilities or validated addresses.",
+    "counts": {
+      "place=city": 160,
+      "place=town": 1527,
+      "place=village": 27868,
+      "name:fil": 11728,
+      "name:tl": 14697,
+      "name:ceb": 238,
+      "addr:housenumber": 90266,
+      "addr:barangay": 37044,
+      "number+street": 54962,
+      "number+street+zip": 34603,
+      "waterway=dam": 664,
+      "water=reservoir": 860,
+      "man_made=dyke": 2844,
+      "waterway=river": 47340
+    },
+    "note": "number+street counts nonempty addr:housenumber and addr:street on the same object. +zip also requires nonempty addr:postcode."
+  },
+  "help_points_osm_counts": {
+    "source": "osm_extract",
+    "verified": "opened — full PBF scan of nodes, ways and relations, independent of the place builder.",
+    "emergency=defibrillator": 14,
+    "emergency=assembly_point": 150,
+    "amenity=shelter": 3329,
+    "social_facility=shelter": 491,
+    "amenity=hospital": 2090,
+    "amenity=clinic": 2949,
+    "amenity=pharmacy": 7237,
+    "amenity=fire_station": 1239,
+    "amenity=police": 2553,
+    "amenity=ferry_terminal": 1214,
+    "amenity=drinking_water": 220,
+    "shelter_types": {
+      "public_transport": 1107,
+      "(missing)": 1335,
+      "gazebo": 438,
+      "weather_shelter": 136,
+      "picnic_shelter": 190,
+      "basic_hut": 17,
+      "lean_to": 18,
+      "pavilion": 19,
+      "sun_shelter": 37,
+      "wetterpilz": 19,
+      "tr": 1,
+      "parking": 2,
+      "roof": 6,
+      "tent": 1,
+      "wildlife_hide": 2,
+      "multi": 1
+    }
+  },
+  "box_comparison": {
+    "method": "Membership tests against place and poi coordinates in the PH box. Padded rectangles count each matching row once per box. Whole source tiles intersecting each box are counted again per box, before caching or clipping.",
+    "ph": {
+      "dem_tiles": 109,
+      "dem_bytes": 1548681430,
+      "worldcover_tiles": 26,
+      "worldcover_bytes": 396021790
+    },
+    "grouped": {
+      "dem_tiles": 158,
+      "dem_bytes": 2149362678,
+      "worldcover_tiles": 39,
+      "worldcover_bytes": 681121387
+    },
+    "regions": {
+      "dem_tiles": 229,
+      "dem_bytes": 3948583221,
+      "worldcover_tiles": 66,
+      "worldcover_bytes": 1474612152
+    },
+    "row_multiplicities": {
+      "places": {
+        "countries": {
+          "1": 65677
+        },
+        "macro": {
+          "2": 14102,
+          "1": 46241,
+          "3": 5334
+        },
+        "sub": {
+          "1": 17503,
+          "2": 30799,
+          "4": 1234,
+          "3": 16130,
+          "5": 7,
+          "0": 4
+        }
+      },
+      "pois": {
+        "countries": {
+          "1": 75706
+        },
+        "macro": {
+          "1": 60252,
+          "2": 9892,
+          "3": 5562
+        },
+        "sub": {
+          "3": 29086,
+          "1": 12442,
+          "2": 32990,
+          "4": 1174,
+          "5": 14
+        }
+      }
+    }
+  },
+  "trial_build": {
+    "scope": "Measurement only. tools/build_places_region.py Extract and open_dbs at 7abe0b4, pyosmium 4.4.0 with amenity/place/shop/emergency/tourism key filter. Clipped PH first, then NCR from those rows. No road geometries, map pack or runtime test.",
+    "national": {
+      "places": 65677,
+      "pois": 75706,
+      "bytes": {
+        "places.sqlite": 11706368,
+        "national.sqlite": 8015872
+      },
+      "poi_classes": {
+        "ambulance_station": 74,
+        "camp_site": 746,
+        "clinic": 2949,
+        "community_centre": 2355,
+        "dentist": 1956,
+        "doctors": 1637,
+        "doityourself": 802,
+        "drinking_water": 220,
+        "fire_station": 1239,
+        "fuel": 10913,
+        "hardware": 3889,
+        "hospital": 2083,
+        "pharmacy": 7237,
+        "police": 2553,
+        "ranger_station": 16,
+        "shelter": 323,
+        "social_facility": 1273,
+        "supermarket": 32142,
+        "toilets": 2904,
+        "water_point": 161,
+        "water_tank": 234
+      }
+    },
+    "pilot": {
+      "code": "PH-00",
+      "name": "Metro Manila",
+      "places": 5241,
+      "pois": 20523,
+      "bytes": {
+        "places.sqlite": 1069056,
+        "national.sqlite": 2154496
+      },
+      "poi_classes": {
+        "ambulance_station": 34,
+        "camp_site": 35,
+        "clinic": 850,
+        "community_centre": 792,
+        "dentist": 936,
+        "doctors": 448,
+        "doityourself": 253,
+        "drinking_water": 82,
+        "fire_station": 296,
+        "fuel": 2360,
+        "hardware": 1243,
+        "hospital": 478,
+        "pharmacy": 2425,
+        "police": 557,
+        "shelter": 56,
+        "social_facility": 280,
+        "supermarket": 8181,
+        "toilets": 1042,
+        "water_point": 10,
+        "water_tank": 165
+      }
+    },
+    "verified": "opened — all four SQLite integrity checks returned ok. Both FTS indexes returned Quezon City."
+  }
+}

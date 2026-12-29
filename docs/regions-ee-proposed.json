@@ -1,0 +1,1054 @@
+{
+  "about": "Proposed detailed map of Estonia (docs/REGIONS-EE.md). One country entry, with all 15 counties as alternatives. For discussion only. No code reads this file and nothing ships. The regions share bbox_source and country_layers.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Opened means the stated page, bytes or API reply were read anonymously. Search only means a snippet was all that could be read. Not checked marks missing verification. Counts apply to individual snapshots or probes, not a finished map.",
+  "codes": {
+    "proposal": "EE for Estonia (Eesti). Reuse eu-ee at the packaging boundary. Keep the full ISO 3166-2:EE county codes as alternatives.",
+    "why": "STATE_CODES in engine/address_search.py and NAMES in packaging/state_maps.py have the same 52 keys. None matches EE, a county code or its numeric suffix. A number alone loses the country. tn can still be read as Tennessee in a number-first query.",
+    "verified": "Opened two copies of the county list and checked every suffix against level 1 of EHAK 2026v1. ISO's own entry not checked (403 and JS shell). Do not use the copies for current municipalities.",
+    "sources": [
+      {
+        "url": "https://www.iso.org/obp/ui/#iso:code:3166:EE",
+        "title": "ISO Online Browsing Platform",
+        "verified": "not checked (403 and JS shell)"
+      },
+      {
+        "url": "https://www.gku.sk/files/sk/slovensky/ugkk/geodezia-kartografia/standardizacia-geografickeho-nazvoslovia/nazvy-statov/estonsko.pdf",
+        "title": "Estónsko",
+        "verified": "opened"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2:EE",
+        "title": "ISO 3166-2:EE - Wikipedia",
+        "verified": "opened, including 2020-11-24 change log"
+      },
+      {
+        "url": "https://klassifikaatorid.stat.ee/item/stat.ee/079ed389-81f0-4171-8442-d8cf7412cdb7/5",
+        "title": "Classification of Estonian Administrative Units and Settlements 2026v1",
+        "download": "https://klassifikaatorid.stat.ee/item/stat.ee/079ed389-81f0-4171-8442-d8cf7412cdb7/5/_classification-csv",
+        "sha256": "8227b0e69463fa98bb2555c112182da1c41894c0c82767c5a57897cce9c106bd",
+        "verified": "opened, 15 counties and 78 local government units. EHAK codes are four-character strings. Reference only."
+      }
+    ],
+    "index_names": "EE fits the two-capital address index rule. EE-37 and eu-ee do not. packaging/europe-countries.json uses eu-ee with a Geofabrik clip envelope. packaging/country-publication.json has no countries enabled."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "MaRu-MTP": {
+      "name": "Maatoimingute platvormi andmekogude andmeteenuste kasutustingimused",
+      "url": "https://kataster.ee/sites/default/files/documents/2024-03/MTP_andmeteenuste_kasutustingimused.pdf",
+      "attribution": "Haldus- ja asustusjaotus: Maa- ja Ruumiamet 01.11.2026",
+      "share_alike": false,
+      "conditions": "Credit the Board and state the data date. The example uses the EKSPORT date for this file. §2.5 permits public distribution and commercial and non-commercial use of unrestricted data.",
+      "verified": "opened. Terms linked from Haldus- ja asustusjaotus, including its credit example."
+    },
+    "MaRu-2025": {
+      "name": "Maa- ja Ruumiameti avaandmete litsents, 01.01.2025",
+      "url": "https://geoportaal.maaruum.ee/docs/Avaandmed/ETAK_ruumiandmete_litsentsileping.pdf",
+      "attribution": "Maa- ja Ruumiamet, Eesti topograafia andmekogu, väljavõte [date] / Maa- ja Ruumiamet, Kõrgusandmed, väljavõte [date]",
+      "share_alike": false,
+      "conditions": "Templates, one per dataset. Name publisher, dataset and vintage or extraction date. Carry the licence or link, keep these terms on MaRu material and remove the source credit upon written request. No general share-alike on added work.",
+      "licence_link": "https://geoportaal.maaruum.ee/avaandmete-litsents",
+      "verified": "opened. Both ETAK and elevation pages link this text. One literal example is “Kõrgusandmed 2021-2024, Maa- ja Ruumiamet”."
+    },
+    "CC0-1.0": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "attribution": "None required. Suggested credit “Maa- ja Ruumiamet, AKS” with extract name and date.",
+      "share_alike": false,
+      "conditions": "AKS attributes including reference point coordinates. Other sources’ geometries can have additional conditions. Check origin, especially POI coordinates, before reuse.",
+      "verified": "opened. AKS-OWS GetCapabilities, CC0 deed and legal code. No independent waiver inferred for external material.",
+      "notice": "https://aks.geoportaal.ee/aks-ogc?service=wfs&version=2.0.0&request=getCapabilities"
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "conditions": "Show credit and ODbL notice. Carry database notices, give access to the licence and offer the publicly used derivative database or qualifying changes under the applicable terms.",
+      "verified": "opened. OSM copyright page, OSMF attribution guidelines and ODbL §§4.2–4.6."
+    },
+    "CC-BY-SA-3.0-EE": {
+      "name": "Creative Commons Autorile viitamine-Jagamine samadel tingimustel 3.0 Eesti",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/ee/legalcode",
+      "attribution": "PRIA, Geospatial Aid Application Estonia Agricultural parcels, [year], CC BY-SA 3.0 EE. Adapted by Lastbook.",
+      "share_alike": true,
+      "conditions": "Suggested wording. Link source and licence, retain notices, name modifications. Share-alike for protected adaptations. See §§3 and 4(d) for the separate treatment of sui generis database rights.",
+      "verified": "opened. The Estonian GSAA dataset metadata links this ported licence. Keep the crop database separate pending review.",
+      "metadata": "https://metadata.geoportaal.ee/geonetwork/srv/api/records/2fa494d3-3f1d-4f76-9866-bedd005cada6/formatters/xml"
+    },
+    "CC-BY-NC-ND-4.0": {
+      "name": "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.et",
+      "attribution": "Päästeamet, Avalikud varjumiskohad, CC BY-NC-ND 4.0",
+      "share_alike": false,
+      "conditions": "Suggested credit for reference only. Keep notices and links. Non-commercial only, no sharing adaptations. Not usable as found for this pack.",
+      "verified": "opened. Rescue Board terms and linked deed and legal code."
+    },
+    "Natural-Earth-PD": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "None required.",
+      "share_alike": false,
+      "conditions": "Cross-check only.",
+      "verified": "opened. Terms of Use read through the web reader after direct HTTP 406. The ZIP itself returned 200."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "Credit the named creator, retain supplied notices, link source and licence and indicate changes. No fixed sentence.",
+      "share_alike": false,
+      "conditions": "Context only. Do not assign to an export just because it falls under an EU high-value theme.",
+      "verified": "opened. CC BY legal code and Regulation (EU) 2023/138, Article 4(3) and Annex 1.2. No blanket CC BY claim for Estonia.",
+      "context": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32023R0138"
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Laadi kõrgusandmed alla | Geoportaal | Maa- ja Ruumiamet",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/korgusandmed/laadi-korgusandmed-alla-p614.html",
+        "licence": "MaRu-2025",
+        "role": "primary",
+        "verified": "opened. Anonymous 206 prefixes, bytes 0–200000 of each. EPSG:3301 Float32 headers, full rasters not checked.",
+        "description": "https://geoportaal.maaruum.ee/est/ruumiandmed/korgusandmed/korgusmudelid-p508.html",
+        "files": [
+          {
+            "resolution_m": 25,
+            "url": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&andmetyyp=mp_korgusmudelid&dl=1&f=DTM_25m_eesti.tif&page_id=614",
+            "bytes": 359569515
+          },
+          {
+            "resolution_m": 5,
+            "url": "https://geoportaal.maaruum.ee/index.php?andmetyyp=mp_korgusmudelid&dl=1&f=DTM_5m_eesti.tif&lang_id=1&page_id=614&plugin_act=otsing",
+            "bytes": 8269192832
+          },
+          {
+            "resolution_m": 1,
+            "sheet": "63363",
+            "url": "https://geoportaal.maaruum.ee/index.php?lang_id=1&plugin_act=otsing&kaardiruut=63363&andmetyyp=dem_1m_geotiff&dl=1&f=63363_dtm_1m.tif&no_cache=6b32e8708534a&page_id=614",
+            "bytes": 71161870
+          }
+        ],
+        "notes": "Airborne laser terrain, EH2000. Start with national 25 m. Reproject and resample before tiling. The 1 m link is an observed sheet request, not a national file."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Laadi ETAK andmed alla | Geoportaal | Maa- ja Ruumiamet",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/eesti-topograafia-andmekogu/laadi-etak-andmed-alla-p609.html",
+        "licence": "MaRu-2025",
+        "role": "primary",
+        "verified": "opened. Anonymous ZIP range 0–200000, inflated SQLite header and layer names. Full feature contents not checked.",
+        "download": "https://geoportaal.maaruum.ee/index.php?andmetyyp=ETAK&dl=1&f=ETAK_EESTI_GPKG.zip&lang_id=1&page_id=609&plugin_act=otsing",
+        "bytes": 1447195201,
+        "layers": [
+          "E_202_seisuveekogu_a",
+          "E_203_vooluveekogu_a",
+          "E_203_vooluveekogu_j"
+        ],
+        "notes": "Standing water and flowing water areas and lines. Retain islands and check shoreline continuity on Peipsi."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Laadi ETAK andmed alla | Geoportaal | Maa- ja Ruumiamet",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/eesti-topograafia-andmekogu/laadi-etak-andmed-alla-p609.html",
+        "licence": "MaRu-2025",
+        "role": "candidate",
+        "verified": "opened. Anonymous ZIP range 0–200000, inflated SQLite header and layer names. Full feature contents not checked.",
+        "download": "https://geoportaal.maaruum.ee/index.php?andmetyyp=ETAK&dl=1&f=ETAK_EESTI_GPKG.zip&lang_id=1&page_id=609&plugin_act=otsing",
+        "bytes": 1447195201,
+        "layers": [
+          "E_205_hudrotehniline_rajatis_j"
+        ],
+        "notes": "The 2017 model gives 30 = Pais. Check the current domain before filtering. Do not treat every hydraulic structure as a dam or infer hazard classifications."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Geospatial Aid Application Estonia Agricultural parcels",
+        "publisher": "Põllumajanduse Registrite ja Informatsiooni Amet (PRIA)",
+        "url": "https://metadata.geoportaal.ee/geonetwork/srv/api/records/2fa494d3-3f1d-4f76-9866-bedd005cada6/formatters/xml",
+        "licence": "CC-BY-SA-3.0-EE",
+        "role": "candidate",
+        "verified": "opened. One anonymous GML polygon per request. Counts are numberMatched, not downloaded totals.",
+        "sample": "https://kls.pria.ee/geoserver/inspire_gsaa/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=inspire_gsaa:LU.GSAA.AGRICULTURAL_PARCELS&count=1",
+        "matches": 160702,
+        "sample_2025": "https://kls.pria.ee/geoserver/inspire_gsaa/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=inspire_gsaa:LU.GSAA.AGRICULTURAL_PARCELS_2025&count=1",
+        "matches_2025": 163283,
+        "notes": "Current sample taotlusaasta 2026. Validate taotletud_kultuur and taotletud_maakasutus per year. Exclude applicant fields."
+      },
+      {
+        "dataset": "Laadi ETAK andmed alla | Geoportaal | Maa- ja Ruumiamet",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/eesti-topograafia-andmekogu/laadi-etak-andmed-alla-p609.html",
+        "licence": "MaRu-2025",
+        "role": "land cover only",
+        "verified": "opened. Anonymous ZIP range 0–200000, inflated SQLite header and layer names. Full feature contents not checked.",
+        "download": "https://geoportaal.maaruum.ee/index.php?andmetyyp=ETAK&dl=1&f=ETAK_EESTI_GPKG.zip&lang_id=1&page_id=609&plugin_act=otsing",
+        "bytes": 1447195201,
+        "layers": [
+          "E_303_haritav_maa_a"
+        ],
+        "notes": "Field and horticultural land do not resolve orchard, berry and vineyard classes."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Laadi ETAK andmed alla | Geoportaal | Maa- ja Ruumiamet",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/eesti-topograafia-andmekogu/laadi-etak-andmed-alla-p609.html",
+        "licence": "MaRu-2025",
+        "role": "primary",
+        "verified": "opened. Anonymous ZIP range 0–200000, inflated SQLite header and layer names. Full feature contents not checked.",
+        "download": "https://geoportaal.maaruum.ee/index.php?andmetyyp=ETAK&dl=1&f=ETAK_EESTI_GPKG.zip&lang_id=1&page_id=609&plugin_act=otsing",
+        "bytes": 1447195201,
+        "layers": [
+          "E_401_hoone_ka"
+        ],
+        "notes": "Validate building types against current release. Exclude foundations, ruins and construction. Heights not checked."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/estonia.html",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "verified": "opened. Anonymous PBF read in full. See osm_extract.",
+        "notes": "The place builder can retain a supported language alias in detail. It can store more than one place with the same name."
+      },
+      {
+        "dataset": "Kehtivad kohanimeobjektid",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://geoportaal.maaruum.ee/est/Ruumiandmed/Kohanimed-p26.html",
+        "licence": "CC0-1.0",
+        "role": "official names",
+        "verified": "opened. Anonymous full ZIP, counted CSV data rows. Separate WFS point sample and hits query opened.",
+        "download": "https://aks.geoportaal.ee/aks-open-api/public/valjav6te/vv20_20261213_001500.zip",
+        "rows": 366353,
+        "sha256": "0ea82fc8aebdd894256228514faf820200ac391eb34fbc48ad1f1f25e2464d9f",
+        "wfs_sample": "https://aks.geoportaal.ee/aks-ogc?service=WFS&version=2.0.0&request=GetFeature&typeNames=aks:knr_nimeobjekt_p&count=2",
+        "wfs_hits_url": "https://aks.geoportaal.ee/aks-ogc?service=WFS&version=2.0.0&request=GetFeature&typeNames=aks:knr_nimeobjekt_p&resultType=hits",
+        "wfs_hits": 42695,
+        "notes": "KNR, 2026-12-13. Key by no_oid, classify nimeobjekti_liik, preserve valiknimi, koondnimi and status. WFS point layer is a different selection, not a count of settlements."
+      },
+      {
+        "dataset": "Haldus- ja asustusjaotus | Geoportaal | Maa- ja Ruumiamet",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://geoportaal.maaruum.ee/est/Ruumiandmed/Haldus-ja-asustusjaotus-p119.html",
+        "licence": "MaRu-MTP",
+        "role": "boundaries",
+        "verified": "opened. Anonymous county ZIP read in full. See bbox_source."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/estonia.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened. Anonymous PBF read in full. See osm_extract.",
+        "notes": "Extract coverage does not guarantee ferry service or border access."
+      },
+      {
+        "dataset": "Laadi ETAK andmed alla | Geoportaal | Maa- ja Ruumiamet",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/eesti-topograafia-andmekogu/laadi-etak-andmed-alla-p609.html",
+        "licence": "MaRu-2025",
+        "role": "alternative",
+        "verified": "opened. Anonymous ZIP range 0–200000, inflated SQLite header and layer names. Full feature contents not checked.",
+        "download": "https://geoportaal.maaruum.ee/index.php?andmetyyp=ETAK&dl=1&f=ETAK_EESTI_GPKG.zip&lang_id=1&page_id=609&plugin_act=otsing",
+        "bytes": 1447195201,
+        "layers": [
+          "E_501_tee_j"
+        ],
+        "notes": "Separate road geometry. Connectivity, access rules and routing not checked."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Jõusolevad aadressiobjektid koos aadressidega",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://geoportaal.maaruum.ee/est/ruumiandmed/aadressiandmed-p112.html",
+        "licence": "CC0-1.0",
+        "role": "primary",
+        "verified": "opened. Anonymous complete ZIP and CSV, plus ADS building point WFS sample and hits query.",
+        "download": "https://aks.geoportaal.ee/aks-open-api/public/valjav6te/vv1_20261220_013505.zip",
+        "wfs_sample": "https://aks.geoportaal.ee/aks-ogc?service=WFS&version=2.0.0&request=GetFeature&typeNames=aks:ads_hoone_p&count=2",
+        "wfs_hits_url": "https://aks.geoportaal.ee/aks-ogc?service=WFS&version=2.0.0&request=GetFeature&typeNames=aks:ads_hoone_p&resultType=hits",
+        "wfs_hits": 202503,
+        "notes": "2026-12-20 object/address links, active and pending. Filter status and retain both ads_oid and adr_id. The WFS building point layer has a different scope. Of 2,458,398 links, 2,444,222 have olek K and 14,176 have olek O. Counts for the postcode join are before filtering.",
+        "bytes": 240052864,
+        "sha256": "a25456d3e5c8f17ddc432817f43f9a775a85e0127d795327fe3109e0a99d0e98",
+        "rows": 2458398,
+        "links_matching_vv17": 2426811,
+        "links_without_vv17": 31587
+      },
+      {
+        "dataset": "Kehtivad aadressid koos sihtnumbriga",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://aks.geoportaal.ee/aks-open-api/public/valjav6te",
+        "licence": "CC0-1.0",
+        "role": "postcode join and measured overlap",
+        "verified": "opened. Anonymous ZIP, counted all rows. All adr_id values distinct, all sihtnumber values five digits.",
+        "download": "https://aks.geoportaal.ee/aks-open-api/public/valjav6te/vv17_20261220_011757.zip",
+        "bytes": 29701108,
+        "sha256": "72ff951f9148d696a06199645b12a52c1b9acb3cac96a23b1de515b86f1221d5",
+        "rows": 1377222,
+        "notes": "2026-12-20. Left join by adr_id. Limited to addresses with postcodes. Reference points can be shared.",
+        "distinct_postcodes": 5436,
+        "short_addresses_without_ascii_digits": 347956
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM amenities and help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/estonia.html",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "verified": "opened. Anonymous PBF read in full. See osm_extract.",
+        "notes": "Separate weather shelters from civil protection. AED tags need their own mapping and access checks."
+      },
+      {
+        "dataset": "Huvipunktid",
+        "publisher": "Maa- ja Ruumiamet",
+        "url": "https://aks.geoportaal.ee/aks-open-api/public/valjav6te",
+        "licence": "CC0-1.0",
+        "role": "candidate",
+        "verified": "opened. Anonymous full ZIP, counted CSV data rows. Separate WFS point sample and hits query opened.",
+        "download": "https://aks.geoportaal.ee/aks-open-api/public/valjav6te/vv18_20261220_011004.zip",
+        "rows": 17172,
+        "sha256": "4ace486eb31b792ec592890126a102d376a4e144578bee54915f5d36db06500b",
+        "wfs_sample": "https://aks.geoportaal.ee/aks-ogc?service=WFS&version=2.0.0&request=GetFeature&typeNames=aks:ads_poi&count=2",
+        "wfs_hits_url": "https://aks.geoportaal.ee/aks-ogc?service=WFS&version=2.0.0&request=GetFeature&typeNames=aks:ads_poi&resultType=hits",
+        "wfs_hits": 17172,
+        "notes": "2026-12-20. Review andmeallikas and andmeseis_kp. CC0 is limited to register attributes and reference coordinates. Exclude 299 SMIT shelter rows dated 2026-04-21 and other unverified external material."
+      },
+      {
+        "dataset": "Avalikud varjumiskohad - Avaandmed - Päästeamet",
+        "publisher": "Päästeamet via SMIT",
+        "url": "https://www.rescue.ee/et/juhend/avaandmed/avalikud-varjumiskohad",
+        "licence": "CC-BY-NC-ND-4.0",
+        "role": "not usable as found",
+        "verified": "opened. Anonymous CSV and GeoPackage, 329 points each, and Board terms opened.",
+        "terms": "https://www.rescue.ee/et/juhend/avaandmed",
+        "downloads": [
+          "https://opendata.smit.ee/gis/varjumiskohad.csv",
+          "https://opendata.smit.ee/gis/varjumiskohad.gpkg"
+        ],
+        "notes": "Comparison only. Conditions restrict commercial use and sharing adaptations. No guarantee of immediate access.",
+        "guidance": "https://www.rescue.ee/et/juhend/varjumine/varjumise-uldmoisted-rollijaotus"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "County, municipality, settlement or district, then street or property, house and unit. Keep all ADS levels and IDs.",
+    "order": "Recipient, street and number with optional hyphenated apartment or named property, village and municipality as applicable, postcode before city or county. Add country for international mail.",
+    "postal_code": {
+      "format": "Five digits, stored as text. 10111 Tallinn is one example.",
+      "example_pattern": "^[0-9]{5}$",
+      "source": {
+        "dataset": "Estonia (06/2014)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/estEn.pdf",
+        "licence": "n/a",
+        "verified": "opened, postal reference only"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.omniva.ee/abi/kiri/kuidas-kirja-adresseerida",
+        "title": "Kuidas kirja adresseerida? - omniva",
+        "verified": "opened"
+      },
+      {
+        "url": "https://huvi.tallinn.ee/sundmus/uudistame-linnavolikogu-toid-ja-tegemisi-vana-viru-majas",
+        "title": "Uudistame Linnavolikogu töid ja tegemisi Vana-Viru majas | Tallinna üritused ja huvitegevused",
+        "verified": "opened. Event page gives 10111 for Vana-Viru 15, inconsistent with 10148 in vv17 (adr_id 2265486). Do not use the event listing for the index."
+      },
+      {
+        "title": "Aadressiandmete ja kohanimede käsiraamat | Maa- ja Ruumiamet",
+        "url": "https://maaruum.ee/kaardid-geoandmed-ja-aadressid/aadressid-ja-kohanimed/aadressiandmete-ja-kohanimede-kasiraamat/15-koha-aadressidele-esitatavad-uldnouded",
+        "sections": [
+          "https://maaruum.ee/kaardid-geoandmed-ja-aadressid/aadressid-ja-kohanimed/aadressiandmete-ja-kohanimede-kasiraamat/168-kaldkriipsu-ja-sidekriipsu-vale-kasutamine",
+          "https://www.maaruum.ee/kaardid-geoandmed-ja-aadressid/aadressid-ja-kohanimed/aadressiandmete-ja-kohanimede-kasiraamat/1510-tahtlisandi-kasutamine-maauksuse-lahiaadressis",
+          "https://www.maaruum.ee/aadressiandmete-kasiraamat/1121-luhendid",
+          "https://maaruum.ee/kaardid-geoandmed-ja-aadressid/aadressid-ja-kohanimed/aadressiandmete-ja-kohanimede-kasiraamat/47-moistetes-segadus",
+          "https://maaruum.ee/kaardid-geoandmed-ja-aadressid/aadressid-ja-kohanimed/aadressiandmete-ja-kohanimede-kasiraamat/1115-pohi-ja-roopnimi"
+        ],
+        "verified": "opened, §§15, 16.8, 15.10, 11.21, 4.7 and 11.15"
+      }
+    ],
+    "notes": "Keep 12a, 12-4, 12/4 and // distinct. A farm can lack street and number. Keep Unicode and rank original spelling first. Optional search keys fold õ ä ö ü š ž to o a o u s z and expand tn, mnt, pst. Retain attested parallel village names. The current US and de-1 readers cannot index this convention. See query results in the Markdown."
+  },
+  "bbox_source": {
+    "dataset": "Haldus- ja asustusjaotus | Geoportaal | Maa- ja Ruumiamet",
+    "publisher": "Maa- ja Ruumiamet",
+    "url": "https://geoportaal.maaruum.ee/est/Ruumiandmed/Haldus-ja-asustusjaotus-p119.html",
+    "download": "https://s3.pilw.io/rp-kemit-kataster/EHAK/maakond_shp.zip",
+    "licence": "MaRu-MTP",
+    "verified": "opened, Maakonnad SHP. All 15 EKSPORT values are 2026-11-01. Archive listed 2026-11-09.",
+    "file": "maakond_shp.zip",
+    "bytes": 8233358,
+    "sha256": "8c48fabe4e04006641cd82347b12f82561282aa0d10c79df251ed42a08926e46",
+    "member": "maakond.shp",
+    "member_sha256": "292294f90953f22075166194090cdd187b7e004e691cfbf52035624cfa099907",
+    "features": 15,
+    "polygons": 2454,
+    "interior_rings": 1,
+    "vertices": 891182,
+    "area_km2": 43464.27935286506,
+    "method": "Sum signed areas in EPSG:3301, counting clockwise shapefile exteriors only as pieces. Transform all vertices with pyproj 3.8.0, PROJ 9.8.1, always_xy=True, EPSG:3301 to EPSG:4326. Take min longitude, min latitude, max longitude, max latitude per MKOOD, then over all counties. Apply 0.15 degrees to each unrounded side and floor west/south or ceil east/north to 0.01.",
+    "cross_check": {
+      "dataset": "Natural Earth 1:10m Admin 0 – Countries",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "download": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "licence": "Natural-Earth-PD",
+      "verified": "opened, ADM0_A3 = EST. All four edges fit the padded national box. North falls short by about 0.151°.",
+      "bbox": {
+        "west": 21.832367384000065,
+        "south": 57.51581858300001,
+        "east": 28.186475464000125,
+        "north": 59.67088450700004
+      }
+    },
+    "wfs_check": {
+      "url": "https://teenus.maaamet.ee/ows/ajakohane-haldusjaotus?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms:maakond_pind&srsName=EPSG:4326&outputFormat=application/json",
+      "sha256": "84210d7c858db1441bae050c2d796c9407836380132b76d4c4decf457690941f",
+      "verified": "opened. IMP_STAMP 2026-12-28. Despite srsName=EPSG:4326, coordinates looked projected. Treating them as eastings and northings in EPSG:3301 reproduced each SHP extent to six decimals. Ring structure differs. Use the ZIP for counts.",
+      "dataset": "Kehtiv haldus-ja asustusjaotus",
+      "capabilities": "https://teenus.maaamet.ee/ows/ajakohane-haldusjaotus?service=WFS&request=GetCapabilities"
+    }
+  },
+  "country": {
+    "code": "EE",
+    "name": "Estonia",
+    "name_et": "Eesti",
+    "admin_level": "country",
+    "packaging_id": "eu-ee",
+    "members": [
+      "EE-37",
+      "EE-39",
+      "EE-45",
+      "EE-50",
+      "EE-52",
+      "EE-56",
+      "EE-60",
+      "EE-64",
+      "EE-68",
+      "EE-71",
+      "EE-74",
+      "EE-79",
+      "EE-81",
+      "EE-84",
+      "EE-87"
+    ],
+    "municipalities": 78,
+    "polygons_in_source": 2454,
+    "bbox": {
+      "west": 21.764538800975576,
+      "south": 57.509312841268255,
+      "east": 28.208962251700623,
+      "north": 59.82201422353426
+    },
+    "bbox_with_margin": {
+      "west": 21.61,
+      "south": 57.35,
+      "east": 28.36,
+      "north": 59.98
+    },
+    "layers": "country_layers"
+  },
+  "boundary_notes": [
+    "County land shapes include offshore components. These are selection windows, with parts of Latvia, Russia, the Baltic and Lake Peipus. They do not determine borders or road access at Saatse.",
+    "The 15 padded boxes overlap in 45 of 105 pairs, counting only intersections with positive area. The Rapla record has one interior ring, excluded from its piece count.",
+    "The repository's separate eu-ee source box before padding is [20.8517, 57.4976, 28.2143, 59.9971]. This proposal does not change it."
+  ],
+  "overlap": {
+    "dataset": "AKS vv17, all addresses with postcodes, 2026-12-20",
+    "verified": "opened, measured with EPSG:3301 viitepunkt_y as easting and viitepunkt_x as northing. Each adr_id counted once per inclusive padded rectangle. No county assignment or polygon clip.",
+    "address_ids": 1377222,
+    "national_hits": 1377222,
+    "county_hits": 2577736,
+    "by_number_of_county_boxes": {
+      "1": 689008,
+      "2": 277515,
+      "3": 319950,
+      "4": 80015,
+      "5": 10616,
+      "6": 118
+    }
+  },
+  "regions": [
+    {
+      "code": "EE-37",
+      "name": "Harju County",
+      "name_et": "Harju maakond",
+      "iso_name": "Harjumaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0037",
+      "municipalities": 16,
+      "polygons_in_source": 168,
+      "bbox": {
+        "west": 23.730084665339778,
+        "south": 58.991688638889194,
+        "east": 25.95511663943256,
+        "north": 59.70013640763881
+      },
+      "bbox_with_margin": {
+        "west": 23.58,
+        "south": 58.84,
+        "east": 26.11,
+        "north": 59.86
+      },
+      "overlapping_margin_boxes": [
+        "EE-50",
+        "EE-52",
+        "EE-56",
+        "EE-60",
+        "EE-68",
+        "EE-71",
+        "EE-79",
+        "EE-84"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-39",
+      "name": "Hiiu County",
+      "name_et": "Hiiu maakond",
+      "iso_name": "Hiiumaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0039",
+      "municipalities": 1,
+      "polygons_in_source": 308,
+      "bbox": {
+        "west": 22.03883491083543,
+        "south": 58.68691966780046,
+        "east": 23.186220235889387,
+        "north": 59.09334152755735
+      },
+      "bbox_with_margin": {
+        "west": 21.88,
+        "south": 58.53,
+        "east": 23.34,
+        "north": 59.25
+      },
+      "overlapping_margin_boxes": [
+        "EE-56",
+        "EE-68",
+        "EE-74"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-45",
+      "name": "Ida-Viru County",
+      "name_et": "Ida-Viru maakond",
+      "iso_name": "Ida-Virumaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0045",
+      "municipalities": 7,
+      "polygons_in_source": 103,
+      "bbox": {
+        "west": 26.702284842015505,
+        "south": 58.97225693012894,
+        "east": 28.208962251700623,
+        "north": 59.47023770295379
+      },
+      "bbox_with_margin": {
+        "west": 26.55,
+        "south": 58.82,
+        "east": 28.36,
+        "north": 59.63
+      },
+      "overlapping_margin_boxes": [
+        "EE-50",
+        "EE-60",
+        "EE-79"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-50",
+      "name": "Jõgeva County",
+      "name_et": "Jõgeva maakond",
+      "iso_name": "Jõgevamaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0050",
+      "municipalities": 3,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.750621377330265,
+        "south": 58.47086778246494,
+        "east": 27.143639928290565,
+        "north": 59.07102346105488
+      },
+      "bbox_with_margin": {
+        "west": 25.6,
+        "south": 58.32,
+        "east": 27.3,
+        "north": 59.23
+      },
+      "overlapping_margin_boxes": [
+        "EE-37",
+        "EE-45",
+        "EE-52",
+        "EE-60",
+        "EE-64",
+        "EE-79",
+        "EE-84"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-52",
+      "name": "Järva County",
+      "name_et": "Järva maakond",
+      "iso_name": "Järvamaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0052",
+      "municipalities": 3,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 25.04454524429595,
+        "south": 58.60613704291778,
+        "east": 26.168833604203773,
+        "north": 59.26965669458909
+      },
+      "bbox_with_margin": {
+        "west": 24.89,
+        "south": 58.45,
+        "east": 26.32,
+        "north": 59.42
+      },
+      "overlapping_margin_boxes": [
+        "EE-37",
+        "EE-50",
+        "EE-60",
+        "EE-68",
+        "EE-71",
+        "EE-79",
+        "EE-84"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-56",
+      "name": "Lääne County",
+      "name_et": "Lääne maakond",
+      "iso_name": "Läänemaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0056",
+      "municipalities": 3,
+      "polygons_in_source": 308,
+      "bbox": {
+        "west": 23.077872615705495,
+        "south": 58.71594591304545,
+        "east": 24.192610798103203,
+        "north": 59.30435968767256
+      },
+      "bbox_with_margin": {
+        "west": 22.92,
+        "south": 58.56,
+        "east": 24.35,
+        "north": 59.46
+      },
+      "overlapping_margin_boxes": [
+        "EE-37",
+        "EE-39",
+        "EE-68",
+        "EE-71",
+        "EE-74"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-60",
+      "name": "Lääne-Viru County",
+      "name_et": "Lääne-Viru maakond",
+      "iso_name": "Lääne-Virumaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0060",
+      "municipalities": 8,
+      "polygons_in_source": 47,
+      "bbox": {
+        "west": 25.53631298405701,
+        "south": 58.87692695253477,
+        "east": 26.961147838244536,
+        "north": 59.82201422353426
+      },
+      "bbox_with_margin": {
+        "west": 25.38,
+        "south": 58.72,
+        "east": 27.12,
+        "north": 59.98
+      },
+      "overlapping_margin_boxes": [
+        "EE-37",
+        "EE-45",
+        "EE-50",
+        "EE-52",
+        "EE-68",
+        "EE-71",
+        "EE-79",
+        "EE-84"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-64",
+      "name": "Põlva County",
+      "name_et": "Põlva maakond",
+      "iso_name": "Põlvamaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0064",
+      "municipalities": 3,
+      "polygons_in_source": 6,
+      "bbox": {
+        "west": 26.566365711059397,
+        "south": 57.89745374266778,
+        "east": 27.554556307327786,
+        "north": 58.408057659975995
+      },
+      "bbox_with_margin": {
+        "west": 26.41,
+        "south": 57.74,
+        "east": 27.71,
+        "north": 58.56
+      },
+      "overlapping_margin_boxes": [
+        "EE-50",
+        "EE-79",
+        "EE-81",
+        "EE-87"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-68",
+      "name": "Pärnu County",
+      "name_et": "Pärnu maakond",
+      "iso_name": "Pärnumaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0068",
+      "municipalities": 7,
+      "polygons_in_source": 424,
+      "bbox": {
+        "west": 23.39979585233777,
+        "south": 57.86454397567907,
+        "east": 25.30732022234216,
+        "north": 58.77437990280427
+      },
+      "bbox_with_margin": {
+        "west": 23.24,
+        "south": 57.71,
+        "east": 25.46,
+        "north": 58.93
+      },
+      "overlapping_margin_boxes": [
+        "EE-37",
+        "EE-39",
+        "EE-52",
+        "EE-56",
+        "EE-60",
+        "EE-71",
+        "EE-74",
+        "EE-81",
+        "EE-84"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-71",
+      "name": "Rapla County",
+      "name_et": "Rapla maakond",
+      "iso_name": "Raplamaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0071",
+      "municipalities": 4,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 24.070757585509895,
+        "south": 58.65553316532892,
+        "east": 25.333951933753553,
+        "north": 59.227904073198
+      },
+      "bbox_with_margin": {
+        "west": 23.92,
+        "south": 58.5,
+        "east": 25.49,
+        "north": 59.38
+      },
+      "overlapping_margin_boxes": [
+        "EE-37",
+        "EE-52",
+        "EE-56",
+        "EE-60",
+        "EE-68",
+        "EE-84"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-74",
+      "name": "Saare County",
+      "name_et": "Saare maakond",
+      "iso_name": "Saaremaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0074",
+      "municipalities": 3,
+      "polygons_in_source": 1064,
+      "bbox": {
+        "west": 21.764538800975576,
+        "south": 57.779822540012276,
+        "east": 23.44528408482695,
+        "north": 58.685376257061705
+      },
+      "bbox_with_margin": {
+        "west": 21.61,
+        "south": 57.62,
+        "east": 23.6,
+        "north": 58.84
+      },
+      "overlapping_margin_boxes": [
+        "EE-39",
+        "EE-56",
+        "EE-68"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-79",
+      "name": "Tartu County",
+      "name_et": "Tartu maakond",
+      "iso_name": "Tartumaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0079",
+      "municipalities": 8,
+      "polygons_in_source": 8,
+      "bbox": {
+        "west": 26.051904246682053,
+        "south": 58.027677190922375,
+        "east": 27.532590490645912,
+        "north": 58.77024930542666
+      },
+      "bbox_with_margin": {
+        "west": 25.9,
+        "south": 57.87,
+        "east": 27.69,
+        "north": 58.93
+      },
+      "overlapping_margin_boxes": [
+        "EE-37",
+        "EE-45",
+        "EE-50",
+        "EE-52",
+        "EE-60",
+        "EE-64",
+        "EE-81",
+        "EE-84",
+        "EE-87"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-81",
+      "name": "Valga County",
+      "name_et": "Valga maakond",
+      "iso_name": "Valgamaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0081",
+      "municipalities": 3,
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": 25.580436904719043,
+        "south": 57.572234418674704,
+        "east": 26.624926017153836,
+        "north": 58.16563352856042
+      },
+      "bbox_with_margin": {
+        "west": 25.43,
+        "south": 57.42,
+        "east": 26.78,
+        "north": 58.32
+      },
+      "overlapping_margin_boxes": [
+        "EE-64",
+        "EE-68",
+        "EE-79",
+        "EE-84",
+        "EE-87"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-84",
+      "name": "Viljandi County",
+      "name_et": "Viljandi maakond",
+      "iso_name": "Viljandimaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0084",
+      "municipalities": 4,
+      "polygons_in_source": 5,
+      "bbox": {
+        "west": 24.971939855965566,
+        "south": 57.95578085402827,
+        "east": 26.19110143672939,
+        "north": 58.690096687863914
+      },
+      "bbox_with_margin": {
+        "west": 24.82,
+        "south": 57.8,
+        "east": 26.35,
+        "north": 58.85
+      },
+      "overlapping_margin_boxes": [
+        "EE-37",
+        "EE-50",
+        "EE-52",
+        "EE-60",
+        "EE-68",
+        "EE-71",
+        "EE-79",
+        "EE-81",
+        "EE-87"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "EE-87",
+      "name": "Võru County",
+      "name_et": "Võru maakond",
+      "iso_name": "Võrumaa",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "admin_level": "county",
+      "ehak": "0087",
+      "municipalities": 5,
+      "polygons_in_source": 7,
+      "bbox": {
+        "west": 26.370877650144187,
+        "south": 57.509312841268255,
+        "east": 27.818994735721667,
+        "north": 58.108364904243174
+      },
+      "bbox_with_margin": {
+        "west": 26.22,
+        "south": 57.35,
+        "east": 27.97,
+        "north": 58.26
+      },
+      "overlapping_margin_boxes": [
+        "EE-64",
+        "EE-79",
+        "EE-81",
+        "EE-84"
+      ],
+      "layers": "country_layers"
+    }
+  ],
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Estonia | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/europe/estonia.html",
+    "download": "https://download.geofabrik.de/europe/estonia/estonia-261227.osm.pbf",
+    "licence": "ODbL-1.0",
+    "verified": "opened, anonymous latest redirect to dated PBF and complete file read",
+    "bytes": 125603972,
+    "sha256": "fb794441c98ca12af5d31164f4b4f4a58e0ef127d5e6d5972bc1c542fbc66a6f",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "copyright": "https://www.openstreetmap.org/copyright/en",
+    "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+  },
+  "aks": {
+    "dataset": "AKS-OWS",
+    "url": "https://aks.geoportaal.ee/aks-ogc?service=wfs&version=2.0.0&request=getCapabilities",
+    "bulk_list": "https://aks.geoportaal.ee/aks-open-api/public/valjav6te",
+    "verified": "opened. Plain list request returned 500. Anonymous retry with Accept-Language: et and Accept: application/json, text/plain, */* returned the JSON file inventory. Resolve new dated filenames from that list. WFS GetCapabilities gives the CC0 scope."
+  },
+  "etak": {
+    "model": "https://geoportaal.maaruum.ee/docs/ETAK/etak_andmemudel_20170330.pdf",
+    "layers": "https://geoportaal.maaruum.ee/est/ruumiandmed/topokaardid-ja-aluskaardid/eesti-pohikaart-1-10000/etak-kihtide-ja-nahtuste-loetelu-p519.html",
+    "verified": "opened, Andmemudel (2017) and ETAK kihtide ja nähtuste loetelu | Geoportaal | Maa- ja Ruumiamet. Current feature codes not checked."
+  },
+  "pilot": {
+    "region": "EE",
+    "packaging_id": "eu-ee",
+    "scope": "Repeatable place finder and poi table only, no map publication. Pin osm_extract. Use the complete PBF with --region Estonia, no additional bbox. Use bbox_source for checks.",
+    "verified": "opened. Measured from tools/build_places_region.py at 7abe0b4 with osmium 4.4.0. Both SQLite integrity checks returned ok. Stored rows after uniqueness constraints.",
+    "places": {
+      "rows": 9845,
+      "bytes": 1822720,
+      "county_box_hits": 21223,
+      "outside_all_county_boxes": 12
+    },
+    "pois": {
+      "rows": 5198,
+      "bytes": 557056,
+      "county_box_hits": 10096,
+      "before_deduplication": 5199
+    },
+    "pbf_tags": {
+      "emergency_defibrillator": {
+        "nodes": 34,
+        "ways": 0,
+        "relations": 0
+      },
+      "amenity_ferry_terminal": {
+        "nodes": 78,
+        "ways": 2,
+        "relations": 1
+      }
+    },
+    "notes": "Raw tag objects are not unique facilities. No claims about availability or national coverage. national.sqlite here is POI-only. This is not an installable map.",
+    "total_bytes": 2379776
+  }
+}

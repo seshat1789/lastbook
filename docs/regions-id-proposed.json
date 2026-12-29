@@ -1,0 +1,2177 @@
+{
+  "about": "Indonesia, seven geographical units as download regions and 38 current first-level divisions for comparison. See docs/REGIONS-ID.md. A discussion proposal only. No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Anonymous checks on 28 December 2026 UTC. Opened means the stated material was read, search only means only a snippet, not checked means unverified. A range tests access to the sampled bytes. Pilot counts come from two SQLite files built first from the dated Maluku PBF, then supplemented from the Papua PBF.",
+  "codes": {
+    "proposal": "Full ISO 3166-2:ID geographical unit codes, with full province codes for possible smaller maps. ID is country metadata only.",
+    "why": "ID is Idaho in both STATE_CODES and NAMES. Bare KS, LA, MA, PA and RI collide too. The eu- prefix belongs to the European list. Current address index validation and carry-over require two capitals.",
+    "verified": "opened • Debian iso-codes and Wikipedia agree on the 45 codes and memberships. Use Papua Pegunungan as in BIG and BPS, correcting Debian’s Pengunungan. ISO table not checked directly (403, web reader showed a JavaScript shell).",
+    "secondary": [
+      "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/main/data/iso_3166-2.json",
+      "https://en.wikipedia.org/wiki/ISO_3166-2:ID"
+    ],
+    "iso": "https://www.iso.org/obp/ui/#iso:code:3166:ID",
+    "current_names": "https://sirusa.web.bps.go.id/metadata/variabel/fefa8471-d2d2-3c76-132d-cd40fe774e78",
+    "splits": [
+      "https://setkab.go.id/mendagri-resmikan-tiga-provinsi-baru-di-papua/",
+      "https://setkab.go.id/provinsi-papua-barat-daya-diresmikan-indonesia-sekarang-miliki-38-provinsi/"
+    ],
+    "names_verified": "opened • BPS metadata plus BIG and BNPB public queries. The Cabinet Secretariat accounts were read through the web reader after direct 500 errors."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (US crop classes today, possible separate land cover in Indonesia)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened • ODbL §§4.2–4.6, OSM copyright, OSMF attribution guidelines, Geofabrik and Overture attribution page.",
+      "attribution_url": "https://www.openstreetmap.org/copyright",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "conditions": "Display credit and identify the ODbL. Keep notices and licence text or URI with data and documentation. Offer the derivative database or all changes in machine-readable form under ODbL. Independent databases in a collection retain their terms.",
+      "overture_example": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "overture_url": "https://docs.overturemaps.org/attribution/",
+      "additional_credits": "Retain applicable input notices, including Google Open Buildings (CC BY 4.0) where used by Overture.",
+      "overture_inputs": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "Global ML Building Footprints. Licensed by Microsoft under the Open Database License.",
+        "Google Open Buildings. Available under CC BY 4.0."
+      ]
+    },
+    "ODbL-1.0-geoBoundaries": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors · geoBoundaries (https://www.geoboundaries.org/)",
+      "share_alike": true,
+      "verified": "opened • IDN-specific metadata names ODbL. The publisher requires geoBoundaries credit with a link or the full address. Same ODbL duties as OSM.",
+      "guidance": "https://www.geoboundaries.org/"
+    },
+    "CC-BY-3.0-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "attribution": "Indonesia - Subnational Administrative Boundaries, Badan Pusat Statistik (BPS - Statistics Indonesia), via OCHA FISS / ROAP on HDX, CC BY 3.0 IGO. Lastbook computed envelopes.",
+      "share_alike": false,
+      "verified": "opened • HDX dataset, package_show API and legal code §§3–4. Suggested credit. No single sentence prescribed.",
+      "conditions": "Keep notices, credit source and title, link the original and licence, identify changes and imply no endorsement."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "verified": "opened • Articles 4, 6 and 7. Attribution above for modified data.",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "conditions": "Carry the applicable credit and liability notice and pass the Article 6 obligations to recipients. No endorsement."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened • ESA WorldCover 2021 map credit and CC legal code. Cite Zanaga et al. (2022), retain supplied notices, link source and licence and mark changes.",
+      "citation": "https://doi.org/10.5281/zenodo.7254221"
+    },
+    "CDLA-Permissive-2.0": {
+      "name": "Community Data License Agreement – Permissive, Version 2.0",
+      "url": "https://cdla.dev/permissive-2-0/",
+      "attribution": "No fixed credit. Include the agreement text with shared data.",
+      "share_alike": false,
+      "verified": "opened • §2.1 and Microsoft README. Direct distribution only. Overture labels its Microsoft input ODbL. Defer direct use until reconciled."
+    },
+    "BIG-index": {
+      "name": "Syarat & Ketentuan Penggunaan Data Terbuka",
+      "url": "https://geoportal.big.go.id/indekspetarbi/",
+      "attribution": "Badan Informasi Geospasial / BIG",
+      "share_alike": false,
+      "verified": "opened • Dashboard Indeks Ketersediaan Peta RBI - BIG. No share-alike stated. Direct resale of unmodified raw data without added value barred. Availability index only."
+    },
+    "not-specified": {
+      "name": "No verified open redistribution terms",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked • no applicable open grant established. Not usable as found. Specific access tests are recorded per dataset."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "European Union / ESA, Airbus via Sinergise",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "role": "primary",
+        "verified": "opened • AWS list and four unsigned 206 responses. TIFF headers 3,600 × 3,600. CDSE uses registration.",
+        "notes": "GLO-30 Public, 2021 release. A surface model including buildings and trees. Check gaps before tiling.",
+        "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S09_00_E115_00_DEM/Copernicus_DSM_COG_10_S09_00_E115_00_DEM.tif",
+        "catalogue": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+      },
+      {
+        "dataset": "Demnas",
+        "publisher": "Badan Informasi Geospasial (BIG)",
+        "url": "https://www.big.go.id/en/content/produk/demnas",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened • product and portal scripts. Login and token for TIFF. File not checked.",
+        "notes": "0.27 arcsecond, EGM2008. No verified raster redistribution grant.",
+        "portal": "https://tanahair.indonesia.go.id/portal-web/unduh/demnas"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/indonesia.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened • anonymous PBF range tests for Indonesia and seven groups. Full Maluku extract read.",
+        "notes": "Separate rivers, reservoirs, coastline and water access. A water polygon says nothing about potability."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM waterway=dam, waterway=weir and man_made=dyke",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/indonesia.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened • anonymous PBF range tests for Indonesia and seven groups. Full Maluku extract read.",
+        "notes": "Keep structure types separate. No safety, operating status or protection level inferred. No complete inventory verified."
+      },
+      {
+        "dataset": "Bendungan",
+        "publisher": "Direktorat Jenderal Sumber Daya Air via Satu Data Indonesia",
+        "url": "https://data.go.id/dataset/dataset/bendungan",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened • public catalogue and ministry page via web reader. CSVs not checked, HTTP 403.",
+        "notes": "Provincial totals, no point inventory verified. Portal flag Terbuka, licence field null. Ministry says License Not Specified.",
+        "publisher_url": "https://data.pu.go.id/dataset/bendungan"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "DATA | WORLDCOVER",
+        "publisher": "ESA WorldCover consortium led by VITO",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "role": "land cover only",
+        "verified": "opened • two anonymous 206 TIFF headers, 36,000 × 36,000. Viewer download requires login.",
+        "notes": "2021 v200, 10 m. Class 40 annual cropland, 95 mangroves, 10 includes oil palm. No inference of fruit or crop species.",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S09E114_Map.tif"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Overture Maps 2026-12-16.0 • building",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://stac.overturemaps.org/2026-12-16.0/buildings/building/collection.json",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened • public STAC, GeoParquet header, PMTiles ranges and attribution page.",
+        "notes": "Jakarta tile 14/13053/8473 contained 12,436 distinct building IDs. Source entries included OpenStreetMap, Google Open Buildings and Microsoft. Retain all applicable notices. No national count.",
+        "sample": "https://tiles.overturemaps.org/2026-12-16.0/buildings.pmtiles",
+        "attribution_url": "https://docs.overturemaps.org/attribution/",
+        "google_input": "https://sites.research.google/gr/open-buildings/"
+      },
+      {
+        "dataset": "Global ML Building Footprints",
+        "publisher": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "licence": "CDLA-Permissive-2.0",
+        "role": "defer",
+        "verified": "opened • anonymous 12 November index, 601 Indonesia quadkeys. Gzip range decoded to a polygon in 310012111.",
+        "notes": "README links CDLA. LICENSE spells it CLDA. Overture labels its input ODbL. Keep the two distributions distinct.",
+        "index": "https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv",
+        "index_sha256": "b3e3e9966cdfd3e3cef4aeed43a36c6d144e96d537501506a669ded68b127612"
+      },
+      {
+        "dataset": "OSM heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/indonesia.html",
+        "licence": "ODbL-1.0",
+        "role": "supplement",
+        "verified": "opened • anonymous PBF range tests for Indonesia and seven groups. Full Maluku extract read.",
+        "notes": "Use where mapped and matched to the correct footprint."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places and islands",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/indonesia.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened • anonymous PBF range tests for Indonesia and seven groups. Full Maluku extract read.",
+        "notes": "Keep name and local aliases. Check islands by name after cutting."
+      },
+      {
+        "dataset": "Indonesia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "publisher": "Badan Pusat Statistik (BPS - Statistics Indonesia), via OCHA FISS / ROAP",
+        "url": "https://data.humdata.org/dataset/cod-ab-idn",
+        "licence": "CC-BY-3.0-IGO",
+        "role": "group envelopes",
+        "verified": "opened • anonymous ADM1 file and legal code.",
+        "notes": "34 source units. Group both historical Papua features together. No modern province filtering."
+      },
+      {
+        "dataset": "geoBoundaries gbOpen IDN ADM1 (IDN-ADM1-65028918)",
+        "publisher": "William & Mary geoLab (OpenStreetMap, Wambacher)",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM1/",
+        "licence": "ODbL-1.0-geoBoundaries",
+        "role": "group envelopes",
+        "verified": "opened • public API, full GeoJSON and licence.",
+        "notes": "34 features. Use for Kalimantan and Nusa Tenggara."
+      },
+      {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "publisher": "Badan Informasi Geospasial (BIG)",
+        "url": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened • anonymous query with 38 features.",
+        "notes": "Extent comparisons only. No applicable open grant verified."
+      },
+      {
+        "dataset": "Variabel: Provinsi",
+        "publisher": "Badan Pangan Nasional via BPS SIRUSA",
+        "url": "https://sirusa.web.bps.go.id/metadata/variabel/fefa8471-d2d2-3c76-132d-cd40fe774e78",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened • 38 categories, updated 30 July 2026.",
+        "notes": "Name check only. Separate BPS WebAPI requires registered application and token.",
+        "api_terms": "https://webapi.bps.go.id/developer/",
+        "api_credit": "Layanan ini menggunakan API Badan Pusat Statistik (BPS)."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM highways, paths and ferries",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/indonesia.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened • anonymous PBF range tests for Indonesia and seven groups. Full Maluku extract read.",
+        "notes": "Use the group PBF as the starting extract. The national download includes Timor-Leste."
+      },
+      {
+        "dataset": "Ina-Geoportal • Rupabumi Indonesia (RBI)",
+        "publisher": "Badan Informasi Geospasial (BIG)",
+        "url": "https://tanahair.indonesia.go.id/portal-web/unduh/rbi-wilayah",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened • login and token for ZIP. File not checked. Separate PNG fetched anonymously.",
+        "notes": "No verified open map licence.",
+        "tiles": "https://geoservices.big.go.id/rbi/rest/services/BASEMAP/Rupabumi_Indonesia/MapServer"
+      },
+      {
+        "dataset": "Dashboard Indeks Ketersediaan Peta RBI - BIG",
+        "publisher": "Badan Informasi Geospasial (BIG)",
+        "url": "https://geoportal.big.go.id/indekspetarbi/",
+        "licence": "BIG-index",
+        "role": "index only",
+        "verified": "opened • one anonymous JSON feature.",
+        "notes": "Permission applies to the sheet index. It does not establish map rights."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:*",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/indonesia.html",
+        "licence": "ODbL-1.0",
+        "role": "candidate",
+        "verified": "opened • anonymous PBF range tests for Indonesia and seven groups. Full Maluku extract read.",
+        "notes": "Sparse local evidence. No address index in the pilot."
+      },
+      {
+        "dataset": "Overture Maps 2026-12-16.0 • address",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://stac.overturemaps.org/2026-12-16.0/addresses/address/collection.json",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened • STAC, GeoParquet header and PMTiles directory public.",
+        "notes": "No Indonesia among 41 country or territory headings on the attribution page and no tile at 14/13053/8473. Licence varies by source. No national row count.",
+        "sample": "https://tiles.overturemaps.org/2026-12-16.0/addresses.pmtiles",
+        "attribution_url": "https://docs.overturemaps.org/attribution/"
+      },
+      {
+        "dataset": "Kodepos Indonesia",
+        "publisher": "Pos Indonesia",
+        "url": "https://kodepos.posindonesia.co.id/index.php?act=searchadv",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened • anonymous form POST with kodepos=10110.",
+        "notes": "Lookup only. No bulk file or open redistribution terms verified.",
+        "lookup": "https://kodepos.posindonesia.co.id/CariKodepos"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM amenities and emergency tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/indonesia.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened • anonymous PBF range tests for Indonesia and seven groups. Full Maluku extract read.",
+        "notes": "Hospitals, clinics, police, fire, fuel and selected shelters. Keep AEDs, assembly points, sirens and ferry terminals distinct. The regional reader does not import these tags as their own classes."
+      }
+    ]
+  },
+  "bbox_source": {
+    "method": "Read all vertices in every ring, longitude then latitude in degrees. Count component polygons before combining envelopes. Subtract 0.15 from west and south and floor to hundredths. Add 0.15 to east and north and ceil to hundredths. Decimal arithmetic on the source numbers.",
+    "selection": "HDX adm1_srcid for five groups. For ID-KA and ID-NU use geoBoundaries shapeISO because padded HDX cuts miss BIG extrema. Never join legacy ID91 and ID94 to modern KDPPUM. All seven padded boxes contain the respective current comparison extents.",
+    "hdx": {
+      "dataset": "Indonesia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+      "publisher": "Badan Pusat Statistik (BPS - Statistics Indonesia), via OCHA FISS / ROAP",
+      "url": "https://data.humdata.org/dataset/cod-ab-idn",
+      "api": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-idn",
+      "download": "https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802/resource/54b70ea8-1606-45b3-8f71-fbfb22734559/download/idn_admin_boundaries.geojson.zip",
+      "file": "idn_admin1.geojson",
+      "sha256": "2bb23d0d4a614e32b6239bc9ea6bfc992c9e7f8f5ccf0bc56ad070fa3afb950c",
+      "bytes": 92815652,
+      "licence": "CC-BY-3.0-IGO",
+      "features": 34,
+      "polygons_in_source": 8100,
+      "bbox": {
+        "west": 95.010786399999972,
+        "south": -11.007615091,
+        "east": 141.0194444,
+        "north": 6.076930001
+      },
+      "bbox_with_margin": {
+        "west": 94.86,
+        "south": -11.16,
+        "east": 141.17,
+        "north": 6.23
+      },
+      "verified": "opened • anonymous. Full ZIP timed out. Complete ADM1 member recovered and CRC-checked, independent byte-range retrieval agreed. Version 01, valid_from 2020-04-01, updated 2026-12-18. Pre-split.",
+      "cross_check": "The complete ADM0 member has the same envelope and 8,077 parts.",
+      "adm0_sha256": "17aa09f24a26b11b019ee4ccda2c75e50e37f4797cdf75a8c3f4c127dfd3ddfa"
+    },
+    "geoBoundaries": {
+      "dataset": "geoBoundaries gbOpen IDN ADM1 (IDN-ADM1-65028918)",
+      "publisher": "William & Mary geoLab (OpenStreetMap, Wambacher)",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM1/",
+      "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IDN/ADM1/geoBoundaries-IDN-ADM1.geojson",
+      "sha256": "3a23ce2a80dc01f0dd96f0af2aafafb0522fefa7614d3a3fc511426748f3d189",
+      "bytes": 15316231,
+      "licence": "ODbL-1.0-geoBoundaries",
+      "features": 34,
+      "polygons_in_source": 1335,
+      "bbox": {
+        "west": 95.0109845,
+        "south": -11.0078261,
+        "east": 141.0194444,
+        "north": 5.9072348
+      },
+      "bbox_with_margin": {
+        "west": 94.86,
+        "south": -11.16,
+        "east": 141.17,
+        "north": 6.06
+      },
+      "verified": "opened • anonymous full-resolution GeoJSON. Reference year 2017, built 2026-11-02, pre-split."
+    },
+    "big": {
+      "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+      "publisher": "Badan Informasi Geospasial (BIG)",
+      "url": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0",
+      "metadata": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/info/iteminfo",
+      "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+      "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+      "bytes": 34440133,
+      "licence": "not-specified",
+      "features": 38,
+      "polygons_in_source": 19280,
+      "bbox": {
+        "west": 94.971911,
+        "south": -11.0076154,
+        "east": 141.0200418,
+        "north": 6.0767918
+      },
+      "bbox_with_margin": {
+        "west": 94.82,
+        "south": -11.16,
+        "east": 141.18,
+        "north": 6.23
+      },
+      "verified": "opened • anonymous. STIG/Batas_Provinsi service, outSR 4326, maxAllowableOffset 0.0001, geometryPrecision 7. Exact for this generalized response only. Ignore Z and M. ItemInfo licenseInfo empty. Measurements for comparison only. Not usable as found for redistribution."
+    },
+    "bnpb": {
+      "dataset": "Layer: Batas Provinsi (ID: 1)",
+      "publisher": "Badan Nasional Penanggulangan Bencana",
+      "url": "https://gis.bnpb.go.id/server/rest/services/Basemap/batas_administrasi/MapServer/1",
+      "query": "https://gis.bnpb.go.id/server/rest/services/Basemap/batas_administrasi/MapServer/1/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "licence": "not-specified",
+      "verified": "opened • 38 names. Geometry not checked, HTTP 500. No verified redistribution licence. Not usable as found."
+    }
+  },
+  "country": {
+    "name": "Indonesia",
+    "name_id": "Indonesia",
+    "country_iso": "ID",
+    "code": null,
+    "admin_level": "country",
+    "members": [
+      "ID-SM",
+      "ID-JW",
+      "ID-KA",
+      "ID-SL",
+      "ID-NU",
+      "ID-ML",
+      "ID-PP"
+    ],
+    "polygons_in_source": 8100,
+    "bbox": {
+      "west": 95.010786399999972,
+      "south": -11.007615091,
+      "east": 141.0194444,
+      "north": 6.076930001
+    },
+    "bbox_with_margin": {
+      "west": 94.86,
+      "south": -11.16,
+      "east": 141.17,
+      "north": 6.23
+    },
+    "bbox_source": {
+      "dataset": "Indonesia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+      "download": "https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802/resource/54b70ea8-1606-45b3-8f71-fbfb22734559/download/idn_admin_boundaries.geojson.zip",
+      "sha256": "2bb23d0d4a614e32b6239bc9ea6bfc992c9e7f8f5ccf0bc56ad070fa3afb950c",
+      "licence": "CC-BY-3.0-IGO"
+    },
+    "osm_extract": {
+      "dataset": "Download OpenStreetMap for Indonesia (with East Timor) | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/asia/indonesia/index.html",
+      "download": "https://download.geofabrik.de/asia/indonesia/indonesia-261227.osm.pbf",
+      "bytes": 1745524408,
+      "data_up_to": "2026-12-27T21:21:36+00:00",
+      "outline": "https://download.geofabrik.de/asia/indonesia/indonesia.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened • anonymous page, cut polygon and PBF bytes 0–511 (206).",
+      "outline_sha256": "54b9b71f16ab76319a6c38d6dc291d739691f099c2c318fc0507f63d2d93f553"
+    },
+    "layers": "country_layers"
+  },
+  "regions": [
+    {
+      "code": "ID-SM",
+      "name": "Sumatra",
+      "name_id": "Sumatera",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "geographical unit",
+      "members": [
+        "ID-AC",
+        "ID-BB",
+        "ID-BE",
+        "ID-JA",
+        "ID-KR",
+        "ID-LA",
+        "ID-RI",
+        "ID-SB",
+        "ID-SS",
+        "ID-SU"
+      ],
+      "source_features": [
+        "ID11",
+        "ID12",
+        "ID13",
+        "ID14",
+        "ID15",
+        "ID16",
+        "ID17",
+        "ID18",
+        "ID19",
+        "ID21"
+      ],
+      "polygons_in_source": 2522,
+      "bbox": {
+        "west": 95.010786399999972,
+        "south": -6.168558298999983,
+        "east": 109.1639652,
+        "north": 6.076930001
+      },
+      "bbox_with_margin": {
+        "west": 94.86,
+        "south": -6.32,
+        "east": 109.32,
+        "north": 6.23
+      },
+      "bbox_source": {
+        "dataset": "Indonesia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "download": "https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802/resource/54b70ea8-1606-45b3-8f71-fbfb22734559/download/idn_admin_boundaries.geojson.zip",
+        "sha256": "2bb23d0d4a614e32b6239bc9ea6bfc992c9e7f8f5ccf0bc56ad070fa3afb950c",
+        "licence": "CC-BY-3.0-IGO"
+      },
+      "margin_box_overlaps": [
+        "ID-JW",
+        "ID-KA"
+      ],
+      "osm_extract": {
+        "dataset": "Download OpenStreetMap for Sumatra | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/asia/indonesia/sumatra/index.html",
+        "download": "https://download.geofabrik.de/asia/indonesia/sumatra/sumatra-261227.osm.pbf",
+        "bytes": 283597591,
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "outline": "https://download.geofabrik.de/asia/indonesia/sumatra/sumatra.geojson",
+        "licence": "ODbL-1.0",
+        "verified": "opened • anonymous page, cut polygon and PBF bytes 0–511 (206).",
+        "outline_sha256": "37e0a51ce3bb7f0d9c629197f7defbec2104145c0f31c6ae26a654e93f169def",
+        "cut_check": "All 41,384 HDX vertices for Kepulauan Bangka Belitung and 312 for Kepulauan Riau fall in the Kalimantan mask outside Sumatra. Include Kalimantan or recut the national PBF."
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-JW",
+      "name": "Java",
+      "name_id": "Jawa",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "geographical unit",
+      "members": [
+        "ID-BT",
+        "ID-JB",
+        "ID-JI",
+        "ID-JK",
+        "ID-JT",
+        "ID-YO"
+      ],
+      "source_features": [
+        "ID31",
+        "ID32",
+        "ID33",
+        "ID34",
+        "ID35",
+        "ID36"
+      ],
+      "polygons_in_source": 758,
+      "bbox": {
+        "west": 105.099846501,
+        "south": -8.780359998999984,
+        "east": 116.2701889,
+        "north": -5.048857100000021
+      },
+      "bbox_with_margin": {
+        "west": 104.94,
+        "south": -8.94,
+        "east": 116.43,
+        "north": -4.89
+      },
+      "bbox_source": {
+        "dataset": "Indonesia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "download": "https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802/resource/54b70ea8-1606-45b3-8f71-fbfb22734559/download/idn_admin_boundaries.geojson.zip",
+        "sha256": "2bb23d0d4a614e32b6239bc9ea6bfc992c9e7f8f5ccf0bc56ad070fa3afb950c",
+        "licence": "CC-BY-3.0-IGO"
+      },
+      "margin_box_overlaps": [
+        "ID-SM",
+        "ID-KA",
+        "ID-NU"
+      ],
+      "osm_extract": {
+        "dataset": "Download OpenStreetMap for Java | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/asia/indonesia/java/index.html",
+        "download": "https://download.geofabrik.de/asia/indonesia/java/java-261227.osm.pbf",
+        "bytes": 901236382,
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "outline": "https://download.geofabrik.de/asia/indonesia/java/java.geojson",
+        "licence": "ODbL-1.0",
+        "verified": "opened • anonymous page, cut polygon and PBF bytes 0–511 (206).",
+        "outline_sha256": "e14e36b4fa054621db370214f4cb317ac7d66261e18b284035b12d3a9223c1de",
+        "cut_check": "None of the 28,360 HDX Bali vertices fell in the Java mask."
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-KA",
+      "name": "Kalimantan",
+      "name_id": "Kalimantan",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "geographical unit",
+      "members": [
+        "ID-KB",
+        "ID-KI",
+        "ID-KS",
+        "ID-KT",
+        "ID-KU"
+      ],
+      "source_features": [
+        "ID-KB",
+        "ID-KI",
+        "ID-KS",
+        "ID-KT",
+        "ID-KU"
+      ],
+      "polygons_in_source": 74,
+      "bbox": {
+        "west": 108.5990561,
+        "south": -5.1015233,
+        "east": 118.9873105,
+        "north": 4.407823
+      },
+      "bbox_with_margin": {
+        "west": 108.44,
+        "south": -5.26,
+        "east": 119.14,
+        "north": 4.56
+      },
+      "bbox_source": {
+        "dataset": "geoBoundaries gbOpen IDN ADM1 (IDN-ADM1-65028918)",
+        "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IDN/ADM1/geoBoundaries-IDN-ADM1.geojson",
+        "sha256": "3a23ce2a80dc01f0dd96f0af2aafafb0522fefa7614d3a3fc511426748f3d189",
+        "licence": "ODbL-1.0-geoBoundaries"
+      },
+      "margin_box_overlaps": [
+        "ID-SM",
+        "ID-JW",
+        "ID-SL"
+      ],
+      "osm_extract": {
+        "dataset": "Download OpenStreetMap for Kalimantan | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/asia/indonesia/kalimantan/index.html",
+        "download": "https://download.geofabrik.de/asia/indonesia/kalimantan/kalimantan-261227.osm.pbf",
+        "bytes": 147821003,
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "outline": "https://download.geofabrik.de/asia/indonesia/kalimantan/kalimantan.geojson",
+        "licence": "ODbL-1.0",
+        "verified": "opened • anonymous page, cut polygon and PBF bytes 0–511 (206).",
+        "outline_sha256": "b43f7bc757ffd8d17cd55c75904ad3d7d7123fbd5369bc741017c1537bcf49b2",
+        "cut_check": "53 HDX border vertices outside even the national mask. Review border coverage and the southern islands."
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-SL",
+      "name": "Sulawesi",
+      "name_id": "Sulawesi",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "geographical unit",
+      "members": [
+        "ID-GO",
+        "ID-SA",
+        "ID-SG",
+        "ID-SN",
+        "ID-SR",
+        "ID-ST"
+      ],
+      "source_features": [
+        "ID71",
+        "ID72",
+        "ID73",
+        "ID74",
+        "ID75",
+        "ID76"
+      ],
+      "polygons_in_source": 1338,
+      "bbox": {
+        "west": 117.038482900999952,
+        "south": -7.7589408,
+        "east": 127.163961200000017,
+        "north": 5.565815500999975
+      },
+      "bbox_with_margin": {
+        "west": 116.88,
+        "south": -7.91,
+        "east": 127.32,
+        "north": 5.72
+      },
+      "bbox_source": {
+        "dataset": "Indonesia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "download": "https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802/resource/54b70ea8-1606-45b3-8f71-fbfb22734559/download/idn_admin_boundaries.geojson.zip",
+        "sha256": "2bb23d0d4a614e32b6239bc9ea6bfc992c9e7f8f5ccf0bc56ad070fa3afb950c",
+        "licence": "CC-BY-3.0-IGO"
+      },
+      "margin_box_overlaps": [
+        "ID-KA",
+        "ID-NU",
+        "ID-ML"
+      ],
+      "osm_extract": {
+        "dataset": "Download OpenStreetMap for Sulawesi | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/asia/indonesia/sulawesi/index.html",
+        "download": "https://download.geofabrik.de/asia/indonesia/sulawesi/sulawesi-261227.osm.pbf",
+        "bytes": 158638179,
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "outline": "https://download.geofabrik.de/asia/indonesia/sulawesi/sulawesi.geojson",
+        "licence": "ODbL-1.0",
+        "verified": "opened • anonymous page, cut polygon and PBF bytes 0–511 (206).",
+        "outline_sha256": "61caf2a9c500a6c9093f96524bfff99722e0598a764857489db8b4216932f4d3",
+        "cut_check": "71 HDX Sulawesi Tengah vertices fall in Maluku and 106 Sulawesi Barat vertices in Kalimantan outside the Sulawesi mask."
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-NU",
+      "name": "Nusa Tenggara",
+      "name_id": "Nusa Tenggara",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "geographical unit",
+      "members": [
+        "ID-BA",
+        "ID-NB",
+        "ID-NT"
+      ],
+      "source_features": [
+        "ID-BA",
+        "ID-NB",
+        "ID-NT"
+      ],
+      "polygons_in_source": 95,
+      "bbox": {
+        "west": 114.4315327,
+        "south": -11.0078261,
+        "east": 125.192625,
+        "north": -7.4793346
+      },
+      "bbox_with_margin": {
+        "west": 114.28,
+        "south": -11.16,
+        "east": 125.35,
+        "north": -7.32
+      },
+      "bbox_source": {
+        "dataset": "geoBoundaries gbOpen IDN ADM1 (IDN-ADM1-65028918)",
+        "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IDN/ADM1/geoBoundaries-IDN-ADM1.geojson",
+        "sha256": "3a23ce2a80dc01f0dd96f0af2aafafb0522fefa7614d3a3fc511426748f3d189",
+        "licence": "ODbL-1.0-geoBoundaries"
+      },
+      "margin_box_overlaps": [
+        "ID-JW",
+        "ID-SL",
+        "ID-ML"
+      ],
+      "osm_extract": {
+        "dataset": "Download OpenStreetMap for Nusa-Tenggara | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/asia/indonesia/nusa-tenggara/index.html",
+        "download": "https://download.geofabrik.de/asia/indonesia/nusa-tenggara/nusa-tenggara-261227.osm.pbf",
+        "bytes": 178028632,
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "outline": "https://download.geofabrik.de/asia/indonesia/nusa-tenggara/nusa-tenggara.geojson",
+        "licence": "ODbL-1.0",
+        "verified": "opened • anonymous page, cut polygon and PBF bytes 0–511 (206).",
+        "outline_sha256": "b31a054107b2861c0b3e44376fd7d27c4a3369e67c9fe43927200060d3a6157f",
+        "cut_check": "All 28,360 HDX Bali vertices fall in this mask. Check outlying islands and exclude Timor-Leste from province counts."
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-ML",
+      "name": "Maluku",
+      "name_id": "Maluku",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "geographical unit",
+      "members": [
+        "ID-MA",
+        "ID-MU"
+      ],
+      "source_features": [
+        "ID81",
+        "ID82"
+      ],
+      "polygons_in_source": 1401,
+      "bbox": {
+        "west": 124.283050300000014,
+        "south": -8.3466775,
+        "east": 134.908554500000037,
+        "north": 2.645511899999974
+      },
+      "bbox_with_margin": {
+        "west": 124.13,
+        "south": -8.50,
+        "east": 135.06,
+        "north": 2.80
+      },
+      "bbox_source": {
+        "dataset": "Indonesia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "download": "https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802/resource/54b70ea8-1606-45b3-8f71-fbfb22734559/download/idn_admin_boundaries.geojson.zip",
+        "sha256": "2bb23d0d4a614e32b6239bc9ea6bfc992c9e7f8f5ccf0bc56ad070fa3afb950c",
+        "licence": "CC-BY-3.0-IGO"
+      },
+      "margin_box_overlaps": [
+        "ID-SL",
+        "ID-NU",
+        "ID-PP"
+      ],
+      "osm_extract": {
+        "dataset": "Download OpenStreetMap for Maluku | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/asia/indonesia/maluku/index.html",
+        "download": "https://download.geofabrik.de/asia/indonesia/maluku/maluku-261227.osm.pbf",
+        "bytes": 27032380,
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "outline": "https://download.geofabrik.de/asia/indonesia/maluku/maluku.geojson",
+        "licence": "ODbL-1.0",
+        "verified": "opened • also downloaded and read complete PBF (200).",
+        "sha256": "1fa60a7bde0fcfd74ee73707a483ebc0f0723656c0a72d93447dc3be22c589ec",
+        "outline_sha256": "ff7d390b3f39c073080036f40a14253a3018af0606236e99cba3819d1c7c917a",
+        "cut_check": "All 495,949 HDX Maluku and Maluku Utara vertices are in this mask. Some Sulawesi territory is also included. BIG shows three small Maluku Utara components in the Papua cut. Test the supplemental window in pilot."
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-PP",
+      "name": "Papua",
+      "name_id": "Papua",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "geographical unit",
+      "members": [
+        "ID-PA",
+        "ID-PB",
+        "ID-PD",
+        "ID-PE",
+        "ID-PS",
+        "ID-PT"
+      ],
+      "source_features": [
+        "ID91",
+        "ID94"
+      ],
+      "polygons_in_source": 619,
+      "bbox": {
+        "west": 129.307709300000056,
+        "south": -9.127023606000023,
+        "east": 141.0194444,
+        "north": 0.937796701000025
+      },
+      "bbox_with_margin": {
+        "west": 129.15,
+        "south": -9.28,
+        "east": 141.17,
+        "north": 1.09
+      },
+      "bbox_source": {
+        "dataset": "Indonesia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "download": "https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802/resource/54b70ea8-1606-45b3-8f71-fbfb22734559/download/idn_admin_boundaries.geojson.zip",
+        "sha256": "2bb23d0d4a614e32b6239bc9ea6bfc992c9e7f8f5ccf0bc56ad070fa3afb950c",
+        "licence": "CC-BY-3.0-IGO"
+      },
+      "margin_box_overlaps": [
+        "ID-ML"
+      ],
+      "osm_extract": {
+        "dataset": "Download OpenStreetMap for Papua | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/asia/indonesia/papua/index.html",
+        "download": "https://download.geofabrik.de/asia/indonesia/papua/papua-261227.osm.pbf",
+        "bytes": 36537001,
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "outline": "https://download.geofabrik.de/asia/indonesia/papua/papua.geojson",
+        "licence": "ODbL-1.0",
+        "verified": "opened • complete dated PBF and extract mask. Partial place build in an offshore window.",
+        "outline_sha256": "6f3ec07ad3c5fc016e5924656a4d38f0375be97255a7b280a0444d52f3352135",
+        "cut_check": "Covers vertices of both legacy HDX features. Check the international border before claiming complete coverage.",
+        "sha256": "d58349a557ee8ca717fd557815857a3b9e5211ca35956686ee74ff2389411755"
+      },
+      "layers": "country_layers"
+    }
+  ],
+  "province_comparison": "38 current first-level units. Measurements only from BIG. Its boundary file is not usable as found for redistribution. Do not feed these comparison boxes to a builder.",
+  "provinces": [
+    {
+      "code": "ID-AC",
+      "name": "Aceh",
+      "name_id": "Aceh",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "11",
+      "polygons_in_source": 403,
+      "bbox": {
+        "west": 94.971911,
+        "south": 1.977152,
+        "east": 98.287444,
+        "north": 6.0767918
+      },
+      "bbox_with_margin": {
+        "west": 94.82,
+        "south": 1.82,
+        "east": 98.44,
+        "north": 6.23
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-SU",
+      "name": "North Sumatra",
+      "name_id": "Sumatera Utara",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "12",
+      "polygons_in_source": 239,
+      "bbox": {
+        "west": 97.0575089,
+        "south": -0.6387751,
+        "east": 100.434456,
+        "north": 4.3025467
+      },
+      "bbox_with_margin": {
+        "west": 96.90,
+        "south": -0.79,
+        "east": 100.59,
+        "north": 4.46
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-SB",
+      "name": "West Sumatra",
+      "name_id": "Sumatera Barat",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "13",
+      "polygons_in_source": 379,
+      "bbox": {
+        "west": 98.5965414,
+        "south": -3.57302,
+        "east": 101.892883,
+        "north": 0.9067222
+      },
+      "bbox_with_margin": {
+        "west": 98.44,
+        "south": -3.73,
+        "east": 102.05,
+        "north": 1.06
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-RI",
+      "name": "Riau",
+      "name_id": "Riau",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "14",
+      "polygons_in_source": 76,
+      "bbox": {
+        "west": 100.0497199,
+        "south": -1.127602,
+        "east": 103.8135774,
+        "north": 2.921154
+      },
+      "bbox_with_margin": {
+        "west": 99.89,
+        "south": -1.28,
+        "east": 103.97,
+        "north": 3.08
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-JA",
+      "name": "Jambi",
+      "name_id": "Jambi",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "15",
+      "polygons_in_source": 10,
+      "bbox": {
+        "west": 101.1305567,
+        "south": -2.770058,
+        "east": 104.5007284,
+        "north": -0.7304796
+      },
+      "bbox_with_margin": {
+        "west": 100.98,
+        "south": -2.93,
+        "east": 104.66,
+        "north": -0.58
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-SS",
+      "name": "South Sumatra",
+      "name_id": "Sumatera Selatan",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "16",
+      "polygons_in_source": 9,
+      "bbox": {
+        "west": 102.0638889,
+        "south": -4.9241592,
+        "east": 106.2206841,
+        "north": -1.6269315
+      },
+      "bbox_with_margin": {
+        "west": 101.91,
+        "south": -5.08,
+        "east": 106.38,
+        "north": -1.47
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-BE",
+      "name": "Bengkulu",
+      "name_id": "Bengkulu",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "17",
+      "polygons_in_source": 10,
+      "bbox": {
+        "west": 101.0223917,
+        "south": -5.514436,
+        "east": 103.790488,
+        "north": -2.2886537
+      },
+      "bbox_with_margin": {
+        "west": 100.87,
+        "south": -5.67,
+        "east": 103.95,
+        "north": -2.13
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-LA",
+      "name": "Lampung",
+      "name_id": "Lampung",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "18",
+      "polygons_in_source": 457,
+      "bbox": {
+        "west": 103.5907064,
+        "south": -6.1680017,
+        "east": 106.2805495,
+        "north": -3.723699
+      },
+      "bbox_with_margin": {
+        "west": 103.44,
+        "south": -6.32,
+        "east": 106.44,
+        "north": -3.57
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-BB",
+      "name": "Bangka Belitung Islands",
+      "name_id": "Kepulauan Bangka Belitung",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "19",
+      "polygons_in_source": 536,
+      "bbox": {
+        "west": 105.1085087,
+        "south": -3.8015621,
+        "east": 108.871826,
+        "north": -1.4934015
+      },
+      "bbox_with_margin": {
+        "west": 104.95,
+        "south": -3.96,
+        "east": 109.03,
+        "north": -1.34
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-KR",
+      "name": "Riau Islands",
+      "name_id": "Kepulauan Riau",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SM",
+      "KDPPUM": "21",
+      "polygons_in_source": 2512,
+      "bbox": {
+        "west": 103.2796842,
+        "south": -1.2753627,
+        "east": 109.1671099,
+        "north": 4.7958215
+      },
+      "bbox_with_margin": {
+        "west": 103.12,
+        "south": -1.43,
+        "east": 109.32,
+        "north": 4.95
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-JK",
+      "name": "Jakarta",
+      "name_id": "DKI Jakarta",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "capital district",
+      "parent": "ID-JW",
+      "KDPPUM": "31",
+      "polygons_in_source": 123,
+      "bbox": {
+        "west": 106.3904248,
+        "south": -6.3726122,
+        "east": 106.973391,
+        "north": -5.2024484
+      },
+      "bbox_with_margin": {
+        "west": 106.24,
+        "south": -6.53,
+        "east": 107.13,
+        "north": -5.05
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-JB",
+      "name": "West Java",
+      "name_id": "Jawa Barat",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-JW",
+      "KDPPUM": "32",
+      "polygons_in_source": 43,
+      "bbox": {
+        "west": 106.3702726,
+        "south": -7.8209895,
+        "east": 108.8467559,
+        "north": -5.806609
+      },
+      "bbox_with_margin": {
+        "west": 106.22,
+        "south": -7.98,
+        "east": 109.00,
+        "north": -5.65
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-JT",
+      "name": "Central Java",
+      "name_id": "Jawa Tengah",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-JW",
+      "KDPPUM": "33",
+      "polygons_in_source": 63,
+      "bbox": {
+        "west": 108.5558488,
+        "south": -8.2117389,
+        "east": 111.6913937,
+        "north": -5.725371
+      },
+      "bbox_with_margin": {
+        "west": 108.40,
+        "south": -8.37,
+        "east": 111.85,
+        "north": -5.57
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-YO",
+      "name": "Special Region of Yogyakarta",
+      "name_id": "Daerah Istimewa Yogyakarta",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "special region",
+      "parent": "ID-JW",
+      "KDPPUM": "34",
+      "polygons_in_source": 34,
+      "bbox": {
+        "west": 110.0035292,
+        "south": -8.2056226,
+        "east": 110.8388113,
+        "north": -7.5411616
+      },
+      "bbox_with_margin": {
+        "west": 109.85,
+        "south": -8.36,
+        "east": 110.99,
+        "north": -7.39
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-JI",
+      "name": "East Java",
+      "name_id": "Jawa Timur",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-JW",
+      "KDPPUM": "35",
+      "polygons_in_source": 550,
+      "bbox": {
+        "west": 110.8952862,
+        "south": -8.7802034,
+        "east": 116.270151,
+        "north": -5.0429653
+      },
+      "bbox_with_margin": {
+        "west": 110.74,
+        "south": -8.94,
+        "east": 116.43,
+        "north": -4.89
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-BT",
+      "name": "Banten",
+      "name_id": "Banten",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-JW",
+      "KDPPUM": "36",
+      "polygons_in_source": 150,
+      "bbox": {
+        "west": 105.0998737,
+        "south": -7.0161966,
+        "east": 106.7798632,
+        "north": -5.8076027
+      },
+      "bbox_with_margin": {
+        "west": 104.94,
+        "south": -7.17,
+        "east": 106.93,
+        "north": -5.65
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-BA",
+      "name": "Bali",
+      "name_id": "Bali",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-NU",
+      "KDPPUM": "51",
+      "polygons_in_source": 41,
+      "bbox": {
+        "west": 114.4316281,
+        "south": -8.849259,
+        "east": 115.712436,
+        "north": -8.0616227
+      },
+      "bbox_with_margin": {
+        "west": 114.28,
+        "south": -9.00,
+        "east": 115.87,
+        "north": -7.91
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-NB",
+      "name": "West Nusa Tenggara",
+      "name_id": "Nusa Tenggara Barat",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-NU",
+      "KDPPUM": "52",
+      "polygons_in_source": 456,
+      "bbox": {
+        "west": 115.820989,
+        "south": -9.109656,
+        "east": 119.346162,
+        "north": -8.080054
+      },
+      "bbox_with_margin": {
+        "west": 115.67,
+        "south": -9.26,
+        "east": 119.50,
+        "north": -7.93
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-NT",
+      "name": "East Nusa Tenggara",
+      "name_id": "Nusa Tenggara Timur",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-NU",
+      "KDPPUM": "53",
+      "polygons_in_source": 664,
+      "bbox": {
+        "west": 118.9270755,
+        "south": -11.0076154,
+        "east": 125.1933329,
+        "north": -7.7786579
+      },
+      "bbox_with_margin": {
+        "west": 118.77,
+        "south": -11.16,
+        "east": 125.35,
+        "north": -7.62
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-KB",
+      "name": "West Kalimantan",
+      "name_id": "Kalimantan Barat",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-KA",
+      "KDPPUM": "61",
+      "polygons_in_source": 216,
+      "bbox": {
+        "west": 108.5984624,
+        "south": -3.0679185,
+        "east": 114.2055226,
+        "north": 2.0814594
+      },
+      "bbox_with_margin": {
+        "west": 108.44,
+        "south": -3.22,
+        "east": 114.36,
+        "north": 2.24
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-KT",
+      "name": "Central Kalimantan",
+      "name_id": "Kalimantan Tengah",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-KA",
+      "KDPPUM": "62",
+      "polygons_in_source": 28,
+      "bbox": {
+        "west": 110.7319481,
+        "south": -3.5435841,
+        "east": 115.8493588,
+        "north": 0.791009
+      },
+      "bbox_with_margin": {
+        "west": 110.58,
+        "south": -3.70,
+        "east": 116.00,
+        "north": 0.95
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-KS",
+      "name": "South Kalimantan",
+      "name_id": "Kalimantan Selatan",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-KA",
+      "KDPPUM": "63",
+      "polygons_in_source": 78,
+      "bbox": {
+        "west": 114.3466358,
+        "south": -4.9427441,
+        "east": 117.4581571,
+        "north": -1.3125795
+      },
+      "bbox_with_margin": {
+        "west": 114.19,
+        "south": -5.10,
+        "east": 117.61,
+        "north": -1.16
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-KI",
+      "name": "East Kalimantan",
+      "name_id": "Kalimantan Timur",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-KA",
+      "KDPPUM": "64",
+      "polygons_in_source": 259,
+      "bbox": {
+        "west": 113.8343734,
+        "south": -2.4095927,
+        "east": 119.0370861,
+        "north": 2.569023
+      },
+      "bbox_with_margin": {
+        "west": 113.68,
+        "south": -2.56,
+        "east": 119.19,
+        "north": 2.72
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-KU",
+      "name": "North Kalimantan",
+      "name_id": "Kalimantan Utara",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-KA",
+      "KDPPUM": "65",
+      "polygons_in_source": 85,
+      "bbox": {
+        "west": 114.5616474,
+        "south": 1.1140579,
+        "east": 117.9881354,
+        "north": 4.4084617
+      },
+      "bbox_with_margin": {
+        "west": 114.41,
+        "south": 0.96,
+        "east": 118.14,
+        "north": 4.56
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-SA",
+      "name": "North Sulawesi",
+      "name_id": "Sulawesi Utara",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SL",
+      "KDPPUM": "71",
+      "polygons_in_source": 371,
+      "bbox": {
+        "west": 123.1048177,
+        "south": 0.2921318,
+        "east": 127.1635129,
+        "north": 5.5663213
+      },
+      "bbox_with_margin": {
+        "west": 122.95,
+        "south": 0.14,
+        "east": 127.32,
+        "north": 5.72
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-ST",
+      "name": "Central Sulawesi",
+      "name_id": "Sulawesi Tengah",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SL",
+      "KDPPUM": "72",
+      "polygons_in_source": 2080,
+      "bbox": {
+        "west": 119.4265269,
+        "south": -3.6405632,
+        "east": 124.1814081,
+        "north": 1.3742777
+      },
+      "bbox_with_margin": {
+        "west": 119.27,
+        "south": -3.80,
+        "east": 124.34,
+        "north": 1.53
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-SN",
+      "name": "South Sulawesi",
+      "name_id": "Sulawesi Selatan",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SL",
+      "KDPPUM": "73",
+      "polygons_in_source": 439,
+      "bbox": {
+        "west": 117.0382913,
+        "south": -7.7589269,
+        "east": 122.2225526,
+        "north": -1.9472865
+      },
+      "bbox_with_margin": {
+        "west": 116.88,
+        "south": -7.91,
+        "east": 122.38,
+        "north": -1.79
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-SG",
+      "name": "Southeast Sulawesi",
+      "name_id": "Sulawesi Tenggara",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SL",
+      "KDPPUM": "74",
+      "polygons_in_source": 425,
+      "bbox": {
+        "west": 120.8645073,
+        "south": -6.2130784,
+        "east": 124.6168589,
+        "north": -2.7732888
+      },
+      "bbox_with_margin": {
+        "west": 120.71,
+        "south": -6.37,
+        "east": 124.77,
+        "north": -2.62
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-GO",
+      "name": "Gorontalo",
+      "name_id": "Gorontalo",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SL",
+      "KDPPUM": "75",
+      "polygons_in_source": 134,
+      "bbox": {
+        "west": 121.1612292,
+        "south": 0.3062814,
+        "east": 123.5522946,
+        "north": 1.0556477
+      },
+      "bbox_with_margin": {
+        "west": 121.01,
+        "south": 0.15,
+        "east": 123.71,
+        "north": 1.21
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-SR",
+      "name": "West Sulawesi",
+      "name_id": "Sulawesi Barat",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-SL",
+      "KDPPUM": "76",
+      "polygons_in_source": 92,
+      "bbox": {
+        "west": 117.0584108,
+        "south": -3.5705586,
+        "east": 119.8748695,
+        "north": -0.8491009
+      },
+      "bbox_with_margin": {
+        "west": 116.90,
+        "south": -3.73,
+        "east": 120.03,
+        "north": -0.69
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-MA",
+      "name": "Maluku",
+      "name_id": "Maluku",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-ML",
+      "KDPPUM": "81",
+      "polygons_in_source": 2127,
+      "bbox": {
+        "west": 125.7225203,
+        "south": -8.3454115,
+        "east": 134.9084568,
+        "north": -2.7254704
+      },
+      "bbox_with_margin": {
+        "west": 125.57,
+        "south": -8.50,
+        "east": 135.06,
+        "north": -2.57
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-MU",
+      "name": "North Maluku",
+      "name_id": "Maluku Utara",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-ML",
+      "KDPPUM": "82",
+      "polygons_in_source": 1041,
+      "bbox": {
+        "west": 124.2831392,
+        "south": -2.4772034,
+        "east": 129.9235597,
+        "north": 2.6452451
+      },
+      "bbox_with_margin": {
+        "west": 124.13,
+        "south": -2.63,
+        "east": 130.08,
+        "north": 2.80
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-PA",
+      "name": "Papua",
+      "name_id": "Papua",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-PP",
+      "KDPPUM": "91",
+      "polygons_in_source": 450,
+      "bbox": {
+        "west": 134.2993592,
+        "south": -4.1162845,
+        "east": 141.0047194,
+        "north": 0.9379435
+      },
+      "bbox_with_margin": {
+        "west": 134.14,
+        "south": -4.27,
+        "east": 141.16,
+        "north": 1.09
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-PB",
+      "name": "West Papua",
+      "name_id": "Papua Barat",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-PP",
+      "KDPPUM": "92",
+      "polygons_in_source": 1455,
+      "bbox": {
+        "west": 131.5774471,
+        "south": -4.330795,
+        "east": 135.3341667,
+        "north": -0.7137753
+      },
+      "bbox_with_margin": {
+        "west": 131.42,
+        "south": -4.49,
+        "east": 135.49,
+        "north": -0.56
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-PS",
+      "name": "South Papua",
+      "name_id": "Papua Selatan",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-PP",
+      "KDPPUM": "93",
+      "polygons_in_source": 26,
+      "bbox": {
+        "west": 137.4959684,
+        "south": -9.1255417,
+        "east": 141.0200418,
+        "north": -4.5413157
+      },
+      "bbox_with_margin": {
+        "west": 137.34,
+        "south": -9.28,
+        "east": 141.18,
+        "north": -4.39
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-PT",
+      "name": "Central Papua",
+      "name_id": "Papua Tengah",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-PP",
+      "KDPPUM": "94",
+      "polygons_in_source": 97,
+      "bbox": {
+        "west": 134.5852579,
+        "south": -5.1460452,
+        "east": 138.3542697,
+        "north": -2.2745376
+      },
+      "bbox_with_margin": {
+        "west": 134.43,
+        "south": -5.30,
+        "east": 138.51,
+        "north": -2.12
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-PE",
+      "name": "Highland Papua",
+      "name_id": "Papua Pegunungan",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-PP",
+      "KDPPUM": "95",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 137.8269916,
+        "south": -5.2648089,
+        "east": 141.0024747,
+        "north": -3.1069562
+      },
+      "bbox_with_margin": {
+        "west": 137.67,
+        "south": -5.42,
+        "east": 141.16,
+        "north": -2.95
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    },
+    {
+      "code": "ID-PD",
+      "name": "Southwest Papua",
+      "name_id": "Papua Barat Daya",
+      "country": "Indonesia",
+      "country_iso": "ID",
+      "admin_level": "province",
+      "parent": "ID-PP",
+      "KDPPUM": "96",
+      "polygons_in_source": 3121,
+      "bbox": {
+        "west": 129.2999343,
+        "south": -2.2838457,
+        "east": 133.4938968,
+        "north": 1.0812784
+      },
+      "bbox_with_margin": {
+        "west": 129.14,
+        "south": -2.44,
+        "east": 133.65,
+        "north": 1.24
+      },
+      "bbox_source": {
+        "dataset": "Layer: Batas Administrasi Provinsi (ID: 0)",
+        "download": "https://geoservices.big.go.id/gis/rest/services/STIG/Batas_Provinsi/MapServer/0/query?where=1%3D1&outFields=KDPPUM,WADMPR&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=7&f=geojson",
+        "sha256": "f110f120271462251fccd8b4237ebabb13112770ca37b1e33a653a5a752d24c5",
+        "licence": "not-specified"
+      },
+      "role": "comparison only",
+      "layers": "country_layers"
+    }
+  ],
+  "boundary_notes": [
+    "Positive-area rectangle intersections after padding, 9 of 21 pairs for the selected groups and 72 of 703 pairs for the BIG provinces. No inference of duplicated rows.",
+    "National Geofabrik download includes Timor-Leste. Test borders and remote islands explicitly. Treat neighbouring states and Oecusse separately. Geofabrik extract masks differ from province outlines. Oecusse references search only. No territorial claim is made.",
+    "Maluku and Papua geographical units each include multiple provinces. Bali belongs to ID-NU. ID-SM includes Kepulauan Bangka Belitung even though its HDX vertices fall outside Geofabrik’s Sumatra cut."
+  ],
+  "addressing": {
+    "levels": "RT (Rukun Tetangga) within RW (Rukun Warga), Desa/Kelurahan, Kecamatan, Kabupaten/Kota, Provinsi. A street or premise may be absent.",
+    "order": "Addressee, building or complex/unit, Jalan (Jl.) and optional Gang (Gg.), No. and premise, RT/RW, sublocalities, locality and postcode, INDONESIA internationally. UPU normally omits province. Jakarta is a special case.",
+    "postal_code": {
+      "format": "Five digits to the right of the locality, retained as text.",
+      "example_pattern": "10110",
+      "source": {
+        "dataset": "Indonesia (01/2013)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/idnEn.pdf",
+        "licence": "n/a",
+        "verified": "opened • reference only"
+      },
+      "cross_check": "https://kodepos.posindonesia.co.id/index.php?act=searchadv"
+    },
+    "examples": [
+      "https://pusat.jakarta.go.id/kelurahan/kelurahan-gambir/kontak",
+      "https://kip.jakarta.go.id/emonev-kidki/peserta",
+      "https://utara.jakarta.go.id/kelurahan/pejagalan/artikel/19377-mengenal-peran-rt-rw-dan-lmk-dalam-pelayanan-masyarakat",
+      "https://dprd.bulelengkab.go.id/informasi/detail/artikel/ketua-dprd-buleleng-hadiri-launching-pencanangan-penggunaan-aksara-bali-pada-papan-nama-instansi-pemerintah-daerah-60"
+    ],
+    "notes": "opened • Keep 28B, ranges, sub-units, slashes, leading zeros and Unicode aliases. US and de-1 cannot parse the Gambir address. The German parser chooses 10110 or the RW number instead of 12.",
+    "examples_verified": "opened • reference only. Pos Indonesia lookup returned Gambir in Jakarta Pusat. No address file obtained."
+  },
+  "pilot": {
+    "code": "ID-ML",
+    "builder": "tools/build_places_region.py",
+    "revision": "7abe0b4",
+    "region": "ID-ML",
+    "bbox": {
+      "west": 124.13,
+      "south": -8.50,
+      "east": 135.06,
+      "north": 2.80
+    },
+    "input": "https://download.geofabrik.de/asia/indonesia/maluku/maluku-261227.osm.pbf",
+    "sha256": "1fa60a7bde0fcfd74ee73707a483ebc0f0723656c0a72d93447dc3be22c589ec",
+    "bytes": 27032380,
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "raw_osm_objects": {
+      "addr:housenumber": 399,
+      "addr:housenumber + addr:street": 219,
+      "addr:housenumber + addr:street + addr:postcode": 33,
+      "amenity=ferry_terminal": 181,
+      "amenity=shelter": 18,
+      "emergency=assembly_point": 4,
+      "emergency=rekomendasi titik pengungsian (case-insensitive)": 241,
+      "emergency=defibrillator": 0,
+      "waterway=dam": 6,
+      "waterway=weir": 29,
+      "man_made=dyke": 5,
+      "water=reservoir": 40
+    },
+    "stored_places": 3855,
+    "poi_candidates": 513,
+    "stored_pois": 511,
+    "stored_by_class": {
+      "camp_site": 8,
+      "clinic": 66,
+      "community_centre": 29,
+      "dentist": 2,
+      "doctors": 3,
+      "doityourself": 6,
+      "drinking_water": 8,
+      "fire_station": 6,
+      "fuel": 37,
+      "hardware": 5,
+      "hospital": 117,
+      "pharmacy": 18,
+      "police": 40,
+      "ranger_station": 1,
+      "shelter": 7,
+      "social_facility": 13,
+      "supermarket": 109,
+      "toilets": 25,
+      "water_point": 3,
+      "water_tank": 8
+    },
+    "sqlite_bytes": {
+      "national.sqlite": 77824,
+      "places.sqlite": 688128
+    },
+    "verified": "opened • PBF tag counts across all nodes, ways and relations before the box filter. SQLite counts after the filter and uniqueness constraints were unchanged on rerun. Both integrity checks passed. No roads or map pack generated.",
+    "supplement": {
+      "input": "https://download.geofabrik.de/asia/indonesia/papua/papua-261227.osm.pbf",
+      "bytes": 36537001,
+      "sha256": "d58349a557ee8ca717fd557815857a3b9e5211ca35956686ee74ff2389411755",
+      "bbox": {
+        "west": 129.84,
+        "south": 0.26,
+        "east": 129.94,
+        "north": 0.36
+      },
+      "new_places": [
+        "Pulau Piyai",
+        "Pulau Sain",
+        "Pulau Kiyas"
+      ],
+      "total_places": 3858,
+      "total_pois": 511,
+      "combined_input_bytes": 63569381,
+      "verified": "opened • same ID-ML output on a copy of the first run. Rerunning the window added no duplicates. Compare points and names, no conclusion about sovereignty."
+    },
+    "notes": "The main counts are for the Maluku PBF alone. Use both dated inputs for the pilot. Watch for the neighbouring village Sonit and retain its location as context."
+  }
+}

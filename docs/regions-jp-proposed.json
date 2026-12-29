@@ -1,0 +1,2891 @@
+{
+  "about": "Proposed detailed maps for Japan, one per prefecture, using eight OpenStreetMap source groups. For discussion in docs/REGIONS-JP.md. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "opened means the stated page, metadata, range or file was read. search only means only a listing or search result was available. not checked identifies missing evidence. Anonymous checks on 28 December 2026 UTC. See the accompanying proposal for limits.",
+  "codes": {
+    "proposal": "JP for Japan. JP-01 through JP-47 for the 47 prefectures, preserving both digits. Extract groups have no proposed ISO codes.",
+    "why": "Compared JP, every full code and every two-digit suffix with STATE_CODES in engine/address_search.py and NAMES in packaging/state_maps.py at a6f85ba. Both sets have the same 52 members. No collision.",
+    "verified": "opened — UK PCGN TOPONYMIC FACTFILE, Japan, pp. 5–7 and pycountry 3166-2, compared with N03_001 and the first two digits of N03_007. ISO’s own list not checked (403 and JavaScript shell).",
+    "references": [
+      "https://assets.publishing.service.gov.uk/media/698dca9e7149b335a315b342/Japan_factfile.pdf",
+      "https://raw.githubusercontent.com/pycountry/pycountry/main/src/pycountry/databases/iso3166-2.json"
+    ],
+    "iso_url": "https://www.iso.org/obp/ui/#iso:code:3166:JP",
+    "index_names": "Hyphenated map IDs fit. Address index IDs and carry-over filenames still require two capital letters."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land use only proposed)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors. Data available under the Open Database License (ODbL) 1.0. https://www.openstreetmap.org/copyright https://opendatacommons.org/licenses/odbl/1-0/",
+      "share_alike": true,
+      "verified": "opened — Geofabrik and OSM credit pages, ODbL §§4.2–4.6. Keep notices and licence URI with the data, credit on the map and offer the derivative database or machine-readable changes under ODbL.",
+      "copyright_url": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.ja",
+      "attribution": "Retain supplied credits, copyright, licence and disclaimer notices and previous changes. Give the source URL, link the licence and identify modifications. No single prescribed sentence.",
+      "share_alike": false,
+      "verified": "opened — §§2–4, including database rights. Applied only where the specific edition offers it.",
+      "legalcode_en": "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+    },
+    "KSJ-CC-BY-4.0": {
+      "name": "国土数値情報ダウンロードサイトコンテンツ利用規約（政府標準利用規約準拠版）",
+      "url": "https://nlftp.mlit.go.jp/ksj/other/agreement_01.html",
+      "attribution": "出典：「国土数値情報（行政区域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html）（2026年12月28日取得）。「国土数値情報（行政区域データ）」をもとにLastbookが都道府県別の外接矩形を算出。CC BY 4.0（https://creativecommons.org/licenses/by/4.0/legalcode.ja）",
+      "share_alike": false,
+      "verified": "opened — N03 2026 and L03-b 2021 explicitly mark CC_BY_4.0. The edition links to the Government Standard Terms 2.0-based version, §6ウ allows CC BY 4.0. Credit text is an adaptation of the examples.",
+      "land_use_attribution": "出典：「国土数値情報（土地利用細分メッシュデータ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L03-b-2021.html）（2026年12月28日取得）。「国土数値情報（土地利用細分メッシュデータ）」をもとにLastbookが土地利用区分を加工して作成。CC BY 4.0（https://creativecommons.org/licenses/by/4.0/legalcode.ja）",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode.ja",
+      "site_default": "https://nlftp.mlit.go.jp/ksj/other/agreement.html"
+    },
+    "KSJ-noncommercial": {
+      "name": "国土数値情報ダウンロードサービスコンテンツ利用規約（旧国土情報利用約款準拠版） 非商用",
+      "url": "https://nlftp.mlit.go.jp/ksj/other/agreement_02.html",
+      "attribution": "出典：国土数値情報（○○データ）（国土交通省）（当該ページのURL）（○年○月○日取得）",
+      "share_alike": null,
+      "verified": "opened — Article 1 excludes redistribution of copies. Article 3(2) on non-database GIS results does not clear a SQLite pack. Not usable as found."
+    },
+    "KSJ-commercial": {
+      "name": "国土数値情報ダウンロードサービスコンテンツ利用規約（旧国土情報利用約款準拠版） 商用可",
+      "url": "https://nlftp.mlit.go.jp/ksj/other/agreement_02.html",
+      "attribution": "出典：国土数値情報（湖沼データ）（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-W09-2005.html）（2026年12月28日取得）。Lastbookが加工して作成。",
+      "share_alike": false,
+      "verified": "opened — W09 permits redistribution with credit, processing disclosure and pass-through of conditions, rights, limitations and quality warnings. No standard share-alike clause."
+    },
+    "GSI-PDL-1.0": {
+      "name": "国土地理院コンテンツ利用規約",
+      "url": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+      "attribution": "出典：国土地理院ウェブサイト（https://maps.gsi.go.jp/development/#dem）。地理院タイル（標高タイル（基盤地図情報数値標高モデル））をLastbookが加工して作成。",
+      "share_alike": false,
+      "verified": "opened — PDL 1.0 with GSI exceptions. Section 2 of the tile list permits use with attribution. Check third-party rights and survey status separately. For facilities also convey all three cautions accurately.",
+      "terms": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+      "facility_attribution": "出典：国土地理院ウェブサイト（https://www.gsi.go.jp/bousaichiri/hinanbasho.html）。「指定緊急避難場所・指定避難所データ」をLastbookが加工して作成。",
+      "required_cautions_url": "https://www.gsi.go.jp/bousaichiri/hinanbasho-menseki.html"
+    },
+    "FGD-review": {
+      "name": "Basic survey results, Survey Act §§29–30",
+      "url": "https://www.gsi.go.jp/LAW/2930-index.html",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened — approval procedure. Redistribution clearance not checked. Not usable as found for unattended redistribution.",
+      "content_terms": "https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html"
+    },
+    "ABR-PDL-1.0": {
+      "name": "アドレス・ベース・レジストリの利用規約｜デジタル庁",
+      "url": "https://www.digital.go.jp/policies/base_registry_address_tos",
+      "attribution": "出典：「全国 町字マスター」（デジタル庁）（https://dataset.address-br.digital.go.jp/documents/b80e77a0e2d24e5692be4af885eb3de7）。Lastbook が加工して作成。CC BY 4.0（https://creativecommons.org/licenses/by/4.0/legalcode.ja）",
+      "share_alike": false,
+      "verified": "opened — PDL 1.0 §1.7(3) allows CC BY 4.0. ArcGIS records explicitly name CC BY 4.0. Credit each actual provider and item URL, disclose processing and editor. Excludes parcel review below.",
+      "terms": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode.ja"
+    },
+    "ABR-parcels": {
+      "name": "Additional Ministry of Justice map conditions",
+      "url": "https://www.geospatial.jp/ckan/dataset/houmusyouchizu-riyoukiyaku/resource/47871bf1-4c85-48f7-a8fe-b27c6643c1c5",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked — maintenance redirect. ABR §1.3 adds these conditions to both parcel products. Not usable as found.",
+      "additional_terms": "https://www.digital.go.jp/policies/base_registry_address_tos"
+    },
+    "Japan-Post": {
+      "name": "Japan Post postal code data reuse",
+      "url": "https://www.post.japanpost.jp/service/search/zipcode/download/utf-readme.html",
+      "attribution": "日本郵便株式会社 郵便番号データ",
+      "share_alike": false,
+      "verified": "opened — both READMEs permit free redistribution of postal data. Credit voluntary. Other website material excluded.",
+      "romanised_terms": "https://www.post.japanpost.jp/service/search/zipcode/download/readme_ro.html"
+    },
+    "PLATEAU-37201": {
+      "name": "Takamatsu 2022 CityGML, CC BY 4.0 option",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.ja",
+      "attribution": "出典：「3D都市モデル（Project PLATEAU）高松市（2022年度）」（高松市、国土交通省 Project PLATEAU）（https://api.plateauview.mlit.go.jp/datacatalog/citygml/37201-2022/citygml.zip）。Licensed under CC BY 4.0（https://creativecommons.org/licenses/by/4.0/legalcode.ja）。Lastbook が建物の屋根外形と高さを抽出・加工して作成。",
+      "share_alike": false,
+      "verified": "opened — README offers this choice and metadata confirms it. MLIT §3 flags Survey Act considerations. Other editions and any required approval not checked.",
+      "policy": "https://www.mlit.go.jp/plateau/site-policy/",
+      "archive": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/37201-2022/citygml.zip"
+    },
+    "Natural-Earth": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth (optional)",
+      "share_alike": false,
+      "verified": "opened — terms and 5.1.1 country archive for comparison only."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "地理院地図｜地理院タイル一覧",
+        "publisher": "Geospatial Information Authority of Japan (GSI)",
+        "url": "https://maps.gsi.go.jp/development/#dem",
+        "licence": "GSI-PDL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "Smoothed DEM10B z1–14, 256 × 256. Tested one Tokyo tile per format. Pin one format. Bulk access and completeness not checked.",
+        "specification": "https://maps.gsi.go.jp/development/demtile.html",
+        "samples": [
+          "https://cyberjapandata.gsi.go.jp/xyz/dem/12/3638/1612.txt",
+          "https://cyberjapandata.gsi.go.jp/xyz/dem_png/12/3638/1612.png"
+        ]
+      },
+      {
+        "dataset": "基盤地図情報ダウンロードサービス",
+        "publisher": "GSI",
+        "url": "https://service.gsi.go.jp/kiban/app/help/",
+        "licence": "FGD-review",
+        "verified": "opened — help. Raw file not checked.",
+        "role": "excluded",
+        "access": "Registration and login required. Selector HTTP 403. No separate key indicated.",
+        "notes": "Raw JPGIS DEM. Survey approval may apply. Not usable as found.",
+        "selector": "https://service.gsi.go.jp/kiban/app/map/?search=dem"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Download OpenStreetMap for Japan | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/japan.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Public PBF. No key or account. See osm_extract and grouped for dated downloads and scope.",
+        "notes": "Water polygons and waterways. Shikoku had 15,932 ways and 285 relations tagged waterway=river. No potability inference."
+      },
+      {
+        "dataset": "国土数値情報 | 河川データ",
+        "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-W05.html",
+        "licence": "KSJ-noncommercial",
+        "verified": "opened",
+        "role": "excluded",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "FY2006–09 river network. Kagawa DBFs contain 1,852 stream and 2,016 node records. Not usable as found.",
+        "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/W05/W05-06/W05-06_37_GML.zip"
+      },
+      {
+        "dataset": "国土数値情報 | 湖沼データ",
+        "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-W09-2005.html",
+        "licence": "KSJ-commercial",
+        "verified": "opened",
+        "role": "alternative",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "1 September 2005 lake and reservoir file, 556 DBF rows. Old and subject to pass-through conditions. Leave out.",
+        "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/W09/W09-05/W09-05_GML.zip"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Download OpenStreetMap for Japan | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/japan.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Public PBF. No key or account. See osm_extract and grouped for dated downloads and scope.",
+        "notes": "Shikoku counts by OSM object, including non-points. waterway=dam on 4 nodes, 1,521 ways and 22 relations. man_made=dyke on 7 ways. Keep separate from inundation scenarios."
+      },
+      {
+        "dataset": "国土数値情報 | ダムデータ",
+        "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-W01.html",
+        "licence": "KSJ-noncommercial",
+        "verified": "opened",
+        "role": "excluded",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "1 April 2014 national file, 2,749 DBF rows. Not usable as found.",
+        "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/W01/W01-14/W01-14_GML.zip"
+      },
+      {
+        "dataset": "国土数値情報 | 海岸保全施設データ",
+        "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P23.html",
+        "licence": "KSJ-noncommercial",
+        "verified": "opened",
+        "role": "excluded",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "15 March 2012 coastal protection facilities. Kagawa P23b has 253 DBF rows. Not usable as found.",
+        "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/P23/P23-12/P23-12_37_GML.zip"
+      },
+      {
+        "dataset": "国土数値情報 | 洪水浸水想定区域データ",
+        "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A31a-2025.html",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened",
+        "role": "excluded",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "FY2025 inundation scenarios, Kagawa sample. Not physical defences. Local conditions not checked. Not usable as found pending review.",
+        "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/A31a/A31a-25/A31a-25_37_20_SHP.zip"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "国土数値情報 | 土地利用細分メッシュデータ",
+        "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L03-b-2021.html",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "FY2021, 100 m. In tile 5134, 520,000 rows include 39,242 paddies (0100), 13,418 other agricultural (0200) and 11,533 inland water/river land (1100). No reliable orchard, vineyard or berry split.",
+        "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/L03-b/L03-b-21/L03-b-21_5134-jgd2011_GML.zip",
+        "code_list": "https://nlftp.mlit.go.jp/ksj/gml/codelist/LandUseCd-09.html"
+      },
+      {
+        "dataset": "国土数値情報 | 農業地域データ",
+        "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-A12.html",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened",
+        "role": "excluded",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "FY2015 zoning only. Kagawa sample. Okayama explicitly under KSJ-noncommercial and not usable as found.",
+        "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/A12/A12-15/A12-15_37_GML.zip",
+        "exception": {
+          "JP-33": "KSJ-noncommercial"
+        }
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Download OpenStreetMap for Japan | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/japan.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Public PBF. No key or account. See osm_extract and grouped for dated downloads and scope.",
+        "notes": "Use mapped outlines and explicit heights where present. Japanese coverage and height quality not checked."
+      },
+      {
+        "dataset": "Open Data | 3D都市モデルオープンデータ | PLATEAU [プラトー]",
+        "publisher": "Takamatsu City via MLIT Project PLATEAU",
+        "url": "https://www.mlit.go.jp/plateau/open-data/",
+        "licence": "PLATEAU-37201",
+        "verified": "opened",
+        "role": "supplement",
+        "access": "Anonymous distribution API, no key. Complete mesh read and ZIP sampled by ranges. CKAN redirected to maintenance.",
+        "notes": "3D都市モデル（Project PLATEAU）高松市（2022年度）, v4.1. 408 building meshes listed. Mesh 51332769 has 13 roof edges, solids and heights, no explicit ground footprints. No national inference.",
+        "catalogue": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/37201",
+        "download_url": "https://api.plateauview.mlit.go.jp/datacatalog/citygml/37201-2022/citygml.zip",
+        "bytes": 821695076,
+        "sample": "https://assets.cms.plateau.reearth.io/assets/f8/919edd-4961-4b84-a02d-61254c9d2d53/37201_takamatsu-shi_city_2022_citygml_4_op/udx/bldg/51332769_bldg_6697_op.gml",
+        "sample_sha256": "edadced778f7d280fd8ef55033902f4e3bab8d2cd24063d12d612c9e716edf3d"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Download OpenStreetMap for Japan | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/japan.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Public PBF. No key or account. See osm_extract and grouped for dated downloads and scope.",
+        "notes": "Named settlements, neighbourhoods and islands. Store Japanese and alternate readings in separate terms. Trial below."
+      },
+      {
+        "dataset": "国土数値情報 | 行政区域データ",
+        "publisher": "MLIT",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened",
+        "role": "boundary",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "1 January 2026 prefectural polygons. Group by JIS code. Administrative names only.",
+        "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Download OpenStreetMap for Japan | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/japan.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Public PBF. No key or account. See osm_extract and grouped for dated downloads and scope.",
+        "notes": "Roads and paths from dated extracts. Do not query online tiles. No routability or road coverage check."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "アドレス・ベース・レジストリ｜デジタル庁",
+        "publisher": "Digital Agency",
+        "url": "https://www.digital.go.jp/policies/base_registry_address",
+        "licence": "ABR-PDL-1.0",
+        "verified": "opened — catalogue and terms. ZIP contents not checked.",
+        "role": "candidate",
+        "access": "Public catalogue without a key. Three anonymous ZIP GETs returned country-based 403 responses.",
+        "notes": "Official text through 町字. Positions and finer levels remain trial data. Pin the schema. Review the announced January change before use.",
+        "schema_notice": "https://www.digital.go.jp/policies/base_registry_address/csv-format-change",
+        "items": [
+          {
+            "title": "全国 町字マスター",
+            "url": "https://dataset.address-br.digital.go.jp/documents/b80e77a0e2d24e5692be4af885eb3de7",
+            "download_url": "https://data.address-br.digital.go.jp/mt_town/mt_town_all.csv.zip",
+            "http_status": 403,
+            "verified": "not checked — bulk contents blocked"
+          },
+          {
+            "title": "東京都 住居表示-住居マスター",
+            "url": "https://dataset.address-br.digital.go.jp/documents/60183544502247e8806b1c1fe4df849e",
+            "download_url": "https://data.address-br.digital.go.jp/mt_rsdtdsp_rsdt/pref/mt_rsdtdsp_rsdt_pref13.csv.zip",
+            "http_status": 403,
+            "verified": "not checked — bulk contents blocked"
+          },
+          {
+            "title": "東京都 住居表示-住居マスター位置参照拡張",
+            "url": "https://dataset.address-br.digital.go.jp/documents/e47e9d22d50f4b74bd9827b284292b53",
+            "download_url": "https://data.address-br.digital.go.jp/mt_rsdtdsp_rsdt_pos/pref/mt_rsdtdsp_rsdt_pos_pref13.csv.zip",
+            "http_status": 403,
+            "verified": "not checked — bulk contents blocked"
+          }
+        ],
+        "metadata": "https://www.arcgis.com/sharing/rest/content/items/b80e77a0e2d24e5692be4af885eb3de7?f=json"
+      },
+      {
+        "dataset": "アドレス・ベース・レジストリの利用規約｜デジタル庁",
+        "publisher": "Digital Agency / Ministry of Justice",
+        "url": "https://www.digital.go.jp/policies/base_registry_address_tos",
+        "licence": "ABR-parcels",
+        "verified": "opened — exception clause. Additional terms not checked.",
+        "role": "excluded",
+        "access": "Additional conditions redirected to maintenance. Bulk access not checked.",
+        "notes": "地番マスター and 地番マスター位置参照 and their derivatives are not usable as found."
+      },
+      {
+        "dataset": "GitHub - geolonia/japanese-addresses-v2: 全国の住所データAPI · GitHub",
+        "publisher": "Geolonia",
+        "url": "https://github.com/geolonia/japanese-addresses-v2",
+        "licence": "CC-BY-4.0",
+        "verified": "opened",
+        "role": "sample",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "CC BY for data, MIT for scripts. 47 prefectures and 94 Shibuya ward town entries. JSON timestamps 25 December 2024 UTC. Residence sample includes block, residence numbers and coordinates. Exclude parcels.",
+        "samples": [
+          "https://japanese-addresses-v2.geoloniamaps.com/api/ja.json",
+          "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E6%9D%B1%E4%BA%AC%E9%83%BD/%E6%B8%8B%E8%B0%B7%E5%8C%BA.json",
+          "https://japanese-addresses-v2.geoloniamaps.com/api/ja/%E6%9D%B1%E4%BA%AC%E9%83%BD/%E6%B8%8B%E8%B0%B7%E5%8C%BA-%E4%BD%8F%E5%B1%85%E8%A1%A8%E7%A4%BA.txt"
+        ],
+        "attribution": "Geolonia, japanese-addresses-v2 (https://github.com/geolonia/japanese-addresses-v2), derived from アドレス・ベース・レジストリ (デジタル庁, https://www.digital.go.jp/policies/base_registry_address), adapted by Lastbook, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode.ja)."
+      },
+      {
+        "dataset": "住所の郵便番号（1レコード1行、UTF-8形式）（CSV形式） - 日本郵便",
+        "publisher": "Japan Post",
+        "url": "https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html",
+        "licence": "Japan-Post",
+        "verified": "opened",
+        "role": "supplement",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "Postcode and locality aliases only. No house locations. Do not join the two releases by row number.",
+        "release": "2026-12-28",
+        "download_url": "https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip",
+        "sha256": "814d70ebebab69d4c62fd03f5ec04e113716310fa9d04ec73c9172a639f13376",
+        "rows": 124576
+      },
+      {
+        "dataset": "郵便番号データダウンロード 住所の郵便番号（ローマ字） zip形式 - 日本郵便",
+        "publisher": "Japan Post",
+        "url": "https://www.post.japanpost.jp/service/search/zipcode/download/roman-zip.html",
+        "licence": "Japan-Post",
+        "verified": "opened",
+        "role": "supplement",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "Postcode and locality aliases only. No house locations. Do not join the two releases by row number.",
+        "release": "2026-11-09",
+        "download_url": "https://www.post.japanpost.jp/service/search/zipcode/download/roman/KEN_ALL_ROME.zip",
+        "sha256": "21bcdd0557e07202f4a65a9aef22daf1f9b74a98be6121b28f9675b7c82fc9a7",
+        "rows": 124840
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Download OpenStreetMap for Japan | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/japan.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Public PBF. No key or account. See osm_extract and grouped for dated downloads and scope.",
+        "notes": "Use the regional builder for ordinary amenities. 19 emergency=defibrillator nodes across Shikoku in this PBF, no AED class in that builder. Verify access separately."
+      },
+      {
+        "dataset": "指定緊急避難場所・指定避難所データ | 国土地理院",
+        "publisher": "Municipalities via GSI, Cabinet Office and Fire and Disaster Management Agency",
+        "url": "https://www.gsi.go.jp/bousaichiri/hinanbasho.html",
+        "licence": "GSI-PDL-1.0",
+        "verified": "opened",
+        "role": "supplement",
+        "access": "Temporary nationwide download, no account or key. Read usage notice. Whole transfers stalled, recovered complete CSV and notice via byte ranges. GeoJSON not checked.",
+        "notes": "Preserve all eight hazard flags and notes.",
+        "kind": "指定緊急避難場所",
+        "notice": "https://www.gsi.go.jp/bousaichiri/hinanbasho-menseki.html",
+        "listing": "https://www1.gsi.go.jp/geowww/saigai/hinanmap/hinanjocp/hinanbasho/koukaidate.html",
+        "download_url": "https://www1.gsi.go.jp/geowww/saigai/hinanmap/hinanjocp/hinanbasho/mergeFromCity_2.zip",
+        "last_modified": "2026-12-25",
+        "member": "mergeFromCity_2.csv",
+        "rows": 116013,
+        "csv_sha256": "e35cc35b1122d36a094ff8728f49ee26f9ccf1c985d0d37d93f4b9678015e1b0"
+      },
+      {
+        "dataset": "指定緊急避難場所・指定避難所データ | 国土地理院",
+        "publisher": "Municipalities via GSI, Cabinet Office and Fire and Disaster Management Agency",
+        "url": "https://www.gsi.go.jp/bousaichiri/hinanbasho.html",
+        "licence": "GSI-PDL-1.0",
+        "verified": "opened",
+        "role": "supplement",
+        "access": "Temporary nationwide download, no account or key. Read usage notice. Whole transfers stalled, recovered complete CSV and notice via byte ranges. GeoJSON not checked.",
+        "notes": "Temporary stays. Keep eligibility, conditions and notes. Do not merge on name or address.",
+        "kind": "指定避難所",
+        "notice": "https://www.gsi.go.jp/bousaichiri/hinanbasho-menseki.html",
+        "listing": "https://www1.gsi.go.jp/geowww/saigai/hinanmap/hinanjocp/hinanbasho/koukaidate.html",
+        "download_url": "https://www1.gsi.go.jp/geowww/saigai/hinanmap/hinanjocp/hinanbasho/mergeFromCity_1.zip",
+        "last_modified": "2026-12-25",
+        "member": "mergeFromCity_1.csv",
+        "rows": 83493,
+        "csv_sha256": "848ad9b5005e509c05b7546da242fd68ada79b0c677b891666ddb2e6cef070b9"
+      },
+      {
+        "dataset": "国土数値情報 | 避難施設データ",
+        "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT)",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P20.html",
+        "licence": "KSJ-noncommercial",
+        "verified": "opened",
+        "role": "excluded",
+        "access": "Anonymous GET, no account or API key.",
+        "notes": "FY2012 evacuation facilities. Kagawa sample has 1,022 DBF rows. Stale and not usable as found.",
+        "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/P20/P20-12/P20-12_37_GML.zip"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Prefecture, municipality or special ward, ward where applicable, 町字 including 丁目 where present. Then block and residence number or parcel and branch. Keep building and unit.",
+    "order": "東京都千代田区霞が関二丁目1番6号 (residential display) or 石川県加賀市大聖寺南町二41番地 (parcel).",
+    "postal_code": "Seven digits as text. 〒100-0001 or 1000001. Japan Post UTF-8 field 3. Preserve leading zeros.",
+    "aliases": [
+      "東京 / とうきょう / トウキョウ / Tōkyō / Tokyo",
+      "大阪 / おおさか / オオサカ / Ōsaka / Osaka",
+      "渋谷区 / しぶやく / シブヤク / Shibuya-ku / Shibuya"
+    ],
+    "current_code": "us and de-1 discard Japanese. Separate address parsing from unicode61 place prefixes. Proposed JP index needs structured numbers, explicit word boundaries and attested aliases.",
+    "references": [
+      "https://www.digital.go.jp/policies/base_registry_address",
+      "https://digital-agency-news.digital.go.jp/articles/2025-10-31-0",
+      "https://www.city.shibuya.tokyo.jp/kankyo/kenchiku/kenchiku-tetsuzuki/jukyohyouji.html"
+    ],
+    "verified": "opened — official examples and Japan Post records. Parser and SQLite tested locally."
+  },
+  "bbox_source": {
+    "dataset": "国土数値情報 | 行政区域データ",
+    "publisher": "MLIT, National Land Numerical Information (KSJ)",
+    "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html",
+    "licence": "KSJ-CC-BY-4.0",
+    "verified": "opened — national ZIP and full prefecture GeoJSON, 28 December 2026.",
+    "as_of": "2026-01-01",
+    "download_url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+    "archive_bytes": 803201348,
+    "archive_sha256": "1f714fca019e22e6f84012dba420384fc7b49c6ad8bd0a867ab1cfb593a78477",
+    "file": "N03-20260101_prefecture.geojson",
+    "bytes": 520253662,
+    "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+    "crs": "JGD2011 / EPSG:6668. File coordinates are longitude, latitude in degrees.",
+    "features": 123025,
+    "polygons": 123025,
+    "method": "Group MultiPolygon features by prefecture name N03_001 and first two digits of N03_007. Count polygon components, including islands, excluding holes. Take extrema of every coordinate as decimals. Subtract 0.15 west and south and add 0.15 east and north, then round outward to hundredths. All 47 extents match the companion SHP to 1e-10 degree.",
+    "cross_check": "GSI endpoints differ by less than 0.4 arcsecond on west, east and north. N03 is 9.11 arcseconds farther south. Natural Earth 5.1.1 at 1:10m has a different footprint. Neither used to alter N03.",
+    "comparisons": [
+      {
+        "dataset": "日本の東西南北端点の経度緯度 | 国土地理院",
+        "url": "https://www.gsi.go.jp/KOKUJYOHO/center.htm",
+        "verified": "opened — published point coordinates, same underlying authority as much of N03.",
+        "bbox": {
+          "west": 122.9325,
+          "south": 20.42527777777778,
+          "east": 153.98666666666665,
+          "north": 45.55722222222222
+        }
+      },
+      {
+        "dataset": "Natural Earth 1:10m Admin 0 – Countries, v5.1.1",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+        "download_url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+        "licence": "Natural-Earth",
+        "verified": "opened — SHP envelope for ADM0_A3 = JPN",
+        "bbox": {
+          "west": 122.93816165500004,
+          "south": 24.212103583000044,
+          "east": 153.98560631600003,
+          "north": 45.520412502000056
+        }
+      }
+    ]
+  },
+  "country": {
+    "code": "JP",
+    "name": "Japan",
+    "name_ja": "日本",
+    "admin_level": "country",
+    "members": [
+      "JP-01",
+      "JP-02",
+      "JP-03",
+      "JP-04",
+      "JP-05",
+      "JP-06",
+      "JP-07",
+      "JP-08",
+      "JP-09",
+      "JP-10",
+      "JP-11",
+      "JP-12",
+      "JP-13",
+      "JP-14",
+      "JP-15",
+      "JP-16",
+      "JP-17",
+      "JP-18",
+      "JP-19",
+      "JP-20",
+      "JP-21",
+      "JP-22",
+      "JP-23",
+      "JP-24",
+      "JP-25",
+      "JP-26",
+      "JP-27",
+      "JP-28",
+      "JP-29",
+      "JP-30",
+      "JP-31",
+      "JP-32",
+      "JP-33",
+      "JP-34",
+      "JP-35",
+      "JP-36",
+      "JP-37",
+      "JP-38",
+      "JP-39",
+      "JP-40",
+      "JP-41",
+      "JP-42",
+      "JP-43",
+      "JP-44",
+      "JP-45",
+      "JP-46",
+      "JP-47"
+    ],
+    "bbox": {
+      "west": 122.932606367789731,
+      "south": 20.422746413816014,
+      "east": 153.986675122858742,
+      "north": 45.557243413952449
+    },
+    "bbox_with_margin": {
+      "west": 122.78,
+      "south": 20.27,
+      "east": 154.14,
+      "north": 45.71
+    },
+    "layers": "country_layers"
+  },
+  "osm_extract": {
+    "name": "Japan",
+    "slug": "japan",
+    "page_title": "Download OpenStreetMap for Japan | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/asia/japan.html",
+    "download_url": "https://download.geofabrik.de/asia/japan/japan-261227.osm.pbf",
+    "bytes": 2603185534,
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "last_modified": "2026-12-28T00:14:50Z",
+    "outline": "https://download.geofabrik.de/asia/japan/japan.geojson",
+    "licence": "ODbL-1.0",
+    "verified": "opened — listing, outline and first 4,096 PBF bytes anonymously. Full PBF not checked."
+  },
+  "grouped": [
+    {
+      "name": "Hokkaidō",
+      "slug": "hokkaido",
+      "page_title": "Download OpenStreetMap for Hokkaidō | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/asia/japan/hokkaido/index.html",
+      "download_url": "https://download.geofabrik.de/asia/japan/hokkaido/hokkaido-261227.osm.pbf",
+      "bytes": 190603693,
+      "data_up_to": "2026-12-27T21:21:36Z",
+      "last_modified": "2026-12-28T00:13:51Z",
+      "outline": "https://download.geofabrik.de/asia/japan/hokkaido/hokkaido.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened — listing, outline and first 4,096 PBF bytes anonymously. Full PBF not checked.",
+      "code": null,
+      "members": [
+        "JP-01"
+      ]
+    },
+    {
+      "name": "Tōhoku",
+      "slug": "tohoku",
+      "page_title": "Download OpenStreetMap for Tōhoku region | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/asia/japan/tohoku/index.html",
+      "download_url": "https://download.geofabrik.de/asia/japan/tohoku/tohoku-261227.osm.pbf",
+      "bytes": 315229435,
+      "data_up_to": "2026-12-27T21:21:36Z",
+      "last_modified": "2026-12-28T00:13:18Z",
+      "outline": "https://download.geofabrik.de/asia/japan/tohoku/tohoku.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened — listing, outline and first 4,096 PBF bytes anonymously. Full PBF not checked.",
+      "code": null,
+      "members": [
+        "JP-02",
+        "JP-03",
+        "JP-04",
+        "JP-05",
+        "JP-06",
+        "JP-07"
+      ]
+    },
+    {
+      "name": "Kantō",
+      "slug": "kanto",
+      "page_title": "Download OpenStreetMap for Kantō region | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/asia/japan/kanto/index.html",
+      "download_url": "https://download.geofabrik.de/asia/japan/kanto/kanto-261227.osm.pbf",
+      "bytes": 534088097,
+      "data_up_to": "2026-12-27T21:21:36Z",
+      "last_modified": "2026-12-28T00:14:22Z",
+      "outline": "https://download.geofabrik.de/asia/japan/kanto/kanto.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened — listing, outline and first 4,096 PBF bytes anonymously. Full PBF not checked.",
+      "code": null,
+      "members": [
+        "JP-08",
+        "JP-09",
+        "JP-10",
+        "JP-11",
+        "JP-12",
+        "JP-13",
+        "JP-14"
+      ]
+    },
+    {
+      "name": "Chūbu",
+      "slug": "chubu",
+      "page_title": "Download OpenStreetMap for Chūbu region | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/asia/japan/chubu/index.html",
+      "download_url": "https://download.geofabrik.de/asia/japan/chubu/chubu-261227.osm.pbf",
+      "bytes": 526524406,
+      "data_up_to": "2026-12-27T21:21:36Z",
+      "last_modified": "2026-12-28T00:13:59Z",
+      "outline": "https://download.geofabrik.de/asia/japan/chubu/chubu.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened — listing, outline and first 4,096 PBF bytes anonymously. Full PBF not checked.",
+      "code": null,
+      "members": [
+        "JP-15",
+        "JP-16",
+        "JP-17",
+        "JP-18",
+        "JP-19",
+        "JP-20",
+        "JP-21",
+        "JP-22",
+        "JP-23"
+      ]
+    },
+    {
+      "name": "Kansai",
+      "slug": "kansai",
+      "page_title": "Download OpenStreetMap for Kansai region (a.k.a. Kinki region) | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/asia/japan/kansai/index.html",
+      "download_url": "https://download.geofabrik.de/asia/japan/kansai/kansai-261227.osm.pbf",
+      "bytes": 358962739,
+      "data_up_to": "2026-12-27T21:21:36Z",
+      "last_modified": "2026-12-28T00:14:55Z",
+      "outline": "https://download.geofabrik.de/asia/japan/kansai/kansai.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened — listing, outline and first 4,096 PBF bytes anonymously. Full PBF not checked.",
+      "code": null,
+      "members": [
+        "JP-24",
+        "JP-25",
+        "JP-26",
+        "JP-27",
+        "JP-28",
+        "JP-29",
+        "JP-30"
+      ]
+    },
+    {
+      "name": "Chūgoku",
+      "slug": "chugoku",
+      "page_title": "Download OpenStreetMap for Chūgoku region | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/asia/japan/chugoku/index.html",
+      "download_url": "https://download.geofabrik.de/asia/japan/chugoku/chugoku-261227.osm.pbf",
+      "bytes": 240209678,
+      "data_up_to": "2026-12-27T21:21:36Z",
+      "last_modified": "2026-12-28T00:13:35Z",
+      "outline": "https://download.geofabrik.de/asia/japan/chugoku/chugoku.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened — listing, outline and first 4,096 PBF bytes anonymously. Full PBF not checked.",
+      "code": null,
+      "members": [
+        "JP-31",
+        "JP-32",
+        "JP-33",
+        "JP-34",
+        "JP-35"
+      ]
+    },
+    {
+      "name": "Shikoku",
+      "slug": "shikoku",
+      "page_title": "Download OpenStreetMap for Shikoku | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/asia/japan/shikoku/index.html",
+      "download_url": "https://download.geofabrik.de/asia/japan/shikoku/shikoku-261227.osm.pbf",
+      "bytes": 93630968,
+      "data_up_to": "2026-12-27T21:21:36Z",
+      "last_modified": "2026-12-28T00:14:31Z",
+      "outline": "https://download.geofabrik.de/asia/japan/shikoku/shikoku.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened — listing, outline and full PBF anonymously. Parsed with pyosmium.",
+      "sha256": "77e17daa7cfae679b4039a9a380349264bcf10ec799fa480ac9d4dc95eb90cf1",
+      "code": null,
+      "members": [
+        "JP-36",
+        "JP-37",
+        "JP-38",
+        "JP-39"
+      ]
+    },
+    {
+      "name": "Kyūshū",
+      "slug": "kyushu",
+      "page_title": "Download OpenStreetMap for Kyūshū | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/asia/japan/kyushu/index.html",
+      "download_url": "https://download.geofabrik.de/asia/japan/kyushu/kyushu-261227.osm.pbf",
+      "bytes": 321015138,
+      "data_up_to": "2026-12-27T21:21:36Z",
+      "last_modified": "2026-12-28T00:14:26Z",
+      "outline": "https://download.geofabrik.de/asia/japan/kyushu/kyushu.geojson",
+      "licence": "ODbL-1.0",
+      "verified": "opened — listing, outline and first 4,096 PBF bytes anonymously. Full PBF not checked.",
+      "code": null,
+      "members": [
+        "JP-40",
+        "JP-41",
+        "JP-42",
+        "JP-43",
+        "JP-44",
+        "JP-45",
+        "JP-46",
+        "JP-47"
+      ]
+    }
+  ],
+  "boundary_notes": [
+    "All 47 padded boxes intersect at least one other prefecture polygon. The median rises from 4 to 6 other prefectures after padding. Count distinct other prefectures, including boundary touches.",
+    "Group assignment uses the Geofabrik outline covering a point on the largest N03 component by planar area. For this test union the three Kantō polygon members because GEOS reports nested shells. Counts outside use one point on surface per polygon, never proof of full coverage.",
+    "1,435 JP-01 and 54 JP-32 polygon samples miss the assigned extract and the Japan outline. One JP-33 sample falls in Kansai instead of Chūgoku. Keep input provenance and flag mismatches. No sovereignty or labelling decision.",
+    "JP-13 includes Ogasawara, Minamitorishima and Okinotorishima. JP-47 extends to Yonaguni. Preserve disconnected components such as Kitayama in JP-30.",
+    "GSI row counts use prefecture name prefixes, independently per file. Preserve both designations and all hazard or eligibility fields. The records can be incomplete or out of date. Confirm current details with municipalities and convey all GSI cautions."
+  ],
+  "regions": [
+    {
+      "code": "JP-01",
+      "name": "Hokkaido",
+      "name_ja": "北海道",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "01",
+      "polygons_in_source": 9362,
+      "bbox": {
+        "west": 139.333960169026682,
+        "south": 41.351645558995415,
+        "east": 148.894403190854632,
+        "north": 45.557243413952449
+      },
+      "bbox_with_margin": {
+        "west": 139.18,
+        "south": 41.2,
+        "east": 149.05,
+        "north": 45.71
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-02"
+      ],
+      "osm_extract": "hokkaido",
+      "polygon_samples_outside_extract": 1435,
+      "gsi_rows": {
+        "emergency_places": 7440,
+        "temporary_shelters": 5723
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-02",
+      "name": "Aomori",
+      "name_ja": "青森県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "02",
+      "polygons_in_source": 2259,
+      "bbox": {
+        "west": 139.49741871560127,
+        "south": 40.21770705373757,
+        "east": 141.682865615655714,
+        "north": 41.556167865154919
+      },
+      "bbox_with_margin": {
+        "west": 139.34,
+        "south": 40.06,
+        "east": 141.84,
+        "north": 41.71
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-01",
+        "JP-03",
+        "JP-05"
+      ],
+      "osm_extract": "tohoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2370,
+        "temporary_shelters": 2072
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-03",
+      "name": "Iwate",
+      "name_ja": "岩手県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "03",
+      "polygons_in_source": 8190,
+      "bbox": {
+        "west": 140.653124811860607,
+        "south": 38.747651387201813,
+        "east": 142.072480947138047,
+        "north": 40.450255603713174
+      },
+      "bbox_with_margin": {
+        "west": 140.5,
+        "south": 38.59,
+        "east": 142.23,
+        "north": 40.61
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-02",
+        "JP-04",
+        "JP-05",
+        "JP-06"
+      ],
+      "osm_extract": "tohoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2626,
+        "temporary_shelters": 1655
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-04",
+      "name": "Miyagi",
+      "name_ja": "宮城県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "04",
+      "polygons_in_source": 8297,
+      "bbox": {
+        "west": 140.274889221860121,
+        "south": 37.773247919356038,
+        "east": 141.677283825887912,
+        "north": 39.002761721276443
+      },
+      "bbox_with_margin": {
+        "west": 140.12,
+        "south": 37.62,
+        "east": 141.83,
+        "north": 39.16
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-03",
+        "JP-05",
+        "JP-06",
+        "JP-07"
+      ],
+      "osm_extract": "tohoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2439,
+        "temporary_shelters": 1706
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-05",
+      "name": "Akita",
+      "name_ja": "秋田県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "05",
+      "polygons_in_source": 2434,
+      "bbox": {
+        "west": 139.691704553322552,
+        "south": 38.87301335957892,
+        "east": 140.995432282873594,
+        "north": 40.511116531602681
+      },
+      "bbox_with_margin": {
+        "west": 139.54,
+        "south": 38.72,
+        "east": 141.15,
+        "north": 40.67
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-02",
+        "JP-03",
+        "JP-04",
+        "JP-06"
+      ],
+      "osm_extract": "tohoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2073,
+        "temporary_shelters": 1265
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-06",
+      "name": "Yamagata",
+      "name_ja": "山形県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "06",
+      "polygons_in_source": 645,
+      "bbox": {
+        "west": 139.52001786023618,
+        "south": 37.733826802065323,
+        "east": 140.646495421626469,
+        "north": 39.215507135046323
+      },
+      "bbox_with_margin": {
+        "west": 139.37,
+        "south": 37.58,
+        "east": 140.8,
+        "north": 39.37
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-03",
+        "JP-04",
+        "JP-05",
+        "JP-07",
+        "JP-15"
+      ],
+      "osm_extract": "tohoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2724,
+        "temporary_shelters": 1147
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-07",
+      "name": "Fukushima",
+      "name_ja": "福島県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "07",
+      "polygons_in_source": 163,
+      "bbox": {
+        "west": 139.164753280939181,
+        "south": 36.791315359716123,
+        "east": 141.046111568594029,
+        "north": 37.976644413708755
+      },
+      "bbox_with_margin": {
+        "west": 139.01,
+        "south": 36.64,
+        "east": 141.2,
+        "north": 38.13
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-04",
+        "JP-06",
+        "JP-08",
+        "JP-09",
+        "JP-10",
+        "JP-15"
+      ],
+      "osm_extract": "tohoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2525,
+        "temporary_shelters": 2459
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-08",
+      "name": "Ibaraki",
+      "name_ja": "茨城県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "08",
+      "polygons_in_source": 168,
+      "bbox": {
+        "west": 139.687697173385914,
+        "south": 35.739135531979286,
+        "east": 140.851974384310438,
+        "north": 36.945298999948932
+      },
+      "bbox_with_margin": {
+        "west": 139.53,
+        "south": 35.58,
+        "east": 141.01,
+        "north": 37.1
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-07",
+        "JP-09",
+        "JP-10",
+        "JP-11",
+        "JP-12",
+        "JP-13",
+        "JP-14"
+      ],
+      "osm_extract": "kanto",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1997,
+        "temporary_shelters": 1641
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-09",
+      "name": "Tochigi",
+      "name_ja": "栃木県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "09",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 139.326566057377704,
+        "south": 36.199681333027172,
+        "east": 140.292259610992346,
+        "north": 37.155062386819736
+      },
+      "bbox_with_margin": {
+        "west": 139.17,
+        "south": 36.04,
+        "east": 140.45,
+        "north": 37.31
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-07",
+        "JP-08",
+        "JP-10",
+        "JP-11",
+        "JP-12",
+        "JP-15"
+      ],
+      "osm_extract": "kanto",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1228,
+        "temporary_shelters": 1290
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-10",
+      "name": "Gunma",
+      "name_ja": "群馬県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "10",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 138.397026070197057,
+        "south": 35.985333000017988,
+        "east": 139.669949947632063,
+        "north": 37.058626350825477
+      },
+      "bbox_with_margin": {
+        "west": 138.24,
+        "south": 35.83,
+        "east": 139.82,
+        "north": 37.21
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-07",
+        "JP-08",
+        "JP-09",
+        "JP-11",
+        "JP-12",
+        "JP-13",
+        "JP-15",
+        "JP-19",
+        "JP-20"
+      ],
+      "osm_extract": "kanto",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1752,
+        "temporary_shelters": 1676
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-11",
+      "name": "Saitama",
+      "name_ja": "埼玉県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "11",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 138.711360467111945,
+        "south": 35.753384108090188,
+        "east": 139.900338690278431,
+        "north": 36.283411170689021
+      },
+      "bbox_with_margin": {
+        "west": 138.56,
+        "south": 35.6,
+        "east": 140.06,
+        "north": 36.44
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-08",
+        "JP-09",
+        "JP-10",
+        "JP-12",
+        "JP-13",
+        "JP-14",
+        "JP-19",
+        "JP-20"
+      ],
+      "osm_extract": "kanto",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2873,
+        "temporary_shelters": 2453
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-12",
+      "name": "Chiba",
+      "name_ja": "千葉県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "12",
+      "polygons_in_source": 2216,
+      "bbox": {
+        "west": 139.739526173993795,
+        "south": 34.89797427938953,
+        "east": 140.88162009129428,
+        "north": 36.104099892196302
+      },
+      "bbox_with_margin": {
+        "west": 139.58,
+        "south": 34.74,
+        "east": 141.04,
+        "north": 36.26
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-08",
+        "JP-09",
+        "JP-10",
+        "JP-11",
+        "JP-13",
+        "JP-14"
+      ],
+      "osm_extract": "kanto",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2926,
+        "temporary_shelters": 2291
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-13",
+      "name": "Tokyo",
+      "name_ja": "東京都",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "13",
+      "polygons_in_source": 6842,
+      "bbox": {
+        "west": 136.069520168820759,
+        "south": 20.422746413816014,
+        "east": 153.986675122858742,
+        "north": 35.898423999567967
+      },
+      "bbox_with_margin": {
+        "west": 135.91,
+        "south": 20.27,
+        "east": 154.14,
+        "north": 36.05
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-08",
+        "JP-10",
+        "JP-11",
+        "JP-12",
+        "JP-14",
+        "JP-18",
+        "JP-19",
+        "JP-20",
+        "JP-21",
+        "JP-22",
+        "JP-23",
+        "JP-24",
+        "JP-25",
+        "JP-26",
+        "JP-29",
+        "JP-30"
+      ],
+      "osm_extract": "kanto",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2271,
+        "temporary_shelters": 3287
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-14",
+      "name": "Kanagawa",
+      "name_ja": "神奈川県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "14",
+      "polygons_in_source": 1182,
+      "bbox": {
+        "west": 138.915767911859689,
+        "south": 35.128492440773584,
+        "east": 139.835841478701354,
+        "north": 35.672896532349114
+      },
+      "bbox_with_margin": {
+        "west": 138.76,
+        "south": 34.97,
+        "east": 139.99,
+        "north": 35.83
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-11",
+        "JP-12",
+        "JP-13",
+        "JP-19",
+        "JP-22"
+      ],
+      "osm_extract": "kanto",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 3345,
+        "temporary_shelters": 1576
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-15",
+      "name": "Niigata",
+      "name_ja": "新潟県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "15",
+      "polygons_in_source": 2659,
+      "bbox": {
+        "west": 137.634983877903665,
+        "south": 36.736528855822087,
+        "east": 139.899904669365014,
+        "north": 38.553583198006208
+      },
+      "bbox_with_margin": {
+        "west": 137.48,
+        "south": 36.58,
+        "east": 140.05,
+        "north": 38.71
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-06",
+        "JP-07",
+        "JP-09",
+        "JP-10",
+        "JP-16",
+        "JP-20"
+      ],
+      "osm_extract": "chubu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2912,
+        "temporary_shelters": 2132
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-16",
+      "name": "Toyama",
+      "name_ja": "富山県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "16",
+      "polygons_in_source": 41,
+      "bbox": {
+        "west": 136.768355616418603,
+        "south": 36.274364026878402,
+        "east": 137.76338622609353,
+        "north": 36.982623685135025
+      },
+      "bbox_with_margin": {
+        "west": 136.61,
+        "south": 36.12,
+        "east": 137.92,
+        "north": 37.14
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-15",
+        "JP-17",
+        "JP-20",
+        "JP-21"
+      ],
+      "osm_extract": "chubu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1437,
+        "temporary_shelters": 1046
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-17",
+      "name": "Ishikawa",
+      "name_ja": "石川県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "17",
+      "polygons_in_source": 2695,
+      "bbox": {
+        "west": 136.242004863633611,
+        "south": 36.067228198222836,
+        "east": 137.363403294226714,
+        "north": 37.857914694107876
+      },
+      "bbox_with_margin": {
+        "west": 136.09,
+        "south": 35.91,
+        "east": 137.52,
+        "north": 38.01
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-16",
+        "JP-18",
+        "JP-20",
+        "JP-21"
+      ],
+      "osm_extract": "chubu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1557,
+        "temporary_shelters": 949
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-18",
+      "name": "Fukui",
+      "name_ja": "福井県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "18",
+      "polygons_in_source": 2999,
+      "bbox": {
+        "west": 135.449339273588635,
+        "south": 35.34367777460966,
+        "east": 136.832362865653749,
+        "north": 36.29683927910952
+      },
+      "bbox_with_margin": {
+        "west": 135.29,
+        "south": 35.19,
+        "east": 136.99,
+        "north": 36.45
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-16",
+        "JP-17",
+        "JP-21",
+        "JP-23",
+        "JP-24",
+        "JP-25",
+        "JP-26"
+      ],
+      "osm_extract": "chubu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1285,
+        "temporary_shelters": 903
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-19",
+      "name": "Yamanashi",
+      "name_ja": "山梨県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "19",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 138.180088586319243,
+        "south": 35.168384441288993,
+        "east": 139.134413670554522,
+        "north": 35.971708414012141
+      },
+      "bbox_with_margin": {
+        "west": 138.03,
+        "south": 35.01,
+        "east": 139.29,
+        "north": 36.13
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-10",
+        "JP-11",
+        "JP-13",
+        "JP-14",
+        "JP-20",
+        "JP-22"
+      ],
+      "osm_extract": "chubu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1051,
+        "temporary_shelters": 865
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-20",
+      "name": "Nagano",
+      "name_ja": "長野県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "20",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 137.324551750862724,
+        "south": 35.198365721301059,
+        "east": 138.739254331622192,
+        "north": 37.030422532274088
+      },
+      "bbox_with_margin": {
+        "west": 137.17,
+        "south": 35.04,
+        "east": 138.89,
+        "north": 37.19
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-10",
+        "JP-11",
+        "JP-15",
+        "JP-16",
+        "JP-19",
+        "JP-21",
+        "JP-22",
+        "JP-23"
+      ],
+      "osm_extract": "chubu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 3985,
+        "temporary_shelters": 3374
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-21",
+      "name": "Gifu",
+      "name_ja": "岐阜県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "21",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 136.276217056372161,
+        "south": 35.133729080632634,
+        "east": 137.653056835404641,
+        "north": 36.465064603948349
+      },
+      "bbox_with_margin": {
+        "west": 136.12,
+        "south": 34.98,
+        "east": 137.81,
+        "north": 36.62
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-16",
+        "JP-17",
+        "JP-18",
+        "JP-20",
+        "JP-22",
+        "JP-23",
+        "JP-24",
+        "JP-25"
+      ],
+      "osm_extract": "chubu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 3196,
+        "temporary_shelters": 1975
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-22",
+      "name": "Shizuoka",
+      "name_ja": "静岡県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "22",
+      "polygons_in_source": 1781,
+      "bbox": {
+        "west": 137.474106938684372,
+        "south": 34.572135828605667,
+        "east": 139.17655861219032,
+        "north": 35.64595650498876
+      },
+      "bbox_with_margin": {
+        "west": 137.32,
+        "south": 34.42,
+        "east": 139.33,
+        "north": 35.8
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-11",
+        "JP-13",
+        "JP-14",
+        "JP-19",
+        "JP-20",
+        "JP-21",
+        "JP-23"
+      ],
+      "osm_extract": "chubu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2888,
+        "temporary_shelters": 1721
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-23",
+      "name": "Aichi",
+      "name_ja": "愛知県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "23",
+      "polygons_in_source": 965,
+      "bbox": {
+        "west": 136.67103325627977,
+        "south": 34.573540279160625,
+        "east": 137.838115667604029,
+        "north": 35.424788252276073
+      },
+      "bbox_with_margin": {
+        "west": 136.52,
+        "south": 34.42,
+        "east": 137.99,
+        "north": 35.58
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-20",
+        "JP-21",
+        "JP-22",
+        "JP-24"
+      ],
+      "osm_extract": "chubu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 5821,
+        "temporary_shelters": 3129
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-24",
+      "name": "Mie",
+      "name_ja": "三重県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "24",
+      "polygons_in_source": 7491,
+      "bbox": {
+        "west": 135.853184163218657,
+        "south": 33.722858054255823,
+        "east": 136.990083696205716,
+        "north": 35.257648467602735
+      },
+      "bbox_with_margin": {
+        "west": 135.7,
+        "south": 33.57,
+        "east": 137.15,
+        "north": 35.41
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-18",
+        "JP-21",
+        "JP-23",
+        "JP-25",
+        "JP-26",
+        "JP-27",
+        "JP-29",
+        "JP-30"
+      ],
+      "osm_extract": "kansai",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 3786,
+        "temporary_shelters": 1684
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-25",
+      "name": "Shiga",
+      "name_ja": "滋賀県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "25",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 135.763732477172198,
+        "south": 34.790570829380329,
+        "east": 136.455038340147325,
+        "north": 35.703737306131814
+      },
+      "bbox_with_margin": {
+        "west": 135.61,
+        "south": 34.64,
+        "east": 136.61,
+        "north": 35.86
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-18",
+        "JP-21",
+        "JP-24",
+        "JP-26",
+        "JP-27",
+        "JP-29"
+      ],
+      "osm_extract": "kansai",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 970,
+        "temporary_shelters": 992
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-26",
+      "name": "Kyoto",
+      "name_ja": "京都府",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "26",
+      "polygons_in_source": 955,
+      "bbox": {
+        "west": 134.853726666852253,
+        "south": 34.705753613338629,
+        "east": 136.055476394420111,
+        "north": 35.779258251766976
+      },
+      "bbox_with_margin": {
+        "west": 134.7,
+        "south": 34.55,
+        "east": 136.21,
+        "north": 35.93
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-18",
+        "JP-24",
+        "JP-25",
+        "JP-27",
+        "JP-28",
+        "JP-29"
+      ],
+      "osm_extract": "kansai",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1454,
+        "temporary_shelters": 1235
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-27",
+      "name": "Osaka",
+      "name_ja": "大阪府",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "27",
+      "polygons_in_source": 66,
+      "bbox": {
+        "west": 135.091298053662285,
+        "south": 34.271820829068076,
+        "east": 135.746603061382189,
+        "north": 35.051292774741796
+      },
+      "bbox_with_margin": {
+        "west": 134.94,
+        "south": 34.12,
+        "east": 135.9,
+        "north": 35.21
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-25",
+        "JP-26",
+        "JP-28",
+        "JP-29",
+        "JP-30"
+      ],
+      "osm_extract": "kansai",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 5671,
+        "temporary_shelters": 2994
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-28",
+      "name": "Hyogo",
+      "name_ja": "兵庫県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "28",
+      "polygons_in_source": 2114,
+      "bbox": {
+        "west": 134.252737781623409,
+        "south": 34.155155333252083,
+        "east": 135.468594449274519,
+        "north": 35.67482294582237
+      },
+      "bbox_with_margin": {
+        "west": 134.1,
+        "south": 34.0,
+        "east": 135.62,
+        "north": 35.83
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-18",
+        "JP-26",
+        "JP-27",
+        "JP-29",
+        "JP-30",
+        "JP-31",
+        "JP-33",
+        "JP-36",
+        "JP-37"
+      ],
+      "osm_extract": "kansai",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 3671,
+        "temporary_shelters": 3019
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-29",
+      "name": "Nara",
+      "name_ja": "奈良県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "29",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 135.539681673370637,
+        "south": 33.858956386827856,
+        "east": 136.229863605920741,
+        "north": 34.781355828908431
+      },
+      "bbox_with_margin": {
+        "west": 135.38,
+        "south": 33.7,
+        "east": 136.38,
+        "north": 34.94
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-24",
+        "JP-25",
+        "JP-26",
+        "JP-27",
+        "JP-28",
+        "JP-30"
+      ],
+      "osm_extract": "kansai",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1228,
+        "temporary_shelters": 1072
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-30",
+      "name": "Wakayama",
+      "name_ja": "和歌山県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "30",
+      "polygons_in_source": 4071,
+      "bbox": {
+        "west": 134.998544994156191,
+        "south": 33.432598630822213,
+        "east": 136.013472218268362,
+        "north": 34.3844824945715
+      },
+      "bbox_with_margin": {
+        "west": 134.84,
+        "south": 33.28,
+        "east": 136.17,
+        "north": 34.54
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-24",
+        "JP-27",
+        "JP-28",
+        "JP-29"
+      ],
+      "osm_extract": "kansai",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2696,
+        "temporary_shelters": 1671
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-31",
+      "name": "Tottori",
+      "name_ja": "鳥取県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "31",
+      "polygons_in_source": 706,
+      "bbox": {
+        "west": 133.135879170087719,
+        "south": 35.057678332688965,
+        "east": 134.515408054238378,
+        "north": 35.614584730101285
+      },
+      "bbox_with_margin": {
+        "west": 132.98,
+        "south": 34.9,
+        "east": 134.67,
+        "north": 35.77
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-28",
+        "JP-32",
+        "JP-33",
+        "JP-34"
+      ],
+      "osm_extract": "chugoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1535,
+        "temporary_shelters": 598
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-32",
+      "name": "Shimane",
+      "name_ja": "島根県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "32",
+      "polygons_in_source": 3649,
+      "bbox": {
+        "west": 131.667911115105994,
+        "south": 34.302438613251468,
+        "east": 133.390663061051441,
+        "north": 37.247772170948963
+      },
+      "bbox_with_margin": {
+        "west": 131.51,
+        "south": 34.15,
+        "east": 133.55,
+        "north": 37.4
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-31",
+        "JP-33",
+        "JP-34",
+        "JP-35",
+        "JP-37",
+        "JP-38"
+      ],
+      "osm_extract": "chugoku",
+      "polygon_samples_outside_extract": 54,
+      "gsi_rows": {
+        "emergency_places": 1354,
+        "temporary_shelters": 1338
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-33",
+      "name": "Okayama",
+      "name_ja": "岡山県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "33",
+      "polygons_in_source": 377,
+      "bbox": {
+        "west": 133.266793332846078,
+        "south": 34.298403413686628,
+        "east": 134.413161115393223,
+        "north": 35.352900279024709
+      },
+      "bbox_with_margin": {
+        "west": 133.11,
+        "south": 34.14,
+        "east": 134.57,
+        "north": 35.51
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-28",
+        "JP-31",
+        "JP-32",
+        "JP-34",
+        "JP-36",
+        "JP-37",
+        "JP-38"
+      ],
+      "osm_extract": "chugoku",
+      "polygon_samples_outside_extract": 1,
+      "gsi_rows": {
+        "emergency_places": 2620,
+        "temporary_shelters": 1790
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-34",
+      "name": "Hiroshima",
+      "name_ja": "広島県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "34",
+      "polygons_in_source": 662,
+      "bbox": {
+        "west": 132.036448053734716,
+        "south": 34.027654162409704,
+        "east": 133.470641855237545,
+        "north": 35.105691107858377
+      },
+      "bbox_with_margin": {
+        "west": 131.88,
+        "south": 33.87,
+        "east": 133.63,
+        "north": 35.26
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-31",
+        "JP-32",
+        "JP-33",
+        "JP-35",
+        "JP-37",
+        "JP-38",
+        "JP-39"
+      ],
+      "osm_extract": "chugoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 3138,
+        "temporary_shelters": 2099
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-35",
+      "name": "Yamaguchi",
+      "name_ja": "山口県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "35",
+      "polygons_in_source": 2950,
+      "bbox": {
+        "west": 130.774777781569469,
+        "south": 33.712668891955843,
+        "east": 132.492188054035523,
+        "north": 34.7993977750873
+      },
+      "bbox_with_margin": {
+        "west": 130.62,
+        "south": 33.56,
+        "east": 132.65,
+        "north": 34.95
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-32",
+        "JP-34",
+        "JP-38",
+        "JP-40",
+        "JP-44"
+      ],
+      "osm_extract": "chugoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1721,
+        "temporary_shelters": 1222
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-36",
+      "name": "Tokushima",
+      "name_ja": "徳島県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "36",
+      "polygons_in_source": 3480,
+      "bbox": {
+        "west": 133.660748054179408,
+        "south": 33.538583892232907,
+        "east": 134.822318974840869,
+        "north": 34.252019360205338
+      },
+      "bbox_with_margin": {
+        "west": 133.51,
+        "south": 33.38,
+        "east": 134.98,
+        "north": 34.41
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-28",
+        "JP-33",
+        "JP-37",
+        "JP-38",
+        "JP-39"
+      ],
+      "osm_extract": "shikoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2112,
+        "temporary_shelters": 1095
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-37",
+      "name": "Kagawa",
+      "name_ja": "香川県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "37",
+      "polygons_in_source": 721,
+      "bbox": {
+        "west": 133.446541115280297,
+        "south": 34.012286387207041,
+        "east": 134.447486394281782,
+        "north": 34.564848801930736
+      },
+      "bbox_with_margin": {
+        "west": 133.29,
+        "south": 33.86,
+        "east": 134.6,
+        "north": 34.72
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-28",
+        "JP-33",
+        "JP-34",
+        "JP-36",
+        "JP-38",
+        "JP-39"
+      ],
+      "osm_extract": "shikoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 962,
+        "temporary_shelters": 694
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-38",
+      "name": "Ehime",
+      "name_ja": "愛媛県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "38",
+      "polygons_in_source": 4759,
+      "bbox": {
+        "west": 132.012309312924572,
+        "south": 32.884982775135029,
+        "east": 133.69279749700695,
+        "north": 34.301654495258788
+      },
+      "bbox_with_margin": {
+        "west": 131.86,
+        "south": 32.73,
+        "east": 133.85,
+        "north": 34.46
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-32",
+        "JP-33",
+        "JP-34",
+        "JP-35",
+        "JP-36",
+        "JP-37",
+        "JP-39",
+        "JP-44",
+        "JP-45"
+      ],
+      "osm_extract": "shikoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1973,
+        "temporary_shelters": 2189
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-39",
+      "name": "Kochi",
+      "name_ja": "高知県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "39",
+      "polygons_in_source": 4399,
+      "bbox": {
+        "west": 132.479688326555106,
+        "south": 32.702502224598049,
+        "east": 134.314786809263865,
+        "north": 33.883362774872239
+      },
+      "bbox_with_margin": {
+        "west": 132.32,
+        "south": 32.55,
+        "east": 134.47,
+        "north": 34.04
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-34",
+        "JP-35",
+        "JP-36",
+        "JP-37",
+        "JP-38"
+      ],
+      "osm_extract": "shikoku",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2808,
+        "temporary_shelters": 1887
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-40",
+      "name": "Fukuoka",
+      "name_ja": "福岡県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "40",
+      "polygons_in_source": 2291,
+      "bbox": {
+        "west": 129.981449339015853,
+        "south": 33.00001897279742,
+        "east": 131.190624994447944,
+        "north": 34.250240261079227
+      },
+      "bbox_with_margin": {
+        "west": 129.83,
+        "south": 32.85,
+        "east": 131.35,
+        "north": 34.41
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-35",
+        "JP-41",
+        "JP-42",
+        "JP-43",
+        "JP-44"
+      ],
+      "osm_extract": "kyushu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 3410,
+        "temporary_shelters": 2782
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-41",
+      "name": "Saga",
+      "name_ja": "佐賀県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "41",
+      "polygons_in_source": 296,
+      "bbox": {
+        "west": 129.736811388035221,
+        "south": 32.950484999782987,
+        "east": 130.542127224192086,
+        "north": 33.618993054286079
+      },
+      "bbox_with_margin": {
+        "west": 129.58,
+        "south": 32.8,
+        "east": 130.7,
+        "north": 33.77
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-40",
+        "JP-42",
+        "JP-43"
+      ],
+      "osm_extract": "kyushu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 479,
+        "temporary_shelters": 656
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-42",
+      "name": "Nagasaki",
+      "name_ja": "長崎県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "42",
+      "polygons_in_source": 9193,
+      "bbox": {
+        "west": 128.104490467361188,
+        "south": 31.967113945752033,
+        "east": 130.390345707088727,
+        "north": 34.728601423217185
+      },
+      "bbox_with_margin": {
+        "west": 127.95,
+        "south": 31.81,
+        "east": 130.55,
+        "north": 34.88
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-40",
+        "JP-41",
+        "JP-43",
+        "JP-46"
+      ],
+      "osm_extract": "kyushu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1847,
+        "temporary_shelters": 1437
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-43",
+      "name": "Kumamoto",
+      "name_ja": "熊本県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "43",
+      "polygons_in_source": 1995,
+      "bbox": {
+        "west": 129.938762776181193,
+        "south": 32.094920198108696,
+        "east": 131.329504877048521,
+        "north": 33.195175485560242
+      },
+      "bbox_with_margin": {
+        "west": 129.78,
+        "south": 31.94,
+        "east": 131.48,
+        "north": 33.35
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-40",
+        "JP-41",
+        "JP-42",
+        "JP-44",
+        "JP-45",
+        "JP-46"
+      ],
+      "osm_extract": "kyushu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1731,
+        "temporary_shelters": 1319
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-44",
+      "name": "Oita",
+      "name_ja": "大分県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "44",
+      "polygons_in_source": 2346,
+      "bbox": {
+        "west": 130.824749805359261,
+        "south": 32.714444946177366,
+        "east": 132.177425863113172,
+        "north": 33.7402841617847
+      },
+      "bbox_with_margin": {
+        "west": 130.67,
+        "south": 32.56,
+        "east": 132.33,
+        "north": 33.9
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-35",
+        "JP-38",
+        "JP-40",
+        "JP-43",
+        "JP-45"
+      ],
+      "osm_extract": "kyushu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1872,
+        "temporary_shelters": 1152
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-45",
+      "name": "Miyazaki",
+      "name_ja": "宮崎県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "45",
+      "polygons_in_source": 2793,
+      "bbox": {
+        "west": 130.703376938694873,
+        "south": 31.355819981906677,
+        "east": 131.885707224009252,
+        "north": 32.838979721237195
+      },
+      "bbox_with_margin": {
+        "west": 130.55,
+        "south": 31.2,
+        "east": 132.04,
+        "north": 32.99
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-43",
+        "JP-44",
+        "JP-46"
+      ],
+      "osm_extract": "kyushu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2386,
+        "temporary_shelters": 1343
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-46",
+      "name": "Kagoshima",
+      "name_ja": "鹿児島県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "46",
+      "polygons_in_source": 8975,
+      "bbox": {
+        "west": 128.395366939033124,
+        "south": 27.018678332639013,
+        "east": 131.205447497204318,
+        "north": 32.310598891925395
+      },
+      "bbox_with_margin": {
+        "west": 128.24,
+        "south": 26.86,
+        "east": 131.36,
+        "north": 32.47
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-42",
+        "JP-43",
+        "JP-45",
+        "JP-47"
+      ],
+      "osm_extract": "kyushu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 2488,
+        "temporary_shelters": 2051
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "JP-47",
+      "name": "Okinawa",
+      "name_ja": "沖縄県",
+      "country": "Japan",
+      "country_iso": "JP",
+      "admin_level": "prefecture",
+      "jis_x_0401": "47",
+      "polygons_in_source": 5829,
+      "bbox": {
+        "west": 122.932606367789731,
+        "south": 24.045615829007374,
+        "east": 131.332124889951729,
+        "north": 27.885964441006195
+      },
+      "bbox_with_margin": {
+        "west": 122.78,
+        "south": 23.89,
+        "east": 131.49,
+        "north": 28.04
+      },
+      "bbox_source": {
+        "file": "N03-20260101_prefecture.geojson",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2026/N03-20260101_GML.zip",
+        "sha256": "ec0ce93b4adf3f4bc0158bc4bae08fc0f84b85e71e4233764a9225d769c5e93a",
+        "licence": "KSJ-CC-BY-4.0",
+        "verified": "opened"
+      },
+      "other_prefectures_intersecting_margin_box": [
+        "JP-46"
+      ],
+      "osm_extract": "kyushu",
+      "polygon_samples_outside_extract": 0,
+      "gsi_rows": {
+        "emergency_places": 1380,
+        "temporary_shelters": 839
+      },
+      "layers": "country_layers"
+    }
+  ],
+  "trial_build": {
+    "code": "JP-37",
+    "name": "Kagawa",
+    "verified": "opened — scratch measurement only, no packaged map or runtime test.",
+    "input": "https://download.geofabrik.de/asia/japan/shikoku/shikoku-261227.osm.pbf",
+    "sha256": "77e17daa7cfae679b4039a9a380349264bcf10ec799fa480ac9d4dc95eb90cf1",
+    "tool": "tools/build_places_region.py at a6f85ba",
+    "method": "Ran the unmodified builder over the complete Shikoku PBF with --region Shikoku. Counted stored rows. A separate local probe copied rows covered by any JP-37 polygon, in id order, into the same empty schemas and rebuilt place_fts. Detail text still says Shikoku.",
+    "shikoku": {
+      "places": 8491,
+      "poi": 10341,
+      "places_bytes": 1732608,
+      "national_bytes": 1290240,
+      "raw_shelter_objects": 820,
+      "public_transport_shelter_objects": 83,
+      "defibrillator_nodes": 19
+    },
+    "padded_bbox_only": {
+      "places": 3022,
+      "poi": 4841
+    },
+    "polygon_sample": {
+      "places": 1344,
+      "poi": 2723,
+      "places_bytes": 311296,
+      "national_bytes": 339968
+    },
+    "scope": "Only places and ordinary POIs. Audit unmatched rows and keep OSM-derived data and third-party datasets separate. No address index, live status, terrain or complete base map."
+  }
+}

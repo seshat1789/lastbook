@@ -1,0 +1,1259 @@
+{
+  "about": "Detailed maps for Finland. Propose a single FI map including Åland. Keep all 19 regional extents for smaller builds. Discussion companion to docs/REGIONS-FI.md. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Anonymous publisher pages, legal texts, metadata, API responses and downloads. 'opened' applies to the material actually read, including specified byte ranges. 'search only' would mean snippets only (none relied on). 'not checked' identifies unavailable or untested material. Measurements are of the named snapshots, not installed map coverage.",
+  "codes": {
+    "proposal": "FI is the country. FI-01 through FI-19 are ISO 3166-2:FI region codes. Preserve the leading zero. Use the existing eu-fi packaging key for the country.",
+    "why": "No matches for FI, AX, the 19 numeric suffixes or the 19 full codes in either engine/address_search.py STATE_CODES or packaging/state_maps.py NAMES (52 each, a6f85ba). Address index IDs and carry-over filenames still require two uppercase letters. FI fits, FI-01 does not.",
+    "verified": "opened ISO 3166-2 Newsletter II-3 p. 23 (via web reader, plain GET 403) and PCGN Finland pp. 4–5. Current ISO Online Browsing Platform not checked (403). Use Statistics Finland 2026 labels, including Satakunta in Swedish.",
+    "iso_url": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf",
+    "cross_check": "https://assets.publishing.service.gov.uk/media/6672f206f92bc4be25da7e7f/Finland_Toponymic_Factfile.pdf",
+    "current_iso_url": "https://www.iso.org/obp/ui/#iso:code:3166:FI",
+    "classification": "https://stat.fi/en/luokitukset/maakunta/maakunta_1_20260101",
+    "other_codes": "Use the explicit maakunta mapping in regions. Statistics Finland 01 is Uusimaa, 21 is Åland. AX is Åland's ISO 3166-1 alpha-2 code. Include it once as FI-01.",
+    "ax_source": {
+      "url": "https://en.wikipedia.org/wiki/ISO_3166-2%3AFI",
+      "verified": "opened, secondary listing"
+    },
+    "packaging": {
+      "id": "eu-fi",
+      "file": "packaging/europe-countries.json",
+      "box": [
+        19.0243,
+        59.2878,
+        31.6159,
+        70.0996
+      ],
+      "published": false,
+      "notes": "Geofabrik extract envelope before padding. packaging/country-publication.json has no opt-ins at a6f85ba."
+    }
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID component today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (national.sqlite)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "CC-BY-4.0-StatFin": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "share_alike": false,
+      "conditions": "Keep supplied credits, copyright, licence and disclaimer notices and source links. Identify modifications, including clipping and reprojection.",
+      "terms": "https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use",
+      "attribution": "Source: Statistics Finland",
+      "additional_credit": "National Land Survey of Finland",
+      "verified": "opened Terms of Use and Municipality-based statistical units. Credit NLS for the underlying divisions. Include product, retrieval date and changes."
+    },
+    "CC-BY-4.0-MML": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "share_alike": false,
+      "conditions": "Keep supplied credits, copyright, licence and disclaimer notices and source links. Identify modifications, including clipping and reprojection.",
+      "terms": "https://www.maanmittauslaitos.fi/en/opendata-licence-cc40",
+      "attribution": "contains data from the National Land Survey of Finland Topographic Database 06/2014",
+      "verified": "opened National Land Survey open data Attribution CC 4.0 licence. Publisher example only. Replace product and delivery month/year with those actually supplied for each dataset. Keep municipal input, SYKE and Finnish Transport Infrastructure Agency route and SYKE depth contour notices where applicable."
+    },
+    "CC-BY-4.0-Syke": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "share_alike": false,
+      "conditions": "Keep supplied credits, copyright, licence and disclaimer notices and source links. Identify modifications, including clipping and reprojection.",
+      "terms": "https://www.syke.fi/fi/ymparistotieto/kayttolupa-ja-vastuut",
+      "attribution": "Lähde: Syke Ryhti",
+      "verified": "opened Käyttölupa ja vastuut and individual metadata. Include the dataset name with each credit. Only the open subset of Ryhti is covered. Preserve the Copernicus notice for CORINE. Main example for Ryhti only. Use dataset_attributions for the other products.",
+      "dataset_attributions": {
+        "Ranta10": "Rantaviiva10-aineisto, Lähde: Syke, MML",
+        "Uomaverkosto": "Uomaverkosto, Lähde: Syke",
+        "Flood hazard zones, basic scenarios": "Lähde: Syke ja Elinvoimakeskukset",
+        "Corine maanpeite 2024 (national raster)": "Lähde: Syke (osittain Luke, Ruokavirasto, Väylävirasto, DVV, EU, MML Maastotietokanta 01/2024).",
+        "Copernicus": "Copyright Copernicus Programme.",
+        "Ryhti": "Lähde: Syke Ryhti"
+      }
+    },
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "terms": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "conditions": "Display the credit and identify the ODbL. Carry attribution and licence text or URL in the database. For public derivative databases, apply share-alike and offer the database or complete changes under sections 4.4 and 4.6.",
+      "verified": "opened licence, Copyright and License and OSMF attribution guidelines. geoBoundaries identifies ODbL for the ADM0 check."
+    },
+    "not-specified": {
+      "name": "No open redistribution licence verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened restrictions on both dam products and Defi.fi. Not usable as found."
+    },
+    "MML-1.0": {
+      "name": "Maanmittauslaitoksen avoimen tietoaineiston lisenssi - versio 1.0 - 1.5.2012",
+      "url": "https://www.maanmittauslaitos.fi/avoindata-lisenssi-versio1",
+      "share_alike": false,
+      "attribution": "sisältää Maanmittauslaitoksen Maastotietokannan 06/2012 aineistoa",
+      "verified": "opened legacy source linked by Ranta10. Example only. Acquisition through 15 January 2015. Pass on the licence link and credit requirements, substituting actual product and delivery date. Confirm applicability before using Ranta10."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Elevation model 10 m",
+        "publisher": "National Land Survey of Finland (MML)",
+        "url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-10-m",
+        "licence": "CC-BY-4.0-MML",
+        "role": "primary",
+        "process": "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/korkeusmalli_10m_karttalehti",
+        "verified": "opened product and licence. Email order or free key, HTTP 401 without it. Payload not checked.",
+        "notes": "Nationwide ground heights, ETRS-TM35FIN, N2000. Resample to terrain tiles. For all MML products see mml_access."
+      },
+      {
+        "dataset": "Elevation model 2 m",
+        "publisher": "National Land Survey of Finland (MML)",
+        "url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-2-m",
+        "licence": "CC-BY-4.0-MML",
+        "role": "optional detail",
+        "process": "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/korkeusmalli_2m_karttalehti",
+        "verified": "opened product and licence. Email order or free key, HTTP 401 without it. Payload not checked.",
+        "notes": "Gaps on the eastern border and in the outer archipelago."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OpenStreetMap water areas and waterways",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/finland/finland-261201.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "base map",
+        "verified": "opened dated public PBF, anonymous",
+        "notes": "No implication of potability."
+      },
+      {
+        "dataset": "Ranta10 - rantaviiva 1:10 000",
+        "publisher": "Finnish Environment Institute (Syke)",
+        "url": "https://metatieto.ymparisto.fi/geonetwork/srv/api/records/%7BC40D8B4A-DC66-4822-AF27-7B382D89C8ED%7D",
+        "licence": "CC-BY-4.0-Syke",
+        "role": "lake and river polygons, pending upstream notice check",
+        "downloads": [
+          "https://wwwd3.ymparisto.fi/d3/gis_data/spesific/ranta10jarvet.zip",
+          "https://wwwd3.ymparisto.fi/d3/gis_data/spesific/ranta10joet.zip"
+        ],
+        "verified": "opened metadata, terms and first 65,536 bytes of each ZIP without a key (HTTP 206). Full data not checked.",
+        "notes": "Retain the MML credit. The current record references an older licence for the underlying shorelines. See licence MML-1.0.",
+        "upstream": "MML-1.0"
+      },
+      {
+        "dataset": "Uomaverkosto",
+        "publisher": "Finnish Environment Institute (Syke)",
+        "url": "https://metatieto.ymparisto.fi/geonetwork/srv/api/records/%7BE15CD0B3-3934-4ABC-BF23-A8C622FA6A57%7D",
+        "licence": "CC-BY-4.0-Syke",
+        "role": "network",
+        "downloads": [
+          "https://wwwd3.ymparisto.fi/d3/gis_data/spesific/uomaverkosto.zip"
+        ],
+        "verified": "opened metadata, terms and first 65,536 bytes of each ZIP without a key (HTTP 206). Full data not checked.",
+        "notes": "Includes synthetic lake links. Do not draw those as channels."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OpenStreetMap waterway=dam",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/finland/finland-261201.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "mapped structures only",
+        "verified": "opened dated public PBF, anonymous",
+        "notes": "No guarantee of completeness, condition or hazard class."
+      },
+      {
+        "dataset": "Tulvavaaravyöhykkeet, perusskenaariot / Flood hazard zones, basic scenarios",
+        "publisher": "Finnish Environment Institute (Syke)",
+        "url": "https://metatieto.ymparisto.fi/geonetwork/srv/api/records/%7BD8975CE2-CD68-4A0A-A628-D061BFAD9F2B%7D",
+        "licence": "CC-BY-4.0-Syke",
+        "role": "separate optional risk layer",
+        "downloads": [
+          "https://sykedata.ymparisto.fi/gisdata-1/tulva/tulvavaaravyohykkeet/tulvavaaravyohykkeet_meri.zip",
+          "https://sykedata.ymparisto.fi/gisdata-1/tulva/tulvavaaravyohykkeet/tulvavaaravyohykkeet_vesisto.zip"
+        ],
+        "verified": "opened metadata, terms and first 65,536 bytes of each ZIP without a key (HTTP 206). Full data not checked.",
+        "notes": "Modelled sea and inland flooding. Never turn a hazard polygon into a dam, a building-specific prediction or a live warning.",
+        "catalogue": "https://www.syke.fi/fi/ymparistotieto/ladattavat-paikkatietoaineistot"
+      },
+      {
+        "dataset": "Penkereet ja padot (viivamainen)",
+        "publisher": "Finnish Environment Institute (Syke)",
+        "url": "https://metatieto.ymparisto.fi/geonetwork/srv/api/records/%7BB8F46CEA-3BA7-4F63-A188-A1D06F3355E6%7D",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened terms or access restrictions. No open dataset licence verified.",
+        "notes": "External use requires agreement with Syke and the dam safety authority. Catalogue credit only: Lähde: Syke ja ELY-keskukset"
+      },
+      {
+        "dataset": "Patoturvallisuuden tietoaineisto PATOTURVA",
+        "publisher": "Kainuun ELY-keskus per catalogue, Syke technical support",
+        "url": "https://metatieto.ymparisto.fi/geonetwork/srv/api/records/%7B87FB981C-2691-4503-8A59-BD740ECF38D9%7D",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened terms or access restrictions. No open dataset licence verified.",
+        "notes": "Credentials required. Catalogue credit only: ©Kainuun ELY-keskus"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Corine maanpeite 2024",
+        "publisher": "Finnish Environment Institute (Syke)",
+        "url": "https://metatieto.ymparisto.fi/geonetwork/srv/api/records/%7B65682849-C05E-4E7C-9C1C-1C94378BB166%7D",
+        "licence": "CC-BY-4.0-Syke",
+        "role": "national land cover, 20 m raster",
+        "downloads": [
+          "https://wwwd3.ymparisto.fi/d3/Static_rs/spesific/Clc2024_FI20m.zip"
+        ],
+        "verified": "opened metadata, terms and first 65,536 bytes of each ZIP without a key (HTTP 206). Full data not checked.",
+        "notes": "Read 49 class records from Clc2024_FI20m.tif.vat.dbf. Class 2221 groups fruit trees and berry plantations. No separate vineyard label seen. Do not infer individual crop types."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Topographic Database",
+        "publisher": "National Land Survey of Finland (MML)",
+        "url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/topographic-database",
+        "licence": "CC-BY-4.0-MML",
+        "role": "footprints",
+        "process": "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/maastotietokanta_koko_suomi",
+        "verified": "opened product and licence. Email order or free key, HTTP 401 without it. Payload not checked.",
+        "notes": "Buildings and constructions. Heights and local coverage not checked.",
+        "geopackage": "https://www.maanmittauslaitos.fi/en/geopackage"
+      },
+      {
+        "dataset": "OpenStreetMap buildings and height tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/finland/finland-261201.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "verified": "opened dated public PBF, anonymous",
+        "notes": "Keep source identifiers and do not infer missing heights."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OpenStreetMap named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/finland/finland-261201.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "verified": "opened dated public PBF, anonymous",
+        "notes": "Index local language alternatives separately in a future change."
+      },
+      {
+        "dataset": "Geographical names",
+        "publisher": "National Land Survey of Finland (MML)",
+        "url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/geographic-names",
+        "licence": "CC-BY-4.0-MML",
+        "role": "national gazetteer",
+        "process": "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/nimisto_koko_suomi",
+        "verified": "opened product and licence. Email order or free key, HTTP 401 without it. Payload not checked.",
+        "notes": "Use place name products, not repeated map labels. Finnish, Swedish, Northern Sámi, Inari Sámi and Skolt Sámi."
+      },
+      {
+        "dataset": "Maakunnat 2026 (1:1 000 000)",
+        "publisher": "Statistics Finland",
+        "url": "https://geo.stat.fi/geoserver/tilastointialueet/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=tilastointialueet:maakunta1000k_2026&outputFormat=application/json&srsName=EPSG:4326",
+        "licence": "CC-BY-4.0-StatFin",
+        "role": "regional names and boxes",
+        "verified": "opened full GeoJSON, anonymous"
+      },
+      {
+        "dataset": "Division into administrative areas (vector)",
+        "publisher": "National Land Survey of Finland (MML)",
+        "url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/division-administrative-areas-vector",
+        "licence": "CC-BY-4.0-MML",
+        "role": "administrative comparison",
+        "process": "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/hallinnolliset_aluejaot_vektori_koko_suomi",
+        "verified": "opened product and licence. Email order or free key, HTTP 401 without it. Payload not checked.",
+        "notes": "Includes water, without shorelines. Regional generalisations omit enclaves. Municipal layer retains Hammarland enclave at 1:1,000,000."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OpenStreetMap roads",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/finland/finland-261201.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened dated public PBF, anonymous",
+        "notes": "Use the same Finland snapshot as for places and POIs."
+      },
+      {
+        "dataset": "Topographic Database",
+        "publisher": "National Land Survey of Finland (MML)",
+        "url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/topographic-database",
+        "licence": "CC-BY-4.0-MML",
+        "role": "alternative",
+        "process": "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/maastotietokanta_koko_suomi",
+        "verified": "opened product and licence. Email order or free key, HTTP 401 without it. Payload not checked.",
+        "notes": "Road network with addresses. Separate schema from the new national product."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Rakennetun ympäristön tietojärjestelmän rakennusten osoitetiedot",
+        "publisher": "Finnish Environment Institute (Syke)",
+        "url": "https://metatieto.ymparisto.fi/geonetwork/srv/api/records/%7BDBD610F4-3392-44CD-B601-BAE8FA547A57%7D?language=all",
+        "licence": "CC-BY-4.0-Syke",
+        "role": "primary, open building-linked address points only",
+        "catalogue": "https://avoindata.suomi.fi/data/en_GB/dataset/rakennetun-ympariston-tietojarjestelman-rakennustiedot",
+        "delivery": "https://ryhti.syke.fi/palvelut/palvelut-tiedon-hyodyntajille/",
+        "api_terms": "https://ryhti.syke.fi/palvelut/ohjeet-ryhti-jarjestelman-avoimien-rajapintojen-kayttoon/",
+        "sample": "https://paikkatiedot.ymparisto.fi/geoserver/ryhti_building/ogc/features/v1/collections/open_address/items?f=application%2Fgeo%2Bjson&limit=1",
+        "download": "https://paikkatiedot.ymparisto.fi/geoserver/www/open_address.csv.gz",
+        "verified": "opened daily national CSV.gz without credentials and one OGC feature. Sustained API use requires an application ID. Data dictionaries not checked (503).",
+        "notes": "Historical DVV records feed Ryhti. Quality varies. The coordinates reference buildings. No staircase or apartment field seen in open CSV.",
+        "fields": [
+          "address_fin",
+          "address_swe",
+          "address_name_fin",
+          "address_name_swe",
+          "number_part_of_address_number",
+          "number_part_of_address_number2",
+          "subdivision_letter_of_address_number",
+          "subdivision_letter_of_address_number2",
+          "postal_code",
+          "postal_office_fin",
+          "postal_office_swe",
+          "municipality_number",
+          "X",
+          "Y",
+          "location_srid"
+        ]
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OpenStreetMap amenities and emergency tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/finland/finland-261201.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "verified": "opened dated public PBF, anonymous",
+        "notes": "Use build_places_region.py help classes. No AED class in that tool. Check access and hours before any new layer."
+      },
+      {
+        "dataset": "Tietoa defi.fi-palvelusta – Defi.fi",
+        "publisher": "Suomen Sydänliitto",
+        "url": "https://defi.fi/tietoa-defi-fi-palvelusta/",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened terms or access restrictions. No open dataset licence verified. Device count reported on 28 December 2026.",
+        "notes": "Voluntary register. Text quoting and linking with credit, commercial use prohibited. No licence for bulk reuse of locations verified.",
+        "terms": "https://defi.fi/tietosuojaseloste/",
+        "reported_devices": 12885
+      }
+    ]
+  },
+  "bbox_source": {
+    "dataset": "Maakunnat 2026 (1:1 000 000)",
+    "publisher": "Statistics Finland from National Land Survey of Finland municipal divisions",
+    "url": "https://geo.stat.fi/geoserver/tilastointialueet/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=tilastointialueet:maakunta1000k_2026&outputFormat=application/json&srsName=EPSG:4326",
+    "catalogue": "https://stat.fi/en/services/statistical-data-services/geographic-data/statistical-areas/municipality-based-statistical-units",
+    "metadata": "https://www.paikkatietohakemisto.fi/geonetwork/srv/api/records/b4693808-0f3b-4d5e-b366-c410b680ac19",
+    "capabilities": "https://geo.stat.fi/geoserver/tilastointialueet/wfs?service=WFS&request=GetCapabilities",
+    "licence": "CC-BY-4.0-StatFin",
+    "verified": "opened. Dated WFS layer and series metadata agree on 2026. The English product page still ends at 2025. The layer capabilities link to Paavo in error.",
+    "layer": "tilastointialueet:maakunta1000k_2026",
+    "crs": "EPSG:4326",
+    "order": [
+      "west",
+      "south",
+      "east",
+      "north"
+    ],
+    "response_date_utc": "2026-12-28T20:58:08Z",
+    "features": 19,
+    "polygons": 2981,
+    "bytes": 2291800,
+    "sha256": "8e2fc8bacc21962a238436417081be2baba93dfe0fa5fa9f4070e6b0f13df440",
+    "method": "Hash the HTTP-decoded GeoJSON bytes before parsing. Use extrema over every ring of every polygon, longitude then latitude. Count polygon parts, not holes. For the country aggregate the 19 features without dissolving. Subtract 0.15 from minima and add 0.15 to maxima in decimal degrees, then floor minima and ceil maxima to hundredths.",
+    "cross_check": {
+      "dataset": "geoBoundaries gbOpen FIN ADM0, FIN-ADM0-59408979, 2017",
+      "publisher": "geoBoundaries from OpenStreetMap, Wambacher",
+      "metadata": "https://www.geoboundaries.org/api/current/gbOpen/FIN/ADM0/",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/FIN/ADM0/geoBoundaries-FIN-ADM0.geojson",
+      "licence": "ODbL-1.0",
+      "sha256": "a07badd44708f2253aa8305b57084f31169ed66f911e9cfb2857fa198904cba6",
+      "polygons": 472,
+      "bbox": [
+        19.47125,
+        59.80025,
+        31.586707100000012,
+        70.09229390000004
+      ],
+      "verified": "opened. Comparison only. Western and southern edges differ by about 0.167° and 0.042°. The files have different polygon counts. The cause of the discrepancy was not checked."
+    },
+    "extract_check": {
+      "url": "https://download.geofabrik.de/europe/finland/finland.poly",
+      "bbox": [
+        19.02427,
+        59.28783,
+        31.6159,
+        70.09959
+      ],
+      "verified": "opened Geofabrik clipping polygon. Envelope only, not an administrative boundary."
+    }
+  },
+  "mml_access": {
+    "publisher": "National Land Survey of Finland (MML)",
+    "order": "https://www.maanmittauslaitos.fi/en/e-services/mapsite",
+    "order_instructions": "https://www.maanmittauslaitos.fi/en/e-services/instructions-use-our-services/open-data-file-download-service",
+    "api": "https://www.maanmittauslaitos.fi/paikkatiedon-tiedostopalvelu",
+    "formats": "https://www.maanmittauslaitos.fi/paikkatiedon-tiedostopalvelu/tekninen-kuvaus",
+    "terms": "https://www.maanmittauslaitos.fi/en/terms-of-use-for-the-open-interface",
+    "registration": "https://www.maanmittauslaitos.fi/rajapinnat/api-avaimen-ohje",
+    "verified": "opened. MapSite open-data order without registration, delivery by email link valid 30 days. JavaScript checkout and actual delivery not checked. Automated OGC API Processes needs a free API key via OmaTili. Anonymous GETs returned HTTP 401.",
+    "anonymous_get_401": [
+      "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes",
+      "https://avoin-paikkatieto.maanmittauslaitos.fi/maastotiedot/features/v1/",
+      "https://avoin-karttakuva.maanmittauslaitos.fi/ortokuvat-ja-korkeusmallit/wcs/v2?service=WCS&request=GetCapabilities",
+      "https://avoin-paikkatieto.maanmittauslaitos.fi/geographic-names/features/v1/",
+      "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/korkeusmalli_10m_karttalehti",
+      "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/korkeusmalli_2m_karttalehti",
+      "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/maastotietokanta_koko_suomi",
+      "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/hallinnolliset_aluejaot_vektori_koko_suomi",
+      "https://avoin-paikkatieto.maanmittauslaitos.fi/tiedostopalvelu/ogcproc/v1/processes/nimisto_koko_suomi"
+    ],
+    "transition": {
+      "dataset": "National Topographic database",
+      "url": "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/national-topographic-database",
+      "licence": "CC-BY-4.0-MML",
+      "verified": "opened product description. Production planned for January 2027, transition and delivered files not checked."
+    }
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Finland | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/europe/finland.html",
+    "listing": "https://download.geofabrik.de/europe/finland/index.html",
+    "licence": "ODbL-1.0",
+    "verified": "opened listing and public PBF. No key. No subdivision extracts listed. Taginfo not checked (HTTP 429).",
+    "latest": {
+      "url": "https://download.geofabrik.de/europe/finland/finland-latest.osm.pbf",
+      "resolved": "https://download.geofabrik.de/europe/finland/finland-261227.osm.pbf",
+      "data_up_to": "2026-12-27T21:21:36Z",
+      "bytes": 782110183,
+      "verified": "opened 2,048 bytes, HTTP 206. Total length from Content-Range."
+    },
+    "pilot": {
+      "url": "https://download.geofabrik.de/europe/finland/finland-261201.osm.pbf",
+      "bytes": 779111449,
+      "sha256": "5c54e41cecf624d80cf7f1f88552276d7e7676ffba28515fe2b8d514f496f013",
+      "verified": "opened full file, HTTP 200 on 28 December 2026. A dated snapshot, not the latest."
+    }
+  },
+  "addressing": {
+    "order": "Recipient, then street + house number with any suffix, staircase and apartment, then five-digit postcode and postal town. PL identifies a postal box.",
+    "postal_code": {
+      "format": "Five digits stored as text, including leading zeroes",
+      "example_pattern": "00100 HELSINKI",
+      "source": {
+        "publisher": "Posti",
+        "url": "https://www.posti.fi/postinumeroalueet",
+        "verified": "opened"
+      }
+    },
+    "format_sources": [
+      "https://www.posti.fi/lahettaminen/kirjeet-ja-postikortit/kirjeen-postitusohjeet",
+      "https://www.posti.fi/yrityksille/asiakastuki/ohjeet/kirjeiden-lahettaminen",
+      "https://www.alandpost.ax/en/private/sending/postal-code-search"
+    ],
+    "verified": "opened Posti and Åland Post. The following full unit example illustrates syntax only.",
+    "example": "Mannerheimintie 12 A 5, 00100 Helsinki",
+    "languages": [
+      "fi",
+      "sv",
+      "se",
+      "smn",
+      "sms"
+    ],
+    "municipality_names": "https://geo.stat.fi/geoserver/tilastointialueet/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=tilastointialueet:kunta1000k_2026&outputFormat=application/json&propertyName=kunta,nimi,namn",
+    "language_reference": "https://assets.publishing.service.gov.uk/media/6672f206f92bc4be25da7e7f/Finland_Toponymic_Factfile.pdf",
+    "notes": "Use the supplied street and number components. Preserve subdivision letters and hyphenated values. address_number need not be the house number. Match postal town aliases separately from municipality. Keep Unicode spelling and language tags.",
+    "current_engine": "At a6f85ba the German parser treats 5 as the house in the example and the US parser treats 00100 as the house in 00100 Helsinki. Only us and de-1 norms are searched. A Finnish norm and builder would be new work.",
+    "dvv_retirement": {
+      "url": "https://www.maanmittauslaitos.fi/palvelutiedotteet/muutoksia-inspire-palveluihin-rakennuksista-ja-osoitteista",
+      "verified": "opened MML announcement of DVV INSPIRE WMS/WFS closure for 30 May 2025."
+    },
+    "not_checked": [
+      {
+        "urls": [
+          "https://geoportal.ymparisto.fi/meta/julkinen/dokumentit/Ryhti_rakennustiedot_EN.pdf",
+          "https://geoportal.ymparisto.fi/meta/julkinen/dokumentit/Ryhti_rakennustiedot.pdf"
+        ],
+        "reason": "Ryhti data dictionaries unavailable, HTTP 503."
+      }
+    ]
+  },
+  "emergency_numbers": {
+    "emergency": "112",
+    "mainland": "https://www.suomi.fi/services/112-emergency-number-in-finland-emergency-response-centre-agency-finland/01a571b5-3eb9-4b49-a27e-ec8427737c5b",
+    "aland": "https://www.alandliving.ax/sv/valkomstguide/valkomstguide-inom-utanfor-eu/halsotjanster-sjukvard",
+    "verified": "opened separately. The mainland source explicitly excludes Åland."
+  },
+  "regions": [
+    {
+      "code": "FI-01",
+      "name": "Åland",
+      "name_fi": "Ahvenanmaa",
+      "name_sv": "Åland",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 685,
+      "bbox": {
+        "west": 19.30413386,
+        "south": 59.77020215,
+        "east": 21.24337798,
+        "north": 60.65418889
+      },
+      "bbox_with_margin": {
+        "west": 19.15,
+        "south": 59.62,
+        "east": 21.4,
+        "north": 60.81
+      },
+      "layers": "country_layers",
+      "maakunta": "21",
+      "ryhti_rows": {
+        "assigned": 32621,
+        "other_in_bbox": 1358,
+        "other_in_margin": 13844,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-02",
+      "name": "South Karelia",
+      "name_fi": "Etelä-Karjala",
+      "name_sv": "Södra Karelen",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 27.12106943,
+        "south": 60.66715534,
+        "east": 30.14391463,
+        "north": 61.8643154
+      },
+      "bbox_with_margin": {
+        "west": 26.97,
+        "south": 60.51,
+        "east": 30.3,
+        "north": 62.02
+      },
+      "layers": "country_layers",
+      "maakunta": "09",
+      "ryhti_rows": {
+        "assigned": 119622,
+        "other_in_bbox": 90416,
+        "other_in_margin": 155409,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-03",
+      "name": "South Ostrobothnia",
+      "name_fi": "Etelä-Pohjanmaa",
+      "name_sv": "Södra Österbotten",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 21.52348901,
+        "south": 61.97975961,
+        "east": 24.58430595,
+        "north": 63.49804668
+      },
+      "bbox_with_margin": {
+        "west": 21.37,
+        "south": 61.82,
+        "east": 24.74,
+        "north": 63.65
+      },
+      "layers": "country_layers",
+      "maakunta": "14",
+      "ryhti_rows": {
+        "assigned": 177642,
+        "other_in_bbox": 148130,
+        "other_in_margin": 245639,
+        "own_outside_bbox": 4,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-04",
+      "name": "South Savo",
+      "name_fi": "Etelä-Savo",
+      "name_sv": "Södra Savolax",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 26.22072254,
+        "south": 61.15206131,
+        "east": 29.69682563,
+        "north": 62.53001764
+      },
+      "bbox_with_margin": {
+        "west": 26.07,
+        "south": 61,
+        "east": 29.85,
+        "north": 62.69
+      },
+      "layers": "country_layers",
+      "maakunta": "10",
+      "ryhti_rows": {
+        "assigned": 200709,
+        "other_in_bbox": 138872,
+        "other_in_margin": 290351,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-05",
+      "name": "Kainuu",
+      "name_fi": "Kainuu",
+      "name_sv": "Kajanaland",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 26.74841807,
+        "south": 63.6688115,
+        "east": 30.5535576,
+        "north": 65.52088837
+      },
+      "bbox_with_margin": {
+        "west": 26.59,
+        "south": 63.51,
+        "east": 30.71,
+        "north": 65.68
+      },
+      "layers": "country_layers",
+      "maakunta": "18",
+      "ryhti_rows": {
+        "assigned": 81006,
+        "other_in_bbox": 29102,
+        "other_in_margin": 67681,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-06",
+      "name": "Kanta-Häme",
+      "name_fi": "Kanta-Häme",
+      "name_sv": "Egentliga Tavastland",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 23.13563812,
+        "south": 60.55249151,
+        "east": 25.25986742,
+        "north": 61.32488128
+      },
+      "bbox_with_margin": {
+        "west": 22.98,
+        "south": 60.4,
+        "east": 25.41,
+        "north": 61.48
+      },
+      "layers": "country_layers",
+      "maakunta": "05",
+      "ryhti_rows": {
+        "assigned": 147726,
+        "other_in_bbox": 98251,
+        "other_in_margin": 292711,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-07",
+      "name": "Central Ostrobothnia",
+      "name_fi": "Keski-Pohjanmaa",
+      "name_sv": "Mellersta Österbotten",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 29,
+      "bbox": {
+        "west": 22.7862885,
+        "south": 63.11642953,
+        "east": 25.03631555,
+        "north": 64.0952656
+      },
+      "bbox_with_margin": {
+        "west": 22.63,
+        "south": 62.96,
+        "east": 25.19,
+        "north": 64.25
+      },
+      "layers": "country_layers",
+      "maakunta": "16",
+      "ryhti_rows": {
+        "assigned": 59854,
+        "other_in_bbox": 74117,
+        "other_in_margin": 143855,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-08",
+      "name": "Central Finland",
+      "name_fi": "Keski-Suomi",
+      "name_sv": "Mellersta Finland",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 24.01300321,
+        "south": 61.60844944,
+        "east": 26.77612478,
+        "north": 63.61229325
+      },
+      "bbox_with_margin": {
+        "west": 23.86,
+        "south": 61.45,
+        "east": 26.93,
+        "north": 63.77
+      },
+      "layers": "country_layers",
+      "maakunta": "13",
+      "ryhti_rows": {
+        "assigned": 248018,
+        "other_in_bbox": 123129,
+        "other_in_margin": 241980,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-09",
+      "name": "Kymenlaakso",
+      "name_fi": "Kymenlaakso",
+      "name_sv": "Kymmenedalen",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 123,
+      "bbox": {
+        "west": 26.23445045,
+        "south": 60.25606153,
+        "east": 27.99128251,
+        "north": 61.29257891
+      },
+      "bbox_with_margin": {
+        "west": 26.08,
+        "south": 60.1,
+        "east": 28.15,
+        "north": 61.45
+      },
+      "layers": "country_layers",
+      "maakunta": "08",
+      "ryhti_rows": {
+        "assigned": 122732,
+        "other_in_bbox": 53416,
+        "other_in_margin": 105499,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-10",
+      "name": "Lapland",
+      "name_fi": "Lappi",
+      "name_sv": "Lappland",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 40,
+      "bbox": {
+        "west": 20.55232778,
+        "south": 65.55102024,
+        "east": 30.01704296,
+        "north": 70.09266043
+      },
+      "bbox_with_margin": {
+        "west": 20.4,
+        "south": 65.4,
+        "east": 30.17,
+        "north": 70.25
+      },
+      "layers": "country_layers",
+      "maakunta": "19",
+      "ryhti_rows": {
+        "assigned": 201521,
+        "other_in_bbox": 33278,
+        "other_in_margin": 41080,
+        "own_outside_bbox": 4,
+        "own_outside_margin": 1
+      }
+    },
+    {
+      "code": "FI-11",
+      "name": "Pirkanmaa",
+      "name_fi": "Pirkanmaa",
+      "name_sv": "Birkaland",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 22.43416186,
+        "south": 60.93970585,
+        "east": 25.53522096,
+        "north": 62.49433633
+      },
+      "bbox_with_margin": {
+        "west": 22.28,
+        "south": 60.78,
+        "east": 25.69,
+        "north": 62.65
+      },
+      "layers": "country_layers",
+      "maakunta": "06",
+      "ryhti_rows": {
+        "assigned": 335330,
+        "other_in_bbox": 208196,
+        "other_in_margin": 397910,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-12",
+      "name": "Ostrobothnia",
+      "name_fi": "Pohjanmaa",
+      "name_sv": "Österbotten",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 362,
+      "bbox": {
+        "west": 20.60026798,
+        "south": 61.95383209,
+        "east": 23.74408123,
+        "north": 63.929564
+      },
+      "bbox_with_margin": {
+        "west": 20.45,
+        "south": 61.8,
+        "east": 23.9,
+        "north": 64.08
+      },
+      "layers": "country_layers",
+      "maakunta": "15",
+      "ryhti_rows": {
+        "assigned": 183514,
+        "other_in_bbox": 202604,
+        "other_in_margin": 262711,
+        "own_outside_bbox": 10,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-13",
+      "name": "North Karelia",
+      "name_fi": "Pohjois-Karjala",
+      "name_sv": "Norra Karelen",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 28.24477166,
+        "south": 61.72207283,
+        "east": 31.58670344,
+        "north": 63.88241469
+      },
+      "bbox_with_margin": {
+        "west": 28.09,
+        "south": 61.57,
+        "east": 31.74,
+        "north": 64.04
+      },
+      "layers": "country_layers",
+      "maakunta": "12",
+      "ryhti_rows": {
+        "assigned": 182536,
+        "other_in_bbox": 79778,
+        "other_in_margin": 113887,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-14",
+      "name": "North Ostrobothnia",
+      "name_fi": "Pohjois-Pohjanmaa",
+      "name_sv": "Norra Österbotten",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 52,
+      "bbox": {
+        "west": 23.50408367,
+        "south": 63.42912039,
+        "east": 30.13846542,
+        "north": 66.48585326
+      },
+      "bbox_with_margin": {
+        "west": 23.35,
+        "south": 63.27,
+        "east": 30.29,
+        "north": 66.64
+      },
+      "layers": "country_layers",
+      "maakunta": "17",
+      "ryhti_rows": {
+        "assigned": 300319,
+        "other_in_bbox": 250989,
+        "other_in_margin": 333844,
+        "own_outside_bbox": 1,
+        "own_outside_margin": 1
+      }
+    },
+    {
+      "code": "FI-15",
+      "name": "North Savo",
+      "name_fi": "Pohjois-Savo",
+      "name_sv": "Norra Savolax",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 26.03983779,
+        "south": 61.98775915,
+        "east": 29.09760216,
+        "north": 64.03697385
+      },
+      "bbox_with_margin": {
+        "west": 25.88,
+        "south": 61.83,
+        "east": 29.25,
+        "north": 64.19
+      },
+      "layers": "country_layers",
+      "maakunta": "11",
+      "ryhti_rows": {
+        "assigned": 251686,
+        "other_in_bbox": 101125,
+        "other_in_margin": 194502,
+        "own_outside_bbox": 0,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-16",
+      "name": "Päijät-Häme",
+      "name_fi": "Päijät-Häme",
+      "name_sv": "Päijänne-Tavastland",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 24.85549034,
+        "south": 60.67147628,
+        "east": 26.54496825,
+        "north": 61.8014079
+      },
+      "bbox_with_margin": {
+        "west": 24.7,
+        "south": 60.52,
+        "east": 26.7,
+        "north": 61.96
+      },
+      "layers": "country_layers",
+      "maakunta": "07",
+      "ryhti_rows": {
+        "assigned": 160952,
+        "other_in_bbox": 57373,
+        "other_in_margin": 198539,
+        "own_outside_bbox": 1,
+        "own_outside_margin": 1
+      }
+    },
+    {
+      "code": "FI-17",
+      "name": "Satakunta",
+      "name_fi": "Satakunta",
+      "name_sv": "Satakunta",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 102,
+      "bbox": {
+        "west": 21.32183609,
+        "south": 60.87200577,
+        "east": 23.00623431,
+        "north": 62.31112583
+      },
+      "bbox_with_margin": {
+        "west": 21.17,
+        "south": 60.72,
+        "east": 23.16,
+        "north": 62.47
+      },
+      "layers": "country_layers",
+      "maakunta": "04",
+      "ryhti_rows": {
+        "assigned": 212548,
+        "other_in_bbox": 69214,
+        "other_in_margin": 156711,
+        "own_outside_bbox": 19,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-18",
+      "name": "Uusimaa",
+      "name_fi": "Uusimaa",
+      "name_sv": "Nyland",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 485,
+      "bbox": {
+        "west": 22.80956849,
+        "south": 59.76579587,
+        "east": 26.54429215,
+        "north": 60.84085115
+      },
+      "bbox_with_margin": {
+        "west": 22.65,
+        "south": 59.61,
+        "east": 26.7,
+        "north": 61
+      },
+      "layers": "country_layers",
+      "maakunta": "01",
+      "ryhti_rows": {
+        "assigned": 503816,
+        "other_in_bbox": 151266,
+        "other_in_margin": 297686,
+        "own_outside_bbox": 12,
+        "own_outside_margin": 0
+      }
+    },
+    {
+      "code": "FI-19",
+      "name": "Southwest Finland",
+      "name_fi": "Varsinais-Suomi",
+      "name_sv": "Egentliga Finland",
+      "country": "Finland",
+      "country_iso": "FI",
+      "admin_level": "region",
+      "polygons_in_source": 1093,
+      "bbox": {
+        "west": 21.00297981,
+        "south": 59.75809873,
+        "east": 23.92054909,
+        "north": 61.10143535
+      },
+      "bbox_with_margin": {
+        "west": 20.85,
+        "south": 59.6,
+        "east": 24.08,
+        "north": 61.26
+      },
+      "layers": "country_layers",
+      "maakunta": "02",
+      "ryhti_rows": {
+        "assigned": 361556,
+        "other_in_bbox": 118620,
+        "other_in_margin": 223810,
+        "own_outside_bbox": 1,
+        "own_outside_margin": 0
+      }
+    }
+  ],
+  "country": {
+    "code": "FI",
+    "name": "Finland",
+    "name_fi": "Suomi",
+    "name_sv": "Finland",
+    "country": "Finland",
+    "country_iso": "FI",
+    "admin_level": "country",
+    "polygons_in_source": 2981,
+    "bbox": {
+      "west": 19.30413386,
+      "south": 59.75809873,
+      "east": 31.58670344,
+      "north": 70.09266043
+    },
+    "bbox_with_margin": {
+      "west": 19.15,
+      "south": 59.6,
+      "east": 31.74,
+      "north": 70.25
+    },
+    "layers": "country_layers",
+    "members": [
+      "FI-01",
+      "FI-02",
+      "FI-03",
+      "FI-04",
+      "FI-05",
+      "FI-06",
+      "FI-07",
+      "FI-08",
+      "FI-09",
+      "FI-10",
+      "FI-11",
+      "FI-12",
+      "FI-13",
+      "FI-14",
+      "FI-15",
+      "FI-16",
+      "FI-17",
+      "FI-18",
+      "FI-19"
+    ],
+    "ryhti_rows": {
+      "assigned": 3883708,
+      "own_outside_bbox": 2,
+      "own_outside_margin": 0
+    },
+    "aland": {
+      "url": "https://finland.fi/life-society/aland-islands-to-commence-celebration-of-100-years-of-peaceful-autonomy/",
+      "verified": "opened. Autonomous archipelago. Swedish is its sole official language (PCGN, opened)."
+    }
+  },
+  "ryhti_snapshot": {
+    "url": "https://paikkatiedot.ymparisto.fi/geoserver/www/open_address.csv.gz",
+    "last_modified_utc": "2026-12-28T05:19:01Z",
+    "bytes": 349841398,
+    "sha256": "e52988a1d61b7a1da0e003721f69a4b92783059d0e163f3c2fc38dd3508cead5",
+    "verified": "opened and counted to EOF. Compressed file hash. Counts are CSV rows, not unique buildings or households.",
+    "rows": 3883708,
+    "missing_first_number": 314760,
+    "missing_both_street_names": 139738,
+    "different_fi_sv_street_names": 548977,
+    "swedish_street_only": 46034,
+    "leading_zero_postcode": 466863,
+    "no_postcode": 5,
+    "first_letter": 342446,
+    "second_numeric_part": 21914,
+    "aland_swedish_street_only": 27133,
+    "assignment": {
+      "url": "https://api.stat.fi/classificationservice/open/api/classifications/v2/correspondenceTables/kunta_1_20260101%23maakunta_1_20260101/maps?content=data&meta=min&lang=en&format=json",
+      "catalogue": "https://stat.fi/en/luokitukset/corrmaps/kunta_1_20260101%23maakunta_1_20260101",
+      "licence": "CC-BY-4.0-StatFin",
+      "verified": "opened. Join municipality_number to the 308 entries of the 2026 municipality-to-region correspondence, then crosswalk maakunta to code. Zero unmatched rows."
+    },
+    "overlap": {
+      "method": "For all rows transform X,Y from EPSG:3067 to EPSG:4326 longitude,latitude with pyproj 3.8.0 (always_xy). Inclusive comparisons with each box, irrespective of municipality. 'other' and 'own' use the municipality assignment. Counts before any deduplication.",
+      "regional_bbox_hits": 5912890,
+      "regional_margin_hits": 7661354,
+      "rows_by_number_of_regional_margin_boxes": {
+        "0": 2,
+        "1": 1287301,
+        "2": 1584089,
+        "3": 850689,
+        "4": 154327,
+        "5": 7300
+      },
+      "own_outside_bbox": 52,
+      "own_outside_margin": 3,
+      "notes": "Keep outliers for review. These tests establish neither correct geocoding nor coverage of individual entrances."
+    },
+    "nonempty_name_and_first_number": 3568948,
+    "first_number_zero": 411
+  },
+  "help_points_osm_counts": {
+    "snapshot": "osm_extract.pilot",
+    "verified": "opened. Count of tagged nodes, ways and relations in the whole dated extract, before clipping and deduplication. No measure of actual availability.",
+    "amenity=shelter": 9666,
+    "shelter_type=public_transport (among shelters)": 2472,
+    "shelter_type=lean_to (among shelters)": 3318,
+    "amenity=pharmacy": 788,
+    "amenity=fire_station": 749,
+    "amenity=clinic": 652,
+    "amenity=drinking_water": 540,
+    "waterway=dam": 458,
+    "amenity=ferry_terminal": 452,
+    "amenity=hospital": 318,
+    "emergency=defibrillator": 202,
+    "amenity=police": 125
+  },
+  "pilot": {
+    "region": "FI",
+    "builder": "tools/build_places_region.py",
+    "revision": "a6f85ba650e38e68d003ee96525e3c247a9bf04d",
+    "inputs": [
+      "osm_extract.pilot",
+      "bbox_source"
+    ],
+    "bbox": {
+      "west": 19.15,
+      "south": 59.6,
+      "east": 31.74,
+      "north": 70.25
+    },
+    "region_label": "Finland",
+    "scope": "Offline place finder and help points only. No country pack, new layers, Finnish address search, Setup or publication.",
+    "method": "Local sizing run using osmium 4.4.0. Filtered dated PBF to supported place tags and objects accepted by poi_class, then BackReferenceWriter with relation_depth=1 to retain dependencies. Passed the resulting 36,822,272-byte PBF to the unmodified builder. Counts from SQLite after insertion, not the pre-insert log.",
+    "outputs": {
+      "places.sqlite": {
+        "bytes": 9682944,
+        "place_rows": 57504
+      },
+      "national.sqlite": {
+        "bytes": 2113536,
+        "poi_rows": 20417
+      }
+    },
+    "total_bytes": 11796480,
+    "verified": "opened both SQLite files. quick_check returned ok. Direct run on unfiltered PBF and installed app not checked.",
+    "rerun": {
+      "counts_and_sizes_unchanged": true,
+      "quick_check": "ok for both files before and after the second pass",
+      "place_fts_hits": [
+        "Helsinki",
+        "Inari",
+        "Kökar",
+        "Mariehamn",
+        "Utsjoki",
+        "Hillágurra"
+      ],
+      "place_fts_misses": [
+        "Helsingfors",
+        "Maarianhamina",
+        "Anár",
+        "Aanaar",
+        "Aanar"
+      ]
+    }
+  }
+}

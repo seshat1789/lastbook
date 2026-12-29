@@ -1,0 +1,1678 @@
+{
+  "about": "One detailed map for Taiwan with 22 county and city boxes for comparison. See docs/REGIONS-TW.md. A proposal for discussion only. No code reads this file and nothing here ships. All boxes use bbox_source. Pilot coverage is narrower than the source envelope.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "AI-assisted anonymous reads on 28 December 2026. Opened means the named content was read, search only means a snippet, not checked flags gaps including blocked files. Catalogue, payload and licence checks are separate. The scratch trial produced place and POI tables only.",
+  "codes": {
+    "proposal": "TW for one map. Retain all 22 ISO 3166-2:TW identifiers for filtering or future splits.",
+    "why": "No exact matches in either 52-entry set, STATE_CODES in engine/address_search.py or NAMES in packaging/state_maps.py, for TW, the full codes or any three-letter suffix. Cutting suffixes to two letters gives IL, MI, TN and TX for ILA, MIA, TNN and TXG. Cutting the full IDs gives TW for every unit.",
+    "verified": "opened — Office of the President and two secondary code tables. The iso.org table itself was not checked (HTTP 403). geoBoundaries shapeISO agrees as a set.",
+    "administration": "https://www.president.gov.tw/page/106",
+    "sources": [
+      "https://g3n-data.com/subdivisions/taiwan/",
+      "https://en.wikipedia.org/wiki/ISO_3166-2:TW"
+    ],
+    "iso": "https://www.iso.org/obp/ui/#iso:code:3166:TW",
+    "index_names": "TW fits the current two-letter address-index ID and carry-over filename rules. TW-TPE and the other subdivision IDs do not. This does not register TW in Setup."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover only if adapted)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "OGDL-TW-1.0": {
+      "name": "政府資料開放授權條款－第1版 (Open Government Data License, version 1.0)",
+      "url": "https://data.gov.tw/license",
+      "english": "https://data.gov.tw/en/license",
+      "attribution": "內政部國土測繪中心 2020 直轄市、縣市界線(TWD97經緯度) COUNTY_MOI_1090820\n此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。\n政府資料開放授權條款： https://data.gov.tw/license",
+      "template": "提供機關／單位 [年份] [開放資料釋出名稱與版本號]\n此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。\n政府資料開放授權條款： https://data.gov.tw/license",
+      "conditions": "Use the exhibit for each dataset, replacing the provider, release year, full name and version on line one. Credit derivatives. Rights are void from the start if attribution is omitted. Reproduction, adaptation, redistribution and sublicensing are allowed for any purpose. Respect third-party moral rights. No patents, trademarks or endorsement.",
+      "share_alike": false,
+      "verified": "opened — both languages, §§2–4 and exhibit. Under §4.2 subsequent compliant CC BY 4.0 use satisfies OGDL. No blanket licence for other portal material."
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "source": "https://www.openstreetmap.org/copyright",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "conditions": "State that data are available under ODbL 1.0. Preserve notices, include licence text or URI and provide the machine-readable derivative database or the qualifying alterations under §4.6. Share-alike applies to publicly used derivative databases.",
+      "verified": "opened — OSM copyright page and ODbL §§4.2–4.6"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "conditions": "The quoted credit is for WorldCover maps. Retain supplied credits, source and licence links and indicate changes. For Overture addresses retain each applicable source credit separately.",
+      "verified": "opened — deed, legal code and WorldCover data access page"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30 (COP-DEM-GLO-30-F, free and open)",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "For modified data: \"produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved\". Anyone redistributing must also carry: \"The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30\", and pass these obligations on.",
+      "share_alike": false,
+      "verified": "opened — COP-DEM-GLO-30-F, PDF pp. 22–24, article 6. No endorsement. Pass the notices and duties on.",
+      "original_attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+    },
+    "not-specified": {
+      "name": "No open licence established",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked — no applicable redistribution grant verified. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "2026年版全臺灣20公尺網格數值地形模型DTM資料",
+        "publisher": "地政司 (Department of Land Administration, Ministry of the Interior)",
+        "url": "https://data.gov.tw/dataset/178729",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "national candidate",
+        "notes": "21 county/city links, a schema and a mosaic. No separate Lienchiang entry. TWD97, sheet dates vary. Resolve DTM title versus DSM caption before use.",
+        "download": "https://quality.data.gov.tw/dq_download_csv.php?nid=178729&md5_url=3450cbdb354312d7e1cadf0cf38381db",
+        "access": "opened — anonymous portal CSV. Direct CSV timed out. TGOS archive probes returned 403. Payload, login and key requirement not checked.",
+        "page_title": "2026年版全臺灣20公尺網格數值地形模型DTM資料 ｜ 政府資料開放平臺",
+        "upstream": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/B6219841-E247-4743-958D-77FB61067092/resource/D788C60B-33CB-4A84-A438-EC6E8B7060F1/download"
+      },
+      {
+        "dataset": "內政部20公尺網格數值地形模型資料",
+        "publisher": "地政司 (Department of Land Administration, Ministry of the Interior)",
+        "url": "https://data.gov.tw/dataset/35430",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "earlier index",
+        "notes": "20 local links and a combined file.",
+        "download": "https://quality.data.gov.tw/dq_download_csv.php?nid=35430&md5_url=73f9d59fc53c2631eebd40bf576e8849",
+        "access": "opened — anonymous portal CSV. Direct CSV timed out. TGOS archive probes returned 403. Payload, login and key requirement not checked.",
+        "page_title": "內政部20公尺網格數值地形模型資料 ｜ 政府資料開放平臺",
+        "upstream": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/84CF211B-4788-4FEF-B296-0F292C1DCBB8/resource/279E125C-24C9-41C5-ABE4-B4E8EE506748/download"
+      },
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "ESA / Airbus",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened — AWS listing, licence and TIFF header only",
+        "role": "fallback",
+        "access": "Unsigned HTTP 206. Copernicus Data Space distribution requires registration.",
+        "notes": "GLO-30 Public, 2021 surface model including structures and canopy. Full coverage not checked.",
+        "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_E121_00_DEM/Copernicus_DSM_COG_10_N25_00_E121_00_DEM.tif"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OpenStreetMap — river lines and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/taiwan.html",
+        "download": "https://download.geofabrik.de/asia/taiwan/taiwan-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "verified": "opened — listing, full Taiwan PBF, copyright and licence",
+        "role": "primary",
+        "access": "Anonymous GET. See osm_extract for the pinned file and tag counts.",
+        "notes": "Do not infer potability."
+      },
+      {
+        "dataset": "河川河道",
+        "publisher": "經濟部水利署 (Water Resources Agency, Ministry of Economic Affairs)",
+        "url": "https://data.gov.tw/dataset/25781",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "candidate",
+        "notes": "One pointer row with 統計年度 2000.",
+        "download": "https://quality.data.gov.tw/dq_download_csv.php?nid=25781&md5_url=563762965e380281263c974ff3d76eae",
+        "access": "opened — portal CSV without credentials. Direct CSV, JSON and linked SHP timed out. Geometry and authentication not checked.",
+        "geometry_url": "https://gic.wra.gov.tw/gis/gic/API/Google/DownLoad.aspx?fname=RIVERPOLY&filetype=SHP",
+        "page_title": "河川河道 ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "WFS — EMAP_RIVERA, EMAP_RIVERL, EMAP_WATERA",
+        "publisher": "內政部國土測繪中心 (National Land Surveying and Mapping Center, MOI)",
+        "url": "https://maps.nlsc.gov.tw/S09SOA/pro/Wfs_ajax_main.jsp",
+        "licence": "not-specified",
+        "verified": "opened — service description. Restricted responses not checked.",
+        "role": "not usable as found",
+        "access": "Government application and approval required for these e-Map layers.",
+        "notes": "No verified open licence for these vectors. A public village example is a different layer."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OpenStreetMap — dams and reservoirs",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/taiwan.html",
+        "download": "https://download.geofabrik.de/asia/taiwan/taiwan-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "verified": "opened — listing, full Taiwan PBF, copyright and licence",
+        "role": "primary",
+        "access": "Anonymous GET. See osm_extract for the pinned file and tag counts.",
+        "notes": "Separate barriers from impoundments. No engineering or safety assessment."
+      },
+      {
+        "dataset": "水庫堰壩位置圖",
+        "publisher": "經濟部水利署 (Water Resources Agency, Ministry of Economic Affairs)",
+        "url": "https://data.gov.tw/dataset/25776",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "candidate",
+        "notes": "One pointer row with 建置日期 20200512.",
+        "download": "https://quality.data.gov.tw/dq_download_csv.php?nid=25776&md5_url=9e63b22f77dbf2168baf853293d154b1",
+        "access": "opened — portal CSV without credentials. Direct CSV, JSON and linked SHP timed out. Geometry and authentication not checked.",
+        "geometry_url": "https://gic.wra.gov.tw/gis/gic/API/Google/DownLoad.aspx?fname=SWRESOIR&filetype=SHP",
+        "page_title": "水庫堰壩位置圖 ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "堤防或護岸位置圖",
+        "publisher": "經濟部水利署 (Water Resources Agency, Ministry of Economic Affairs)",
+        "url": "https://data.gov.tw/dataset/129462",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "candidate",
+        "notes": "One pointer row with 更新日期 20200828. Keep levees and revetments distinct from dams.",
+        "download": "https://quality.data.gov.tw/dq_download_csv.php?nid=129462&md5_url=3846744ea5192c63417445d0f3ce2e84",
+        "access": "opened — portal CSV without credentials. Direct CSV, JSON and linked SHP timed out. Geometry and authentication not checked.",
+        "geometry_url": "https://gic.wra.gov.tw/gis/gic/API/Google/DownLoad.aspx?fname=rivdike&filetype=SHP",
+        "page_title": "堤防或護岸位置圖 ｜ 政府資料開放平臺"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 2021 v200, 10 m",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened — DATA | WORLDCOVER, manual p. 15, licence and TIFF header",
+        "role": "land cover only",
+        "access": "Unsigned AWS HTTP 206. Viewer login is separate.",
+        "notes": "Class 40 is annual cropland. Woody crops may be trees or shrubs. Pixel coverage not checked.",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E120_Map.tif",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OpenStreetMap — building outlines and tagged heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/taiwan.html",
+        "download": "https://download.geofabrik.de/asia/taiwan/taiwan-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "verified": "opened — listing, full Taiwan PBF, copyright and licence",
+        "role": "primary",
+        "access": "Anonymous GET. See osm_extract for the pinned file and tag counts.",
+        "notes": "Include usable multipolygons. Height availability is sparse."
+      },
+      {
+        "dataset": "WFS — EMAP_BUILD",
+        "publisher": "內政部國土測繪中心 (National Land Surveying and Mapping Center, MOI)",
+        "url": "https://maps.nlsc.gov.tw/S09SOA/pro/Wfs_ajax_main.jsp",
+        "licence": "not-specified",
+        "verified": "opened — service description. Restricted responses not checked.",
+        "role": "not usable as found",
+        "access": "Government application and approval required for these e-Map layers.",
+        "notes": "No verified open licence for these vectors. A public village example is a different layer."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OpenStreetMap — named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/taiwan.html",
+        "download": "https://download.geofabrik.de/asia/taiwan/taiwan-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "verified": "opened — listing, full Taiwan PBF, copyright and licence",
+        "role": "primary",
+        "access": "Anonymous GET. See osm_extract for the pinned file and tag counts.",
+        "notes": "Keep Traditional Chinese names, town and district qualifiers, romanizations and alternative spellings."
+      },
+      {
+        "dataset": "直轄市、縣市界線(TWD97經緯度)",
+        "publisher": "內政部國土測繪中心 (National Land Surveying and Mapping Center, MOI)",
+        "url": "https://data.gov.tw/dataset/7442",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "boundaries",
+        "notes": "Use bbox_source for version and digest.",
+        "download": "https://maps.nlsc.gov.tw/download/%E7%B8%A3%E5%B8%82%E7%95%8C%E7%B7%9A(TWD97%E7%B6%93%E7%B7%AF%E5%BA%A6).zip",
+        "access": "opened without an account or API key",
+        "page_title": "直轄市、縣市界線(TWD97經緯度) ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "鄉鎮市區界線(TWD97經緯度)",
+        "publisher": "內政部國土測繪中心 (National Land Surveying and Mapping Center, MOI)",
+        "url": "https://data.gov.tw/dataset/7441",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "administrative labels",
+        "notes": "TOWN_MOI_1120317, 368 TOWNCODEs. Exclude the separate Sanhe row from that count.",
+        "download": "https://maps.nlsc.gov.tw/download/%E9%84%89%E9%8E%AE%E5%B8%82%E5%8D%80%E7%95%8C%E7%B7%9A(TWD97%E7%B6%93%E7%B7%AF%E5%BA%A6).zip",
+        "access": "opened — NLSC ZIP without credentials. TGOS ZIP returned 403, contents not checked.",
+        "sha256": "e028e5a750eee48cf7913330655e5e5c5bb1f176868fbd0afdfc661fca60557c",
+        "page_title": "鄉鎮市區界線(TWD97經緯度) ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "村里界圖(TWD97經緯度)",
+        "publisher": "內政部國土測繪中心 (National Land Surveying and Mapping Center, MOI)",
+        "url": "https://data.gov.tw/dataset/7438",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "administrative labels",
+        "notes": "VILLAGE_NLSC_1151126, 7,986 codes, 206 unnamed, plus a separate Sanhe file.",
+        "download": "https://maps.nlsc.gov.tw/download/%E6%9D%91(%E9%87%8C)%E7%95%8C(TWD97%E7%B6%93%E7%B7%AF%E5%BA%A6).zip",
+        "access": "opened — NLSC ZIP without credentials. TGOS ZIP returned 403, contents not checked.",
+        "sha256": "892e12fb56b081fb5463f5c13a6b67ee48d658250b9b877250a5f809bcd9023d",
+        "page_title": "村里界圖(TWD97經緯度) ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "臺灣地區地名資料_聚落類",
+        "publisher": "地政司 (Department of Land Administration, Ministry of the Interior)",
+        "url": "https://data.gov.tw/dataset/53677",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "candidate",
+        "notes": "Catalogue lists names, phonetics, aliases and coordinates.",
+        "download": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/4A5AB0C9-0395-4B04-AE50-02624075516F/resource/9E43B451-3177-4CEC-8765-C601660A88E4/download",
+        "access": "Direct GET timed out. File contents and any key or account requirement not checked.",
+        "page_title": "臺灣地區地名資料_聚落類 ｜ 政府資料開放平臺"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OpenStreetMap — road and path network",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/taiwan.html",
+        "download": "https://download.geofabrik.de/asia/taiwan/taiwan-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "verified": "opened — listing, full Taiwan PBF, copyright and licence",
+        "role": "primary",
+        "access": "Anonymous GET. See osm_extract for the pinned file and tag counts.",
+        "notes": "Base map. The place builder alone does not write road features."
+      },
+      {
+        "dataset": "國道及省道(含快速公路以上等級)道路中線",
+        "publisher": "內政部國土測繪中心 (National Land Surveying and Mapping Center, MOI)",
+        "url": "https://data.gov.tw/dataset/73232",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "cross-check",
+        "notes": "Major road classes only.",
+        "download": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/03D452C9-B893-4C58-A872-A9D73B58F27F/resource/36B0295C-2568-47BB-941D-B80DC5FBDE1E/download",
+        "access": "Direct GET timed out. File contents and any key or account requirement not checked.",
+        "page_title": "國道及省道(含快速公路以上等級)道路中線 ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "WFS — EMAP_ROAD",
+        "publisher": "內政部國土測繪中心 (National Land Surveying and Mapping Center, MOI)",
+        "url": "https://maps.nlsc.gov.tw/S09SOA/pro/Wfs_ajax_main.jsp",
+        "licence": "not-specified",
+        "verified": "opened — service description. Restricted responses not checked.",
+        "role": "not usable as found",
+        "access": "Government application and approval required for these e-Map layers.",
+        "notes": "No verified open licence for these vectors. A public village example is a different layer."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Overture Maps addresses, Taiwan rows",
+        "publisher": "Overture Maps Foundation via OpenAddresses and local governments",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened — guide, 18 provider pages, licence links, public S3 listing and first 4,096 bytes of one global file. TW Parquet rows, completeness and release-specific credit reconciliation not checked.",
+        "role": "partial candidate",
+        "access": "Public S3, HTTP 206 Parquet header. No account or key. Nine provider samples returned data. Nine timed out, so authentication requirements for those are not checked.",
+        "notes": "The guide reports 10,196,806 TW addresses and partial coverage. Its Taiwan credits link to OGDL as CC BY 4.0. Preserve provider, dataset, version and row provenance. Verify every release and licence before distribution.",
+        "attribution_url": "https://docs.overturemaps.org/attribution/#taiwan",
+        "source_licence": "OGDL-TW-1.0",
+        "release": "2026-12-16.0",
+        "listing": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&prefix=release/2026-12-16.0/theme=addresses/type=address/",
+        "sample": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=addresses/type=address/part-00000-d67a370f-55af-5e48-bf81-292accabac25-c000.zstd.parquet",
+        "provider_count": 18,
+        "not_named_in_credits": [
+          "TW-CYI",
+          "TW-ILA",
+          "TW-LIE",
+          "TW-NAN"
+        ],
+        "provider_checks": [
+          {
+            "dataset": "彰化縣門牌點位資料 ｜ 政府資料開放平臺",
+            "publisher": "彰化縣政府民政處",
+            "url": "https://data.gov.tw/dataset/170727",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://email.chcg.gov.tw/df/yz56w6rzpepdb9gf24huqv1lbum2yi",
+            "access": "200 opened cp950 header, 16,384 bytes"
+          },
+          {
+            "dataset": "嘉義縣門牌位置 ｜ 政府資料開放平臺",
+            "publisher": "嘉義縣政府",
+            "url": "https://data.gov.tw/dataset/172873",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://ws-tm.cyhg.gov.tw/001/Upload/0/relfile/0/0/692ca166-b63f-4e9a-b2ce-9a643c48f2e6.csv",
+            "access": "no HTTP response, ConnectTimeout, contents not checked"
+          },
+          {
+            "dataset": "新竹市門牌坐標資料-僅供參考 ｜ 政府資料開放平臺",
+            "publisher": "民政處",
+            "url": "https://data.gov.tw/dataset/157547",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://odws.hccg.gov.tw/001/Upload/25/opendataback/9059/800/0a1a3db3-ddab-4868-9191-29c2bf5ad28b.csv",
+            "access": "no HTTP response, ConnectTimeout, contents not checked"
+          },
+          {
+            "dataset": "新竹縣門牌位置 ｜ 政府資料開放平臺",
+            "publisher": "民政處",
+            "url": "https://data.gov.tw/dataset/172380",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://ws.hsinchu.gov.tw/001/Upload/1/opendata/8774/2663/03e34b18-f513-46f5-a561-6940cac83712.csv",
+            "access": "no HTTP response, ConnectTimeout, contents not checked"
+          },
+          {
+            "dataset": "花蓮縣門牌點位資料 ｜ 政府資料開放平臺",
+            "publisher": "花蓮縣政府",
+            "url": "https://data.gov.tw/dataset/175221",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://ws.hl.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNTE4L3JlbGZpbGUvMjI2MzYvMTk2NDg2LzEwZGY4Mzc5LTBkYmUtNGQwNy05Nzc5LTk4NzA4YTM5NWZjNy5jc3Y%3d&n=YmM3YzQzNDctOTEzOC00MDUxLWJlOGQtZmVhNmM5ZjViMWU4LmNzdg%3d%3d",
+            "access": "200 opened cp950 header, 16,384 bytes"
+          },
+          {
+            "dataset": "高雄市114年門牌坐標資料-TWD97 ｜ 政府資料開放平臺",
+            "publisher": "高雄市政府民政局",
+            "url": "https://data.gov.tw/dataset/172400",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://openapi.kcg.gov.tw/Api/Service/Get/828caa15-27ce-4595-983a-0ccc6140d54f",
+            "access": "no HTTP response, ConnectTimeout, contents not checked"
+          },
+          {
+            "dataset": "基隆市政府民政處－檔案下載－基隆市門牌資料",
+            "publisher": "基隆市政府民政處",
+            "url": "https://www.klcg.gov.tw/tw/civil/2209-292163.html",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://www.klcg.gov.tw/wSite/public/Attachment/00810/f1797496260010.csv",
+            "access": "200 opened cp950 header, 1,707 bytes"
+          },
+          {
+            "dataset": "金門縣門牌位置數值資料 ｜ 政府資料開放平臺",
+            "publisher": "民政處",
+            "url": "https://data.gov.tw/dataset/171571",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://ws.kinmen.gov.tw/001/Upload/0/relfile/0/0/aa363159-f5a2-44b1-aa05-8bcc834e63fe.csv",
+            "access": "206 opened ASCII header with HouseNumber, XCoordinate and YCoordinate, 16 KiB read"
+          },
+          {
+            "dataset": "苗栗縣迄115年6月30日門牌點位維護系統門牌座標資料 ｜ 政府資料開放平臺",
+            "publisher": "苗栗縣政府",
+            "url": "https://data.gov.tw/dataset/178083",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://webws.miaoli.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvb3BlbmRhdGEvMjEzNy80MzI2OTU0MC03NzM5LTRmZDUtYTA0Ni1mZGQ5MTcwY2RkMmIuY3N2&n=MTE15bm05LiK5Y2K5bm05bqm6IuX5qCX57ij6ZaA54mM6bue5L2N57at6K2357O757Wx6ZaA54mM5bqn5qiZ6LOH5paZLmNzdg%3d%3d&icon=.csv",
+            "access": "no HTTP response, ConnectTimeout, contents not checked"
+          },
+          {
+            "dataset": "新北市門牌位置數值資料 ｜ 政府資料開放平臺",
+            "publisher": "新北市政府民政局",
+            "url": "https://data.gov.tw/dataset/168887",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://data.ntpc.gov.tw/api/datasets/d7b568ab-3819-40c8-a6e7-a6b199443101/csv/file",
+            "access": "200 opened first 16,384 bytes, schema not checked"
+          },
+          {
+            "dataset": "澎湖縣門牌位置數值資料 ｜ 政府資料開放平臺",
+            "publisher": "澎湖縣政府",
+            "url": "https://data.gov.tw/dataset/170852",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://opendata.penghu.gov.tw/dataset/302f94b3-89f9-4877-969a-bd931df82cb3/resource/86701c13-919e-49c6-ac71-28df2293c4f6/download/u600000-03-2024-09-26-1727342410.csv",
+            "access": "no HTTP response, ConnectTimeout, contents not checked"
+          },
+          {
+            "dataset": "屏東縣全縣門牌檔 ｜ 政府資料開放平臺",
+            "publisher": "屏東縣政府",
+            "url": "https://data.gov.tw/dataset/170847",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://www-ws.pthg.gov.tw/Upload/2015pthg/0/relfile/0/0/f8e414e9-e224-41af-9178-c40890489764.csv",
+            "access": "no HTTP response, ConnectTimeout, contents not checked"
+          },
+          {
+            "dataset": "臺中市114年GIS門牌號碼各月份版本 ｜ 政府資料開放平臺",
+            "publisher": "臺中市政府民政局",
+            "url": "https://data.gov.tw/dataset/172808",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://newdatacenter.taichung.gov.tw/api/v1/no-auth/resource.download?rid=4c5e7358-2eac-48a5-8018-0be3c03d08dd",
+            "access": "no HTTP response, ReadTimeout, contents not checked"
+          },
+          {
+            "dataset": "臺南市門牌坐標資料-僅供參考 ｜ 政府資料開放平臺",
+            "publisher": "臺南市政府民政局",
+            "url": "https://data.gov.tw/dataset/120044",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://data.tainan.gov.tw/File/ResourceCsvDownload/af44f904-2f4c-49b2-aaf8-1a64dce09bd4",
+            "access": "200 opened UTF-8 header, 16,384 bytes"
+          },
+          {
+            "dataset": "臺北市門牌位置數值資料 ｜ 政府資料開放平臺",
+            "publisher": "臺北市政府民政局",
+            "url": "https://data.gov.tw/dataset/155472",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://data.taipei/api/dataset/b7c8e724-1e98-45ee-a0bd-f3840623ed97/resource/ce76ca0c-7f94-4935-ab47-1d2a41ca2abb/download",
+            "access": "200 opened UTF-8 header, 16,384 bytes"
+          },
+          {
+            "dataset": "臺東縣市門牌坐標資料 ｜ 政府資料開放平臺",
+            "publisher": "臺東縣政府",
+            "url": "https://data.gov.tw/dataset/165619",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://ttone.taitung.gov.tw/download?id=dhHIYU0Y8nwyyZA%2BM4KOXg%3D%3D",
+            "access": "no HTTP response, ConnectTimeout, contents not checked (also tried raw metadata URL with trailing %5Cr%5Cn, connection timed out)"
+          },
+          {
+            "dataset": "桃園市門牌位置坐標資料 ｜ 政府資料開放平臺",
+            "publisher": "桃園市政府民政局",
+            "url": "https://data.gov.tw/dataset/157689",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://opendata.tycg.gov.tw/api/dataset/ec47dbd5-9ed8-4c8d-8ce1-ccb63b1b72e6/resource/c9e0a1f4-a678-4958-b528-7abb27f41f66/download",
+            "access": "200 opened UTF-8 header, 16,384 bytes"
+          },
+          {
+            "dataset": "雲林縣門牌座標資料 ｜ 政府資料開放平臺",
+            "publisher": "雲林縣政府",
+            "url": "https://data.gov.tw/dataset/166201",
+            "licence": "OGDL-TW-1.0",
+            "verified": "opened — listing and applicable OGDL terms",
+            "sample": "https://ws.yunlin.gov.tw/001/Upload/539/opendata/15369/1788/9ca28454-15ad-467e-b7a3-92bce9188b60.xlsx",
+            "access": "206 opened XLSX signature only, contents not checked"
+          }
+        ],
+        "provider_check_method": "One anonymously sampled resource per listing, with retries, up to 16 KiB. No assumption that these editions match Overture. Keelung uses site terms at https://www.klcg.gov.tw/tw/klcg1/3259-110276.html (opened)."
+      },
+      {
+        "dataset": "臺北市門牌位置數值資料",
+        "publisher": "臺北市政府民政局",
+        "url": "https://data.gov.tw/dataset/155472",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "city sample",
+        "notes": "Street section, lane, alley, number, X and Y. No postcode column. CRS and full rows not checked.",
+        "download": "https://data.taipei/api/dataset/b7c8e724-1e98-45ee-a0bd-f3840623ed97/resource/ce76ca0c-7f94-4935-ab47-1d2a41ca2abb/download",
+        "access": "opened — 16 KiB CSV sample, anonymous retry after timeouts.",
+        "page_title": "臺北市門牌位置數值資料 ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "縣市鄉鎮中英對照檔",
+        "publisher": "中華郵政股份有限公司 (Chunghwa Post)",
+        "url": "https://data.gov.tw/dataset/5949",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "district aliases",
+        "notes": "371 XML entries dated 2020-06-12. Preserve the three-digit postal prefix.",
+        "download": "https://www.post.gov.tw/post/download/County_h_10906.xml",
+        "access": "opened without an account or API key",
+        "page_title": "縣市鄉鎮中英對照檔 ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "中華郵政路街中英對照文字檔",
+        "publisher": "中華郵政股份有限公司 (Chunghwa Post)",
+        "url": "https://data.gov.tw/dataset/152276",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "street aliases",
+        "notes": "Chinese/English pairs, no point geometry.",
+        "download": "https://www.post.gov.tw/post/download/%E4%B8%AD%E8%8B%B1%E6%96%87%E8%A1%97%E8%B7%AF%E5%90%8D%E7%A8%B1%E5%B0%8D%E7%85%A7%E6%AA%94.ods",
+        "access": "opened without an account or API key",
+        "page_title": "中華郵政路街中英對照文字檔 ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "3+3碼郵遞區號",
+        "publisher": "中華郵政股份有限公司 (Chunghwa Post)",
+        "url": "https://data.gov.tw/dataset/150689",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "reference only",
+        "notes": "A catalogue of four links. No house-point table. No postal API in the app.",
+        "download": "https://www.motc.gov.tw/uploaddowndoc?file=datagov%2F1572450795125739520.csv&filedisplay=3+3%E9%83%B5%E9%81%9E%E5%8D%80%E8%99%9F_%E4%B8%8B%E8%BC%89%E9%80%A3%E7%B5%90.csv&flag=doc",
+        "access": "opened — anonymous CSV. Service GET returned HTTP 403, API credentials and reuse terms not checked.",
+        "service": "https://33wsp.post.gov.tw/LZWZIP/TZIP33.asmx",
+        "page_title": "3+3碼郵遞區號 ｜ 政府資料開放平臺"
+      },
+      {
+        "dataset": "OpenStreetMap — addr:housenumber and addr:street",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/taiwan.html",
+        "download": "https://download.geofabrik.de/asia/taiwan/taiwan-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "verified": "opened — listing, full Taiwan PBF, copyright and licence",
+        "role": "supplement",
+        "access": "Anonymous GET. See osm_extract for the pinned file and tag counts.",
+        "notes": "Partial. Keep under separate ODbL provenance."
+      },
+      {
+        "dataset": "WFS — EMAP_ADDRESS",
+        "publisher": "內政部國土測繪中心 (National Land Surveying and Mapping Center, MOI)",
+        "url": "https://maps.nlsc.gov.tw/S09SOA/pro/Wfs_ajax_main.jsp",
+        "licence": "not-specified",
+        "verified": "opened — service description. Restricted responses not checked.",
+        "role": "not usable as found",
+        "access": "Government application and approval required for these e-Map layers.",
+        "notes": "No verified open licence for these vectors. A public village example is a different layer."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OpenStreetMap — help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/taiwan.html",
+        "download": "https://download.geofabrik.de/asia/taiwan/taiwan-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "verified": "opened — listing, full Taiwan PBF, copyright and licence",
+        "role": "primary",
+        "access": "Anonymous GET. See osm_extract for the pinned file and tag counts.",
+        "notes": "The regional builder filters shelters and skips emergency=defibrillator."
+      },
+      {
+        "dataset": "避難收容處所點位檔",
+        "publisher": "消防署 (National Fire Agency, MOI)",
+        "url": "https://data.gov.tw/dataset/73242",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "separate candidate",
+        "notes": "5,973 records. Preserve hazard, capacity, indoor/outdoor and access fields. No live opening status.",
+        "download": "https://quality.data.gov.tw/dq_download_csv.php?nid=73242&md5_url=556b8cc30493a4188544b831d2e2d845",
+        "access": "opened — anonymous portal CSV. Direct endpoint timed out. Snapshot age not checked.",
+        "sha256": "cde2d18189723d9b4f03190df82c9b27f313b3c409a9753fe4bb0b3462c2ae3b",
+        "page_title": "避難收容處所點位檔 ｜ 政府資料開放平臺",
+        "upstream": "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/ED6CF735-6C03-4573-A882-72C1BEC799CB/resource/54550E2F-4567-4C8F-BD2E-E54E9D0386B8/download"
+      },
+      {
+        "dataset": "AED位置資訊",
+        "publisher": "衛生福利部醫事司 (Department of Medical Affairs, MOHW)",
+        "url": "https://data.gov.tw/dataset/12063",
+        "licence": "OGDL-TW-1.0",
+        "verified": "opened — catalogue and OGDL 1.0",
+        "role": "separate candidate",
+        "notes": "11,075 AED IDs and 8,529 facility IDs. Check coordinates, access hours, location inside the site and record date. No proof of availability.",
+        "download": "https://quality.data.gov.tw/dq_download_csv.php?nid=12063&md5_url=617c184075996958fc7b84f4bdd5a1a0",
+        "access": "opened — anonymous portal CSV. Direct endpoint timed out. Snapshot age not checked.",
+        "sha256": "db53d260ecdf0a9ced3b8baa16666c0eeb43798f80d8c6240b6ce399e672ab19",
+        "page_title": "AED位置資訊  ｜ 政府資料開放平臺",
+        "upstream": "https://tw-aed.mohw.gov.tw/openData?t=csv"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "County or city, township or district or county-administered city, optional village and neighbourhood, street and section, lane, alley, house number, floor and room.",
+    "order": "郵遞區號 → 縣/市 → 鄉/鎮/市/區 → 村/里、鄰 → 路/街 → 段 → 巷 → 弄 → 號 → 樓 → 室. Omit absent levels. Latin forms usually put the more specific parts first.",
+    "postal_code": {
+      "format": "3+3 since 3 March 2020. Three area digits and three delivery digits. Keep 3+2 legacy inputs and three-digit prefixes distinct.",
+      "example_pattern": "100057",
+      "source": {
+        "dataset": "郵政大事記 第13集（民國106年至110年）",
+        "publisher": "中華郵政股份有限公司 (Chunghwa Post)",
+        "url": "https://www.post.gov.tw/post/FileCenter/post_ww2/Bulletin_File/files/1400578703219/0687B228-ECBE-4670-94E0-1F7B88282093.pdf#page=105",
+        "licence": "n/a",
+        "verified": "opened — entry 109-21. Postal guidance only."
+      }
+    },
+    "guidance": [
+      {
+        "dataset": "中華郵政全球資訊網-郵務業務 - 國內郵件橫式信封書寫方式",
+        "url": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=21002",
+        "verified": "opened — guidance only"
+      },
+      {
+        "dataset": "中文地址英譯使用說明",
+        "url": "https://www.post.gov.tw/post/internet/Postal/sz_a_e_ta.jsp",
+        "verified": "opened — guidance only"
+      },
+      {
+        "dataset": "地址英譯寫法",
+        "url": "https://subservices.post.gov.tw/post/internet/Postal/sz_a_e_ta1.jsp",
+        "verified": "opened — guidance only"
+      },
+      {
+        "dataset": "中華郵政全球資訊網-郵務業務 - 中文地址英譯",
+        "url": "https://subservices.post.gov.tw/post/internet/Postal/index.jsp?ID=207",
+        "verified": "opened — guidance only"
+      }
+    ],
+    "notes": "Allow named lanes and streetless addresses. Preserve 之, number suffixes, floor and unit separately. Index Traditional Chinese plus explicit spelling and romanization aliases. Current us and de-1 normalization strips Han characters, and the place finder matches token prefixes without segmenting contiguous Han text."
+  },
+  "bbox_source": {
+    "dataset": "直轄市、縣市界線(TWD97經緯度)",
+    "publisher": "內政部國土測繪中心 (National Land Surveying and Mapping Center, MOI)",
+    "url": "https://data.gov.tw/dataset/7442",
+    "listing": "https://maps.nlsc.gov.tw/pro/download.jsp",
+    "listing_label": "[政府開放資料]最新直轄市、縣市界線(TWD97經緯度EPSG:3824)(SHP檔)",
+    "download": "https://maps.nlsc.gov.tw/download/%E7%B8%A3%E5%B8%82%E7%95%8C%E7%B7%9A(TWD97%E7%B6%93%E7%B7%AF%E5%BA%A6).zip",
+    "licence": "OGDL-TW-1.0",
+    "licence_confirmation": "https://www.moi.gov.tw/News_toggle3.aspx?PageSize=30&_CSN=1641&n=8369&page=10&sms=9015",
+    "verified": "opened — MOI Q280, NLSC listing and direct ZIP, anonymous. Version 2020/8, XML revision 2020-08-20. The TGOS resources 1140318 on catalogue 7442 returned HTTP 403, contents not checked.",
+    "blocked_links": [
+      "https://www.tgos.tw/tgos/VirtualDir/Product/85bc9c19-a076-4d83-8955-eeecf2ebdae8/COUNTY_MOI_1140318_.zip",
+      "https://www.tgos.tw/tgos/VirtualDir/Product/1cd4f4c9-6b01-4cf9-bf6c-23a73aa17d24/直轄市、縣(市)界線1140318.zip"
+    ],
+    "sha256": "0c6fca34a92b92ef3e9a41957e403cb89e814bb64942ca7c7e51c746f913d49d",
+    "bytes": 3708666,
+    "member": "COUNTY_MOI_1090820.shp",
+    "member_sha256": "f534543bc2e5f11bce439d76ab0ed0fde760ca50cf118e0c08fa1ab94ef396f7",
+    "crs": "TWD97 geographic (EPSG:3824), longitude then latitude in degrees",
+    "features": 22,
+    "polygons": 695,
+    "interior_rings": 2,
+    "method": "Every vertex in every part by COUNTYCODE. Count exterior rings only. Preserve unrounded double extents in bbox. Subtract 0.15 west and south, add 0.15 east and north, round outward to 0.01 for bbox_with_margin. No reprojection.",
+    "cross_check": {
+      "dataset": "geoBoundaries gbOpen TWN ADM1 (TWN-ADM1-90331920)",
+      "publisher": "William & Mary geoLab, from OpenStreetMap / Wambacher",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/TWN/ADM1/",
+      "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/TWN/ADM1/geoBoundaries-TWN-ADM1.geojson",
+      "sha256": "72afd4336f7a03d885e36028ac644570e15290002e7f09fb8198212aaf089e25",
+      "licence": "ODbL-1.0",
+      "verified": "opened — anonymous metadata and full 22-feature GeoJSON. Represents 2017, built 2 November 2026.",
+      "bbox": {
+        "west": 116.7109295,
+        "south": 20.6972222,
+        "east": 122.0064049,
+        "north": 26.3839366
+      },
+      "notes": "Different island groupings. The south and west extrema belong to TW-KHH here too, but this file stops near Dongsha. NLSC township and village layers agree with the NLSC county envelope within 0.00001 degree on every edge."
+    }
+  },
+  "country": {
+    "code": "TW",
+    "name": "Taiwan",
+    "name_zh_Hant": "臺灣",
+    "admin_level": "country",
+    "members": [
+      "TW-CHA",
+      "TW-CYI",
+      "TW-CYQ",
+      "TW-HSQ",
+      "TW-HSZ",
+      "TW-HUA",
+      "TW-ILA",
+      "TW-KEE",
+      "TW-KHH",
+      "TW-KIN",
+      "TW-LIE",
+      "TW-MIA",
+      "TW-NAN",
+      "TW-NWT",
+      "TW-PEN",
+      "TW-PIF",
+      "TW-TAO",
+      "TW-TNN",
+      "TW-TPE",
+      "TW-TTT",
+      "TW-TXG",
+      "TW-YUN"
+    ],
+    "polygons_in_source": 695,
+    "bbox": {
+      "west": 114.35928247200002,
+      "south": 10.371347663000051,
+      "east": 124.56114950000006,
+      "north": 26.385278130000074
+    },
+    "bbox_with_margin": {
+      "west": 114.2,
+      "south": 10.22,
+      "east": 124.72,
+      "north": 26.54
+    },
+    "layers": "country_layers",
+    "bbox_source": "#/bbox_source"
+  },
+  "boundary_notes": [
+    "83 of 231 padded box pairs overlap with positive area. Taipei City and Chiayi City exactly match holes in New Taipei City and Chiayi County respectively. margin_box_contains lists other entire raw geometries held by each padded box.",
+    "The source records distant components under Kaohsiung and Yilan. The geometry is for comparison only. No position on boundaries, status or naming is intended. Use explicit coverage by layer.",
+    "Comparing longitude and latitude as supplied, Geofabrik encloses 575 of 695 NLSC parts. The other 120 are disjoint. The comparison is approximate across datums."
+  ],
+  "references": [
+    {
+      "dataset": "Penghu County, Kinmen County, Lienchiang County－Taiwan Agriculture Tourism",
+      "url": "https://ezgo.ardswc.gov.tw/en/county/38/",
+      "verified": "opened"
+    },
+    {
+      "dataset": "高雄市旗津區公所-地理環境",
+      "url": "https://cijin.kcg.gov.tw/Content_List.aspx?n=085DC755337146CA",
+      "verified": "opened in web reader. Direct GET timed out."
+    },
+    {
+      "dataset": "宜蘭縣頭城鎮公所-地理位置圖",
+      "url": "https://toucheng.e-land.gov.tw/cp.aspx?n=6860&s=2397",
+      "verified": "opened in web reader. Direct GET timed out."
+    },
+    {
+      "dataset": "East China Sea, U.S. EIA",
+      "url": "https://www.eia.gov/international/content/analysis/regions_of_interest/East_China_Sea/",
+      "verified": "opened"
+    }
+  ],
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Taiwan | Geofabrik Download Server",
+    "publisher": "Geofabrik",
+    "url": "https://download.geofabrik.de/asia/taiwan.html",
+    "listing": "https://download.geofabrik.de/asia/taiwan/index.html",
+    "download": "https://download.geofabrik.de/asia/taiwan/taiwan-261227.osm.pbf",
+    "bytes": 340658292,
+    "sha256": "1b4930358f7968384abbdb35e5e8e0853134f954bf0eba7fdaf27ad44ef0c329",
+    "md5": "82baa571863c2831b3d93e26b838d052",
+    "licence": "ODbL-1.0",
+    "verified": "opened — anonymous full PBF, checksum matched the published MD5. Counts refer to this file only.",
+    "outline": "https://download.geofabrik.de/asia/taiwan/taiwan.geojson",
+    "outline_sha256": "ff12c9b294ef8d26b75ab0876dabf064cc9256b83a61e0056ea2a921b64711a4",
+    "outline_bbox": {
+      "west": 118.1036,
+      "south": 20.72799,
+      "east": 122.9312,
+      "north": 26.60305
+    },
+    "outside_outline": {
+      "TW-ILA": 100,
+      "TW-KHH": 16,
+      "TW-LIE": 4
+    },
+    "tags": {
+      "addr:housenumber": 10142352,
+      "addr:housenumber+street": 9458080,
+      "addr:housenumber+postcode": 6204992,
+      "amenity=shelter": 6202,
+      "emergency=defibrillator": 11376,
+      "waterway=dam": 174,
+      "natural=water": 59071,
+      "public_transport": 131,
+      "water=reservoir": 494,
+      "highway ways": 834718,
+      "closed building ways": 607911,
+      "waterway=river": 4433,
+      "with height": 10546,
+      "place: name equals name:zh and differs from name:en": 14760
+    },
+    "count_method": "Raw OSM objects across nodes, ways and relations unless restricted to ways in the key. Closed building ways exclude building=no. Tags may overlap. No deduplication into real facilities. public_transport counts shelter_type=public_transport among amenity=shelter. zh hides en counts place-tagged objects with name matching name:zh and a different name:en, regardless of builder eligibility.",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "outline_verified": "opened — clipping polygon and technical page. General ODbL footer, polygon-specific redistribution terms not checked. Local coverage check only. Do not redistribute the outline as found.",
+    "technical": "https://download.geofabrik.de/technical.html"
+  },
+  "trial": {
+    "tool": "tools/build_places_region.py",
+    "revision": "a6f85ba",
+    "arguments": "--region Taiwan, dedicated output directory, no bbox filter",
+    "source": "osm_extract",
+    "notes": "Row counts after insert, not distinct physical sites. Memberships count all hits in the 22 padded boxes. Polygon counts use raw lon/lat and include edges, without datum correction. The tool inserts with a unique index on (cls, name, lon, lat) for POIs. Counts include separate representations of the same facility. No road or map pack build.",
+    "place": {
+      "rows": 17859,
+      "bytes": 2859008,
+      "padded_memberships": 65015,
+      "outside_all_padded": 0,
+      "outside_all_polygons": 49
+    },
+    "poi": {
+      "rows": 45061,
+      "bytes": 4792320,
+      "padded_memberships": 180157,
+      "outside_all_padded": 1,
+      "outside_all_polygons": 54
+    },
+    "candidate_pois": 45255,
+    "island_checks": [
+      "馬公市",
+      "烏坵鄉",
+      "東引鄉",
+      "綠島",
+      "蘭嶼鄉"
+    ],
+    "place_fts_prefixes": {
+      "臺北": "臺北市",
+      "台北": "台北站前, misses 臺北市",
+      "北市": null,
+      "高雄": "高雄市",
+      "Kaohsiung": null,
+      "Taipei": null
+    }
+  },
+  "pilot": {
+    "code": "TW",
+    "scope": "Build-only place finder and help points using the pinned PBF. Audit island coverage with the pinned outline and NLSC polygons. Keep these separate. No address pack, tiles, app, Setup or release work.",
+    "expected_sqlite_bytes": 7651328
+  },
+  "regions": [
+    {
+      "code": "TW-CHA",
+      "name": "Changhua County",
+      "name_zh_Hant": "彰化縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10007",
+      "countyid": "N",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.2203552200001,
+        "south": 23.78561319000005,
+        "east": 120.68394791600008,
+        "north": 24.207186205000085
+      },
+      "bbox_with_margin": {
+        "west": 120.07,
+        "south": 23.63,
+        "east": 120.84,
+        "north": 24.36
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 1140,
+          "in_padded_box": 3552
+        },
+        "poi": {
+          "in_polygon": 1791,
+          "in_padded_box": 9064
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-CYI",
+      "name": "Chiayi City",
+      "name_zh_Hant": "嘉義市",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "city",
+      "countycode": "10020",
+      "countyid": "I",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.38915221400009,
+        "south": 23.439557556000068,
+        "east": 120.509371515,
+        "north": 23.518429800000035
+      },
+      "bbox_with_margin": {
+        "west": 120.23,
+        "south": 23.28,
+        "east": 120.66,
+        "north": 23.67
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 60,
+          "in_padded_box": 1508
+        },
+        "poi": {
+          "in_polygon": 406,
+          "in_padded_box": 1678
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-CYQ",
+      "name": "Chiayi County",
+      "name_zh_Hant": "嘉義縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10010",
+      "countyid": "Q",
+      "polygons_in_source": 9,
+      "bbox": {
+        "west": 120.11805319100006,
+        "south": 23.21478445200006,
+        "east": 120.95751490300006,
+        "north": 23.63591295300006
+      },
+      "bbox_with_margin": {
+        "west": 119.96,
+        "south": 23.06,
+        "east": 121.11,
+        "north": 23.79
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "TW-CYI"
+      ],
+      "trial": {
+        "place": {
+          "in_polygon": 1152,
+          "in_padded_box": 3461
+        },
+        "poi": {
+          "in_polygon": 960,
+          "in_padded_box": 4118
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-HSQ",
+      "name": "Hsinchu County",
+      "name_zh_Hant": "新竹縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10004",
+      "countyid": "J",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.92522125600004,
+        "south": 24.427375744000138,
+        "east": 121.41232290700006,
+        "north": 24.94638910400007
+      },
+      "bbox_with_margin": {
+        "west": 120.77,
+        "south": 24.27,
+        "east": 121.57,
+        "north": 25.1
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "TW-HSZ"
+      ],
+      "trial": {
+        "place": {
+          "in_polygon": 909,
+          "in_padded_box": 4339
+        },
+        "poi": {
+          "in_polygon": 1466,
+          "in_padded_box": 17160
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-HSZ",
+      "name": "Hsinchu City",
+      "name_zh_Hant": "新竹市",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "city",
+      "countycode": "10018",
+      "countyid": "O",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.87452940000003,
+        "south": 24.71259658700007,
+        "east": 121.03353589200006,
+        "north": 24.854813765000138
+      },
+      "bbox_with_margin": {
+        "west": 120.72,
+        "south": 24.56,
+        "east": 121.19,
+        "north": 25.01
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 252,
+          "in_padded_box": 1786
+        },
+        "poi": {
+          "in_polygon": 1069,
+          "in_padded_box": 3469
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-HUA",
+      "name": "Hualien County",
+      "name_zh_Hant": "花蓮縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10015",
+      "countyid": "U",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.98656461900009,
+        "south": 23.09778067600007,
+        "east": 121.77405669200004,
+        "north": 24.37055273900006
+      },
+      "bbox_with_margin": {
+        "west": 120.83,
+        "south": 22.94,
+        "east": 121.93,
+        "north": 24.53
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 624,
+          "in_padded_box": 1991
+        },
+        "poi": {
+          "in_polygon": 1202,
+          "in_padded_box": 2752
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-ILA",
+      "name": "Yilan County",
+      "name_zh_Hant": "宜蘭縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10002",
+      "countyid": "G",
+      "polygons_in_source": 102,
+      "bbox": {
+        "west": 121.31765886400001,
+        "south": 24.309426208000048,
+        "east": 124.56114950000006,
+        "north": 25.92913772500009
+      },
+      "bbox_with_margin": {
+        "west": 121.16,
+        "south": 24.15,
+        "east": 124.72,
+        "north": 26.08
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "TW-KEE",
+        "TW-NWT",
+        "TW-TPE"
+      ],
+      "trial": {
+        "place": {
+          "in_polygon": 549,
+          "in_padded_box": 4133
+        },
+        "poi": {
+          "in_polygon": 1268,
+          "in_padded_box": 19135
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-KEE",
+      "name": "Keelung City",
+      "name_zh_Hant": "基隆市",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "city",
+      "countycode": "10017",
+      "countyid": "C",
+      "polygons_in_source": 7,
+      "bbox": {
+        "west": 121.62678621100008,
+        "south": 25.05247269700004,
+        "east": 122.10915075700007,
+        "north": 25.63338178500004
+      },
+      "bbox_with_margin": {
+        "west": 121.47,
+        "south": 24.9,
+        "east": 122.26,
+        "north": 25.79
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 152,
+          "in_padded_box": 1790
+        },
+        "poi": {
+          "in_polygon": 768,
+          "in_padded_box": 10456
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-KHH",
+      "name": "Kaohsiung City",
+      "name_zh_Hant": "高雄市",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "special municipality",
+      "countycode": "64000",
+      "countyid": "E",
+      "polygons_in_source": 17,
+      "bbox": {
+        "west": 114.35928247200002,
+        "south": 10.371347663000051,
+        "east": 121.0490304430001,
+        "north": 23.471713519000048
+      },
+      "bbox_with_margin": {
+        "west": 114.2,
+        "south": 10.22,
+        "east": 121.2,
+        "north": 23.63
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "TW-CYI",
+        "TW-PIF",
+        "TW-TNN"
+      ],
+      "trial": {
+        "place": {
+          "in_polygon": 1229,
+          "in_padded_box": 5753
+        },
+        "poi": {
+          "in_polygon": 3313,
+          "in_padded_box": 10541
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-KIN",
+      "name": "Kinmen County",
+      "name_zh_Hant": "金門縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "09020",
+      "countyid": "W",
+      "polygons_in_source": 43,
+      "bbox": {
+        "west": 118.13797245900003,
+        "south": 24.16025806600004,
+        "east": 119.47920615500004,
+        "north": 24.999616759000048
+      },
+      "bbox_with_margin": {
+        "west": 117.98,
+        "south": 24.01,
+        "east": 119.63,
+        "north": 25.15
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 215,
+          "in_padded_box": 226
+        },
+        "poi": {
+          "in_polygon": 151,
+          "in_padded_box": 152
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-LIE",
+      "name": "Lienchiang County",
+      "name_zh_Hant": "連江縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "09007",
+      "countyid": "Z",
+      "polygons_in_source": 183,
+      "bbox": {
+        "west": 119.908897282,
+        "south": 25.940998015000048,
+        "east": 120.51174267100009,
+        "north": 26.385278130000074
+      },
+      "bbox_with_margin": {
+        "west": 119.75,
+        "south": 25.79,
+        "east": 120.67,
+        "north": 26.54
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 68,
+          "in_padded_box": 71
+        },
+        "poi": {
+          "in_polygon": 117,
+          "in_padded_box": 123
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-MIA",
+      "name": "Miaoli County",
+      "name_zh_Hant": "苗栗縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10005",
+      "countyid": "K",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.62185385400005,
+        "south": 24.28851612400007,
+        "east": 121.26263296700006,
+        "north": 24.741091053000048
+      },
+      "bbox_with_margin": {
+        "west": 120.47,
+        "south": 24.13,
+        "east": 121.42,
+        "north": 24.9
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "TW-HSZ"
+      ],
+      "trial": {
+        "place": {
+          "in_polygon": 1370,
+          "in_padded_box": 3858
+        },
+        "poi": {
+          "in_polygon": 1148,
+          "in_padded_box": 9155
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-NAN",
+      "name": "Nantou County",
+      "name_zh_Hant": "南投縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10008",
+      "countyid": "M",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.61549033900008,
+        "south": 23.43541038300009,
+        "east": 121.34969556100009,
+        "north": 24.24587331300006
+      },
+      "bbox_with_margin": {
+        "west": 120.46,
+        "south": 23.28,
+        "east": 121.5,
+        "north": 24.4
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 1293,
+          "in_padded_box": 4916
+        },
+        "poi": {
+          "in_polygon": 1567,
+          "in_padded_box": 10361
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-NWT",
+      "name": "New Taipei City",
+      "name_zh_Hant": "新北市",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "special municipality",
+      "countycode": "65000",
+      "countyid": "F",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 121.28268039500006,
+        "south": 24.67319375900007,
+        "east": 122.007494458,
+        "north": 25.300305479000087
+      },
+      "bbox_with_margin": {
+        "west": 121.13,
+        "south": 24.52,
+        "east": 122.16,
+        "north": 25.46
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "TW-TPE"
+      ],
+      "trial": {
+        "place": {
+          "in_polygon": 1536,
+          "in_padded_box": 4148
+        },
+        "poi": {
+          "in_polygon": 6646,
+          "in_padded_box": 19029
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-PEN",
+      "name": "Penghu County",
+      "name_zh_Hant": "澎湖縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10016",
+      "countyid": "X",
+      "polygons_in_source": 296,
+      "bbox": {
+        "west": 119.31429438700002,
+        "south": 23.186564029000067,
+        "east": 119.7269789930001,
+        "north": 23.810694694000063
+      },
+      "bbox_with_margin": {
+        "west": 119.16,
+        "south": 23.03,
+        "east": 119.88,
+        "north": 23.97
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 314,
+          "in_padded_box": 333
+        },
+        "poi": {
+          "in_polygon": 250,
+          "in_padded_box": 261
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-PIF",
+      "name": "Pingtung County",
+      "name_zh_Hant": "屏東縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10013",
+      "countyid": "T",
+      "polygons_in_source": 10,
+      "bbox": {
+        "west": 120.35314470500009,
+        "south": 21.756143532000067,
+        "east": 120.90418495100005,
+        "north": 22.885178108000048
+      },
+      "bbox_with_margin": {
+        "west": 120.2,
+        "south": 21.6,
+        "east": 121.06,
+        "north": 23.04
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 950,
+          "in_padded_box": 2569
+        },
+        "poi": {
+          "in_polygon": 1372,
+          "in_padded_box": 6181
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-TAO",
+      "name": "Taoyuan City",
+      "name_zh_Hant": "桃園市",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "special municipality",
+      "countycode": "68000",
+      "countyid": "H",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.98202546100003,
+        "south": 24.586456827000063,
+        "east": 121.47998818300005,
+        "north": 25.12361560700009
+      },
+      "bbox_with_margin": {
+        "west": 120.83,
+        "south": 24.43,
+        "east": 121.63,
+        "north": 25.28
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "TW-HSZ"
+      ],
+      "trial": {
+        "place": {
+          "in_polygon": 1269,
+          "in_padded_box": 4607
+        },
+        "poi": {
+          "in_polygon": 4206,
+          "in_padded_box": 19359
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-TNN",
+      "name": "Tainan City",
+      "name_zh_Hant": "臺南市",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "special municipality",
+      "countycode": "67000",
+      "countyid": "D",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.02690556700009,
+        "south": 22.887506100000053,
+        "east": 120.6562675780001,
+        "north": 23.413741868000045
+      },
+      "bbox_with_margin": {
+        "west": 119.87,
+        "south": 22.73,
+        "east": 120.81,
+        "north": 23.57
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "TW-CYI"
+      ],
+      "trial": {
+        "place": {
+          "in_polygon": 1493,
+          "in_padded_box": 3610
+        },
+        "poi": {
+          "in_polygon": 3422,
+          "in_padded_box": 5808
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-TPE",
+      "name": "Taipei City",
+      "name_zh_Hant": "臺北市",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "special municipality",
+      "countycode": "63000",
+      "countyid": "A",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 121.45714093900006,
+        "south": 24.960502697000038,
+        "east": 121.66593430800003,
+        "north": 25.21017520500004
+      },
+      "bbox_with_margin": {
+        "west": 121.3,
+        "south": 24.81,
+        "east": 121.82,
+        "north": 25.37
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 611,
+          "in_padded_box": 2321
+        },
+        "poi": {
+          "in_polygon": 6216,
+          "in_padded_box": 14701
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-TTT",
+      "name": "Taitung County",
+      "name_zh_Hant": "臺東縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10014",
+      "countyid": "V",
+      "polygons_in_source": 10,
+      "bbox": {
+        "west": 120.73905203100003,
+        "south": 21.942511678000074,
+        "east": 121.61640099600004,
+        "north": 23.443813754000075
+      },
+      "bbox_with_margin": {
+        "west": 120.58,
+        "south": 21.79,
+        "east": 121.77,
+        "north": 23.6
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 584,
+          "in_padded_box": 1862
+        },
+        "poi": {
+          "in_polygon": 801,
+          "in_padded_box": 2114
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-TXG",
+      "name": "Taichung City",
+      "name_zh_Hant": "臺中市",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "special municipality",
+      "countycode": "66000",
+      "countyid": "B",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 120.45655266000006,
+        "south": 23.998557382000058,
+        "east": 121.45200501700003,
+        "north": 24.44148940900004
+      },
+      "bbox_with_margin": {
+        "west": 120.3,
+        "south": 23.84,
+        "east": 121.61,
+        "north": 24.6
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "trial": {
+        "place": {
+          "in_polygon": 1193,
+          "in_padded_box": 4343
+        },
+        "poi": {
+          "in_polygon": 5839,
+          "in_padded_box": 9942
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    },
+    {
+      "code": "TW-YUN",
+      "name": "Yunlin County",
+      "name_zh_Hant": "雲林縣",
+      "country": "Taiwan",
+      "country_iso": "TW",
+      "admin_level": "county",
+      "countycode": "10009",
+      "countyid": "P",
+      "polygons_in_source": 6,
+      "bbox": {
+        "west": 119.9968969580001,
+        "south": 23.435707123000043,
+        "east": 120.73615724500007,
+        "north": 23.86622234500004
+      },
+      "bbox_with_margin": {
+        "west": 119.84,
+        "south": 23.28,
+        "east": 120.89,
+        "north": 24.02
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "TW-CYI"
+      ],
+      "trial": {
+        "place": {
+          "in_polygon": 847,
+          "in_padded_box": 3838
+        },
+        "poi": {
+          "in_polygon": 1029,
+          "in_padded_box": 4598
+        }
+      },
+      "bbox_source": "#/bbox_source"
+    }
+  ]
+}

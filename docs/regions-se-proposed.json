@@ -1,0 +1,1601 @@
+{
+  "about": "Detailed maps for Sweden. Proposal for discussion in docs/REGIONS-SE.md. No code reads this file and nothing here ships. Prefer the existing eu-se country slot for distribution and use the 21 counties for measurement, a local pilot and possible smaller maps.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "opened means the named page, response or file was read. search only means a search result without a readable source. not checked marks an unverified claim or file, including protected contents. No account, order or API key used. Counts are for the specified snapshots.",
+  "codes": {
+    "proposal": "SE is the country ISO code. Keep eu-se as the country map id. Use full ISO 3166-2:SE for county labels and any county trials.",
+    "why": "Compared SE, AB C D E F G H I K M N O S T U W X Y Z AC BD and all 21 SE-prefixed county ids against all 52 STATE_CODES in engine/address_search.py and all 52 NAMES keys in packaging/state_maps.py. Both intersections empty. AB alone is ambiguous with Alberta (CA-AB in docs/REGIONS-AB.md). Lower-case se is a US compass abbreviation in DIAGONALS.",
+    "verified": "opened ISO 3166-2 Newsletter II-3, corrected 15 December 2011, p. 64 via web reader (403 direct). Matched to the February 2026 PCGN Sweden Toponymic Factfile, pp. 5–6 and SCB LnKod. Current ISO online register not checked.",
+    "sources": [
+      "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf",
+      "https://assets.publishing.service.gov.uk/media/69b175fc1daa1b70ca2331ae/Sweden_Toponymic_Factfile.pdf"
+    ],
+    "index_names": "The manifest accepts hyphenated map IDs but address index IDs and install carry-over require [A-Z]{2}. The country and county map builders do not take arbitrary ISO codes. No publication enabled for eu-se."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "CC0-1.0": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "attribution": "None required. For unmodified SCB data the suggested strings are “Källa: SCB”, “Källa: Statistiska centralbyrån” or “Source: Statistics Sweden”. Do not label our transformations as SCB output. Lantmäteriet welcomes voluntary credit.",
+      "share_alike": false,
+      "verified": "opened legal code, SCB terms, Lantmäteriet open data page and individual products.",
+      "terms": [
+        "https://www.scb.se/vara-tjanster/oppna-data/",
+        "https://www.lantmateriet.se/sv/geodata/vara-produkter/avgiftsfria-produkter/oppna-data/"
+      ]
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "Name the creator. Retain supplied notices, licence, disclaimer and source link where practicable. State changes and retain earlier change notices. No fixed sentence found for SMHI or Jordbruksverket.",
+      "share_alike": false,
+      "verified": "opened legal code, SMHI terms and linked Swedish licence, both Jordbruksverket distribution feeds.",
+      "terms": [
+        "https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning",
+        "https://www.smhi.se/download/18.55d446f91937861d43dbc5/1734468036450/CreativeCommons-Erk%C3%A4nnande-4.0.pdf",
+        "https://cdn.jordbruksverket.se/inspire/atom/jordbruksskiften/atom-datasetfeed-jordbruksskiften.xml",
+        "https://cdn.jordbruksverket.se/inspire/atom/jordbruksblock/atom-datasetfeed-jordbruksblock.xml"
+      ],
+      "suggested_credits": [
+        "Källa: SMHI, Dammregistret (CC BY 4.0). Bearbetat av Lastbook.",
+        "Källa: SMHI, Delavrinningsområden, SVAR 2022 (CC BY 4.0). Bearbetat av Lastbook.",
+        "Källa: Jordbruksverket, Jordbruksskiften (CC BY 4.0). Bearbetat av Lastbook.",
+        "Källa: Jordbruksverket, Jordbruksblock (CC BY 4.0). Bearbetat av Lastbook."
+      ]
+    },
+    "CC-BY-4.0-Lantmateriet": {
+      "name": "CC BY 4.0 with Lantmäteriet credit instructions",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "[Product name] ©Lantmäteriet, CC BY 4.0. Bearbetat av Lastbook. Replace the bracketed field, link the source and licence and describe actual changes.",
+      "share_alike": false,
+      "verified": "opened both sets of terms §3.1. Product name, ©Lantmäteriet, indication of changes and CC BY 4.0 are specified. The sentence is an example.",
+      "terms": [
+        "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor_for_vardefulla_datamangder.pdf",
+        "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor-for-avgiftsfria-geodataprodukter-som-innehaller-pu.pdf"
+      ],
+      "conditions": "The data licence does not remove order, privacy, approved-purpose or processing constraints. See the applicable terms for each product."
+    },
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors. Data available under the Open Database License (ODbL) 1.0.",
+      "share_alike": true,
+      "verified": "opened Geofabrik, OpenStreetMap copyright, OSMF attribution guidelines and ODbL §§4.2–4.6.",
+      "terms": [
+        "https://www.openstreetmap.org/copyright",
+        "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+      ],
+      "conditions": "Credit on map and search. Distribute notices and licence text or URI with the database and documentation. Offer a publicly used derivative database under ODbL with access to it or the changes needed to recreate it."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30 (COP-DEM-GLO-30-F, free and open)",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "For modified data: \"produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved\". Anyone redistributing must also carry: \"The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30\", and pass these obligations on.",
+      "share_alike": false,
+      "verified": "opened ESA licence, PDF pp. 22–24, especially Art. 6. Pass on the duties to subsequent users.",
+      "unmodified_notice": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "collection": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "collection_title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem"
+    },
+    "Natural-Earth": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Optional: “Made with Natural Earth.”",
+      "share_alike": false,
+      "verified": "opened Terms of Use via web reader. Cross-check only."
+    },
+    "not-specified": {
+      "name": "No applicable open redistribution grant verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked or unresolved for the stated distribution. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "ESA / Airbus, distributed by Sinergise on AWS",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened tile list and three anonymous HTTP 206 TIFF headers (16 KiB each). Pixel values and complete coverage not checked.",
+        "role": "primary",
+        "notes": "GLO-30 Public, 2021 release. Surface including trees and roofs. Headers N57 E018 and N58 E019 are 2400 × 3600, N69 E020 is 1800 × 3600. Respect changing longitudinal spacing.",
+        "documentation": [
+          "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "https://copernicus-dem-30m.s3.amazonaws.com/readme.html"
+        ],
+        "index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "samples": [
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N57_00_E018_00_DEM/Copernicus_DSM_COG_10_N57_00_E018_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N58_00_E019_00_DEM/Copernicus_DSM_COG_10_N58_00_E019_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N69_00_E020_00_DEM/Copernicus_DSM_COG_10_N69_00_E020_00_DEM.tif"
+        ],
+        "documentation_title": "Copernicus Digital Elevation Model datasets"
+      },
+      {
+        "dataset": "Markhöjdmodell Nedladdning, grid 50+",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/markhoejdmodell-nedladdning-grid-50/released/1/",
+        "licence": "CC0-1.0",
+        "verified": "opened product page. Geotorget account and order required. Fulfilment not checked.",
+        "role": "national alternative",
+        "notes": "50 m ASCII HDB, last revised in 2004. Rendered Geotorget card confirms CC0, no fee or legal review. Distinguish the retired Grid 50 + NH.",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/",
+          "https://geotorget.lantmateriet.se/geodataprodukter/markhojdmodell-nedladdning-grid-50",
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/Produktnyheter/Geografisk-information/kommande-produktforandringar/",
+          "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/hojddata/hojd50_plus_hdb.pdf"
+        ]
+      },
+      {
+        "dataset": "Markhöjdmodell Nedladdning",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/markhoejdmodell-nedladdning/released/1/",
+        "licence": "CC-BY-4.0-Lantmateriet",
+        "verified": "opened release page, STAC metadata and HTTP 401 response for anonymous asset GET. File contents not checked.",
+        "role": "national alternative",
+        "notes": "1 m bare earth. No licence fee. Order and authorisation required, Basic or OAuth2.",
+        "item": "https://api.lantmateriet.se/stac-hojd/v1/collections/dtm-cog/items?limit=1",
+        "download": "https://dl1.lantmateriet.se/hojd/data/grid/mhm/73_9/m730_92.tif",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/",
+          "https://api.lantmateriet.se/stac-hojd/v1/collections",
+          "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor_for_vardefulla_datamangder.pdf"
+        ]
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Download OpenStreetMap for Sweden | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/sweden.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened page and anonymous country PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Keep areas and lines distinct. Surface water implies no drinking-water quality.",
+        "features": "natural=water, waterway=*",
+        "download": "https://download.geofabrik.de/europe/sweden/sweden-261227.osm.pbf"
+      },
+      {
+        "dataset": "Delavrinningsområden, SVAR 2022, SE.HY",
+        "publisher": "SMHI",
+        "url": "https://www.smhi.se/data/sjoar-och-vattendrag/hydrografi",
+        "licence": "CC-BY-4.0",
+        "verified": "opened page and one anonymous WFS MultiPolygon. 26,340 matches reported.",
+        "role": "catchments only",
+        "notes": "SVAR 2022 subcatchments. VERSION_SVAR 2022_1_2 in sample. Drainage boundaries cannot supply lake contours.",
+        "sample": "https://opendata-view.smhi.se/SMHI_vatten_DrainageBasin/HY.PhysicalWaters.Catchments/wfs?service=wfs&version=2.0.0&request=GetFeature&typeNames=SMHI_vatten_DrainageBasin:HY.PhysicalWaters.Catchments&count=1&outputFormat=application/json",
+        "page_title": "Hydrografi — SMHI"
+      },
+      {
+        "dataset": "Hydrografi — SMHI",
+        "publisher": "SMHI / Lantmäteriet",
+        "url": "https://www.smhi.se/data/sjoar-och-vattendrag/hydrografi",
+        "licence": "not-specified",
+        "verified": "opened documentation. Feature download and redistribution not verified.",
+        "role": "not usable as found",
+        "notes": "Lake, river and coastal geometry on this service is view-only."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Dammregistret, SE.HY",
+        "publisher": "SMHI",
+        "url": "https://opendata-view.smhi.se/SMHI_vatten_DamOrWeir/HY.PhysicalWaters.ManMadeObject/ows?service=WFS&request=GetFeature&typeNames=HY.PhysicalWaters.ManMadeObject&outputFormat=SHAPE-ZIP&srsName=EPSG:3006&format_options=charset:utf-8",
+        "licence": "CC-BY-4.0",
+        "verified": "opened full anonymous WFS SHAPE-ZIP. 10,702 point records with distinct dammid, 10,697 SE and 5 NO.",
+        "role": "primary, historical",
+        "notes": "Filter by country and status. Dates 2012–13. No current safety, flood protection or operability inference.",
+        "documentation": [
+          "https://www.smhi.se/data/sjoar-och-vattendrag/vattenwebb/om-tjanster-i-vattenwebb/damm--och-sjoregister",
+          "https://www.smhi.se/data/sjoar-och-vattendrag/hydrografi"
+        ],
+        "sha256": "52c6d441cd79baa7289d290beb200c93cfef49433c087d3dd1768b701389d6da"
+      },
+      {
+        "dataset": "Download OpenStreetMap for Sweden | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/sweden.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened page and anonymous country PBF. See osm_extract for the snapshot.",
+        "role": "cross-check",
+        "notes": "Do not count a reservoir as a dam or infer flood protection. Coverage not checked.",
+        "features": "waterway=dam, water=reservoir",
+        "download": "https://download.geofabrik.de/europe/sweden/sweden-261227.osm.pbf"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Atom dataset feed för datamängden Jordbruksskiften",
+        "publisher": "Jordbruksverket",
+        "url": "https://cdn.jordbruksverket.se/inspire/atom/jordbruksskiften/atom-datasetfeed-jordbruksskiften.xml",
+        "licence": "CC-BY-4.0",
+        "verified": "opened Atom rights and the first 10,027,008 bytes of the anonymous GML ZIP stream. Remaining features not checked.",
+        "role": "candidate",
+        "notes": "Feed updated 11 June 2026. All 16,037 complete parcel features in the prefix have 2024 validity. Check the year-specific codes before mapping perennial crops. EPSG:4258, latitude first. The prefix is not a representative sample.",
+        "download": "https://cdn.jordbruksverket.se/inspire/atom/jordbruksskiften/20260611/jordbruksskiften.gml.zip",
+        "documentation": "https://jordbruksverket.se/e-tjanster-databaser-och-appar/e-tjanster-och-databaser-stod/kartor-och-gis"
+      },
+      {
+        "dataset": "Atom dataset feed för datamängden Jordbruksblock",
+        "publisher": "Jordbruksverket",
+        "url": "https://cdn.jordbruksverket.se/inspire/atom/jordbruksblock/atom-datasetfeed-jordbruksblock.xml",
+        "licence": "CC-BY-4.0",
+        "verified": "opened Atom rights and the first 10,027,008 bytes of the anonymous GML ZIP stream. Remaining features not checked.",
+        "role": "context",
+        "notes": "Feed updated 18 March 2026. Agricultural blocks describe land use and eligibility. Use parcels for crop distinctions.",
+        "download": "https://cdn.jordbruksverket.se/inspire/atom/jordbruksblock/20260318/jordbruksblock.gml.zip",
+        "documentation": "https://jordbruksverket.se/e-tjanster-databaser-och-appar/e-tjanster-och-databaser-stod/kartor-och-gis"
+      },
+      {
+        "dataset": "Kartor och geografisk data - Jordbruksverket.se",
+        "publisher": "Jordbruksverket",
+        "url": "https://jordbruksverket.se/e-tjanster-databaser-och-appar/e-tjanster-och-databaser-stod/kartor-och-gis",
+        "licence": "not-specified",
+        "verified": "opened historical 2025 WFS samples and metadata. No specific reuse terms verified for these WFS layers.",
+        "role": "not usable as found",
+        "notes": "One feature per query. Service reports 1,207,889 parcels and 1,312,829 blocks. These totals do not describe the Atom files.",
+        "samples": [
+          "https://epub.sjv.se/inspire/inspire/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=inspire:arslager_skifte&count=1&outputFormat=application/json&CQL_FILTER=arslager=2025",
+          "https://epub.sjv.se/inspire/inspire/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=inspire:arslager_block&count=1&outputFormat=application/json&CQL_FILTER=arslager=2025"
+        ],
+        "documentation": [
+          "https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&service=CSW&version=2.0.2&elementSetName=full&outputSchema=csw:IsoRecord&id=e317c48b-2a5e-4590-a2d5-c79900541d13",
+          "https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&service=CSW&version=2.0.2&elementSetName=full&outputSchema=csw:IsoRecord&id=df439ba5-014e-44ec-86cb-ddb9e5ba306c",
+          "https://jordbruksverket.se/stod/jordbruk-tradgard-och-rennaring/sam-ansokan-och-allmant-om-jordbrukarstoden/grodkoder"
+        ]
+      },
+      {
+        "dataset": "Marktäcke Nedladdning, vektor",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/marktaecke-nedladdning-vektor/released/2025.02/",
+        "licence": "CC-BY-4.0-Lantmateriet",
+        "verified": "opened release page, STAC metadata and HTTP 401 response for anonymous asset GET. File contents not checked.",
+        "role": "alternative",
+        "notes": "Land cover only. No crop identification established.",
+        "item": "https://api.lantmateriet.se/stac-vektor/v1/collections/marktacke/items?limit=1",
+        "download": "https://dl1.lantmateriet.se/mark/marktacke/marktacke_kn2584.zip",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/",
+          "https://api.lantmateriet.se/stac-vektor/v1/collections"
+        ]
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Download OpenStreetMap for Sweden | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/sweden.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened page and anonymous country PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Use mapped outlines. Keep missing heights unknown. Completeness not checked.",
+        "features": "building=*, height, building:levels",
+        "download": "https://download.geofabrik.de/europe/sweden/sweden-261227.osm.pbf"
+      },
+      {
+        "dataset": "Byggnad Nedladdning, vektor",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/byggnad-nedladdning-vektor/released/2025.02/",
+        "licence": "CC-BY-4.0-Lantmateriet",
+        "verified": "opened release page, STAC metadata and HTTP 401 response for anonymous asset GET. File contents not checked.",
+        "role": "not usable as found",
+        "notes": "Geotorget shows no legal review. The October fee schedule indicates review. Personal data terms apply. Exclude until resolved.",
+        "item": "https://api.lantmateriet.se/stac-vektor/v1/collections/byggnader/items?limit=1",
+        "download": "https://dl1.lantmateriet.se/byggnadsverk/byggnad_kn2581.zip",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/",
+          "https://geotorget.lantmateriet.se/geodataprodukter/byggnad-nedladdning-vektor-api",
+          "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/avgifter_och_leveransinformation_for_geodata.pdf",
+          "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor-for-avgiftsfria-geodataprodukter-som-innehaller-pu.pdf"
+        ]
+      },
+      {
+        "dataset": "Topografi 10 Nedladdning, vektor",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/topografi-10-nedladdning-vektor/released/2026.05/",
+        "licence": "CC-BY-4.0-Lantmateriet",
+        "verified": "opened product page. Geotorget account and order required. Fulfilment not checked.",
+        "role": "not usable as found",
+        "notes": "Includes buildings, water and roads. Geotorget shows no legal review. The October fee schedule indicates review. Personal data terms apply. Exclude until resolved. September notice describes manual review.",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/",
+          "https://geotorget.lantmateriet.se/geodataprodukter/topografi-10-nedladdning-vektor",
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/Produktnyheter/Geografisk-information/forlangt-tillhandahallande-av-topografi-10-avslutas/",
+          "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/avgifter_och_leveransinformation_for_geodata.pdf",
+          "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor-for-avgiftsfria-geodataprodukter-som-innehaller-pu.pdf"
+        ]
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Download OpenStreetMap for Sweden | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/sweden.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened page and anonymous country PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Use the regional place builder. Preserve attested parallel spellings.",
+        "features": "place=*, name and local variants",
+        "download": "https://download.geofabrik.de/europe/sweden/sweden-261227.osm.pbf"
+      },
+      {
+        "dataset": "Statistiska tätorter",
+        "publisher": "Statistics Sweden",
+        "url": "https://www.scb.se/vara-tjanster/oppna-data/oppna-geodata/statistiska-tatorter/",
+        "licence": "CC0-1.0",
+        "verified": "opened 2025 GeoPackage via anonymous WFS GetFeature. Counted rows in EPSG:3006.",
+        "role": "supplement",
+        "notes": "Statistical localities with at least 200 inhabitants. Use kod and officielltnamn. Names repeat.",
+        "download": "https://geodata.scb.se/geoserver/stat/wfs?service=WFS&REQUEST=GetFeature&version=1.1.0&TYPENAMES=stat:Tatorter_2025&outputFormat=geopackage",
+        "rows": 2009,
+        "sha256": "45b2c1244a8fa5bb6bbf8b65be9c1071f5e4d7b12a0485f70993eb649af44e79"
+      },
+      {
+        "dataset": "Regionala statistikområden (RegSO)",
+        "publisher": "Statistics Sweden",
+        "url": "https://www.scb.se/vara-tjanster/oppna-data/oppna-geodata/regso/",
+        "licence": "CC0-1.0",
+        "verified": "opened 2025 GeoPackage via anonymous WFS GetFeature. Counted rows in EPSG:3006.",
+        "role": "supplement",
+        "notes": "Regional statistical areas. County lanskod, municipality kommunkod. Includes coastal waters.",
+        "download": "https://geodata.scb.se/geoserver/stat/wfs?service=WFS&REQUEST=GetFeature&version=1.1.0&TYPENAMES=stat:RegSO_2025&outputFormat=geopackage",
+        "rows": 3363,
+        "sha256": "0c1f858369bd23ac86aec0ad505e8499fe085572216a987ceb9bb320151ac5d6"
+      },
+      {
+        "dataset": "Geodata för DeSO – Demografiska statistikområden",
+        "publisher": "Statistics Sweden",
+        "url": "https://www.scb.se/vara-tjanster/oppna-data/oppna-geodata/demografiska-statistikomraden-deso/",
+        "licence": "CC0-1.0",
+        "verified": "opened 2025 GeoPackage via anonymous WFS GetFeature. Counted rows in EPSG:3006.",
+        "role": "supplement",
+        "notes": "Demographic statistical areas. Both 2025 divisions cover 21 counties and 290 municipalities.",
+        "download": "https://geodata.scb.se/geoserver/stat/wfs?service=WFS&REQUEST=GetFeature&version=1.1.0&TYPENAMES=stat:DeSO_2025&outputFormat=geopackage",
+        "rows": 6160,
+        "sha256": "0c47f4e870fc18a09295624574f47f2e0b2d827a0bb547b6749a45312df87344"
+      },
+      {
+        "dataset": "Digitala gränser",
+        "publisher": "Statistics Sweden",
+        "url": "https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/digitala-granser/?menu=open",
+        "licence": "CC0-1.0",
+        "verified": "opened and measured the county shapefile, an anonymous download.",
+        "role": "boundaries",
+        "notes": "See bbox_source for method and digest.",
+        "download": "https://www.scb.se/contentassets/3443fea3fa6640f7a57ea15d9a372d33/shape_svenska_260225.zip"
+      },
+      {
+        "dataset": "Kommun, Län och Rike Nedladdning",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/kommun-laen-och-rike-nedladdning/released/1/",
+        "licence": "CC-BY-4.0-Lantmateriet",
+        "verified": "opened release page, STAC metadata and HTTP 401 response for anonymous asset GET. File contents not checked.",
+        "role": "alternative boundaries",
+        "notes": "Higher-detail candidate for future checks. Order required.",
+        "item": "https://api.lantmateriet.se/stac-vektor/v1/collections/kommun-lan-rike/items?limit=1",
+        "download": "https://dl1.lantmateriet.se/administrativ-indelning/kommun-lan-rike/kommun-lan-rike_aktuell.zip",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/",
+          "https://api.lantmateriet.se/stac-vektor/v1/collections"
+        ]
+      },
+      {
+        "dataset": "Ortnamn Nedladdning, vektor",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/ortnamn-nedladdning-vektor/released/2025.02/",
+        "licence": "CC-BY-4.0-Lantmateriet",
+        "verified": "opened release page, STAC metadata and HTTP 401 response for anonymous asset GET. File contents not checked.",
+        "role": "alternative",
+        "notes": "Label positions, no legal review shown. Requires product access.",
+        "item": "https://api.lantmateriet.se/stac-vektor/v1/collections/ortnamn/items?limit=1",
+        "download": "https://dl1.lantmateriet.se/namnsatt-plats/ortnamn_se.zip",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/",
+          "https://geotorget.lantmateriet.se/geodataprodukter/ortnamn-nedladdning-vektor-api",
+          "https://api.lantmateriet.se/stac-vektor/v1/collections",
+          "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor_for_vardefulla_datamangder.pdf"
+        ]
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Download OpenStreetMap for Sweden | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/sweden.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened page and anonymous country PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Retain full ways across clip edges. Ferry geometry does not promise service. Use the country extract for the pilot, no county PBF was listed.",
+        "features": "highway=*, route=ferry",
+        "download": "https://download.geofabrik.de/europe/sweden/sweden-261227.osm.pbf"
+      },
+      {
+        "dataset": "Topografi 1M Nedladdning, vektor",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/topografi-1m-nedladdning-vektor/released/2023.02/",
+        "licence": "CC0-1.0",
+        "verified": "opened product page. Geotorget account and order required. Fulfilment not checked.",
+        "role": "context",
+        "notes": "Generalised vector cartography. No fee. Check suitability at the intended scale before replacing street features.",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/"
+        ]
+      },
+      {
+        "dataset": "Topografi 250 Nedladdning, vektor",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/topografi-250-nedladdning-vektor/released/2026.05/",
+        "licence": "CC0-1.0",
+        "verified": "opened product page. Geotorget account and order required. Fulfilment not checked.",
+        "role": "context",
+        "notes": "Generalised vector cartography. No fee. Check suitability at the intended scale before replacing street features.",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/"
+        ]
+      },
+      {
+        "dataset": "Topografi 50 Nedladdning, vektor",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/topografi-50-nedladdning-vektor/released/2026.05/",
+        "licence": "CC0-1.0",
+        "verified": "opened product page. Geotorget account and order required. Fulfilment not checked.",
+        "role": "context",
+        "notes": "Generalised vector cartography. No fee. Check suitability at the intended scale before replacing street features.",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/"
+        ]
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Download OpenStreetMap for Sweden | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/sweden.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened page and anonymous country PBF. See osm_extract for the snapshot.",
+        "role": "partial",
+        "notes": "Partial fallback only. No measure of completeness. The dated PBF contains 1,013,969 objects with a non-empty house number. Only 531,988 also have both street and postcode tags.",
+        "features": "addr:housenumber, addr:street or addr:place, addr:postcode, addr:city",
+        "download": "https://download.geofabrik.de/europe/sweden/sweden-261227.osm.pbf"
+      },
+      {
+        "dataset": "Belägenhetsadress Nedladdning, vektor",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/belaegenhetsadress-nedladdning-vektor/released/2025.02/",
+        "licence": "CC-BY-4.0-Lantmateriet",
+        "verified": "opened release page, STAC metadata and HTTP 401 response for anonymous asset GET. File contents not checked.",
+        "role": "not usable as found",
+        "notes": "Weekly municipal address points. No fee. Account, purpose review under fastighetsregisterlagen and special terms required. No unrestricted pack clearance verified.",
+        "item": "https://api.lantmateriet.se/stac-vektor/v1/collections/belagenhetsadresser/items?limit=1",
+        "download": "https://dl1.lantmateriet.se/adress/belagenhetsadresser/belagenhetsadresser_kn2581.zip",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/",
+          "https://geotorget.lantmateriet.se/geodataprodukter/belagenhetsadress-nedladdning-vektor-api",
+          "https://www.lantmateriet.se/sv/geotorget-produktstod/om-tillhandahallandet",
+          "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor-for-avgiftsfria-geodataprodukter-som-innehaller-pu.pdf",
+          "https://api.lantmateriet.se/stac-vektor/v1/collections"
+        ]
+      },
+      {
+        "dataset": "Fastighetsindelning Nedladdning, vektor",
+        "publisher": "Lantmäteriet",
+        "url": "https://geotorget.lantmateriet.se/dokument/projects/fastighetsindelning-nedladdning-vektor/released/2026.12/",
+        "licence": "CC-BY-4.0-Lantmateriet",
+        "verified": "opened release page, STAC metadata and HTTP 401 response for anonymous asset GET. File contents not checked.",
+        "role": "not usable as found",
+        "notes": "Property divisions. Same review and special terms. Parcel geometry cannot substitute for entrance points. Release 2026.12 replaces 2025.02.",
+        "item": "https://api.lantmateriet.se/stac-vektor/v1/collections/fastighetsindelning/items?limit=1",
+        "download": "https://dl1.lantmateriet.se/fastighet/fastighetsindelning_kn2514.zip",
+        "supporting_urls": [
+          "https://www.lantmateriet.se/sv/geodata/vara-produkter/geotorget/",
+          "https://www.lantmateriet.se/sv/geotorget-produktstod/om-tillhandahallandet",
+          "https://www.lantmateriet.se/globalassets/geodata/geodataprodukter/anvandningsvillkor-for-avgiftsfria-geodataprodukter-som-innehaller-pu.pdf",
+          "https://api.lantmateriet.se/stac-vektor/v1/collections"
+        ]
+      },
+      {
+        "dataset": "Attribution and Licensing | Overture Documentation",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "licence": "not-specified",
+        "verified": "opened Addresses section. No Sweden heading among 41 entries. Release files not checked.",
+        "role": "not usable as found",
+        "notes": "No Swedish source or licence established by this listing."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Download OpenStreetMap for Sweden | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/sweden.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened page and anonymous country PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Use existing help filters. The current regional builder does not keep emergency=defibrillator.",
+        "features": "amenity, shop, tourism, emergency",
+        "download": "https://download.geofabrik.de/europe/sweden/sweden-261227.osm.pbf"
+      },
+      {
+        "dataset": "Sveriges Hjärtstartarregister - HLR-rådet",
+        "publisher": "Svenska HLR-rådet",
+        "url": "https://www.hlr.nu/sveriges-hjartstartarregister/",
+        "licence": "not-specified",
+        "verified": "opened register description and registration terms. Public map data not checked.",
+        "role": "not usable as found",
+        "notes": "No open bulk reuse grant verified. A reply reproduced on the OSM wiki refers to an API key and limited ID references.",
+        "terms": "https://www.hlr.nu/wp-content/uploads/2021/03/anvandarvillkor-hjartstartare.pdf",
+        "viewer": "https://www.hjartstartarregistret.se/",
+        "secondary": "https://wiki.openstreetmap.org/wiki/Sv%3APermissions/Hj%C3%A4rtstartarregistret"
+      }
+    ]
+  },
+  "bbox_source": {
+    "dataset": "Digitala gränser",
+    "publisher": "Statistiska centralbyrån (Statistics Sweden)",
+    "url": "https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/digitala-granser/?menu=open",
+    "download": "https://www.scb.se/contentassets/3443fea3fa6640f7a57ea15d9a372d33/shape_svenska_260225.zip",
+    "licence": "CC0-1.0",
+    "verified": "opened 2026-12-28, anonymous HTTP 200. Simplified statistical outlines only. The archive date does not establish the vintage of the county layer.",
+    "bytes": 214808,
+    "sha256": "26a7030a23648ad25a69acee16f08974148eafd076bfa8dd76013060693f51f4",
+    "member": "LanSweref99TM.zip/Lan_Sweref99TM_region.shp",
+    "shp_bytes": 62980,
+    "shp_sha256": "b17e1f9d8577d93ba1d6d28ba776f2cc26b5e74a2de4e39165a010b130963650",
+    "features": 21,
+    "polygons": 48,
+    "interior_rings": 3,
+    "vertices_including_closures": 3849,
+    "method": "Join LnKod to ISO's numeric column, read LnNamn as Windows-1252 and append län. Transform every vertex from SWEREF 99 TM (EPSG:3006) to WGS 84 (EPSG:4326) with pyproj 3.8.0, PROJ 9.8.1, always_xy=True. Minima and maxima without prior rounding. Subtract 0.15 degrees west/south and add east/north, then floor minima and ceil maxima to 0.01. Count outer polygons only. Boxes are in longitude, latitude order.",
+    "cross_check": {
+      "dataset": "Admin 0 – Countries, 1:10m v5.1.1",
+      "publisher": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "download": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+      "licence": "Natural-Earth",
+      "verified": "opened via web reader (406 direct), archive opened anonymously. ADM0_A3 = SWE.",
+      "bbox": {
+        "west": 11.108164910000085,
+        "south": 55.342678127000056,
+        "east": 24.163413534000114,
+        "north": 69.03635569300012
+      },
+      "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6"
+    },
+    "extract_check": {
+      "dataset": "sweden.poly",
+      "publisher": "Geofabrik",
+      "url": "https://download.geofabrik.de/europe/sweden/sweden.poly",
+      "verified": "opened, clipping polygon only. The points reproduce packaging/europe-countries.json at four decimals.",
+      "bbox": {
+        "west": 10.54138,
+        "south": 55.02652,
+        "east": 24.22472,
+        "north": 69.06643
+      }
+    }
+  },
+  "country": {
+    "code": "SE",
+    "name": "Sweden",
+    "name_sv": "Sverige",
+    "country_iso": "SE",
+    "admin_level": "country",
+    "map_id": "eu-se",
+    "members": [
+      "SE-AB",
+      "SE-C",
+      "SE-D",
+      "SE-E",
+      "SE-F",
+      "SE-G",
+      "SE-H",
+      "SE-I",
+      "SE-K",
+      "SE-M",
+      "SE-N",
+      "SE-O",
+      "SE-S",
+      "SE-T",
+      "SE-U",
+      "SE-W",
+      "SE-X",
+      "SE-Y",
+      "SE-Z",
+      "SE-AC",
+      "SE-BD"
+    ],
+    "bbox": {
+      "west": 11.131445581715996,
+      "south": 55.34002515887014,
+      "east": 24.149570917967687,
+      "north": 69.04783491878425
+    },
+    "bbox_with_margin": {
+      "west": 10.98,
+      "south": 55.19,
+      "east": 24.3,
+      "north": 69.2
+    },
+    "packaging_box_with_margin": {
+      "west": 10.3914,
+      "south": 54.8765,
+      "east": 24.3747,
+      "north": 69.2164
+    },
+    "layers": "country_layers"
+  },
+  "grouped": [
+    {
+      "code": null,
+      "name": "South",
+      "members": [
+        "SE-E",
+        "SE-F",
+        "SE-G",
+        "SE-H",
+        "SE-I",
+        "SE-K",
+        "SE-M",
+        "SE-N",
+        "SE-O"
+      ],
+      "bbox": {
+        "west": 11.131445581715996,
+        "south": 55.34002515887014,
+        "east": 19.305796138185414,
+        "north": 59.273567312295135
+      },
+      "bbox_with_margin": {
+        "west": 10.98,
+        "south": 55.19,
+        "east": 19.46,
+        "north": 59.43
+      },
+      "locality_points": 1286
+    },
+    {
+      "code": null,
+      "name": "Centre",
+      "members": [
+        "SE-AB",
+        "SE-C",
+        "SE-D",
+        "SE-S",
+        "SE-T",
+        "SE-U",
+        "SE-W"
+      ],
+      "bbox": {
+        "west": 11.696253877667218,
+        "south": 58.62203089496425,
+        "east": 19.084460243363043,
+        "north": 62.26155456248194
+      },
+      "bbox_with_margin": {
+        "west": 11.54,
+        "south": 58.47,
+        "east": 19.24,
+        "north": 62.42
+      },
+      "locality_points": 795
+    },
+    {
+      "code": null,
+      "name": "North",
+      "members": [
+        "SE-X",
+        "SE-Y",
+        "SE-Z",
+        "SE-AC",
+        "SE-BD"
+      ],
+      "bbox": {
+        "west": 11.962187448939147,
+        "south": 60.19990741414348,
+        "east": 24.149570917967687,
+        "north": 69.04783491878425
+      },
+      "bbox_with_margin": {
+        "west": 11.81,
+        "south": 60.04,
+        "east": 24.3,
+        "north": 69.2
+      },
+      "locality_points": 511
+    }
+  ],
+  "box_notes": {
+    "method": "Experimental groups by SCB code, no ISO status. One GEOS point-on-surface per Tatorter_2025 polygon feature in EPSG:3006, then reproject to WGS 84. Count inclusive point-in-box hits. Localities are a proxy, not a population, address or byte estimate.",
+    "localities": 2009,
+    "unbuffered_county_hits": 2813,
+    "buffered_county_hits": 3619,
+    "buffered_county_histogram": {
+      "1": 780,
+      "2": 879,
+      "3": 319,
+      "4": 31
+    },
+    "three_group_hits": 2592,
+    "overlap": "Positive area intersections of rectangles. 44 of 210 pairs raw, 49 with margin. No padded county contains another. SE-I overlaps none.",
+    "zoom_12_tile_slots": "packaging/build_packs.py tile_range, inclusive. 57,120 for eu-se, 53,550 for SCB Sweden, 52,237 summed over the three groups, 51,761 for counties, 13,104 in SE-BD. Includes sea and empty tiles.",
+    "omissions": "The simplified SE-I outline misses Gotska Sandön even with the margin. Keep the table values and extend the pilot separately. Compare the full SCB RegSO/DeSO coverage, including waters, before clipping. Boxes do not establish sovereignty or feature ownership.",
+    "verified": "opened SCB GeoPackages and Natural Earth archive. Measured from the specified snapshots.",
+    "locality_counts_sha256": "45b2c1244a8fa5bb6bbf8b65be9c1071f5e4d7b12a0485f70993eb649af44e79"
+  },
+  "regions": [
+    {
+      "code": "SE-AB",
+      "name": "Stockholms län",
+      "name_sv": "Stockholms län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "01",
+      "polygons_in_source": 20,
+      "bbox": {
+        "west": 17.240336342916176,
+        "south": 58.80239983768293,
+        "east": 19.084460243363043,
+        "north": 60.21285996534969
+      },
+      "bbox_with_margin": {
+        "west": 17.09,
+        "south": 58.65,
+        "east": 19.24,
+        "north": 60.37
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-C",
+        "SE-D",
+        "SE-X"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 235
+    },
+    {
+      "code": "SE-C",
+      "name": "Uppsala län",
+      "name_sv": "Uppsala län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "03",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 16.69192467339571,
+        "south": 59.47435111298321,
+        "east": 18.600466902208716,
+        "north": 60.652334426666435
+      },
+      "bbox_with_margin": {
+        "west": 16.54,
+        "south": 59.32,
+        "east": 18.76,
+        "north": 60.81
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-AB",
+        "SE-D",
+        "SE-U",
+        "SE-W",
+        "SE-X"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 202
+    },
+    {
+      "code": "SE-D",
+      "name": "Södermanlands län",
+      "name_sv": "Södermanlands län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "04",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 15.605867004897423,
+        "south": 58.62203089496425,
+        "east": 17.618954305911938,
+        "north": 59.49942639320089
+      },
+      "bbox_with_margin": {
+        "west": 15.45,
+        "south": 58.47,
+        "east": 17.77,
+        "north": 59.65
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-AB",
+        "SE-C",
+        "SE-E",
+        "SE-T",
+        "SE-U"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 197
+    },
+    {
+      "code": "SE-E",
+      "name": "Östergötlands län",
+      "name_sv": "Östergötlands län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "05",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.537647020226723,
+        "south": 57.700911392473884,
+        "east": 16.903087672265574,
+        "north": 59.03875688376084
+      },
+      "bbox_with_margin": {
+        "west": 14.38,
+        "south": 57.55,
+        "east": 17.06,
+        "north": 59.19
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-D",
+        "SE-F",
+        "SE-H",
+        "SE-O",
+        "SE-S",
+        "SE-T",
+        "SE-U"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 209
+    },
+    {
+      "code": "SE-F",
+      "name": "Jönköpings län",
+      "name_sv": "Jönköpings län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "06",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 13.086029402886933,
+        "south": 56.88246638529997,
+        "east": 15.653235403684285,
+        "north": 58.15166470979983
+      },
+      "bbox_with_margin": {
+        "west": 12.93,
+        "south": 56.73,
+        "east": 15.81,
+        "north": 58.31
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-E",
+        "SE-G",
+        "SE-H",
+        "SE-N",
+        "SE-O"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 218
+    },
+    {
+      "code": "SE-G",
+      "name": "Kronobergs län",
+      "name_sv": "Kronobergs län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "07",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 13.296283698114745,
+        "south": 56.363296782320056,
+        "east": 15.841441149400888,
+        "north": 57.237749825700725
+      },
+      "bbox_with_margin": {
+        "west": 13.14,
+        "south": 56.21,
+        "east": 16,
+        "north": 57.39
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-F",
+        "SE-H",
+        "SE-K",
+        "SE-M",
+        "SE-N",
+        "SE-O"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 136
+    },
+    {
+      "code": "SE-H",
+      "name": "Kalmar län",
+      "name_sv": "Kalmar län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "08",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 15.335739406960794,
+        "south": 56.20228808733654,
+        "east": 17.12967421016011,
+        "north": 58.15798799752051
+      },
+      "bbox_with_margin": {
+        "west": 15.18,
+        "south": 56.05,
+        "east": 17.28,
+        "north": 58.31
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-E",
+        "SE-F",
+        "SE-G",
+        "SE-K"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 147
+    },
+    {
+      "code": "SE-I",
+      "name": "Gotlands län",
+      "name_sv": "Gotlands län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "09",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 18.082733331671584,
+        "south": 56.91289621018764,
+        "east": 19.305796138185414,
+        "north": 58.00455527292739
+      },
+      "bbox_with_margin": {
+        "west": 17.93,
+        "south": 56.76,
+        "east": 19.46,
+        "north": 58.16
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 18
+    },
+    {
+      "code": "SE-K",
+      "name": "Blekinge län",
+      "name_sv": "Blekinge län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "10",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.389626149076646,
+        "south": 55.99962152489037,
+        "east": 16.052058454848613,
+        "north": 56.515342247397456
+      },
+      "bbox_with_margin": {
+        "west": 14.23,
+        "south": 55.84,
+        "east": 16.21,
+        "north": 56.67
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-G",
+        "SE-H",
+        "SE-M"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 91
+    },
+    {
+      "code": "SE-M",
+      "name": "Skåne län",
+      "name_sv": "Skåne län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "12",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 12.459366690001383,
+        "south": 55.34002515887014,
+        "east": 14.594909083036217,
+        "north": 56.532812206296825
+      },
+      "bbox_with_margin": {
+        "west": 12.3,
+        "south": 55.19,
+        "east": 14.75,
+        "north": 56.69
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-G",
+        "SE-K",
+        "SE-N"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 285
+    },
+    {
+      "code": "SE-N",
+      "name": "Hallands län",
+      "name_sv": "Hallands län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "13",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 11.926814294314376,
+        "south": 56.328523072780875,
+        "east": 13.69306365098351,
+        "north": 57.60418253861554
+      },
+      "bbox_with_margin": {
+        "west": 11.77,
+        "south": 56.17,
+        "east": 13.85,
+        "north": 57.76
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-F",
+        "SE-G",
+        "SE-M",
+        "SE-O"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 225
+    },
+    {
+      "code": "SE-O",
+      "name": "Västra Götalands län",
+      "name_sv": "Västra Götalands län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "14",
+      "polygons_in_source": 8,
+      "bbox": {
+        "west": 11.131445581715996,
+        "south": 57.149138378741576,
+        "east": 14.721473028451996,
+        "north": 59.273567312295135
+      },
+      "bbox_with_margin": {
+        "west": 10.98,
+        "south": 56.99,
+        "east": 14.88,
+        "north": 59.43
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-E",
+        "SE-F",
+        "SE-G",
+        "SE-N",
+        "SE-S",
+        "SE-T"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 477
+    },
+    {
+      "code": "SE-S",
+      "name": "Värmlands län",
+      "name_sv": "Värmlands län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "17",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 11.696253877667218,
+        "south": 58.89778783965066,
+        "east": 14.463459016562979,
+        "north": 61.05807691513795
+      },
+      "bbox_with_margin": {
+        "west": 11.54,
+        "south": 58.74,
+        "east": 14.62,
+        "north": 61.21
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-E",
+        "SE-O",
+        "SE-T",
+        "SE-W",
+        "SE-X"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 114
+    },
+    {
+      "code": "SE-T",
+      "name": "Örebro län",
+      "name_sv": "Örebro län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "18",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.267961349700515,
+        "south": 58.69693720768212,
+        "east": 15.771711869814016,
+        "north": 60.12262083705345
+      },
+      "bbox_with_margin": {
+        "west": 14.11,
+        "south": 58.54,
+        "east": 15.93,
+        "north": 60.28
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-D",
+        "SE-E",
+        "SE-O",
+        "SE-S",
+        "SE-U",
+        "SE-W",
+        "SE-X"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 119
+    },
+    {
+      "code": "SE-U",
+      "name": "Västmanlands län",
+      "name_sv": "Västmanlands län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "19",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 15.401802610197837,
+        "south": 59.28523234088638,
+        "east": 16.904820797270112,
+        "north": 60.19990741414348
+      },
+      "bbox_with_margin": {
+        "west": 15.25,
+        "south": 59.13,
+        "east": 17.06,
+        "north": 60.35
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-C",
+        "SE-D",
+        "SE-E",
+        "SE-T",
+        "SE-W",
+        "SE-X"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 104
+    },
+    {
+      "code": "SE-W",
+      "name": "Dalarnas län",
+      "name_sv": "Dalarnas län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "20",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 12.16087336315269,
+        "south": 59.861147551772966,
+        "east": 16.720443656568335,
+        "north": 62.26155456248194
+      },
+      "bbox_with_margin": {
+        "west": 12.01,
+        "south": 59.71,
+        "east": 16.88,
+        "north": 62.42
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-C",
+        "SE-S",
+        "SE-T",
+        "SE-U",
+        "SE-X",
+        "SE-Y",
+        "SE-Z"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 211
+    },
+    {
+      "code": "SE-X",
+      "name": "Gävleborgs län",
+      "name_sv": "Gävleborgs län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "21",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.500710053981965,
+        "south": 60.19990741414348,
+        "east": 17.50728132025914,
+        "north": 62.358258183836185
+      },
+      "bbox_with_margin": {
+        "west": 14.35,
+        "south": 60.04,
+        "east": 17.66,
+        "north": 62.51
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-AB",
+        "SE-C",
+        "SE-S",
+        "SE-T",
+        "SE-U",
+        "SE-W",
+        "SE-Y",
+        "SE-Z"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 219
+    },
+    {
+      "code": "SE-Y",
+      "name": "Västernorrlands län",
+      "name_sv": "Västernorrlands län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "22",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.780338968534865,
+        "south": 62.147395597274574,
+        "east": 19.278152198318377,
+        "north": 64.02686402238483
+      },
+      "bbox_with_margin": {
+        "west": 14.63,
+        "south": 61.99,
+        "east": 19.43,
+        "north": 64.18
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-AC",
+        "SE-W",
+        "SE-X",
+        "SE-Z"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 84
+    },
+    {
+      "code": "SE-Z",
+      "name": "Jämtlands län",
+      "name_sv": "Jämtlands län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "23",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 11.962187448939147,
+        "south": 61.58619280187312,
+        "east": 17.01187278105988,
+        "north": 65.13103682691572
+      },
+      "bbox_with_margin": {
+        "west": 11.81,
+        "south": 61.43,
+        "east": 17.17,
+        "north": 65.29
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-AC",
+        "SE-BD",
+        "SE-W",
+        "SE-X",
+        "SE-Y"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 105
+    },
+    {
+      "code": "SE-AC",
+      "name": "Västerbottens län",
+      "name_sv": "Västerbottens län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "24",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.330143128114841,
+        "south": 63.44318463042401,
+        "east": 21.568483117673864,
+        "north": 66.35448805669817
+      },
+      "bbox_with_margin": {
+        "west": 14.18,
+        "south": 63.29,
+        "east": 21.72,
+        "north": 66.51
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-BD",
+        "SE-Y",
+        "SE-Z"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 131
+    },
+    {
+      "code": "SE-BD",
+      "name": "Norrbottens län",
+      "name_sv": "Norrbottens län",
+      "country": "Sweden",
+      "country_iso": "SE",
+      "admin_level": "county",
+      "scb_code": "25",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 15.388484126270248,
+        "south": 65.0805669367236,
+        "east": 24.149570917967687,
+        "north": 69.04783491878425
+      },
+      "bbox_with_margin": {
+        "west": 15.23,
+        "south": 64.93,
+        "east": 24.3,
+        "north": 69.2
+      },
+      "layers": "country_layers",
+      "margin_box_intersects": [
+        "SE-AC",
+        "SE-Z"
+      ],
+      "bbox_source": "bbox_source",
+      "locality_points_with_margin": 92
+    }
+  ],
+  "addressing": {
+    "order": "Name / street or rural address area and house number with optional letter, then lgh and four digits if needed / postcode and postort. Add SWEDEN for inbound international mail.",
+    "postal_code": {
+      "format": "Five digits with a space after the third. Keep as text. Accept unspaced input as an alias.",
+      "example_pattern": "123 45",
+      "source": {
+        "dataset": "Sweden",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/sweEn.pdf",
+        "licence": "n/a",
+        "verified": "opened, 11/2024 sheet"
+      }
+    },
+    "references": [
+      {
+        "title": "Adressering av dina försändelser | Privat | PostNord",
+        "url": "https://www.postnord.se/privat/forberedelser/adressering",
+        "verified": "opened via web reader, 403 direct"
+      },
+      {
+        "title": "Registrets innehåll | Lantmäteriet",
+        "url": "https://www.lantmateriet.se/sv/fastighet-och-mark/information-om-fastigheter/Lagenhetsregistret/registrets-innehall/",
+        "verified": "opened"
+      },
+      {
+        "title": "Ortnamn på minoritetsspråk | Lantmäteriet",
+        "url": "https://www.lantmateriet.se/sv/kartor/Ortnamn/ortnamn-pa-minoritetssprak/",
+        "verified": "opened"
+      }
+    ],
+    "notes": "Municipal location and postal fields are distinct. Store the original Swedish, Finnish, Meänkieli and Sámi forms where supplied. Proposed secondary search key: å/ä → a, ö → o. Preserve exact matches first.",
+    "current_code": "Tested at a6f85ba. normalize and normalize_de both lose å. German expands ä/ö to ae/oe. _parts_de reads 45 as the house in Kungsgatan 12B, 123 45 Stockholm, and 1102 in Kungsgatan 12B lgh 1102. A new norm needs explicit dispatch in find_addresses."
+  },
+  "osm_extract": {
+    "url": "https://download.geofabrik.de/europe/sweden.html",
+    "title": "Download OpenStreetMap for Sweden | Geofabrik Download Server",
+    "download": "https://download.geofabrik.de/europe/sweden/sweden-261227.osm.pbf",
+    "bytes": 1124388766,
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "licence": "ODbL-1.0",
+    "verified": "opened full dated public PBF. MD5 matched Geofabrik’s latest checksum during this check. SHA-256 computed locally.",
+    "sha256": "97f892f79242f90fa12794ee4c362a1c293fe8a970c74f51a444b0db8272e941",
+    "md5": "97c50949b91b1595f340d6184af1de44",
+    "checksum_url": "https://download.geofabrik.de/europe/sweden/sweden-latest.osm.pbf.md5",
+    "latest_url": "https://download.geofabrik.de/europe/sweden/sweden-latest.osm.pbf"
+  },
+  "pilot": {
+    "code": "SE-I",
+    "name": "Gotlands län",
+    "bbox_with_island": {
+      "west": 17.93,
+      "south": 56.76,
+      "east": 19.46,
+      "north": 58.55
+    },
+    "reason": "Natural Earth includes an island at 19.18775–19.33172 E and 58.34284–58.39496 N, consistent with Gotska Sandön north of Fårö. Include its northern edge plus the same margin. Keep the unadjusted SCB numbers in regions.",
+    "reference": {
+      "title": "Gotska Sandöns nationalpark | Länsstyrelsen Gotland",
+      "url": "https://www.lansstyrelsen.se/gotland/besoksmal/nationalparker/gotska-sandons-nationalpark.html",
+      "verified": "opened"
+    },
+    "scope": "Local OSM place and help point build only. Pin the SCB archive and Geofabrik snapshot. Include the island check. No publishing or Swedish address index.",
+    "verified": "opened county page and Natural Earth, extension calculated independently of the official layer.",
+    "trial_build": {
+      "builder": "tools/build_places_region.py",
+      "revision": "a6f85ba650e38e68d003ee96525e3c247a9bf04d",
+      "arguments": "--region SE-I --bbox=17.93,56.76,19.46,58.55 --out <new local folder>",
+      "source": "osm_extract",
+      "verified": "opened and measured 28 December 2026 with pyosmium 4.4.0. Both SQLite integrity checks returned ok. All coordinates in range and all builder keys unique. FTS5 searches matched Visby, Hemse, Slite, Fårö and the phrase Gotska Sandön.",
+      "outputs": {
+        "places.sqlite": {
+          "rows": 2988,
+          "bytes": 581632,
+          "above_standard_box": 10,
+          "sha256": "fbf39e09c07d0829679a9a96c51bc439651d283231689eafaa790f811ca384f8"
+        },
+        "national.sqlite": {
+          "rows": 267,
+          "bytes": 45056,
+          "above_standard_box": 13,
+          "sha256": "719f7b5fbc8cc820e093266bf5a891a5fb9eed74613846ba0fefcd72526f5c0e"
+        }
+      },
+      "poi_classes": {
+        "camp_site": 37,
+        "community_centre": 9,
+        "dentist": 1,
+        "doityourself": 4,
+        "drinking_water": 11,
+        "fire_station": 5,
+        "fuel": 30,
+        "hardware": 4,
+        "hospital": 2,
+        "pharmacy": 10,
+        "police": 2,
+        "shelter": 1,
+        "social_facility": 1,
+        "supermarket": 35,
+        "toilets": 115
+      },
+      "combined_bytes": 626688,
+      "input_defibrillator_nodes_in_box": 14,
+      "notes": "above_standard_box counts rows north of 58.16. POI-only national.sqlite has no road geometry. This experiment measures the two local files only. No app, pack or publication test."
+    }
+  },
+  "emergency_numbers": {
+    "emergency": "112",
+    "publisher": "SOS Alarm",
+    "url": "https://www.sosalarm.se/112-och-andra-viktiga-nummer/viktiga-nummer/112",
+    "verified": "opened"
+  },
+  "help_points_osm_counts": {
+    "source": "osm_extract",
+    "verified": "opened. Raw non-empty tags counted over all PBF objects with pyosmium 4.4.0, before class filters or deduplication. No completeness or operating-status inference.",
+    "counts": [
+      {
+        "tag": "addr:housenumber=*",
+        "nodes": 376748,
+        "ways": 636043,
+        "relations": 1178,
+        "total": 1013969
+      },
+      {
+        "tag": "addr:housenumber + addr:street + addr:postcode",
+        "nodes": 211953,
+        "ways": 319310,
+        "relations": 725,
+        "total": 531988
+      },
+      {
+        "tag": "amenity=hospital",
+        "nodes": 84,
+        "ways": 125,
+        "relations": 35,
+        "total": 244
+      },
+      {
+        "tag": "amenity=pharmacy",
+        "nodes": 1069,
+        "ways": 45,
+        "relations": 0,
+        "total": 1114
+      },
+      {
+        "tag": "amenity=police",
+        "nodes": 173,
+        "ways": 65,
+        "relations": 12,
+        "total": 250
+      },
+      {
+        "tag": "amenity=fire_station",
+        "nodes": 182,
+        "ways": 405,
+        "relations": 19,
+        "total": 606
+      },
+      {
+        "tag": "amenity=drinking_water",
+        "nodes": 1010,
+        "ways": 1,
+        "relations": 0,
+        "total": 1011
+      },
+      {
+        "tag": "amenity=shelter",
+        "nodes": 10921,
+        "ways": 6876,
+        "relations": 2,
+        "total": 17799
+      },
+      {
+        "tag": "amenity=shelter + shelter_type=public_transport",
+        "nodes": 4840,
+        "ways": 5764,
+        "relations": 1,
+        "total": 10605
+      },
+      {
+        "tag": "amenity=ferry_terminal",
+        "nodes": 857,
+        "ways": 17,
+        "relations": 0,
+        "total": 874
+      },
+      {
+        "tag": "emergency=defibrillator",
+        "nodes": 971,
+        "ways": 1,
+        "relations": 0,
+        "total": 972
+      }
+    ]
+  }
+}

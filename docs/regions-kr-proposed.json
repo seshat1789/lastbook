@@ -1,0 +1,1220 @@
+{
+  "about": "South Korea as one map, with 17 source features for comparison and a crosswalk to the 16 current units. Proposal for discussion in docs/REGIONS-KR.md. No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Anonymous requests. Opened means the specified material was read, search only means snippets, not checked means unverified. A ZIP or TIFF signature establishes access only. Counts are snapshot observations.",
+  "codes": {
+    "proposal": "KR nationwide. The 17 KR-nn entries in regions identify the 2021 boundary features. Do not publish these as a current administrative list.",
+    "why": "No collision for KR, the full codes or their numeric suffixes in 52 STATE_CODES (engine/address_search.py) or 52 NAMES (packaging/state_maps.py). The manifest accepts hyphenated map IDs. Address index IDs and carry-over filenames still require two uppercase letters.",
+    "verified": "opened — all 17 shapeISO fields and secondary ISO list. PCGN December 2026 confirms KR-50 and 14 other continuing codes, with a dash for the merged city. ISO register not checked (403).",
+    "iso": "https://www.iso.org/obp/ui/#iso:code:3166:KR",
+    "secondary": "https://en.wikipedia.org/wiki/ISO_3166-2:KR",
+    "pcgn": "https://assets.publishing.service.gov.uk/media/6b2942d21be320b21c2911d2/South_Korea_Toponymic_Factfile.pdf",
+    "current_count": 16,
+    "current_register": "https://jumin.mois.go.kr/statMonth.do",
+    "register_month": "2026-11",
+    "name_sources": [
+      "https://mdis.mods.go.kr/eng/pageLink.do?link=mdisDataService",
+      "https://www.jeonnam.go.kr/M6691/boardView.do?boardId=M6691&menuId=jeonnam0101120200&pageIndex=7&seq=591"
+    ],
+    "merger": [
+      "https://jeonnam.go.kr/boardDown.do?boardId=tronix&fileLinkSeq=1&fileLinkTp=F&seq=358",
+      "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=126845"
+    ],
+    "continuing_codes": [
+      "KR-11",
+      "KR-26",
+      "KR-27",
+      "KR-28",
+      "KR-30",
+      "KR-31",
+      "KR-41",
+      "KR-42",
+      "KR-43",
+      "KR-44",
+      "KR-45",
+      "KR-47",
+      "KR-48",
+      "KR-49",
+      "KR-50"
+    ],
+    "merged_unit": "See grouped[0] for the sixteenth current unit."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover would need its own interpretation)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened — OSM copyright, OSMF attribution guidelines and ODbL §§4.2–4.6.",
+      "credit_url": "https://www.openstreetmap.org/copyright/en",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "conditions": "Display credit and ODbL notice. Preserve notices. Offer the derivative database under ODbL in machine-readable form or supply the complete changes and method. Online offer free of charge.",
+      "page_title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data"
+    },
+    "Natural-Earth": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened — public domain, credit optional. Direct HTTP 406, terms read via web reader.",
+      "page_title": "Natural Earth » Terms of Use - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales"
+    },
+    "gbOpen-KOR": {
+      "name": "geoBoundaries gbOpen KOR ADM1, Natural Earth input",
+      "url": "https://www.geoboundaries.org/index.html",
+      "attribution": "geoBoundaries (www.geoboundaries.org) · Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened — file metadata says Public Domain. Site requires geoBoundaries credit in the product and a link or printed URL. Example credit, no fixed sentence.",
+      "source_licence": "Natural-Earth",
+      "conditions": "Name the boundary, year, source and extent calculation. Retain the CC BY 4.0 link as a precaution. No ODbL source named for this file.",
+      "page_title": "Open administrative boundary data | geoBoundaries"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "verified": "opened — pp. 22–24, Arts. 3–7. Attribution above for modified data.",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "conditions": "Include the disclaimer on redistribution, pass on Article 6 obligations, no suggestion of endorsement.",
+      "page_title": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened — 2021 WorldCover map credit and CC legal code.",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "conditions": "Keep notices, identify changes and link the licence and source.",
+      "page_title": "Deed - Attribution 4.0 International - Creative Commons"
+    },
+    "data.go.kr": {
+      "name": "이용허락범위 제한 없음",
+      "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened — unrestricted scope on the listed portal records. No numbered KOGL, fixed wording or share-alike term found. Check third-party rights, personal data and export separately. Credit the provider, title, URL and snapshot date.",
+      "page_title": "공공데이터포털"
+    },
+    "Juso-unresolved": {
+      "name": "주소정보누리집 이용약관",
+      "url": "https://www.juso.go.kr/Terms",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened — terms module, effective 2026-08-20, Arts. 2, 6, 15(2). No general permission to redistribute altered monthly archives or point files established. Not usable as found.",
+      "text_url": "https://www.juso.go.kr/assets/Terms-93c22505.js",
+      "page_title": "주소정보누리집(도로명주소 안내시스템)"
+    },
+    "not-specified": {
+      "name": "No applicable licence verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked — no applicable KR data identified. Not usable as found."
+    },
+    "KOGL-1": {
+      "name": "Korea Open Government License Type 1",
+      "url": "https://www.mcst.go.kr/site/s_open/kogl/licenseType.jsp?pTab=1&pType=A",
+      "attribution": "본 저작물은 'OOO(기관명)'에서 'OO년' 작성하여 공공누리 제O유형으로 개방한 '저작물명(작성자:OOO)'을 이용하였으며, 해당 저작물은 'OOO(기관명), OOO(누리집 주소)'에서 무료로 내려받으실 수 있습니다.",
+      "share_alike": false,
+      "verified": "opened — MCST chart and terms. Credit is the ministry example with placeholders. search only — direct KOGL page unavailable.",
+      "conditions": "Credit. Commercial reuse and adaptations allowed. Check underlying rights and statutory restrictions.",
+      "guide": "https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp",
+      "kogl_url": "https://www.kogl.or.kr/info/licenseType1.do",
+      "page_title": "공공누리 - 공공누리 유형 안내 | 문화체육관광부"
+    },
+    "KOGL-2": {
+      "name": "Korea Open Government License Type 2",
+      "url": "https://www.mcst.go.kr/site/s_open/kogl/licenseType.jsp?pTab=1&pType=B",
+      "attribution": "본 저작물은 'OOO(기관명)'에서 'OO년' 작성하여 공공누리 제O유형으로 개방한 '저작물명(작성자:OOO)'을 이용하였으며, 해당 저작물은 'OOO(기관명), OOO(누리집 주소)'에서 무료로 내려받으실 수 있습니다.",
+      "share_alike": false,
+      "verified": "opened — MCST chart and terms. Credit is the ministry example with placeholders. search only — direct KOGL page unavailable.",
+      "conditions": "Credit. Non-commercial only. Not usable as found.",
+      "guide": "https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp",
+      "kogl_url": "https://www.kogl.or.kr/info/licenseType2.do",
+      "page_title": "공공누리 - 공공누리 유형 안내 | 문화체육관광부"
+    },
+    "KOGL-3": {
+      "name": "Korea Open Government License Type 3",
+      "url": "https://www.mcst.go.kr/site/s_open/kogl/licenseType.jsp?pTab=1&pType=C",
+      "attribution": "본 저작물은 'OOO(기관명)'에서 'OO년' 작성하여 공공누리 제O유형으로 개방한 '저작물명(작성자:OOO)'을 이용하였으며, 해당 저작물은 'OOO(기관명), OOO(누리집 주소)'에서 무료로 내려받으실 수 있습니다.",
+      "share_alike": false,
+      "verified": "opened — MCST chart and terms. Credit is the ministry example with placeholders. search only — direct KOGL page unavailable.",
+      "conditions": "Credit. No changes. Not usable as found.",
+      "guide": "https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp",
+      "kogl_url": "https://www.kogl.or.kr/info/licenseType3.do",
+      "page_title": "공공누리 - 공공누리 유형 안내 | 문화체육관광부"
+    },
+    "KOGL-4": {
+      "name": "Korea Open Government License Type 4",
+      "url": "https://www.mcst.go.kr/site/s_open/kogl/licenseType.jsp?pTab=1&pType=D",
+      "attribution": "본 저작물은 'OOO(기관명)'에서 'OO년' 작성하여 공공누리 제O유형으로 개방한 '저작물명(작성자:OOO)'을 이용하였으며, 해당 저작물은 'OOO(기관명), OOO(누리집 주소)'에서 무료로 내려받으실 수 있습니다.",
+      "share_alike": false,
+      "verified": "opened — MCST chart and terms. Credit is the ministry example with placeholders. not checked — direct KOGL page unavailable.",
+      "conditions": "Credit. Non-commercial only and no changes. Not usable as found.",
+      "guide": "https://www.mcst.go.kr/site/s_open/kogl/koglType.jsp",
+      "kogl_url": "https://www.kogl.or.kr/info/licenseType4.do",
+      "page_title": "공공누리 - 공공누리 유형 안내 | 문화체육관광부"
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "Copernicus / ESA, DLR and Airbus",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened — manifest and unsigned 206 responses for all 35 listed cells in the test window.",
+        "role": "primary",
+        "notes": "GLO-30 surface heights. 23 cells intersect source polygons by area. Header checks only. Pixel values, voids and omitted islands not checked.",
+        "manifest": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "example": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E126_00_DEM/Copernicus_DSM_COG_10_N33_00_E126_00_DEM.tif",
+        "collection": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "cells": "SW corners N33–38, E124–131 inclusive",
+        "listed_bytes": 768368141,
+        "intersecting_bytes": 611168447,
+        "page_title": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM rivers, waterways and water polygons",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/south-korea.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous full PBF, see osm_extract.",
+        "role": "primary",
+        "notes": "Keep streams and polygons distinct. Water geometry alone says nothing about potability.",
+        "page_title": "Download OpenStreetMap for South Korea | Geofabrik Download Server"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM waterway=dam, reservoirs and man_made=dyke",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/south-korea.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous full PBF, see osm_extract.",
+        "role": "primary",
+        "notes": "Partial features only. No verified national engineering inventory, condition information or flood protection levels.",
+        "page_title": "Download OpenStreetMap for South Korea | Geofabrik Download Server"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 2021 v200, Map, 10 m",
+        "publisher": "ESA WorldCover consortium / VITO",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened — public S3 listing, 6 unsigned TIFF header GETs (206), product manual p. 15.",
+        "role": "land cover only",
+        "notes": "Class 40 is annual cropland. No rice species, orchards, vines or berries inferred. No US crop conversion.",
+        "download": "https://registry.opendata.aws/esa-worldcover-vito/index.html",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+        "example": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E126_Map.tif",
+        "tiles": "N33 and N36 × E123, E126 and E129",
+        "bytes": 183208191,
+        "page_title": "DATA | WORLDCOVER"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building footprints and heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/south-korea.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous full PBF, see osm_extract.",
+        "role": "primary",
+        "notes": "Keep valid outlines. Heights only where supported, no inferred household counts.",
+        "page_title": "Download OpenStreetMap for South Korea | Geofabrik Download Server"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places and islands",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/south-korea.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous full PBF, see osm_extract.",
+        "role": "primary",
+        "notes": "Keep name, name:ko and name:en independently. Check aliases and island coverage.",
+        "page_title": "Download OpenStreetMap for South Korea | Geofabrik Download Server"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM highways and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/south-korea.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous full PBF, see osm_extract.",
+        "role": "primary",
+        "notes": "Use the public extract. Keep the provider footprint and check edge features instead of hard clipping to 2021 polygons.",
+        "page_title": "Download OpenStreetMap for South Korea | Geofabrik Download Server"
+      },
+      {
+        "dataset": "국토교통부 국토지리정보원_수치지도V2.0_20240924",
+        "publisher": "National Geographic Information Institute (NGII), MOLIT",
+        "url": "https://www.data.go.kr/data/15059719/fileData.do",
+        "licence": "KOGL-1",
+        "verified": "opened — portal record. Download not checked after HTTP 400.",
+        "role": "not usable as found",
+        "notes": "Large-file utility required. Account requirements and overseas redistribution unresolved.",
+        "download": "http://map.ngii.go.kr/ms/map/NlipMap.do?tabGb=total",
+        "page_title": "국토교통부 국토지리정보원_수치지도V2.0_20240924 | 공공데이터포털"
+      },
+      {
+        "dataset": "국토교통부_공간정보오픈플랫폼_(WMS/WFS)",
+        "publisher": "MOLIT / VWorld",
+        "url": "https://www.data.go.kr/data/15058805/openapi.do",
+        "licence": "KOGL-1",
+        "verified": "opened — API record and JSON rights metadata. Service not checked beyond 502.",
+        "role": "not usable as found",
+        "notes": "Additional third-party copyright credit. Training uses an issued key. No authorised bulk copy or export verified.",
+        "metadata": "https://www.data.go.kr/catalog/15058805/openapi.json",
+        "guide": "https://www.vworld.kr/dev/v4dv_wmsguide2_s001.do",
+        "page_title": "국토교통부_공간정보오픈플랫폼_(WMS/WFS) | 공공데이터포털"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:housenumber + addr:street",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/south-korea.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous full PBF, see osm_extract.",
+        "role": "candidate",
+        "notes": "Partial objects only. No national address index proposed in the pilot.",
+        "page_title": "Download OpenStreetMap for South Korea | Geofabrik Download Server"
+      },
+      {
+        "dataset": "Attribution and Licensing | Overture Documentation",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "licence": "not-specified",
+        "verified": "opened — no Korea entry among 41 address headings.",
+        "role": "not usable as found",
+        "notes": "Release rows not checked. Absence from the list does not prove zero records.",
+        "page_title": "Attribution and Licensing | Overture Documentation"
+      },
+      {
+        "dataset": "도로명주소 한글 / 영문도로명주소DB",
+        "publisher": "Ministry of the Interior and Safety (MOIS), Juso",
+        "url": "https://business.juso.go.kr/jst/jstAddressDownload",
+        "licence": "Juso-unresolved",
+        "verified": "opened — November 2026 nationwide ZIP headers (first 64 bytes, HTTP 200 without account or key).",
+        "role": "not usable as found",
+        "notes": "Public text catalogue. No archive contents checked. Separate changes service uses an approval key.",
+        "catalogue": "https://business.juso.go.kr/api/jst/selectBabsRtlDtaDtlList",
+        "listing": "https://business.juso.go.kr/api/jst/selectAttrbDBDwldList",
+        "korean": "https://business.juso.go.kr/api/jst/download?regYmd=2026&reqType=ALLRNADR_KOR&ctprvnCd=00&stdde=202611&fileName=202611_%EB%8F%84%EB%A1%9C%EB%AA%85%EC%A3%BC%EC%86%8C+%ED%95%9C%EA%B8%80_%EC%A0%84%EC%B2%B4%EB%B6%84.zip&realFileName=RNADDR_KOR_2611.zip&intFileNo=0&intNum=0",
+        "english": "https://business.juso.go.kr/api/jst/download?regYmd=2026&reqType=ALLENG&ctprvnCd=00&stdde=202611&fileName=202611_%EC%98%81%EB%AC%B8%EC%A3%BC%EC%86%8CDB_%EC%A0%84%EC%B2%B4%EB%B6%84.zip&realFileName=202611ALLENG00.zip&intFileNo=0&intNum=0",
+        "linkage": "https://business.juso.go.kr/jst/jstAddressLinkage",
+        "page_title": "주소기반산업지원서비스"
+      },
+      {
+        "dataset": "행정안전부_영문도로명주소DB_20240601",
+        "publisher": "MOIS",
+        "url": "https://www.data.go.kr/data/15050414/fileData.do?recommendDataYn=Y",
+        "licence": "data.go.kr",
+        "verified": "opened — English record and Juso link.",
+        "role": "reference only",
+        "notes": "No transfer of the dated English record’s terms to other files assumed.",
+        "page_title": "행정안전부_영문도로명주소DB_20240601 | 공공데이터포털"
+      },
+      {
+        "dataset": "도로명주소 출입구 정보 / 위치정보요약DB",
+        "publisher": "MOIS, Juso",
+        "url": "https://business.juso.go.kr/jst/jstAddressDetailsSearch",
+        "licence": "Juso-unresolved",
+        "verified": "opened — catalogue and application form. Spatial files not checked.",
+        "role": "not usable as found",
+        "notes": "RLS_YN=N. Identity verification and application, review for restricted products. No account created or file requested.",
+        "application": "https://business.juso.go.kr/jsm/JsmAddressInfoAplyWrite",
+        "page_title": "주소기반산업지원서비스"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM amenities, emergency and supply points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/south-korea.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened — anonymous full PBF, see osm_extract.",
+        "role": "primary",
+        "notes": "Use build_places_region filters. Shelter and civil defence are separate concepts. AED tag needs its own mapping.",
+        "page_title": "Download OpenStreetMap for South Korea | Geofabrik Download Server"
+      },
+      {
+        "dataset": "전국민방위대피시설표준데이터",
+        "publisher": "MOIS and local authorities",
+        "url": "https://www.data.go.kr/data/15021098/standard.do",
+        "licence": "data.go.kr",
+        "verified": "opened — catalogue to landing page to anonymous CSV (200). Bare landing link redirected to 403.",
+        "role": "candidate, separate layer",
+        "notes": "CP949. Use labelled EPSG4326 fields and check dates and status. No assurance of access.",
+        "landing": "https://file.localdata.go.kr/file/civil_defense_shelter_info/info",
+        "download": "https://file.localdata.go.kr/file/download/civil_defense_shelter_info/info",
+        "bytes": 6463183,
+        "sha256": "92e4815f5932dc504e9722714abe014b729cfc3493ade1a585640eb5715ea93c",
+        "rows": 18892,
+        "status_counts": {
+          "사용중": 17269,
+          "사용중지": 1605,
+          "일시중지": 18
+        },
+        "in_use_missing_coordinates": 8,
+        "page_title": "전국민방위대피시설표준데이터 | 공공데이터포털"
+      },
+      {
+        "dataset": "행정안전부_민방위대피시설 조회서비스",
+        "publisher": "MOIS",
+        "url": "https://www.data.go.kr/data/15155067/openapi.do",
+        "licence": "data.go.kr",
+        "verified": "opened — anonymous API returned 401 SERVICE_KEY_IS_NULL.",
+        "role": "alternative",
+        "notes": "Use the CSV for an anonymous snapshot.",
+        "probe": "https://apis.data.go.kr/1741000/civil_defense_shelter_info/info?pageNo=1&numOfRows=1",
+        "page_title": "행정안전부_민방위대피시설 조회서비스 | 공공데이터포털"
+      },
+      {
+        "dataset": "전국자동심장충격기표준데이터 / 국립중앙의료원_전국 자동심장충격기(AED) 정보 조회 서비스",
+        "publisher": "National Medical Center, National Emergency Medical Center (NEMC)",
+        "url": "https://www.data.go.kr/data/15000652/openapi.do",
+        "licence": "data.go.kr",
+        "verified": "opened — standard, service, FullData and management calls. Both returned 401 SERVICE_KEY_IS_NULL.",
+        "role": "not usable as found",
+        "notes": "Portal login and service key. Authenticated results, complete coverage and redistribution of sensitive fields not checked.",
+        "standard": "https://www.data.go.kr/data/15021103/standard.do",
+        "probes": [
+          "https://apis.data.go.kr/B552657/AEDInfoInqireService/getAedFullDown?pageNo=1&numOfRows=1",
+          "https://apis.data.go.kr/B552657/AEDInfoInqireService/getEgytAedManageInfoInqire?pageNo=1&numOfRows=1"
+        ],
+        "page_title": "국립중앙의료원_전국 자동심장충격기(AED) 정보 조회 서비스 | 공공데이터포털"
+      }
+    ]
+  },
+  "export_review": {
+    "verified": "opened — Act 21447 Articles 16 and 21 and Decree 36424 Article 16. Confirm the specific source, survey category, restrictions, exception or permission before export. KOGL alone does not settle export. No project clearance checked.",
+    "act": "https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&datClsCd=010102&gubun=admRul&joNo=001600%2C002100&lsNm=%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%EC%9D%98+%EA%B5%AC%EC%B6%95+%EB%B0%8F+%EA%B4%80%EB%A6%AC+%EB%93%B1%EC%97%90+%EA%B4%80%ED%95%9C+%EB%B2%95%EB%A5%A0&mode=10",
+    "decree": "https://www.law.go.kr/LSW/lsInfoR.do?chrClsCd=010202&efYd=20260701&lsiSeq=287259&urlMode=lsInfoR",
+    "individual_decision": [
+      "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95091751",
+      "https://molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092596"
+    ]
+  },
+  "addressing": {
+    "levels": "시·도, 시·군·구 as applicable, 읍·면 where present, road and building main[-sub], optional building block, floor, unit and parenthetical reference.",
+    "order": "서울특별시 종로구 세종대로 209 (세종로). In English the building number comes before the road, then successively larger units. Keep legacy 지번주소 (legal dong/ri and lot main[-sub]) separately.",
+    "guide": "https://www.juso.go.kr/introduction/RoadAddress?section=section_07",
+    "lot_example": "https://sijang.epost.go.kr/fo/comm/newZipcdPopup.do",
+    "romanization": "https://www.korean.go.kr/common/download.do?c_file_name=d613c38d-b314-43e7-a501-48a67d99ae0b.pdf&file_path=reportData&o_file_name=The+Revised+Romanization+of+Korean.pdf",
+    "postal_code": {
+      "format": "Five digits stored as text. Preserve 03171.",
+      "example_pattern": "^[0-9]{5}$",
+      "source": {
+        "dataset": "행정안전부> 기관소개> 찾아오시는길> 약도",
+        "publisher": "MOIS",
+        "url": "https://mois.go.kr/frt/sub/a07/map2/screen.do",
+        "licence": "n/a",
+        "verified": "opened"
+      },
+      "format_source": "https://stamp.epost.go.kr/board/board.jsp?cate=&deptcode=&desc=asc&edate=&emonth=&eyear=&id=spsw0401&idx=5817&key=subject&menuID=spsw0401&mode=view&order=&pg=42&sdate=&search=&site=&smonth=&syear="
+    },
+    "notes": "Use NFC Hangul, keep supplied Latin aliases (서울 / Seoul, 부산 / Busan), distinguish road numbers from units. No KR norm in find_addresses. FTS5 unicode61 supports token prefixes but neither segments Korean nor supplies aliases."
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for South Korea | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/asia/south-korea.html",
+    "licence": "ODbL-1.0",
+    "file": "south-korea-261227.osm.pbf",
+    "download": "https://download.geofabrik.de/asia/south-korea/south-korea-261227.osm.pbf",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "bytes": 296622854,
+    "sha256": "8bbfba50d2253007975f0515d7e5000dd34b7685c5d010e8e6bb7c912a5d9fcc",
+    "md5": "d450bcec341a2c04e99e5a6a8ab58c5d",
+    "checksum_url": "https://download.geofabrik.de/asia/south-korea/south-korea-261227.osm.pbf.md5",
+    "verified": "opened — full anonymous GET, provider MD5 matched. Raw counts over nodes, ways and relations, including potentially duplicate real objects.",
+    "tag_counts": {
+      "highway": 2133648,
+      "building": 1407697,
+      "building + height": 82928,
+      "natural=water": 29863,
+      "waterway=dam": 653,
+      "man_made=dyke": 42,
+      "addr:housenumber": 538437,
+      "addr:housenumber + addr:street": 513374,
+      "amenity=shelter": 8273,
+      "amenity=shelter + shelter_type=public_transport": 42,
+      "emergency=defibrillator": 165
+    }
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen KOR ADM1",
+    "boundary_id": "KOR-ADM1-68945753",
+    "publisher": "William & Mary geoLab, from Natural Earth",
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/KOR/ADM1/",
+    "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/KOR/ADM1/geoBoundaries-KOR-ADM1.geojson",
+    "licence": "gbOpen-KOR",
+    "verified": "opened — metadata and full GeoJSON, anonymous HTTP 200",
+    "bytes": 208230,
+    "sha256": "1054a8cbec7ec0827e73ad4f05591a54d08f8b68354785f71574c73fae0aff2b",
+    "features": 17,
+    "reference_year": 2021,
+    "build_date": "2026-11-02",
+    "method": "CRS84 degrees. Extrema of all ring vertices per feature, then over all features for KR. Count polygon parts, exclude holes. Offset by 0.15 degrees then floor west/south and ceil east/north to 0.01. Every bbox_source reference resolves to this object.",
+    "cross_check": "Same-lineage gbOpen ADM0 agrees at five decimals. Independent Geofabrik extraction envelope is larger. Neither resolves legal limits.",
+    "adm0_url": "https://www.geoboundaries.org/api/current/gbOpen/KOR/ADM0/",
+    "adm0_download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/KOR/ADM0/geoBoundaries-KOR-ADM0.geojson",
+    "extract_polygon": "https://download.geofabrik.de/asia/south-korea/south-korea.geojson",
+    "extract_bbox": {
+      "west": 124.3188,
+      "south": 32.36076,
+      "east": 132.3386,
+      "north": 38.64966
+    }
+  },
+  "country": {
+    "code": "KR",
+    "name": "South Korea",
+    "name_ko": "대한민국",
+    "admin_level": "country",
+    "members": [
+      "KR-11",
+      "KR-26",
+      "KR-27",
+      "KR-28",
+      "KR-29",
+      "KR-30",
+      "KR-31",
+      "KR-41",
+      "KR-42",
+      "KR-43",
+      "KR-44",
+      "KR-45",
+      "KR-46",
+      "KR-47",
+      "KR-48",
+      "KR-49",
+      "KR-50"
+    ],
+    "polygons_in_source": 67,
+    "bbox_source": "bbox_source",
+    "bbox": {
+      "west": 124.61361738443486,
+      "south": 33.197577215915828,
+      "east": 130.920664909957736,
+      "north": 38.624335028039184
+    },
+    "bbox_with_margin": {
+      "west": 124.46,
+      "south": 33.04,
+      "east": 131.08,
+      "north": 38.78
+    },
+    "layers": "country_layers"
+  },
+  "grouped": [
+    {
+      "code": null,
+      "name": "Jeonnam-Gwangju Special Metropolitan City",
+      "name_ko": "전남광주통합특별시",
+      "admin_level": "special metropolitan city",
+      "effective": "2026-07-01",
+      "note": "Envelope of both historical features. Polygon count before dissolving. No replacement ISO code verified.",
+      "members": [
+        "KR-29",
+        "KR-46"
+      ],
+      "polygons_in_source": 32,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 125.08969160208585,
+        "south": 34.005764064859761,
+        "east": 127.818125846730481,
+        "north": 35.462021796568706
+      },
+      "bbox_with_margin": {
+        "west": 124.93,
+        "south": 33.85,
+        "east": 127.97,
+        "north": 35.62
+      },
+      "layers": "country_layers"
+    }
+  ],
+  "boundary_notes": [
+    "KR-29 and KR-46 are historical. The grouped entry is their combined envelope only.",
+    "Daegu predates the 2023 Gunwi transfer. The Incheon envelope misses Baengnyeongdo. Jeju misses Chuja even with the margin. KR-47 includes Ulleungdo.",
+    "The padded country box misses three eastern trial records. Check DMZ, maritime edges and remote islands explicitly. No boundary or sovereignty determination."
+  ],
+  "overlap": {
+    "pairs_with_positive_area": 47,
+    "pairs_possible": 136,
+    "measure": "17 independent padded source boxes. margin_box_contains tests containment of each other raw box. No administrative membership inferred.",
+    "shelter_sample": {
+      "in_use_with_coordinates": 17261,
+      "padded_box_hits": 48898,
+      "matched_multiple": 14862,
+      "method": "MOIS CSV, 사용중 and both EPSG4326 fields present, including future dates. Name check uses first word of 소재지전체주소."
+    }
+  },
+  "trial_build": {
+    "places": {
+      "rows": 23759,
+      "bytes": 4788224,
+      "outside_country_box_with_margin": 2,
+      "summed_over_17_padded_boxes": 55030,
+      "jeju_box": 315,
+      "sejong_box": 1119
+    },
+    "national_poi_only": {
+      "rows": 73730,
+      "bytes": 8220672,
+      "outside_country_box_with_margin": 1,
+      "summed_over_17_padded_boxes": 203765,
+      "jeju_box": 2924,
+      "sejong_box": 4694
+    },
+    "combined_bytes": 13008896,
+    "method": "tools/build_places_region.py, --region \"South Korea\", no --bbox, empty output directory, pyosmium 4.4.0, SQLite 3.50.4. Counts after INSERT OR IGNORE. Padded box hits count a row once per matching rectangle.",
+    "verified": "opened — measured 2026-12-28. Both SQLite quick checks OK. No road geometries, map pack or app test."
+  },
+  "pilot": {
+    "code": "KR",
+    "inputs": [
+      "osm_extract"
+    ],
+    "scope": "Pin the dated PBF and verify SHA-256. Run the regional places and help-point builder without a rectangular cut. Add Korean and English alias tests and inspect edge cases. Keep only the two regional databases in the experiment.",
+    "expected": "About 13 MB before alias changes, excluding source, maps and packaging.",
+    "excluded": [
+      "full basemap",
+      "terrain",
+      "water",
+      "crops",
+      "buildings",
+      "address index",
+      "official emergency layers",
+      "setup and publication"
+    ]
+  },
+  "regions": [
+    {
+      "code": "KR-11",
+      "name": "Seoul",
+      "name_ko": "서울특별시",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "special city",
+      "status": "current name, historical geometry",
+      "shape_name": "Seoul",
+      "shape_id": "68945753B55100681051852",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 126.793739047918734,
+        "south": 37.428310045572175,
+        "east": 127.19474816289744,
+        "north": 37.683126533362895
+      },
+      "bbox_with_margin": {
+        "west": 126.64,
+        "south": 37.27,
+        "east": 127.35,
+        "north": 37.84
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": [
+        "KR-28",
+        "KR-41",
+        "KR-42",
+        "KR-43"
+      ]
+    },
+    {
+      "code": "KR-26",
+      "name": "Busan",
+      "name_ko": "부산광역시",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "metropolitan city",
+      "status": "current name, historical geometry",
+      "shape_name": "Busan",
+      "shape_id": "68945753B18996591190839",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 128.950360400212389,
+        "south": 35.043648796354944,
+        "east": 129.199273767770251,
+        "north": 35.271568305532924
+      },
+      "bbox_with_margin": {
+        "west": 128.80,
+        "south": 34.89,
+        "east": 129.35,
+        "north": 35.43
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": [
+        "KR-31",
+        "KR-47",
+        "KR-48"
+      ]
+    },
+    {
+      "code": "KR-27",
+      "name": "Daegu",
+      "name_ko": "대구광역시",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "metropolitan city",
+      "status": "current name, historical geometry",
+      "shape_name": "Daegu",
+      "shape_id": "68945753B94077674833362",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 128.475290155116681,
+        "south": 35.768282171884778,
+        "east": 128.762301060045957,
+        "north": 36.009326891522903
+      },
+      "bbox_with_margin": {
+        "west": 128.32,
+        "south": 35.61,
+        "east": 128.92,
+        "north": 36.16
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": [
+        "KR-31",
+        "KR-43",
+        "KR-47",
+        "KR-48"
+      ]
+    },
+    {
+      "code": "KR-28",
+      "name": "Incheon",
+      "name_ko": "인천광역시",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "metropolitan city",
+      "status": "current name, historical geometry",
+      "shape_name": "Incheon",
+      "shape_id": "68945753B50642023031709",
+      "polygons_in_source": 2,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 126.355511141126271,
+        "south": 37.364389565626027,
+        "east": 126.79580610636674,
+        "north": 37.552023423941932
+      },
+      "bbox_with_margin": {
+        "west": 126.20,
+        "south": 37.21,
+        "east": 126.95,
+        "north": 37.71
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": [
+        "KR-11",
+        "KR-41",
+        "KR-42"
+      ]
+    },
+    {
+      "code": "KR-29",
+      "name": "Gwangju",
+      "name_ko": "광주광역시",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "metropolitan city",
+      "status": "former, merged 2026-07-01",
+      "shape_name": "Gwangju",
+      "shape_id": "68945753B46109248456415",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 126.822884555577843,
+        "south": 35.150077013443479,
+        "east": 127.005819126151778,
+        "north": 35.254592597370504
+      },
+      "bbox_with_margin": {
+        "west": 126.67,
+        "south": 35.00,
+        "east": 127.16,
+        "north": 35.41
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": [
+        "KR-45",
+        "KR-46"
+      ]
+    },
+    {
+      "code": "KR-30",
+      "name": "Daejeon",
+      "name_ko": "대전광역시",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "metropolitan city",
+      "status": "current name, historical geometry",
+      "shape_name": "Daejeon",
+      "shape_id": "68945753B85435209225479",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 127.218989787049054,
+        "south": 36.233209924098787,
+        "east": 127.482275831764241,
+        "north": 36.48061595326368
+      },
+      "bbox_with_margin": {
+        "west": 127.06,
+        "south": 36.08,
+        "east": 127.64,
+        "north": 36.64
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": [
+        "KR-42",
+        "KR-43",
+        "KR-44",
+        "KR-45",
+        "KR-47",
+        "KR-50"
+      ]
+    },
+    {
+      "code": "KR-31",
+      "name": "Ulsan",
+      "name_ko": "울산광역시",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "metropolitan city",
+      "status": "current name, historical geometry",
+      "shape_name": "Ulsan",
+      "shape_id": "68945753B85001375391280",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 128.987713657759173,
+        "south": 35.315724062015875,
+        "east": 129.467275141434698,
+        "north": 35.682189236044451
+      },
+      "bbox_with_margin": {
+        "west": 128.83,
+        "south": 35.16,
+        "east": 129.62,
+        "north": 35.84
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": [
+        "KR-26",
+        "KR-27",
+        "KR-47",
+        "KR-48"
+      ]
+    },
+    {
+      "code": "KR-41",
+      "name": "Gyeonggi-do",
+      "name_ko": "경기도",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "province",
+      "status": "current name, historical geometry",
+      "shape_name": "Gyeonggi",
+      "shape_id": "68945753B43731078897969",
+      "polygons_in_source": 10,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 124.61361738443486,
+        "south": 36.878937893069349,
+        "east": 127.831091750384076,
+        "north": 38.213038015991685
+      },
+      "bbox_with_margin": {
+        "west": 124.46,
+        "south": 36.72,
+        "east": 127.99,
+        "north": 38.37
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KR-11",
+        "KR-28"
+      ],
+      "overlapping_margin_boxes": [
+        "KR-11",
+        "KR-28",
+        "KR-42",
+        "KR-43",
+        "KR-44",
+        "KR-47",
+        "KR-50"
+      ]
+    },
+    {
+      "code": "KR-42",
+      "name": "Gangwon State",
+      "name_ko": "강원특별자치도",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "special self-governing province",
+      "status": "current name, historical geometry",
+      "shape_name": "Gangwon",
+      "shape_id": "68945753B85747362819570",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 126.966064635574526,
+        "south": 36.611744900207043,
+        "east": 129.473887565958421,
+        "north": 38.624335028039184
+      },
+      "bbox_with_margin": {
+        "west": 126.81,
+        "south": 36.46,
+        "east": 129.63,
+        "north": 38.78
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": [
+        "KR-11",
+        "KR-28",
+        "KR-30",
+        "KR-41",
+        "KR-43",
+        "KR-44",
+        "KR-47",
+        "KR-50"
+      ]
+    },
+    {
+      "code": "KR-43",
+      "name": "Chungcheongbuk-do",
+      "name_ko": "충청북도",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "province",
+      "status": "current name, historical geometry",
+      "shape_name": "North Chungcheong",
+      "shape_id": "68945753B59172752195743",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 127.211698032638196,
+        "south": 35.975220445567174,
+        "east": 128.650266554757764,
+        "north": 37.218271186466154
+      },
+      "bbox_with_margin": {
+        "west": 127.06,
+        "south": 35.82,
+        "east": 128.81,
+        "north": 37.37
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KR-30"
+      ],
+      "overlapping_margin_boxes": [
+        "KR-11",
+        "KR-27",
+        "KR-30",
+        "KR-41",
+        "KR-42",
+        "KR-44",
+        "KR-45",
+        "KR-47",
+        "KR-48",
+        "KR-50"
+      ]
+    },
+    {
+      "code": "KR-44",
+      "name": "Chungcheongnam-do",
+      "name_ko": "충청남도",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "province",
+      "status": "current name, historical geometry",
+      "shape_name": "South Chungcheong",
+      "shape_id": "68945753B70752081047384",
+      "polygons_in_source": 2,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 126.128184440759355,
+        "south": 35.980930690898731,
+        "east": 127.619011672151032,
+        "north": 37.055405991893053
+      },
+      "bbox_with_margin": {
+        "west": 125.97,
+        "south": 35.83,
+        "east": 127.77,
+        "north": 37.21
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KR-30",
+        "KR-50"
+      ],
+      "overlapping_margin_boxes": [
+        "KR-30",
+        "KR-41",
+        "KR-42",
+        "KR-43",
+        "KR-45",
+        "KR-47",
+        "KR-48",
+        "KR-50"
+      ]
+    },
+    {
+      "code": "KR-45",
+      "name": "Jeonbuk State",
+      "name_ko": "전북특별자치도",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "special self-governing province",
+      "status": "current name, historical geometry",
+      "shape_name": "North Jeolla",
+      "shape_id": "68945753B82824634329413",
+      "polygons_in_source": 2,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 126.250498894008842,
+        "south": 35.276632594818466,
+        "east": 127.918528274260552,
+        "north": 36.132626857843263
+      },
+      "bbox_with_margin": {
+        "west": 126.10,
+        "south": 35.12,
+        "east": 128.07,
+        "north": 36.29
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KR-29"
+      ],
+      "overlapping_margin_boxes": [
+        "KR-29",
+        "KR-30",
+        "KR-43",
+        "KR-44",
+        "KR-46",
+        "KR-47",
+        "KR-48"
+      ]
+    },
+    {
+      "code": "KR-46",
+      "name": "Jeollanam-do",
+      "name_ko": "전라남도",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "province",
+      "status": "former, merged 2026-07-01",
+      "shape_name": "South Jeolla",
+      "shape_id": "68945753B5424648896322",
+      "polygons_in_source": 31,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 125.08969160208585,
+        "south": 34.005764064859761,
+        "east": 127.818125846730481,
+        "north": 35.462021796568706
+      },
+      "bbox_with_margin": {
+        "west": 124.93,
+        "south": 33.85,
+        "east": 127.97,
+        "north": 35.62
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KR-29"
+      ],
+      "overlapping_margin_boxes": [
+        "KR-29",
+        "KR-45",
+        "KR-47",
+        "KR-48"
+      ]
+    },
+    {
+      "code": "KR-47",
+      "name": "Gyeongsangbuk-do",
+      "name_ko": "경상북도",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "province",
+      "status": "current name, historical geometry",
+      "shape_name": "North Gyeongsang",
+      "shape_id": "68945753B22494711915469",
+      "polygons_in_source": 2,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 127.788717076032299,
+        "south": 35.530183009838083,
+        "east": 130.920664909957736,
+        "north": 37.545843817038588
+      },
+      "bbox_with_margin": {
+        "west": 127.63,
+        "south": 35.38,
+        "east": 131.08,
+        "north": 37.70
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KR-27"
+      ],
+      "overlapping_margin_boxes": [
+        "KR-26",
+        "KR-27",
+        "KR-30",
+        "KR-31",
+        "KR-41",
+        "KR-42",
+        "KR-43",
+        "KR-44",
+        "KR-45",
+        "KR-46",
+        "KR-48"
+      ]
+    },
+    {
+      "code": "KR-48",
+      "name": "Gyeongsangnam-do",
+      "name_ko": "경상남도",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "province",
+      "status": "current name, historical geometry",
+      "shape_name": "South Gyeongsang",
+      "shape_id": "68945753B56309283475968",
+      "polygons_in_source": 8,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 127.612087029992495,
+        "south": 34.610459702853063,
+        "east": 129.268836275873468,
+        "north": 35.887060452178162
+      },
+      "bbox_with_margin": {
+        "west": 127.46,
+        "south": 34.46,
+        "east": 129.42,
+        "north": 36.04
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "KR-26",
+        "KR-27"
+      ],
+      "overlapping_margin_boxes": [
+        "KR-26",
+        "KR-27",
+        "KR-31",
+        "KR-43",
+        "KR-44",
+        "KR-45",
+        "KR-46",
+        "KR-47"
+      ]
+    },
+    {
+      "code": "KR-49",
+      "name": "Jeju Special Self-Governing Province",
+      "name_ko": "제주특별자치도",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "special self-governing province",
+      "status": "current name, historical geometry",
+      "shape_name": "Jeju",
+      "shape_id": "68945753B53856725499604",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 126.161143424629358,
+        "south": 33.197577215915828,
+        "east": 126.953623893727809,
+        "north": 33.563796904703452
+      },
+      "bbox_with_margin": {
+        "west": 126.01,
+        "south": 33.04,
+        "east": 127.11,
+        "north": 33.72
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": []
+    },
+    {
+      "code": "KR-50",
+      "name": "Sejong",
+      "name_ko": "세종특별자치시",
+      "country": "South Korea",
+      "country_iso": "KR",
+      "admin_level": "special self-governing city",
+      "status": "current name, historical geometry",
+      "shape_name": "Sejong",
+      "shape_id": "68945753B58129180850627",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 127.059769321696876,
+        "south": 36.441238512447455,
+        "east": 127.361352981355026,
+        "north": 36.691572216184909
+      },
+      "bbox_with_margin": {
+        "west": 126.90,
+        "south": 36.29,
+        "east": 127.52,
+        "north": 36.85
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "overlapping_margin_boxes": [
+        "KR-30",
+        "KR-41",
+        "KR-42",
+        "KR-43",
+        "KR-44"
+      ]
+    }
+  ]
+}

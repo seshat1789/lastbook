@@ -1,0 +1,792 @@
+{
+  "about": "One detailed map of Slovakia, with the eight kraje as possible smaller cuts. For discussion alongside docs/REGIONS-SK.md. No code reads this proposal and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Checks dated in UTC. Anonymous publisher pages, licence texts, API records, ZIPs and byte ranges. 'opened' describes only the material indicated. 'search only' means a result without readable source content. 'not checked' marks a remaining gap. Counts from the small offline test are separate from archive metadata and raw tags.",
+  "codes": {
+    "proposal": "SK for the country. Keep the existing eu-sk packaging key. Use SK-BL, SK-TA, SK-TC, SK-NI, SK-ZI, SK-BC, SK-PV, SK-KI only for regions.",
+    "why": "At 7abe0b4, STATE_CODES in engine/address_search.py and NAMES in packaging/state_maps.py have the same 52 keys. Neither contains SK, BL, TA, TC, NI, ZI, BC, PV or KI. Keep Saskatchewan CA-SK and British Columbia CA-BC distinct from SK and SK-BC.",
+    "verified": "opened: ÚGKK SR Slovakia and Canada country sheets. ISO's own browser returned HTTP 403. The nationalCode field is scoped by administrative level. The address register uses NUTS 3 identifiers.",
+    "source": "https://www.skgeodesy.sk/files/sk/slovensky/ugkk/geodezia-kartografia/standardizacia-geografickeho-nazvoslovia/nazvy-statov/slovensko.pdf",
+    "canada_source": "https://www.skgeodesy.sk/files/sk/slovensky/ugkk/geodezia-kartografia/standardizacia-geografickeho-nazvoslovia/nazvy-statov/kanada.pdf",
+    "index_names": "engine/setup/manifest.py and engine/setup/install.py require two upper-case letters for address index IDs and carry-over stems. SK fits. SK-BL and eu-sk do not."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (national.sqlite, feat)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "slovak_deed": "https://creativecommons.org/licenses/by/4.0/deed.sk",
+      "attribution": "GKÚ Bratislava, INSPIRE – Administratívne jednotky. CC BY 4.0. Extents calculated and padded by Lastbook. Use each other dataset’s own attribution below, with the dataset and licence links.",
+      "share_alike": false,
+      "verified": "opened: both deeds, legal code §3, national product tables, bundled terms and Ministry JSON-LD. The credits are proposed pack wording around the supplied names."
+    },
+    "CC0-1.0": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "legal_code": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "attribution": "None required. Suggested provenance: Ministerstvo vnútra SR, Register adries, Vchody (2024).",
+      "share_alike": false,
+      "verified": "opened: CC0 deed, legal code and distribution metadata for the two historical entrance files only."
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors. Data available under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).",
+      "share_alike": true,
+      "verified": "opened: OSM copyright page, OSMF attribution guidelines and ODbL §§4.2–4.6. Retain notices and offer the public derivative database or reconstructible changes in machine-readable form.",
+      "source": "https://www.openstreetmap.org/copyright/en",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+    },
+    "CC-BY-ND-4.0": {
+      "name": "Creative Commons Attribution-NoDerivatives 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-nd/4.0/deed.sk",
+      "legal_code": "https://creativecommons.org/licenses/by-nd/4.0/legalcode.en",
+      "attribution": "Pôdohospodárska platobná agentúra, Diely pôdnych blokov registra LPIS 2025, CC BY-ND 4.0 (proposed credit only).",
+      "share_alike": false,
+      "verified": "opened: all four service distributions on the EU record, Slovak deed and legal code. No permission to share adapted material. Exclude from the proposed reclassified layer."
+    },
+    "not-specified": {
+      "name": "No verified redistribution terms",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked: no open grant verified. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "DMR 3.5, 25 m",
+        "publisher": "Geodetický a kartografický ústav Bratislava",
+        "url": "https://www.skgeodesy.sk/geoportal/zbgis/na-stiahnutie/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: anonymous HTTP 206 ZIP header, 25 m TIFF with world file. Contours with photogrammetric updates. S-JTSK and Bpv. Full raster not checked.",
+        "role": "first terrain test",
+        "download_url": "https://opendata.skgeodesy.sk/static/DMR3_5/dmr3_5-25.zip",
+        "bytes": 400988047,
+        "method_source": "https://www.skgeodesy.sk/geoportal/zbgis/zbgis/udaje-zbgis/",
+        "attribution": "GKÚ Bratislava, DMR 3.5. CC BY 4.0. Reprojected and resampled by Lastbook."
+      },
+      {
+        "dataset": "DMR 5.0, 1 m",
+        "publisher": "Úrad geodézie, kartografie a katastra Slovenskej republiky",
+        "url": "https://www.skgeodesy.sk/geoportal/zbgis/lls/poskytovanie/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: first-cycle airborne laser scanning, anonymous HTTP 206 ZIP header. S-JTSK [JTSK03] and Bpv. Full raster not checked.",
+        "role": "higher resolution alternative",
+        "download_url": "https://opendata.skgeodesy.sk/static/LLS/DMR5/DMR5_0_sjtsk03_bpv.zip",
+        "bytes": 197707257567,
+        "terms": "https://www.skgeodesy.sk/files/geoportal/zbgis/licencie/licencne_podmienky_produkty_lls.pdf",
+        "attribution": "ÚGKK SR, DMR 5.0. CC BY 4.0. Reprojected and resampled by Lastbook.",
+        "alternate": {
+          "url": "https://opendata.skgeodesy.sk/static/INSPIRE/Elevation/DTM5_0_etrs89-tm34_h.zip",
+          "bytes": 196930690205,
+          "verified": "opened: anonymous HTTP 206 ZIP header. ETRS89-TM34, ellipsoidal heights. Do not mix with Bpv."
+        }
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Hydrografia",
+        "publisher": "Geodetický a kartografický ústav Bratislava",
+        "url": "https://www.skgeodesy.sk/geoportal/inspire/udaje-stiahnutie/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: anonymous ZIP ranges 0–131071 and final 262144 bytes, including GeoPackage count metadata and licence. Full row audit not checked. gpkg_ogr_contents lists 95,583 Watercourse and 5,688 StandingWater features.",
+        "role": "primary",
+        "download_url": "https://opendata.skgeodesy.sk/static/INSPIRE/Hydrography/inspire_hy_gpkg.zip",
+        "bytes": 144269257,
+        "attribution": "GKÚ Bratislava, INSPIRE – Hydrografia. CC BY 4.0. Filtered and reprojected by Lastbook."
+      },
+      {
+        "dataset": "Water polygons and waterways",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovakia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous full PBF pinned in osm_extract. 10,647 ways tagged natural=water. No potability inference.",
+        "role": "alternative"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Hydrografia",
+        "publisher": "Geodetický a kartografický ústav Bratislava",
+        "url": "https://www.skgeodesy.sk/geoportal/inspire/udaje-stiahnutie/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: same anonymous ZIP ranges as water. Metadata lists 961 DamOrWeir and 1,326 Embankment. Individual types and flood protection status not checked.",
+        "role": "primary",
+        "download_url": "https://opendata.skgeodesy.sk/static/INSPIRE/Hydrography/inspire_hy_gpkg.zip",
+        "bytes": 144269257,
+        "attribution": "GKÚ Bratislava, INSPIRE – Hydrografia. CC BY 4.0. Filtered and reprojected by Lastbook."
+      },
+      {
+        "dataset": "Dams, weirs and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovakia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous full PBF pinned in osm_extract. 544 waterway=dam, 1,263 waterway=weir and 286 man_made=dyke objects. Keep the classes distinct.",
+        "role": "alternative"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Orchards and vineyards",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovakia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous full PBF pinned in osm_extract. 1,535 landuse=orchard and 3,634 landuse=vineyard objects. Require valid areas. Berry coverage not checked.",
+        "role": "partial"
+      },
+      {
+        "dataset": "Diely pôdnych blokov registra LPIS 2025",
+        "publisher": "Pôdohospodárska platobná agentúra",
+        "url": "https://data.europa.eu/api/hub/search/datasets/https-data-gov-sk-set-data-gmd-6266ba19-b5aa-4f09-b736-89883012e10f",
+        "licence": "CC-BY-ND-4.0",
+        "verified": "opened: EU API record, anonymous WFS sample of one feature. Exclude from adaptation.",
+        "role": "not usable as found",
+        "sample_url": "https://gis.geocloud.gov.sk/geoserver/ppa/wfs?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0&TYPENAMES=ppa%3Alpis_2025_dpb&COUNT=1",
+        "context": "https://www.apa.sk/o-nas/zverejnovane-udaje/prehlad-podpora-podla-dielov-podnych-blokov-lpis"
+      },
+      {
+        "dataset": "LPIS diely pôdnych blokov 2026 gml",
+        "publisher": "Pôdohospodárska platobná agentúra",
+        "url": "https://data.slovensko.sk/datasety/a9d0ab8a-cd0f-4481-b811-fd15976c74ae",
+        "licence": "not-specified",
+        "verified": "search only: JavaScript shell. Terms and download not checked.",
+        "role": "not usable as found"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Budovy",
+        "publisher": "Geodetický a kartografický ústav Bratislava",
+        "url": "https://www.skgeodesy.sk/geoportal/inspire/udaje-stiahnutie/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: anonymous ZIP ranges 0–131071 and final 262144 bytes, including GeoPackage count metadata and licence. Full row audit not checked. 3,637,041 Building records in metadata. EU API ‘INSPIRE HVD - Buildings’ corroborates the GeoPackage grant. Height completeness not checked.",
+        "role": "primary",
+        "download_url": "https://opendata.skgeodesy.sk/static/INSPIRE/Buildings/inspire_bu_gpkg.zip",
+        "bytes": 637191871,
+        "attribution": "GKÚ Bratislava, INSPIRE – Budovy. CC BY 4.0. Filtered and reprojected by Lastbook.",
+        "hvd_record": "https://data.europa.eu/api/hub/search/datasets/https-data-gov-sk-set-data-gmd-4d6b8451-7fb1-4783-98d7-da2eecf97244"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovakia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous full PBF pinned in osm_extract. Nodes 26037382 and 26037592 carry name:hu. Test place aliases independently of diacritic folding.",
+        "role": "pilot"
+      },
+      {
+        "dataset": "Geografické názvoslovie",
+        "publisher": "Geodetický a kartografický ústav Bratislava",
+        "url": "https://www.skgeodesy.sk/geoportal/inspire/udaje-stiahnutie/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: anonymous complete ZIP and GeoPackage. 128,008 NamedPlace rows in Slovak. Both Slovak town names present. Neither Hungarian form found as an exact name.",
+        "role": "separate gazetteer",
+        "download_url": "https://opendata.skgeodesy.sk/static/INSPIRE/Geographical_names/inspire_gn_gpkg.zip",
+        "bytes": 12837043,
+        "attribution": "GKÚ Bratislava, INSPIRE – Geografické názvoslovie. CC BY 4.0. Filtered and indexed by Lastbook.",
+        "archive_sha256": "d800c78785f1ad701b5a9a4b1b1b879246b6be2ce4b898aa031f5d0ae6af2899"
+      },
+      {
+        "dataset": "Administratívne jednotky",
+        "publisher": "Geodetický a kartografický ústav Bratislava",
+        "url": "https://www.skgeodesy.sk/geoportal/inspire/udaje-stiahnutie/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: see bbox_source for file, licence and hashes.",
+        "role": "boundaries",
+        "download_url": "https://opendata.skgeodesy.sk/static/INSPIRE/Administrative_units/inspire_au_gpkg.zip",
+        "attribution": "GKÚ Bratislava, INSPIRE – Administratívne jednotky. CC BY 4.0. Extents calculated and padded by Lastbook."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Roads and paths",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovakia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous full PBF pinned in osm_extract. Road network completeness not checked.",
+        "role": "primary"
+      },
+      {
+        "dataset": "Dopravné siete",
+        "publisher": "Geodetický a kartografický ústav Bratislava",
+        "url": "https://www.skgeodesy.sk/geoportal/inspire/udaje-stiahnutie/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: anonymous ZIP ranges 0–131071 and final 262144 bytes, including GeoPackage count metadata and licence. Full row audit not checked. Metadata lists 828,191 RoadLink and 827,466 FunctionalRoadClass records. Routing and path coverage not checked.",
+        "role": "alternative",
+        "download_url": "https://opendata.skgeodesy.sk/static/INSPIRE/Transport_networks/inspire_tn_gpkg.zip",
+        "bytes": 551353703,
+        "attribution": "GKÚ Bratislava, INSPIRE – Dopravné siete. CC BY 4.0. Filtered and reprojected by Lastbook."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Register adries – Adresy v kraji",
+        "publisher": "Ministerstvo vnútra Slovenskej republiky",
+        "url": "https://rageo.minv.sk/opendata/katalog.json",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: all eight daily records dated 2026-12-28 specify noLimitations and CC BY 4.0. Anonymous GETs initially timed out. SK010 also returned 504, then SK010 and SK022 supplied prefixes. Complete regional payloads not checked.",
+        "role": "candidate pending a complete snapshot",
+        "attribution": "Ministerstvo vnútra Slovenskej republiky, Register adries. CC BY 4.0. Filtered and indexed by Lastbook.",
+        "service": "https://pes.minv.sk/wps/wcm/connect/sk/site/top/uvod/06-register-adries",
+        "distributions": [
+          {
+            "region": "SK-BL",
+            "title": "Adresy v kraji Bratislavský",
+            "url": "https://rageo.minv.sk/opendata/dataset/metadata/address_by_nuts3_SK010.json",
+            "download_url": "https://rageo.minv.sk/opendata/dataset/address_by_nuts3_SK010.geojson",
+            "verified": "opened: metadata and HTTP 200 GeoJSON prefix on retry"
+          },
+          {
+            "region": "SK-TA",
+            "title": "Adresy v kraji Trnavský",
+            "url": "https://rageo.minv.sk/opendata/dataset/metadata/address_by_nuts3_SK021.json",
+            "download_url": "https://rageo.minv.sk/opendata/dataset/address_by_nuts3_SK021.geojson",
+            "verified": "opened: metadata only. File not checked after timeout."
+          },
+          {
+            "region": "SK-TC",
+            "title": "Adresy v kraji Trenčiansky",
+            "url": "https://rageo.minv.sk/opendata/dataset/metadata/address_by_nuts3_SK022.json",
+            "download_url": "https://rageo.minv.sk/opendata/dataset/address_by_nuts3_SK022.geojson",
+            "verified": "opened: metadata and HTTP 200 GeoJSON prefix on retry"
+          },
+          {
+            "region": "SK-NI",
+            "title": "Adresy v kraji Nitriansky",
+            "url": "https://rageo.minv.sk/opendata/dataset/metadata/address_by_nuts3_SK023.json",
+            "download_url": "https://rageo.minv.sk/opendata/dataset/address_by_nuts3_SK023.geojson",
+            "verified": "opened: metadata only. File not checked after timeout."
+          },
+          {
+            "region": "SK-ZI",
+            "title": "Adresy v kraji Žilinský",
+            "url": "https://rageo.minv.sk/opendata/dataset/metadata/address_by_nuts3_SK031.json",
+            "download_url": "https://rageo.minv.sk/opendata/dataset/address_by_nuts3_SK031.geojson",
+            "verified": "opened: metadata only. File not checked after timeout."
+          },
+          {
+            "region": "SK-BC",
+            "title": "Adresy v kraji Banskobystrický",
+            "url": "https://rageo.minv.sk/opendata/dataset/metadata/address_by_nuts3_SK032.json",
+            "download_url": "https://rageo.minv.sk/opendata/dataset/address_by_nuts3_SK032.geojson",
+            "verified": "opened: metadata only. File not checked after timeout."
+          },
+          {
+            "region": "SK-PV",
+            "title": "Adresy v kraji Prešovský",
+            "url": "https://rageo.minv.sk/opendata/dataset/metadata/address_by_nuts3_SK041.json",
+            "download_url": "https://rageo.minv.sk/opendata/dataset/address_by_nuts3_SK041.geojson",
+            "verified": "opened: metadata only. File not checked after timeout."
+          },
+          {
+            "region": "SK-KI",
+            "title": "Adresy v kraji Košický",
+            "url": "https://rageo.minv.sk/opendata/dataset/metadata/address_by_nuts3_SK042.json",
+            "download_url": "https://rageo.minv.sk/opendata/dataset/address_by_nuts3_SK042.geojson",
+            "verified": "opened: metadata only. File not checked after timeout."
+          }
+        ],
+        "sample": {
+          "dataset": "Adresy v obci Hraň",
+          "url": "https://rageo.minv.sk/opendata/dataset/metadata/address_by_lau2_SK042B528366.json",
+          "download_url": "https://rageo.minv.sk/opendata/dataset/address_by_lau2_SK042B528366.geojson",
+          "licence": "CC-BY-4.0",
+          "verified": "opened: complete municipal file after retry. 454 unique identifiers and 454 CRS84 points, 12 with neither streetname nor orientationnumber. This sample cannot establish national coverage.",
+          "bytes": 349159,
+          "sha256": "c854f05b1b3e46f7832a53943fc9ac7ddf3316ed9ae2c564796ff1d98960807c",
+          "example": {
+            "identifier": "30500074",
+            "streetname": "Letná ulica",
+            "propertyregistrationnumber": "313",
+            "orientationnumber": "2",
+            "postalcode": "07603",
+            "lau2_name": "Hraň",
+            "nuts3_id": "SK042"
+          }
+        }
+      },
+      {
+        "dataset": "Vchody - inicializačné a zmenové dáta",
+        "publisher": "Ministerstvo vnútra Slovenskej republiky",
+        "url": "https://data.gov.sk/set/fe50b4f5726c9124061aa40af9022874",
+        "licence": "CC0-1.0",
+        "verified": "opened: national catalogue SPARQL distribution metadata and first 8,192 bytes of each anonymous HTTP 200 response. Landing page required JavaScript. Full files and joins not checked.",
+        "role": "historical schema checks only",
+        "distributions": [
+          {
+            "title": "Vchody - inicializačné a zmenové dáta do 02/2024",
+            "url": "https://data.slovensko.sk/download?id=4afa9dd4-cbe6-4898-a1d0-196168833b1d",
+            "format": "CSV"
+          },
+          {
+            "title": "Vchody - inicializačné dáta k 21.5.2024",
+            "url": "https://data.slovensko.sk/download?id=11c502e2-5158-46c5-aa16-839ada16ea0e",
+            "format": "ZIP containing DI_BBP_08_Vchod_20240521.xml despite CSV metadata"
+          }
+        ],
+        "metadata_query": "https://data.slovensko.sk/api/sparql?query=SELECT%20%3Fs%20%3Fp%20%3Fo%20WHERE%20%7B%20%3Fd%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23downloadURL%3E%20%3Chttps%3A%2F%2Fdata.slovensko.sk%2Fdownload%3Fid%3D4afa9dd4-cbe6-4898-a1d0-196168833b1d%3E%20.%20%3Fa%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23distribution%3E%20%3Fd%20.%20%7B%20%3Fa%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23distribution%3E%2A%20%3Fs%20%7D%20UNION%20%7B%20%3Fa%20%3Chttp%3A%2F%2Fwww.w3.org%2Fns%2Fdcat%23distribution%3E%2F%3Chttps%3A%2F%2Fdata.gov.sk%2Fdef%2Fontology%2Flegislation%2FtermsOfUse%3E%20%3Fs%20%7D%20%3Fs%20%3Fp%20%3Fo%20%7D"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Help points and emergency tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/slovakia.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous full PBF pinned in osm_extract. 675 emergency=defibrillator nodes, 506 with access. Current regional builder omits this tag. 2,306 of 7,955 amenity=shelter objects also say shelter_type=public_transport.",
+        "role": "pilot"
+      },
+      {
+        "dataset": "Podmienky registrácie automatických externých defibrilátorov",
+        "publisher": "Operačné stredisko záchrannej zdravotnej služby Slovenskej republiky",
+        "url": "https://155.sk/wp-content/uploads/2026/02/Podmienky-registracie-AED.pdf",
+        "licence": "not-specified",
+        "verified": "opened: §6 limits public display to consented devices. No bulk redistribution licence verified. Feed and operating status not checked.",
+        "role": "not usable as found"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Municipality and part, optional street, building registration number, street entrance number with optional letter, optional flat or floor. Keep the delivery office separate.",
+    "order": "Recipient, then street or locality and number, then PSČ and delivery office. Obchodná 528/48, 811 06 Bratislava.",
+    "postal_code": {
+      "format": "Five digits, written NNN NN, then two spaces before the delivery office. Preserve leading zeroes. Index without the inner space.",
+      "example_pattern": "058 06  POPRAD",
+      "source": {
+        "dataset": "Slovakia",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/svkEn.pdf",
+        "licence": "n/a",
+        "verified": "opened: page 1"
+      }
+    },
+    "house_number": "Keep súpisné and orientačné in separate fields. Allow the pair 125/19 and the shorter 19 keyed to the same entrance where verified. Do not treat the second number as an apartment.",
+    "fold": "Keep display names intact. Case-fold, decompose and remove combining marks in a search key only. á ä č ď é í ĺ ľ ň ó ô ŕ š ť ú ý ž → a a c d e i l l n o o r s t u y z.",
+    "aliases": [
+      "Komárno / Komárom",
+      "Dunajská Streda / Dunaszerdahely",
+      "Dunajské nábrežie / Duna rakpart"
+    ],
+    "references": [
+      "https://www.posta.sk/podpora/ako-spravne-napisat-adresu",
+      "https://static.slov-lex.sk/static/SK/ZZ/2003/31/20220701.print.html",
+      "https://www.dojc.sk/zivot-v-obci/ulicny-system/",
+      "https://www.visitbratislava.com/eat-drink/schondorf-bio-cafe/",
+      "https://static.slov-lex.sk/pdf/prilohy/SK/ZZ/2023/35/20230301_5510248-2.pdf",
+      "https://komarno.sk/hu/varos/a-varosrol/"
+    ],
+    "verified": "opened: format and nomenclature references only. Use licensed data for the alias index.",
+    "current_code": "At 7abe0b4 the US parser expects a number first and the German parser reads 06 as the house number in the Bratislava example. Only us and de-1 norms are dispatched. A proposed sk-1 must parse separators and PSČ before normalization."
+  },
+  "bbox_source": {
+    "dataset": "Administratívne jednotky",
+    "publisher": "Geodetický a kartografický ústav Bratislava",
+    "url": "https://opendata.skgeodesy.sk/static/INSPIRE/Administrative_units/inspire_au_gpkg.zip",
+    "catalogue": "https://www.skgeodesy.sk/geoportal/inspire/udaje-stiahnutie/",
+    "licence": "CC-BY-4.0",
+    "attribution": "GKÚ Bratislava, INSPIRE – Administratívne jednotky. CC BY 4.0. Extents calculated and padded by Lastbook.",
+    "verified": "opened: full anonymous ZIP, licence and GeoPackage. SQLite quick_check passed. AdministrativeUnit has 1 štát, 8 kraj, 79 okres and 2927 obec records.",
+    "archive_bytes": 47598741,
+    "archive_sha256": "5af228ff012fcc5c964de11345f84960292fe6166a5aeea3f84adb4c080241c6",
+    "file": "INSPIRE_AU.gpkg",
+    "bytes": 74170368,
+    "sha256": "7334e994a9160867cbc87c89b6a2c00fd1d7f9c2b333c3c9ce9fcd02af396ed0",
+    "licence_file": "_license_terms.pdf",
+    "licence_sha256": "1bb57cb9252dcf3160eade9a45558fd76ade014be29092d112551c9da8c3ddfc",
+    "versionId": "20261012T06:10:46",
+    "crs": "ETRS89 (EPSG:4258), GeoPackage X longitude, Y latitude",
+    "method": "Read all WKB vertices of AdministrativeUnit where nationalLevelName is kraj. Compute extrema by feature and across all eight, and compare to the štát polygon and GeoPackage envelopes. Subtract 0.15 degrees west and south and add 0.15 east and north, then round outward to 0.01 degree.",
+    "cross_check": {
+      "geoboundaries": {
+        "dataset": "geoBoundaries gbOpen SVK-ADM1-25762395",
+        "publisher": "William & Mary geoLab, from OpenStreetMap / Wambacher",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SVK/ADM1/geoBoundaries-SVK-ADM1.geojson",
+        "metadata": "https://www.geoboundaries.org/api/current/gbOpen/SVK/ADM1/",
+        "licence": "ODbL-1.0",
+        "attribution": "geoBoundaries (https://www.geoboundaries.org/), © OpenStreetMap contributors, ODbL 1.0.",
+        "sha256": "e763fa98325083d9901b92cb59555bb292d1ed48431a3f6ebcc98a1d2dddf666",
+        "verified": "opened: full GeoJSON and project attribution guidance. Reference year 2017, built 2026-11-02. SK-BC east pads to 20.62 here versus 20.63 in the official file.",
+        "bbox": {
+          "west": 16.8331891,
+          "south": 47.7314286,
+          "east": 22.56571,
+          "north": 49.6138162
+        },
+        "credit_source": "https://www.geoboundaries.org/"
+      },
+      "natural_earth": {
+        "dataset": "Natural Earth 1:10m Admin 0 – Countries",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+        "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+        "verified": "opened: public domain, ADM0_A3 = SVK. Generalised outline used only for comparison.",
+        "bbox": {
+          "west": 16.84448,
+          "south": 47.750006,
+          "east": 22.539637,
+          "north": 49.60178
+        }
+      },
+      "extract": {
+        "url": "https://download.geofabrik.de/europe/slovakia/slovakia.geojson",
+        "verified": "opened: Geofabrik extraction polygon, distinct from administrative limits.",
+        "bbox": {
+          "west": 16.83071,
+          "south": 47.72646,
+          "east": 22.57051,
+          "north": 49.6186
+        }
+      }
+    }
+  },
+  "country": {
+    "code": "SK",
+    "name": "Slovakia",
+    "name_sk": "Slovensko",
+    "official_name_sk": "Slovenská republika",
+    "members": [
+      "SK-BL",
+      "SK-TA",
+      "SK-TC",
+      "SK-NI",
+      "SK-ZI",
+      "SK-BC",
+      "SK-PV",
+      "SK-KI"
+    ],
+    "admin_level": "country",
+    "national_code": "1",
+    "polygons_in_source": 1,
+    "interior_rings": 0,
+    "vertices_including_closure": 46993,
+    "bbox": {
+      "west": 16.833185194000066,
+      "south": 47.73118068600007,
+      "east": 22.565705518000073,
+      "north": 49.613799365000034
+    },
+    "bbox_with_margin": {
+      "west": 16.68,
+      "south": 47.58,
+      "east": 22.72,
+      "north": 49.77
+    },
+    "bbox_source": "INSPIRE_AU.gpkg",
+    "layers": "country_layers"
+  },
+  "regions": [
+    {
+      "code": "SK-BL",
+      "name": "Bratislava Region",
+      "name_sk": "Bratislavský kraj",
+      "country": "Slovakia",
+      "country_iso": "SK",
+      "admin_level": "kraj",
+      "national_code": "1",
+      "nuts3": "SK010",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices_including_closure": 9763,
+      "bbox": {
+        "west": 16.833185194000066,
+        "south": 48.00665681700008,
+        "east": 17.52919931100007,
+        "north": 48.654031445000044
+      },
+      "bbox_with_margin": {
+        "west": 16.68,
+        "south": 47.85,
+        "east": 17.68,
+        "north": 48.81
+      },
+      "bbox_source": "INSPIRE_AU.gpkg",
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "place": 8621,
+        "poi": 3888
+      }
+    },
+    {
+      "code": "SK-TA",
+      "name": "Trnava Region",
+      "name_sk": "Trnavský kraj",
+      "country": "Slovakia",
+      "country_iso": "SK",
+      "admin_level": "kraj",
+      "national_code": "2",
+      "nuts3": "SK021",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices_including_closure": 20581,
+      "bbox": {
+        "west": 16.93359282800003,
+        "south": 47.75898498600003,
+        "east": 17.985476160000076,
+        "north": 48.87814888100007
+      },
+      "bbox_with_margin": {
+        "west": 16.78,
+        "south": 47.6,
+        "east": 18.14,
+        "north": 49.03
+      },
+      "bbox_source": "INSPIRE_AU.gpkg",
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "place": 16921,
+        "poi": 6323
+      }
+    },
+    {
+      "code": "SK-TC",
+      "name": "Trenčín Region",
+      "name_sk": "Trenčiansky kraj",
+      "country": "Slovakia",
+      "country_iso": "SK",
+      "admin_level": "kraj",
+      "national_code": "3",
+      "nuts3": "SK022",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices_including_closure": 16058,
+      "bbox": {
+        "west": 17.35303160600006,
+        "south": 48.48568283000003,
+        "east": 18.826867211000035,
+        "north": 49.31970561300005
+      },
+      "bbox_with_margin": {
+        "west": 17.2,
+        "south": 48.33,
+        "east": 18.98,
+        "north": 49.47
+      },
+      "bbox_source": "INSPIRE_AU.gpkg",
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "place": 31182,
+        "poi": 5067
+      }
+    },
+    {
+      "code": "SK-NI",
+      "name": "Nitra Region",
+      "name_sk": "Nitriansky kraj",
+      "country": "Slovakia",
+      "country_iso": "SK",
+      "admin_level": "kraj",
+      "national_code": "4",
+      "nuts3": "SK023",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices_including_closure": 18156,
+      "bbox": {
+        "west": 17.705418747000067,
+        "south": 47.73118068600007,
+        "east": 19.072129416000053,
+        "north": 48.71443085800007
+      },
+      "bbox_with_margin": {
+        "west": 17.55,
+        "south": 47.58,
+        "east": 19.23,
+        "north": 48.87
+      },
+      "bbox_source": "INSPIRE_AU.gpkg",
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "place": 28885,
+        "poi": 5289
+      }
+    },
+    {
+      "code": "SK-ZI",
+      "name": "Žilina Region",
+      "name_sk": "Žilinský kraj",
+      "country": "Slovakia",
+      "country_iso": "SK",
+      "admin_level": "kraj",
+      "national_code": "5",
+      "nuts3": "SK031",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices_including_closure": 14470,
+      "bbox": {
+        "west": 18.322605579000026,
+        "south": 48.74115402100006,
+        "east": 20.06043812200005,
+        "north": 49.613799365000034
+      },
+      "bbox_with_margin": {
+        "west": 18.17,
+        "south": 48.59,
+        "east": 20.22,
+        "north": 49.77
+      },
+      "bbox_source": "INSPIRE_AU.gpkg",
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "place": 32953,
+        "poi": 4996
+      }
+    },
+    {
+      "code": "SK-BC",
+      "name": "Banská Bystrica Region",
+      "name_sk": "Banskobystrický kraj",
+      "country": "Slovakia",
+      "country_iso": "SK",
+      "admin_level": "kraj",
+      "national_code": "6",
+      "nuts3": "SK032",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices_including_closure": 21684,
+      "bbox": {
+        "west": 18.478672586000073,
+        "south": 48.053635143000065,
+        "east": 20.47006972300005,
+        "north": 48.94724722500007
+      },
+      "bbox_with_margin": {
+        "west": 18.32,
+        "south": 47.9,
+        "east": 20.63,
+        "north": 49.1
+      },
+      "bbox_source": "INSPIRE_AU.gpkg",
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "place": 40729,
+        "poi": 5379
+      }
+    },
+    {
+      "code": "SK-PV",
+      "name": "Prešov Region",
+      "name_sk": "Prešovský kraj",
+      "country": "Slovakia",
+      "country_iso": "SK",
+      "admin_level": "kraj",
+      "national_code": "7",
+      "nuts3": "SK041",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices_including_closure": 22697,
+      "bbox": {
+        "west": 19.88392805600006,
+        "south": 48.762560310000026,
+        "east": 22.565705518000073,
+        "north": 49.46093911500003
+      },
+      "bbox_with_margin": {
+        "west": 19.73,
+        "south": 48.61,
+        "east": 22.72,
+        "north": 49.62
+      },
+      "bbox_source": "INSPIRE_AU.gpkg",
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "place": 33072,
+        "poi": 5719
+      }
+    },
+    {
+      "code": "SK-KI",
+      "name": "Košice Region",
+      "name_sk": "Košický kraj",
+      "country": "Slovakia",
+      "country_iso": "SK",
+      "admin_level": "kraj",
+      "national_code": "8",
+      "nuts3": "SK042",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices_including_closure": 20171,
+      "bbox": {
+        "west": 20.18122265200003,
+        "south": 48.33258223900003,
+        "east": 22.387647859000026,
+        "north": 49.01988421000004
+      },
+      "bbox_with_margin": {
+        "west": 20.03,
+        "south": 48.18,
+        "east": 22.54,
+        "north": 49.17
+      },
+      "bbox_source": "INSPIRE_AU.gpkg",
+      "layers": "country_layers",
+      "rows_in_margin_box": {
+        "place": 28672,
+        "poi": 5177
+      }
+    }
+  ],
+  "boundary_notes": [
+    "The national feature and each of the eight regional features have one polygon and no holes. No detached territory in these geometries.",
+    "16 of 28 pairs of padded regional rectangles intersect in positive area. A rectangle can include neighbours. Use source region identifiers or polygons for assignment."
+  ],
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Slovakia | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/slovakia.html",
+    "download_url": "https://download.geofabrik.de/europe/slovakia/slovakia-261227.osm.pbf",
+    "licence": "ODbL-1.0",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "bytes": 350791071,
+    "sha256": "9b408f65477dc72a45529f3f5fcdb7b96713a5d49d61580e2beb64799febb623",
+    "verified": "opened: full public PBF, no account or key. Counts cover extract objects including border spill and potential duplicate representations."
+  },
+  "trial_build": {
+    "region": "SK",
+    "tool": "tools/build_places_region.py",
+    "revision": "7abe0b4",
+    "osmium": "4.4.0",
+    "options": "--region Slovakia --bbox=16.68,47.58,22.72,49.77 --out <empty scratch directory>",
+    "verified": "opened: counted stored rows after insertion and ran SQLite quick_check on both files. This is only the place and POI subset. No full map pack or app test.",
+    "places_sqlite": {
+      "bytes": 19390464,
+      "rows": 105425
+    },
+    "national_sqlite": {
+      "bytes": 1986560,
+      "poi_rows": 19376
+    },
+    "padded_regional_cuts": {
+      "method": "Inclusive longitude and latitude tests on the stored rows, including representative area points. No extra deduplication.",
+      "place_rows_summed": 221035,
+      "poi_rows_summed": 41838,
+      "places_in_1_to_4_boxes": [
+        25084,
+        50961,
+        23491,
+        5889
+      ],
+      "pois_in_1_to_4_boxes": [
+        2984,
+        11471,
+        3772,
+        1149
+      ]
+    },
+    "alias_test": "FTS5 MATCH Komárom found Pod Komárom, not the town Komárno. Dunaszerdahely returned no rows. Use name:hu aliases and verify the target town.",
+    "pilot": "Keep the nationwide place finder and help points as the first builder target, adding alias tests and source receipts. Defer publication, roads, addresses, terrain, water resources, buildings, crops and AEDs."
+  }
+}

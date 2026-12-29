@@ -1,0 +1,1448 @@
+{
+  "about": "Proposed detailed maps for Ukraine, one per first-level unit. For discussion in docs/REGIONS-UA.md. No code reads this file and nothing here ships. Each region uses bbox_source and country_layers.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Anonymous checks. Opened means the specified page, response, file or sample was read. Search only means only a search result was available. Not checked identifies missing evidence. Counts describe the named snapshots.",
+  "codes": {
+    "proposal": "ISO 3166-2:UA, retaining two digits after UA-. UA is the country ISO code. Keep eu-ua for the existing national packaging entry.",
+    "why": "No intersection of UA, eu-ua, 27 full IDs or their suffixes with the 52 STATE_CODES in engine/address_search.py or 52 NAMES keys in packaging/state_maps.py at 7abe0b4. Address-index IDs and carry-over filenames still require two capital letters.",
+    "verified": "opened, Article 133, UK PCGN and Slovak subdivision tables, pycountry and all 27 geoBoundaries shapeISO fields. ISO Online Browsing Platform not checked (403).",
+    "constitution": "https://data.rada.gov.ua/ogd/zak/perv/text/d12934.htm",
+    "iso_sources": [
+      "https://assets.publishing.service.gov.uk/media/68f0de991c9076042263ef60/Ukraine_Toponymic_Factfile.pdf",
+      "https://www.gku.sk/files/sk/slovensky/ugkk/geodezia-kartografia/standardizacia-geografickeho-nazvoslovia/nazvy-statov/ukrajina.pdf",
+      "https://raw.githubusercontent.com/pycountry/pycountry/main/src/pycountry/databases/iso3166-2.json"
+    ],
+    "katottg_lookup": "https://data.gov.ua/katottg/list",
+    "crosswalk": "Matched ADM1 names, checking Ukrainian against all 27 KATOTTG entries. Preserve adm1_pcode and adm1_srcid separately. Five source IDs differ from ISO even after inserting a hyphen.",
+    "exceptions": {
+      "UA44": "UA-09",
+      "UA80": "UA-30",
+      "UA85": "UA-40",
+      "UA01": "UA-43",
+      "UA73": "UA-77"
+    },
+    "reference_year": "2026 (proposal)"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID component today)",
+    "crops": "crops.sqlite (land cover only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map, national.sqlite",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened, ODbL §§4.2–4.6 and OSM Foundation guidelines. Display the credit, identify the licence and offer the derivative database or machine-readable changes. Preserve the relevant upstream notices.",
+      "copyright": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "overture_example": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "geoboundaries": "geoBoundaries https://www.geoboundaries.org/ (OpenStreetMap, Wambacher). Include in credits if used.",
+      "page_title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data"
+    },
+    "CC-BY-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "attribution": "Adapted from Ukraine - Subnational Administrative Boundaries (COD-AB, 11 November 2026), State Scientific Production Enterprise \"Kartographia\", via the OCHA Ukraine country office, published on HDX, https://data.humdata.org/dataset/cod-ab-ukr, CC BY 3.0 IGO https://creativecommons.org/licenses/by/3.0/igo/legalcode. Lastbook calculated ADM1 extents and padded boxes.",
+      "share_alike": false,
+      "verified": "opened, HDX cc-by-igo and legal code §§3–4. Suggested adaptation credit, no fixed sentence found. Retain copyright and disclaimer notices and link the licence.",
+      "page_title": "Legal Code - Attribution 3.0 IGO - Creative Commons"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "verified": "opened, article 6 p. 23. Include the notice for the form distributed and the disclaimer. Pass obligations to subsequent recipients. No endorsement.",
+      "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "unchanged_attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened, ESA map credit for 2021. Retain the source and notices, link the licence and identify changes. Also the portal default on data.gov.ua unless otherwise stated.",
+      "deed": "https://creativecommons.org/licenses/by/4.0/",
+      "citation": "https://doi.org/10.5281/zenodo.7254221",
+      "dataset_citation": "Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221",
+      "page_title": "Legal Code - Attribution 4.0 International - Creative Commons"
+    },
+    "CDLA-Permissive-2.0": {
+      "name": "Community Data License Agreement – Permissive, Version 2.0",
+      "url": "https://cdla.dev/permissive-2-0/",
+      "attribution": "No fixed credit. Include the agreement text with shared data.",
+      "share_alike": false,
+      "verified": "opened, Microsoft README and §2.1 of CDLA. Applies to the direct release as documented there. Overture lists Microsoft separately under ODbL.",
+      "page_title": "Community Data License Agreement – Permissive, Version 2.0 - CDLA"
+    },
+    "UA-CC-BY": {
+      "name": "Creative Commons Attribution (version unspecified on the record)",
+      "url": "http://www.opendefinition.org/licenses/cc-by",
+      "attribution": "Державна служба України з питань геодезії, картографії та кадастру, Відомості Державного реєстру географічних назв, https://data.gov.ua/dataset/869fe510-26dd-4456-a64d-4964038618fc.",
+      "share_alike": false,
+      "verified": "opened, record and linked licence family. No fixed sentence found. Confirm the applicable version and retain source links and change notices before importing.",
+      "page_title": "Creative Commons Attribution License (cc-by) - Open Definition - Defining Open in Open Data, Open Content and Open Knowledge"
+    },
+    "not-specified": {
+      "name": "No verified redistribution terms",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked for reuse. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public",
+        "publisher": "European Union and ESA / DLR and Airbus",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened, anonymous S3 list and five HTTP 206 TIFF headers",
+        "role": "primary",
+        "notes": "Surface including buildings and vegetation. 110 of 110 one-degree cells intersecting HDX polygons listed. Padded regional boxes add 19 cells, 16 listed. Full pixels not checked.",
+        "registry": "https://registry.opendata.aws/copernicus-dem/",
+        "index": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/tileList.txt",
+        "sample": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E030_00_DEM/Copernicus_DSM_COG_10_N50_00_E030_00_DEM.tif",
+        "missing_in_margin": [
+          "N44E032",
+          "N44E036",
+          "N45E031"
+        ],
+        "page_title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+        "sample_cells": [
+          "N50E030",
+          "N48E022",
+          "N48E039",
+          "N44E033",
+          "N51E031"
+        ]
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/ukraine.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, anonymous PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Keep river lines, water polygons and reservoir names. Distinguish drinking-water taps from surface water. No claim about water quality.",
+        "page_title": "Download OpenStreetMap for Ukraine | Geofabrik Download Server"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM waterway=dam and man_made=dyke",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/ukraine.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, anonymous PBF. See osm_extract for the snapshot.",
+        "role": "supplement",
+        "notes": "Partial features only. No verified national NID equivalent, inspection data or operational status.",
+        "page_title": "Download OpenStreetMap for Ukraine | Geofabrik Download Server"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened, anonymous S3 lists and N48E030 HTTP 206 TIFF header",
+        "role": "land cover",
+        "notes": "All 20 three-degree tiles intersecting HDX polygons listed. 21 of 22 in padded boxes, missing N42E030. Cropland cannot identify individual crop types.",
+        "index": [
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_N4",
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_N5"
+        ],
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E030_Map.tif",
+        "page_title": "DATA | WORLDCOVER"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Overture buildings, 2026-12-16.0",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/buildings/",
+        "licence": "ODbL-1.0",
+        "verified": "opened, anonymous STAC and 65,536 bytes of GeoParquet (206)",
+        "role": "primary",
+        "notes": "Item 00246 covers the Kyiv area among others. PAR1 header checked. Ukrainian rows and heights not checked. Preserve source-specific credits.",
+        "attribution_url": "https://docs.overturemaps.org/attribution/",
+        "collection": "https://stac.overturemaps.org/2026-12-16.0/buildings/building/collection.json",
+        "item": "https://stac.overturemaps.org/2026-12-16.0/buildings/building/00246/00246.json",
+        "sample": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00246-251536b6-ccd3-522b-8abd-e832eb3693d6-c000.zstd.parquet",
+        "page_title": "Overview | Overture Documentation"
+      },
+      {
+        "dataset": "Global ML Building Footprints, 2026-11-12 index",
+        "publisher": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "licence": "CDLA-Permissive-2.0",
+        "verified": "opened, anonymous CSV and 65,536 compressed bytes (206)",
+        "role": "alternative",
+        "notes": "288 distinct Ukraine QuadKeys. All 697 complete polygons read at the beginning of 120303211 had null heights. This sample cannot establish national coverage or height quality.",
+        "index": "https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv",
+        "index_sha256": "b3e3e9966cdfd3e3cef4aeed43a36c6d144e96d537501506a669ded68b127612",
+        "sample": "https://bfppub.z5.web.core.windows.net/2026-11-12/global-buildings.geojsonl/RegionName=Ukraine/quadkey=120303211/part-00035-4b4e6876-7466-49a9-940f-834dab87ccde.c000.csv.gz",
+        "page_title": "GitHub - microsoft/GlobalMLBuildingFootprints: Worldwide building footprints derived from satellite imagery · GitHub"
+      },
+      {
+        "dataset": "OSM building:levels and height",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/ukraine.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, anonymous PBF. See osm_extract for the snapshot.",
+        "role": "supplement",
+        "notes": "Keep explicit units and provenance. Local completeness not checked.",
+        "page_title": "Download OpenStreetMap for Ukraine | Geofabrik Download Server"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/ukraine.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, anonymous PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Keep Ukrainian labels, Latin transliterations and language-specific aliases.",
+        "page_title": "Download OpenStreetMap for Ukraine | Geofabrik Download Server"
+      },
+      {
+        "dataset": "Ukraine - Subnational Administrative Boundaries",
+        "publisher": "State Scientific Production Enterprise \"Kartographia\", via the OCHA Ukraine country office",
+        "url": "https://data.humdata.org/dataset/cod-ab-ukr",
+        "licence": "CC-BY-IGO",
+        "verified": "opened, anonymous HDX record, API, archive, ADM0 and ADM1",
+        "role": "boundaries",
+        "notes": "Use ADM1 for boxes. ADM4 covers only part of the country. See bbox_source.",
+        "api": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-ukr",
+        "download": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+        "page_title": "Ukraine - Subnational Administrative Boundaries | Humanitarian Dataset | HDX"
+      },
+      {
+        "dataset": "geoBoundaries gbOpen UKR ADM1",
+        "publisher": "William & Mary geoLab, from OpenStreetMap / Wambacher",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/UKR/ADM1/",
+        "licence": "ODbL-1.0",
+        "verified": "opened, anonymous JSON and full GeoJSON",
+        "role": "cross-check",
+        "notes": "Source represents 2017. Country extent and shapeISO comparison only.",
+        "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/UKR/ADM1/geoBoundaries-UKR-ADM1.geojson",
+        "homepage": "https://www.geoboundaries.org/",
+        "homepage_title": "Open administrative boundary data | geoBoundaries"
+      },
+      {
+        "dataset": "Відомості Державного реєстру географічних назв",
+        "publisher": "Державна служба України з питань геодезії, картографії та кадастру",
+        "url": "https://data.gov.ua/dataset/869fe510-26dd-4456-a64d-4964038618fc",
+        "licence": "UA-CC-BY",
+        "verified": "opened, anonymous portal page, API, CSV and schema",
+        "role": "name cross-check",
+        "notes": "48,342 rows including a test row and 8,070 marked не існує. No coordinates. Confirm licence version before any import. Not usable as found for importing points.",
+        "api": "https://data.gov.ua/api/3/action/package_show?id=869fe510-26dd-4456-a64d-4964038618fc",
+        "download": "https://data.gov.ua/dataset/553987c7-9db2-46d0-ae18-dd645bd40ed9/resource/a9c6ce26-6c41-40e4-95a8-d00cd0b48996/download/administrativeterritorialobjectsukraine.csv",
+        "schema": "https://data.gov.ua/dataset/553987c7-9db2-46d0-ae18-dd645bd40ed9/resource/59aed268-653f-41ab-8dd6-ffa107c0f27f/download/schema.csv",
+        "sha256": "dd0ccfd0d64a34e6e4cb52101732545b67bece0904110c3ffab22687d2cca412",
+        "page_title": "Відомості Державного реєстру географічних назв - Набір даних - data.gov.ua",
+        "register": "https://geonames.land.gov.ua/"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM highways and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/ukraine.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, anonymous PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Pin the dated PBF. Include access restrictions, bridges and ferries where mapped. Road passability not checked.",
+        "page_title": "Download OpenStreetMap for Ukraine | Geofabrik Download Server"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:housenumber with addr:street",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/ukraine.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, anonymous PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Partial candidate. Count objects separately from deliverable addresses. No UA search rule is implemented.",
+        "page_title": "Download OpenStreetMap for Ukraine | Geofabrik Download Server"
+      },
+      {
+        "dataset": "Єдиний державний реєстр адрес (ЄДРА)",
+        "publisher": "Ministry for Development of Communities and Territories of Ukraine",
+        "url": "https://kadastr.gov.ua/news-page/4017810294574155585",
+        "licence": "not-specified",
+        "verified": "opened, progress reports only. Reusable file not checked.",
+        "role": "not usable as found",
+        "notes": "The 28 October 2026 report describes over 8.1 million addresses processed. No anonymous point download with verified redistribution terms identified.",
+        "overview": "https://e-construction.gov.ua/ua/edini-derjavni-reestr-adres-jak-ukraiina-budue-cifrovu-osnovu-prostorovogo-rozvitku-i-mistobuduvannja",
+        "ministry_report": "https://www.kmu.gov.ua/news/minrehion-maizhe-45-tysiachi-vulyts-i-335-tysiachi-adres-veryfikuvaly-v-ukraini-za-iii-kvartal",
+        "page_title": "ЄДРА: результати опрацювання адрес і вулиць та розвитку системи у III кварталі 2026 року"
+      },
+      {
+        "dataset": "Overture addresses",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "licence": "not-specified",
+        "verified": "opened, addresses guide and attribution list. UA records in the data files not checked.",
+        "role": "not usable as found",
+        "notes": "No Ukraine heading found in address credits. No identified Ukrainian source or applicable per-source terms.",
+        "attribution_url": "https://docs.overturemaps.org/attribution/",
+        "page_title": "Overview | Overture Documentation"
+      },
+      {
+        "dataset": "State Land Cadastre online services",
+        "publisher": "Державна служба України з питань геодезії, картографії та кадастру",
+        "url": "https://e.land.gov.ua/",
+        "licence": "not-specified",
+        "verified": "opened, services require sign-in",
+        "role": "not usable as found",
+        "notes": "No verified anonymous, licensed national address-point file. Cadastral parcels would not establish entrance locations.",
+        "page_title": "Офіційний електронний портал Держгеокадастру"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/ukraine.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, anonymous PBF. See osm_extract for the snapshot.",
+        "role": "primary",
+        "notes": "Keep ordinary amenities, access and source date. Separate AED tags, public transport shelters and other shelter types. No live operational claims.",
+        "page_title": "Download OpenStreetMap for Ukraine | Geofabrik Download Server"
+      }
+    ]
+  },
+  "addressing": {
+    "order": "Recipient, street and house, apartment if supplied, locality, raion and oblast where relevant, then postcode on its own line. Country for international mail.",
+    "postal_code": {
+      "format": "Five digits stored as text",
+      "example_pattern": "01001",
+      "source": {
+        "dataset": "Ukraine (07/2023)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/ukrEn.pdf",
+        "licence": "n/a (reference only)",
+        "verified": "opened",
+        "role": "reference",
+        "notes": "Postal format only."
+      },
+      "structure": "UPU example 15432. The 2+1+2 pattern identifies province, town district and post office or rural postal locality. The 2+3 pattern identifies administrative unit and urban post office."
+    },
+    "example": "вул. Хрещатик, 15, кв.2 / м. Київ / 01001",
+    "example_source": "https://www.ukrposhta.ua/content/doc/kutochok-spozhyvacha/Poriadok_napysannia_adresy_na_poshtovykh_vidpravlenniakh.pdf",
+    "house_number": "Preserve suffix letters and slash numbers. Distinguish буд., корпус and кв. Keep sub-units separate from building coordinates.",
+    "street_types": {
+      "вул.": "вулиця",
+      "просп.": "проспект",
+      "пл.": "площа"
+    },
+    "aliases": {
+      "Київ": [
+        "Kyiv",
+        "Kiev",
+        "Киев"
+      ],
+      "Львів": [
+        "Lviv",
+        "Lvov",
+        "Львов"
+      ],
+      "Одеса": [
+        "Odesa",
+        "Odessa",
+        "Одесса"
+      ],
+      "Харків": [
+        "Kharkiv",
+        "Kharkov",
+        "Харьков"
+      ],
+      "Дніпро": [
+        "Dnipro",
+        "Dnepr",
+        "Днепр"
+      ]
+    },
+    "matching": "Proposed search aliases only. Prefer exact Ukrainian, then official transliteration, then locality-specific alternatives. Preserve і ї є ґ, apostrophes and source spelling.",
+    "references_opened": [
+      "https://www.kmu.gov.ua/npas/pro-zatverdzhennya-poryadku-prisvoyennya-adres-obyektam-budivnictva-obyektam-neruhomogo-majna-i070721-690",
+      "https://www.kmu.gov.ua/storage/app/uploads/public/60e/6e2/a30/60e6e2a30fc21069180535.doc",
+      "https://www.kmu.gov.ua/npas/243262567",
+      "https://assets.publishing.service.gov.uk/media/68f0de991c9076042263ef60/Ukraine_Toponymic_Factfile.pdf",
+      "https://knowledge-centre-translation-interpretation.ec.europa.eu/sites/default/files/ckeditor5-files/styleguide_english_dgt_country_compendium_en.pdf",
+      "https://ungegn.un.org/dashboard/cities/details?id=1184"
+    ],
+    "current_code": "At 7abe0b4 normalize and normalize_de drop Cyrillic. Only us and de-1 address norms are dispatched. tools/build_addresses.py filters US rows and truncates region to two characters. See the proposal for tested examples.",
+    "osm_counts": {
+      "housenumber": 1715056,
+      "with_street": 1250266,
+      "of_pairs": {
+        "nodes": 94572,
+        "ways": 1151085,
+        "relations": 4609,
+        "with_postcode": 228073,
+        "with_city": 54189
+      }
+    },
+    "example_title": "ПОРЯДОК НАПИСАННЯ АДРЕСИ НА ПОШТОВИХ ВІДПРАВЛЕННЯХ",
+    "transliteration_title": "ТАБЛИЦЯ транслітерації українського алфавіту латиницею | Кабінет Міністрів України"
+  },
+  "bbox_source": {
+    "dataset": "Ukraine - Subnational Administrative Boundaries (COD-AB version 01)",
+    "publisher": "State Scientific Production Enterprise \"Kartographia\", via the OCHA Ukraine country office",
+    "url": "https://data.humdata.org/dataset/cod-ab-ukr",
+    "api": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-ukr",
+    "download": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+    "archive_bytes": 67322606,
+    "archive_sha256": "65f4efc9ef7702a3e43ae68102db51017d21a14fbb41c4f84f5d86f93a7fa42d",
+    "file": "ukr_admin1.geojson",
+    "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+    "bytes": 11697805,
+    "licence": "CC-BY-IGO",
+    "verified": "opened, downloaded and measured 2026-12-28 UTC",
+    "valid_from": "2026-11-11",
+    "updated": "2026-12-18",
+    "crs": "OGC:CRS84",
+    "features": 27,
+    "polygons": 201,
+    "interior_rings": 9,
+    "method": "Min/max longitude and latitude of every original vertex, including all rings. Subtract 0.15 degrees west/south, add 0.15 east/north, then floor minima and ceil maxima to 0.01 degree.",
+    "cross_check": {
+      "dataset": "geoBoundaries gbOpen UKR ADM1 (UKR-ADM1-14850775)",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/UKR/ADM1/geoBoundaries-UKR-ADM1.geojson",
+      "sha256": "4e6c81b636cbffb77bc731c5f70a8a614d7a5d22629f3bf159c3e12802a49f7e",
+      "licence": "ODbL-1.0",
+      "verified": "opened, 2017 reference year, built 2026-11-02. HDX ADM0 also matches HDX ADM1 extrema.",
+      "bbox": {
+        "west": 22.137059,
+        "south": 44.184598,
+        "east": 40.2275801,
+        "north": 52.3791473
+      },
+      "bytes": 3920961
+    },
+    "page_title": "Ukraine - Subnational Administrative Boundaries | Humanitarian Dataset | HDX"
+  },
+  "boundary_notes": [
+    "Original ADM1 geometries. Shapely 2.2.0 reports self-intersections in UA-14 and UA-23. Review before polygon clipping.",
+    "58 raw and 75 padded rectangle pairs overlap with positive area. UA-32 contains the UA-30 box and UA-43 contains the UA-40 box in both comparisons.",
+    "Extent describes source geometry only. No inference about control, access, safety or disputed boundaries."
+  ],
+  "country": {
+    "code": "UA",
+    "name": "Ukraine",
+    "name_uk": "Україна",
+    "admin_level": "country",
+    "members": [
+      "UA-05",
+      "UA-07",
+      "UA-09",
+      "UA-12",
+      "UA-14",
+      "UA-18",
+      "UA-21",
+      "UA-23",
+      "UA-26",
+      "UA-30",
+      "UA-32",
+      "UA-35",
+      "UA-40",
+      "UA-43",
+      "UA-46",
+      "UA-48",
+      "UA-51",
+      "UA-53",
+      "UA-56",
+      "UA-59",
+      "UA-61",
+      "UA-63",
+      "UA-65",
+      "UA-68",
+      "UA-71",
+      "UA-74",
+      "UA-77"
+    ],
+    "bbox": {
+      "west": 22.137078,
+      "south": 44.386411330999977,
+      "east": 40.220480329999987,
+      "north": 52.379371325000022
+    },
+    "bbox_with_margin": {
+      "west": 21.98,
+      "south": 44.23,
+      "east": 40.38,
+      "north": 52.53
+    },
+    "layers": "country_layers"
+  },
+  "regions": [
+    {
+      "code": "UA-05",
+      "name": "Vinnytska oblast",
+      "name_uk": "Вінницька область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.002",
+      "adm1_srcid": "UA05",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 27.372910785999977,
+        "south": 48.06550800399998,
+        "east": 30.021144022999977,
+        "north": 49.88907065,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 27.22,
+        "south": 47.91,
+        "east": 30.18,
+        "north": 50.04
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-07",
+      "name": "Volynska oblast",
+      "name_uk": "Волинська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.003",
+      "adm1_srcid": "UA07",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 23.604115,
+        "south": 50.287237057000027,
+        "east": 26.107307559999981,
+        "north": 51.969142,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 23.45,
+        "south": 50.13,
+        "east": 26.26,
+        "north": 52.12
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-09",
+      "name": "Luhanska oblast",
+      "name_uk": "Луганська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.012",
+      "adm1_srcid": "UA44",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 37.836961357,
+        "south": 47.824975838,
+        "east": 40.220480329999987,
+        "north": 50.088344522,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 37.68,
+        "south": 47.67,
+        "east": 40.38,
+        "north": 50.24
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-12",
+      "name": "Dnipropetrovska oblast",
+      "name_uk": "Дніпропетровська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.004",
+      "adm1_srcid": "UA12",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 32.959397401,
+        "south": 47.456514185,
+        "east": 36.936545710000019,
+        "north": 49.193454232000022,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 32.80,
+        "south": 47.30,
+        "east": 37.09,
+        "north": 49.35
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-14",
+      "name": "Donetska oblast",
+      "name_uk": "Донецька область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.005",
+      "adm1_srcid": "UA14",
+      "polygons_in_source": 6,
+      "interior_rings": 1,
+      "bbox": {
+        "west": 36.541781542000024,
+        "south": 46.864864349000015,
+        "east": 39.090938815000015,
+        "north": 49.237604846000011,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 36.39,
+        "south": 46.71,
+        "east": 39.25,
+        "north": 49.39
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-18",
+      "name": "Zhytomyrska oblast",
+      "name_uk": "Житомирська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.006",
+      "adm1_srcid": "UA18",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 27.186380903999975,
+        "south": 49.583541012000012,
+        "east": 29.735192682,
+        "north": 51.681864,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 27.03,
+        "south": 49.43,
+        "east": 29.89,
+        "north": 51.84
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-21",
+      "name": "Zakarpatska oblast",
+      "name_uk": "Закарпатська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.007",
+      "adm1_srcid": "UA21",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 22.137078,
+        "south": 47.896432466000022,
+        "east": 24.627089478000016,
+        "north": 49.097283608999987,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 21.98,
+        "south": 47.74,
+        "east": 24.78,
+        "north": 49.25
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-23",
+      "name": "Zaporizka oblast",
+      "name_uk": "Запорізька область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.008",
+      "adm1_srcid": "UA23",
+      "polygons_in_source": 14,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 34.139282724999987,
+        "south": 46.264447438,
+        "east": 37.244555089000016,
+        "north": 48.143880122999974,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 33.98,
+        "south": 46.11,
+        "east": 37.40,
+        "north": 48.30
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-26",
+      "name": "Ivano-Frankivska oblast",
+      "name_uk": "Івано-Франківська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.009",
+      "adm1_srcid": "UA26",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 23.544620797,
+        "south": 47.72406,
+        "east": 25.653022326999974,
+        "north": 49.559352718000014,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 23.39,
+        "south": 47.57,
+        "east": 25.81,
+        "north": 49.71
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-30",
+      "name": "Kyiv",
+      "name_uk": "Київ",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "city with special status",
+      "adm1_pcode": "UKR.026",
+      "adm1_srcid": "UA80",
+      "polygons_in_source": 1,
+      "interior_rings": 2,
+      "bbox": {
+        "west": 30.23649106900001,
+        "south": 50.213303430999986,
+        "east": 30.826537442000017,
+        "north": 50.590757525000015,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 30.08,
+        "south": 50.06,
+        "east": 30.98,
+        "north": 50.75
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-32",
+      "name": "Kyivska oblast",
+      "name_uk": "Київська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.010",
+      "adm1_srcid": "UA32",
+      "polygons_in_source": 7,
+      "interior_rings": 1,
+      "bbox": {
+        "west": 29.267282390999981,
+        "south": 49.178566314000022,
+        "east": 32.161006175000011,
+        "north": 51.553079578999984,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 29.11,
+        "south": 49.02,
+        "east": 32.32,
+        "north": 51.71
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-35",
+      "name": "Kirovohradska oblast",
+      "name_uk": "Кіровоградська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.011",
+      "adm1_srcid": "UA35",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 29.749390139000013,
+        "south": 47.748901607999983,
+        "east": 33.893760484999973,
+        "north": 49.246188,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 29.59,
+        "south": 47.59,
+        "east": 34.05,
+        "north": 49.40
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-40",
+      "name": "Sevastopol",
+      "name_uk": "Севастополь",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "city with special status",
+      "adm1_pcode": "UKR.027",
+      "adm1_srcid": "UA85",
+      "polygons_in_source": 4,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 33.431321841,
+        "south": 44.495874657,
+        "east": 33.621890602,
+        "north": 44.647504869999977,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 33.28,
+        "south": 44.34,
+        "east": 33.78,
+        "north": 44.80
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-43",
+      "name": "Autonomous Republic of Crimea",
+      "name_uk": "Автономна Республіка Крим",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "autonomous republic",
+      "adm1_pcode": "UKR.001",
+      "adm1_srcid": "UA01",
+      "polygons_in_source": 138,
+      "interior_rings": 1,
+      "bbox": {
+        "west": 32.479924658000016,
+        "south": 44.386411330999977,
+        "east": 36.646226236000018,
+        "north": 46.229699,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 32.32,
+        "south": 44.23,
+        "east": 36.80,
+        "north": 46.38
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-46",
+      "name": "Lvivska oblast",
+      "name_uk": "Львівська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.013",
+      "adm1_srcid": "UA46",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 22.64071,
+        "south": 48.718299849,
+        "east": 25.426929371000028,
+        "north": 50.648927152999988,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 22.49,
+        "south": 48.56,
+        "east": 25.58,
+        "north": 50.80
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-48",
+      "name": "Mykolaivska oblast",
+      "name_uk": "Миколаївська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.014",
+      "adm1_srcid": "UA48",
+      "polygons_in_source": 6,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 30.206639585,
+        "south": 46.372598513000014,
+        "east": 33.183583065999983,
+        "north": 48.232284005,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 30.05,
+        "south": 46.22,
+        "east": 33.34,
+        "north": 48.39
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-51",
+      "name": "Odeska oblast",
+      "name_uk": "Одеська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.015",
+      "adm1_srcid": "UA51",
+      "polygons_in_source": 3,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 28.212888839000016,
+        "south": 45.205560681,
+        "east": 31.305052929,
+        "north": 48.233298368000021,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 28.06,
+        "south": 45.05,
+        "east": 31.46,
+        "north": 48.39
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-53",
+      "name": "Poltavska oblast",
+      "name_uk": "Полтавська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.016",
+      "adm1_srcid": "UA53",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 32.084138349,
+        "south": 48.723054108999975,
+        "east": 35.490682435999986,
+        "north": 50.553598783999973,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 31.93,
+        "south": 48.57,
+        "east": 35.65,
+        "north": 50.71
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-56",
+      "name": "Rivnenska oblast",
+      "name_uk": "Рівненська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.017",
+      "adm1_srcid": "UA56",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 25.084088797999982,
+        "south": 50.002945709000016,
+        "east": 27.72988,
+        "north": 51.949713,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 24.93,
+        "south": 49.85,
+        "east": 27.88,
+        "north": 52.10
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-59",
+      "name": "Sumska oblast",
+      "name_uk": "Сумська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.018",
+      "adm1_srcid": "UA59",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 32.942483713,
+        "south": 50.109656543000028,
+        "east": 35.692726909999976,
+        "north": 52.366851247999989,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 32.79,
+        "south": 49.95,
+        "east": 35.85,
+        "north": 52.52
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-61",
+      "name": "Ternopilska oblast",
+      "name_uk": "Тернопільська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.019",
+      "adm1_srcid": "UA61",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 24.717721655,
+        "south": 48.507543843,
+        "east": 26.443788955,
+        "north": 50.26682789900002,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 24.56,
+        "south": 48.35,
+        "east": 26.60,
+        "north": 50.42
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-63",
+      "name": "Kharkivska oblast",
+      "name_uk": "Харківська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.020",
+      "adm1_srcid": "UA63",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 34.856179601,
+        "south": 48.531453911000028,
+        "east": 38.09369652700002,
+        "north": 50.459510041999977,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 34.70,
+        "south": 48.38,
+        "east": 38.25,
+        "north": 50.61
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-65",
+      "name": "Khersonska oblast",
+      "name_uk": "Херсонська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.021",
+      "adm1_srcid": "UA65",
+      "polygons_in_source": 4,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 31.511624042999983,
+        "south": 45.82233035500002,
+        "east": 35.277658658,
+        "north": 47.599993241,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 31.36,
+        "south": 45.67,
+        "east": 35.43,
+        "north": 47.75
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-68",
+      "name": "Khmelnytska oblast",
+      "name_uk": "Хмельницька область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.022",
+      "adm1_srcid": "UA68",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 26.132701796999982,
+        "south": 48.451096144000019,
+        "east": 27.898655755999982,
+        "north": 50.594694448999974,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 25.98,
+        "south": 48.30,
+        "east": 28.05,
+        "north": 50.75
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-71",
+      "name": "Cherkaska oblast",
+      "name_uk": "Черкаська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.023",
+      "adm1_srcid": "UA71",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 29.605942638999977,
+        "south": 48.451988014,
+        "east": 32.892619374999981,
+        "north": 50.228609426999981,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 29.45,
+        "south": 48.30,
+        "east": 33.05,
+        "north": 50.38
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-74",
+      "name": "Chernihivska oblast",
+      "name_uk": "Чернігівська область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.025",
+      "adm1_srcid": "UA74",
+      "polygons_in_source": 1,
+      "interior_rings": 4,
+      "bbox": {
+        "west": 30.484425196000018,
+        "south": 50.345665855,
+        "east": 33.500671929000021,
+        "north": 52.379371325000022,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 30.33,
+        "south": 50.19,
+        "east": 33.66,
+        "north": 52.53
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "UA-77",
+      "name": "Chernivetska oblast",
+      "name_uk": "Чернівецька область",
+      "country": "Ukraine",
+      "country_iso": "UA",
+      "admin_level": "oblast",
+      "adm1_pcode": "UKR.024",
+      "adm1_srcid": "UA73",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 24.908425756999975,
+        "south": 47.725017,
+        "east": 27.53335,
+        "north": 48.675837629,
+        "source": {
+          "dataset": "ukr_admin1.geojson",
+          "url": "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/329f4f3d-66e6-4e52-bc39-b06525b511cf/download/ukr_admin_boundaries.geojson.zip",
+          "licence": "CC-BY-IGO",
+          "sha256": "a501df45d39b855bfb13414aa4c69bffa2263ac708985fb00b352932ddfc21e1",
+          "verified": "opened"
+        }
+      },
+      "bbox_with_margin": {
+        "west": 24.75,
+        "south": 47.57,
+        "east": 27.69,
+        "north": 48.83
+      },
+      "layers": "country_layers"
+    }
+  ],
+  "osm_extract": {
+    "file": "ukraine-261227.osm.pbf",
+    "url": "https://download.geofabrik.de/europe/ukraine/ukraine-261227.osm.pbf",
+    "listing": "https://download.geofabrik.de/europe/ukraine.html",
+    "checksum_url": "https://download.geofabrik.de/europe/ukraine/ukraine-261227.osm.pbf.md5",
+    "md5": "e1ac51a33240ca29870a4d4e4712cf29",
+    "sha256": "79edf91df9cd7b4d3a467ad87ff5f210a9a0aaf4eecedf3e2644b2b649f22822",
+    "bytes": 889246385,
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "verified": "opened, downloaded anonymously and matched the published MD5. Counts from pyosmium 4.4.0 over the entire PBF. Objects can duplicate features.",
+    "clip": "https://download.geofabrik.de/europe/ukraine/ukraine.geojson",
+    "bbox": {
+      "west": 22.13264,
+      "south": 44.00862,
+      "east": 40.23811,
+      "north": 52.3865
+    },
+    "licence": "ODbL-1.0",
+    "tag_counts": {
+      "amenity=pharmacy": 14201,
+      "amenity=drinking_water": 2393,
+      "waterway=dam": 4729,
+      "amenity=hospital": 3578,
+      "amenity=shelter": 10395,
+      "emergency=ambulance_station": 254,
+      "emergency=defibrillator": 71,
+      "natural=water": 149511,
+      "waterway=river": 23025,
+      "man_made=dyke": 404
+    },
+    "public_transport_shelters": 3153,
+    "method": "Count nodes, ways and relations with matching tag values. Address fields must be nonempty. No object deduplication or polygon filtering for these extract-wide figures."
+  },
+  "national_data": {
+    "portal": "https://data.gov.ua/",
+    "api": "https://data.gov.ua/api/docs",
+    "access_law": "https://data.rada.gov.ua/ogd/zak/perv/text/d343023.htm",
+    "resolution_835": "https://www.kmu.gov.ua/npas/248573101",
+    "resolution_564": "https://www.kmu.gov.ua/npas/deyaki-pitannya-vedennya-ta-funkcionuvannya-derzhavnogo-zemelnogo-kadastru-v-umovah-voyennogo-s564-070522?=print",
+    "cadastral_notice": "https://donetska.land.gov.ua/info/shhodo-vedennya-ta-funkczionuvannya-derzhavnogo-zemelnogo-kadastru-v-umovah-voyennogo-stanu/",
+    "geoportal_notice": "https://nsdi.gov.ua/docs/about/",
+    "verified": "opened, Rada copy of Law 2939-VI, original Cabinet publications and service notices. Consolidated amendments not checked. CC BY 4.0 unless otherwise stated on the portal. Confirm each licence. Restricted geodata not usable as found.",
+    "portal_title": "Головна сторінка - data.gov.ua",
+    "api_title": "API Порталу - data.gov.ua",
+    "terms": "https://data.gov.ua/pages/about",
+    "terms_title": "Про портал - data.gov.ua",
+    "access_law_title": "Про доступ до публічної інформації | від 13.01.2011 № 2939-VI",
+    "resolution_835_title": "Про затвердження Положення про набори даних, які підлягають оприлюдненню у формі відкритих даних | Кабінет Міністрів України",
+    "resolution_564_title": "Деякі питання ведення та функціонування Державного земельного кадастру в умовах воєнного стану | Кабінет Міністрів України",
+    "geoportal_notice_title": "Про НІГД | Національний геопортал | Документація користувача",
+    "katottg_help": "https://data.gov.ua/help/api/compat-routes"
+  },
+  "pilot": {
+    "code": "UA-30",
+    "builder": "tools/build_places_region.py",
+    "scope": "Place finder and help points only, no roads, packaging or app changes.",
+    "measured": {
+      "poi": {
+        "rows": 10434,
+        "in_city": 7010,
+        "outside_city": 3424,
+        "bytes": 1200128
+      },
+      "place": {
+        "rows": 1567,
+        "in_city": 727,
+        "outside_city": 840,
+        "bytes": 368640
+      }
+    },
+    "combined_bytes": 1568768,
+    "method": "Box with margin, UA-30 as region label. Counts after SQLite deduplication. Membership by intersection with the original HDX Kyiv polygon, including the boundary. Area features use the stored centroid.",
+    "place_fts_matches": {
+      "Київ": {
+        "city": 2,
+        "quarter": 2
+      },
+      "Kyiv": {
+        "city": 0,
+        "quarter": 2
+      },
+      "Kiev": {},
+      "Киев": {}
+    },
+    "notes": "All 1,567 place detail fields include UA-30. Both Kyiv city rows have the Chinese alias 基辅. The Latin search finds only Old Kyiv. Test Ukrainian and Latin names plus regional membership."
+  }
+}

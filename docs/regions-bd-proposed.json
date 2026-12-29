@@ -1,0 +1,1309 @@
+{
+  "about": "Proposed detailed map of Bangladesh as one region (BD). Eight division envelopes and a directory of 64 districts allow comparison. For discussion in docs/REGIONS-BD.md. No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Source checks on 28 December 2026 UTC. Opened means the stated page, file or API response was read. Search only means a snippet. Not checked identifies unresolved questions. All requests were anonymous. Counts from local files are distinguished from publisher claims.",
+  "codes": {
+    "proposal": "BD for Bangladesh. ISO 3166-2:BD identifiers BD-A through BD-H for divisions and BD-01 through BD-64 for districts. Keep leading zeros.",
+    "why": "Neither STATE_CODES (engine/address_search.py) nor NAMES (packaging/state_maps.py) contains BD. Setup accepts BD and BD-A style map IDs but requires two capitals for address-index IDs and upgrade filenames.",
+    "verified": "opened — Debian iso-codes, checked all eight divisions, 64 district codes and parents against the HDX grouping. ISO OBP not checked beyond HTTP 403. The government district list supplies Bengali spellings. District names follow HDX, with iso_name where different. Keep HDX p-codes and source IDs in separate fields.",
+    "iso_list": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/main/data/iso_3166-2.json",
+    "iso_obp": "https://www.iso.org/obp/ui/#iso:code:3166:BD",
+    "name_source": "https://bangladesh.gov.bd/views/district-list/",
+    "name_source_title": "জেলাসমূহ | বাংলাদেশ জাতীয় তথ্য বাতায়ন"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite (land cover only if adapted)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (national.sqlite)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "CC-BY-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "attribution": "Bangladesh Bureau of Statistics (BBS), Bangladesh - Subnational Administrative Boundaries, via OCHA Field Information Services Section (FISS) / HDX, CC BY 3.0 IGO. Division envelopes and counts derived by Lastbook.",
+      "source": "https://data.humdata.org/dataset/cod-ab-bgd",
+      "share_alike": false,
+      "verified": "opened — HDX package_show gives cc-by-igo and links to this legal code over HTTP, redirecting to HTTPS. HDX Data Licenses links the same version. Suggested credit, no fixed formula found. Keep notices, the source URI and licence link, identify changes and avoid endorsement.",
+      "guide": "https://docs.humdata.org/about/data-licenses"
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "copyright_url": "https://www.openstreetmap.org/copyright",
+      "overture_example": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "share_alike": true,
+      "verified": "opened — Geofabrik download terms, OSM copyright, OSMF guidelines and ODbL §§4.2–4.6. Give visible credit, retain notices, include ODbL text or URI and offer the public derivative database or reconstructible changes under ODbL. For Overture buildings also carry applicable source credits.",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "extract_terms": "https://www.geofabrik.de/data/download.html"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30 (COP-DEM-GLO-30-F)",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "verified": "opened — PDF pp. 22–24, articles 4–6. Use the appropriate notice and the liability sentence, pass on the obligations and imply no endorsement. The free GLO-30 terms are distinct from earlier sections."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "citation": "Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221",
+      "share_alike": false,
+      "verified": "opened — WorldCover DATA, 2021 v200 DOI record and CC legal code. Use the map credit, cite the data, retain notices and links, identify changes."
+    },
+    "CDLA-Permissive-2.0": {
+      "name": "Community Data License Agreement – Permissive, Version 2.0",
+      "url": "https://cdla.dev/permissive-2-0/",
+      "attribution": "No prescribed credit. Suggested credit for the direct release only: Microsoft Global ML Building Footprints, 2026-11-12.",
+      "share_alike": false,
+      "verified": "opened — Microsoft README links CDLA Permissive 2.0. Section 2.1 requires the agreement text with shared data, modified or unchanged. The repository LICENSE spells it CLDA. Overture lists Microsoft under ODbL. Resolve the provenance of the chosen release before mixing sources."
+    },
+    "not-specified": {
+      "name": "No verified permission for offline redistribution",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "No open redistribution licence verified. See country_layers for the terms opened and the restrictions or endpoints not checked. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public (2021 AWS release)",
+        "publisher": "ESA / Airbus, distributed by Sinergise on AWS",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "page_title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+        "licence": "Copernicus-WorldDEM-30",
+        "role": "primary",
+        "verified": "opened — collection, licence, AWS registry, tile index and first 4,096 bytes of an unsigned GeoTIFF (206).",
+        "notes": "All 27 one-degree cells intersecting COD-AB ADM1 occur in the index. Pixel quality and the other downloads not checked. Surface heights include vegetation and buildings. No inundation or embankment-height inference.",
+        "registry": "https://registry.opendata.aws/copernicus-dem/",
+        "index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_E090_00_DEM/Copernicus_DSM_COG_10_N23_00_E090_00_DEM.tif"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM rivers, canals and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/bangladesh.html",
+        "page_title": "Download OpenStreetMap for Bangladesh | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — full anonymous PBF download and tag scan. See osm_extract.",
+        "notes": "6,771 waterway=river and 18,971 waterway=canal objects. Keep separate from drinking water, flood levels and navigability."
+      },
+      {
+        "dataset": "Hydroinformatics and Flood Forecasting Circle",
+        "page_title": null,
+        "title_note": "No HTML title element. The dataset label is the visible heading.",
+        "publisher": "Bangladesh Water Development Board (BWDB)",
+        "url": "https://hydrology.bwdb.gov.bd/",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened — public rate chart. Manual data request restricted to registered users. No open licence verified.",
+        "notes": "Hydrometric observations are time-dependent. No account created and no data ordered.",
+        "rates": "https://hydrology.bwdb.gov.bd/index.php?pagetitle=rate_of_data&subid=131&id=225",
+        "request": "https://hydrology.bwdb.gov.bd/index.php?pagetitle=request&sub2=224&SUBID=131&id=318",
+        "registration": "https://hydrology.bwdb.gov.bd/index.php?pagetitle=registration&subid=131&id=76"
+      },
+      {
+        "dataset": "Flood forecasts and warnings",
+        "publisher": "FFWC / BWDB",
+        "url": "https://ffwc.gov.bd/",
+        "page_title": "Flood Forecasting & Warning Centre, BWDB, Bangladesh",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened — JavaScript shell only. Feed, key requirements and reuse terms not checked.",
+        "notes": "Keep live warnings off a static map."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, weirs, dykes and embankments",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/bangladesh.html",
+        "page_title": "Download OpenStreetMap for Bangladesh | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — full anonymous PBF download and tag scan. See osm_extract.",
+        "notes": "Inventory leads only. Waterway dam and weir tags differ from man_made=dyke and man_made=embankment. No NID storage or protection rating."
+      },
+      {
+        "dataset": "Coastal polder outlines",
+        "publisher": "Bangladesh Water Development Board",
+        "url": "https://gis.bwdb.gov.bd/arcgis/apps/webappviewer/index.html?id=38d89295444d46578cbce6d534b0d17f",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "not checked — direct GIS viewer and REST requests timed out. World Bank documentation opened. No authenticated access tested.",
+        "notes": "World Bank describes a public base shapefile, but the enhanced risk data are restricted. No explicit BWDB redistribution terms verified for the base.",
+        "board": "https://www.bwdb.gov.bd/",
+        "portal": "https://gis.bwdb.gov.bd/arcgis/home/",
+        "service": "https://gis.bwdb.gov.bd/server/rest/services?f=pjson",
+        "reference": "https://reproducibility.worldbank.org/index.php/catalog/384/study-description",
+        "reference_title": "Bangladesh - Reproducibility package for An Exploration Of System-Wide Flood Protection Standards For Coastal Polders In Bangladesh"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "page_title": "DATA | WORLDCOVER",
+        "licence": "CC-BY-4.0",
+        "role": "land-cover alternative",
+        "verified": "opened — data page, licence, DOI, public AWS listing and first 4,096 bytes of N21E090 (206).",
+        "notes": "Cropland, tree cover and mangroves cannot identify orchards, vineyards, berries or rice varieties. Full mosaic not checked.",
+        "registry": "https://registry.opendata.aws/esa-worldcover-vito/",
+        "listing": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E090",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E090_Map.tif"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Global ML Building Footprints, 2026-11-12",
+        "publisher": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "page_title": "GitHub - microsoft/GlobalMLBuildingFootprints: Worldwide building footprints derived from satellite imagery · GitHub",
+        "licence": "CDLA-Permissive-2.0",
+        "role": "candidate",
+        "verified": "opened — 53 Bangladesh rows in the anonymous CSV. Full gzip for quadkey 123133101 contained 21,588 polygon features.",
+        "notes": "One tile only. No countrywide completeness or usable height coverage inferred. Check licensing against the intended source path.",
+        "index": "https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv",
+        "sample": "https://bfppub.z5.web.core.windows.net/2026-11-12/global-buildings.geojsonl/RegionName=Bangladesh/quadkey=123133101/part-00023-4b4e6876-7466-49a9-940f-834dab87ccde.c000.csv.gz",
+        "repository_licence": "https://raw.githubusercontent.com/microsoft/GlobalMLBuildingFootprints/main/LICENSE"
+      },
+      {
+        "dataset": "Overture Buildings",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "page_title": "Attribution and Licensing | Overture Documentation",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "verified": "opened — attribution, buildings guide, public 2026-12-16.0 S3 listing and 4,096-byte Parquet header (206).",
+        "notes": "ODbL for the theme. Retain applicable upstream credits. Bangladesh rows and counts not checked.",
+        "guide": "https://docs.overturemaps.org/guides/buildings/",
+        "listing": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&prefix=release/2026-12-16.0/theme=buildings/type=building/&max-keys=2",
+        "sample": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00000-b73fbd78-1b2e-5f7e-9f6d-1c1a16e17882-c000.zstd.parquet"
+      },
+      {
+        "dataset": "OSM building heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/bangladesh.html",
+        "page_title": "Download OpenStreetMap for Bangladesh | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "role": "supplement",
+        "verified": "opened — full anonymous PBF download and tag scan. See osm_extract.",
+        "notes": "Coverage not checked."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/bangladesh.html",
+        "page_title": "Download OpenStreetMap for Bangladesh | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — full anonymous PBF download and tag scan. See osm_extract.",
+        "notes": "Keep Bengali and Latin forms. The current regional builder takes a single alternate without explicitly selecting name:bn."
+      },
+      {
+        "dataset": "Bangladesh - Subnational Administrative Boundaries",
+        "publisher": "OCHA Field Information Services Section (FISS), from Bangladesh Bureau of Statistics (BBS)",
+        "url": "https://data.humdata.org/dataset/cod-ab-bgd",
+        "page_title": "Bangladesh - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "licence": "CC-BY-IGO",
+        "role": "boundary and district reference",
+        "verified": "opened — public HDX package metadata and GeoJSON archive. See bbox_source.",
+        "notes": "Use ADM1 and ADM2 for grouping and validation. District names alone do not locate addresses."
+      },
+      {
+        "dataset": "Division and district maps and GIS data",
+        "publisher": "Survey of Bangladesh (SoB)",
+        "url": "https://data.sob.gov.bd/",
+        "page_title": "SOB Data Service - Login",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened — public login page and purchase conditions. Sign-up and purchase required for this route.",
+        "notes": "Terms bar reproduction and alteration. No order placed.",
+        "terms": "https://data.sob.gov.bd/Terms_Con/TermsConditionsSOB_Data_Service.pdf"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Geofabrik Bangladesh road network and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/bangladesh.html",
+        "page_title": "Download OpenStreetMap for Bangladesh | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — full anonymous PBF download and tag scan. See osm_extract.",
+        "notes": "National extract. A later builder must write feat and feat_idx and check bridges and ferry links."
+      },
+      {
+        "dataset": "Digital Map Download",
+        "page_title": "",
+        "title_note": "Blank HTML title. The dataset label is the visible heading.",
+        "publisher": "Local Government Engineering Department (LGED)",
+        "url": "https://oldweb.lged.gov.bd/ViewMap.aspx",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened — map selector and Terms Of Use. GIS portal guide search only.",
+        "notes": "Public page describes JPEG and PDF maps. Printing unaltered material is permitted. No open vector redistribution grant verified. Map export and GIS sign-in not checked.",
+        "terms": "https://oldweb.lged.gov.bd/TermsOfUse.aspx",
+        "gis": "https://gis.lged.gov.bd/",
+        "guide": "https://gis.lged.gov.bd/Content/UserGuide.pdf"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:* sample",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/bangladesh.html",
+        "page_title": "Download OpenStreetMap for Bangladesh | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "role": "exploratory",
+        "verified": "opened — full anonymous PBF download and tag scan. See osm_extract.",
+        "notes": "23,471 objects with addr:housenumber, 22,116 with both number and street. Not a complete address register."
+      },
+      {
+        "dataset": "Overture Addresses",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "page_title": "Overview | Overture Documentation",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened — 41-country overview and attribution list omit Bangladesh. Anonymous global S3 listing and first 4,096 Parquet bytes opened.",
+        "notes": "No BD source or applicable country-specific grant identified. Global rows not scanned. Do not assign the buildings licence to addresses.",
+        "attribution": "https://docs.overturemaps.org/attribution/",
+        "listing": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&prefix=release/2026-12-16.0/theme=addresses/type=address/&max-keys=1",
+        "sample": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=addresses/type=address/part-00000-d67a370f-55af-5e48-bf81-292accabac25-c000.zstd.parquet"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Health, emergency, shelter, water and supply points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/bangladesh.html",
+        "page_title": "Download OpenStreetMap for Bangladesh | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — full anonymous PBF download and tag scan. See osm_extract.",
+        "notes": "Use the regional builder's filters. No emergency=defibrillator or emergency=help_point tags found. No claim of operational status or cyclone refuge."
+      },
+      {
+        "dataset": "GeoDASH",
+        "publisher": "Bangladesh Open Data",
+        "url": "https://data.gov.bd/bn/dataset/geodash",
+        "page_title": "GeoDASH | Bangladesh Open Data",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened — record and resource page. Licence listed as License Not Specified. GeoDASH host failed DNS.",
+        "notes": "Catalogue FAQ defers to each dataset. Site terms permit printing unchanged government material. No verified shelter list or open bulk redistribution terms.",
+        "terms": "https://data.gov.bd/terms-of-use",
+        "faq": "https://www.data.gov.bd/bn/faqs",
+        "resource": "https://data.gov.bd/bn/dataset/geodash/resource/808b3ae3-d1f5-4f1e-ae3c-3a360400a9e3",
+        "portal": "https://geodash.gov.bd/"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Division (বিভাগ), district (জেলা), upazila or thana, locality or village. Keep delivery office as a separate field.",
+    "order": "Recipient, premises or village and street/area, delivery post office, optional thana, locality – postcode, country. Preserve flat, floor, house suffix, slash, road, block and sector when supplied.",
+    "postal_code": {
+      "format": "Four digits to the right of the locality, separated by a dash. Keep as text. Accept Bengali digits as well.",
+      "example_pattern": "DHAKA – 1000",
+      "source": {
+        "dataset": "Bangladesh (09/2014)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/bgdEn.pdf",
+        "verified": "opened — one-page addressing sheet. Reference only."
+      }
+    },
+    "other_sources": [
+      {
+        "title": "Smart RJSC, Company Registration Module, User Manual, version 1.3",
+        "url": "https://ebrs.rjsc.gov.bd/public/notices/1/attachment",
+        "verified": "opened — administrative fields and postcode"
+      },
+      {
+        "title": "ঢাকা পোস্টকোড | পাতা | ডাক অধিদপ্তর",
+        "url": "https://bdpost.portal.gov.bd/site/page/6aaeabe4-479b-4e5a-a671-e9e5b994bf9a",
+        "verified": "search only — Dhaka GPO 1000. DNS failed."
+      }
+    ],
+    "aliases": [
+      [
+        "ঢাকা",
+        "Dhaka"
+      ],
+      [
+        "চট্টগ্রাম",
+        "Chattogram",
+        "Chittagong"
+      ],
+      [
+        "বরিশাল",
+        "Barishal",
+        "Barisal"
+      ]
+    ],
+    "notes": "The US normalizer strips Bengali text and digits from the remainder. An ASCII four-digit postal code stays among the street words. unicode61 and the server's word split both lose Bengali marks. Preserve the script and index explicit aliases. Keep digit folding separate from display."
+  },
+  "bbox_source": {
+    "dataset": "Bangladesh - Subnational Administrative Boundaries (COD-AB version 01)",
+    "publisher": "OCHA Field Information Services Section (FISS), from Bangladesh Bureau of Statistics (BBS)",
+    "url": "https://data.humdata.org/dataset/401d3fae-4262-48c9-891f-461fd776d49b/resource/c7c505f3-2090-4bb8-9820-ba512bf63981/download/bgd_admin_boundaries.geojson.zip",
+    "catalogue": "https://data.humdata.org/dataset/cod-ab-bgd",
+    "page_title": "Bangladesh - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+    "api": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-bgd",
+    "licence": "CC-BY-IGO",
+    "verified": "opened — BBS named as source, archive downloaded without credentials. Feature properties updated 2026-12-18 and valid_from 2023-05-21. The catalogue gives 2025-06-01 for the review.",
+    "archive": "bgd_admin_boundaries.geojson.zip",
+    "archive_bytes": 25108816,
+    "archive_sha256": "3eb857e41ea4646020d018bb0d4d81d9200541acc672407230cdfa45f326c050",
+    "file": "bgd_admin1.geojson",
+    "bytes": 3564525,
+    "sha256": "772e57bfb716f2af8372ec02b0ee7e207642de940cfb4a914a8a6098cf68ac43",
+    "features": 8,
+    "polygons": 398,
+    "district_file": "bgd_admin2.geojson",
+    "district_sha256": "4fac89c7f12d2b3f3769850e900c19cfca92b3b94454c96da196b9dee055aeb8",
+    "districts": 64,
+    "method": "CRS84, longitude then latitude. All vertices of every part, without simplification. Decimal minima and maxima, then subtract 0.15 from west and south and add 0.15 to east and north. Floor lower and ceil upper limits to 0.01 degrees. Country uses combined vertices. Count polygons, not rings.",
+    "cross_check": "ADM0 in the same archive agrees exactly. Natural Earth 1:10m is 0.153466° farther north at the southern edge. geoBoundaries is 0.036223° farther north there.",
+    "comparisons": [
+      {
+        "dataset": "Natural Earth 1:10m admin 0 countries, ADM0_A3=BGD",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+        "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+        "bbox": {
+          "west": 88.02179,
+          "south": 20.738715,
+          "east": 92.642851,
+          "north": 26.623544
+        },
+        "verified": "opened — public domain per project README and Terms of Use (web reader, direct 406). Optional credit: Made with Natural Earth.",
+        "terms": "https://www.naturalearthdata.com/about/terms-of-use/"
+      },
+      {
+        "dataset": "geoBoundaries gbOpen BGD ADM1 (2015)",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/BGD/ADM1/geoBoundaries-BGD-ADM1.geojson",
+        "api": "https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM1/",
+        "sha256": "7cf6ca22a65661c583fd51d1d8f3f8df8067664cae1c19f4da64d8764bdcf382",
+        "bbox": {
+          "west": 88.02077967100234,
+          "south": 20.621471897086508,
+          "east": 92.69085711810777,
+          "north": 26.620987730128093
+        },
+        "verified": "opened — metadata reports CC0 1.0. Project asks for credit to geoBoundaries. Cross-check only. Underlying Wikimedia source terms not checked.",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+        "credit": "https://www.geoboundaries.org/"
+      }
+    ]
+  },
+  "boundary_notes": [
+    "Keep every island and both Rangpur polygons. Boxes may include India, Myanmar and sea. No sovereignty or access conclusion follows from geometry.",
+    "17 of 28 pairs of padded boxes intersect. other_divisions_in_margin_box means another ADM1 geometry intersects the rectangle. It need not fit entirely inside."
+  ],
+  "osm_extract": {
+    "dataset": "Bangladesh",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/asia/bangladesh/bangladesh-261228.osm.pbf",
+    "licence": "ODbL-1.0",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "bytes": 356462899,
+    "sha256": "d43d690366fad76fa74a3a8a982e2c1c2fb7f920c05c18893c295a5a8961bfd0",
+    "checksum_url": "https://download.geofabrik.de/asia/bangladesh/bangladesh-261228.osm.pbf.md5",
+    "verified": "opened — full PBF. Dated MD5 matched a0639f6e0f7800d4c3097a0addc1ade4. An earlier response for latest.md5 still matched the previous day.",
+    "count_method": "Objects in this extract, nodes, ways and relations, one count per matching tag. Four digits means the entire postcode matches four Unicode decimal digits. Counts are not distinct facilities, houses or continuous waterways.",
+    "tag_counts": {
+      "name:bn": 14862,
+      "name:en": 24655,
+      "amenity=ferry_terminal": 630,
+      "addr:postcode": 89484,
+      "addr:housenumber": 23471,
+      "addr:street": 44696,
+      "amenity=hospital": 2210,
+      "amenity=police": 657,
+      "amenity=fire_station": 202,
+      "amenity=pharmacy": 4147,
+      "amenity=clinic": 934,
+      "amenity=drinking_water": 978,
+      "waterway=weir": 48,
+      "addr:place": 1393,
+      "amenity=shelter": 291,
+      "waterway=dam": 120,
+      "emergency=assembly_point": 237,
+      "emergency=ambulance_station": 2,
+      "waterway=river": 6771,
+      "waterway=canal": 18971,
+      "man_made=embankment": 142,
+      "man_made=dyke": 71,
+      "emergency=defibrillator": 0,
+      "emergency=help_point": 0
+    },
+    "combinations": {
+      "addr:housenumber + addr:street": 22116,
+      "addr:housenumber + addr:place": 218,
+      "addr:housenumber + addr:postcode": 9425,
+      "addr:postcode with four digits": 89251,
+      "name:bn + name:en": 10000,
+      "amenity=shelter without shelter_type": 242,
+      "amenity=shelter + shelter_type=public_transport": 13
+    }
+  },
+  "trial_build": {
+    "region": "BD",
+    "scope": "Places and help points only. No base-map geometry or installed map.",
+    "measured": "2026-12-29",
+    "revision": "7abe0b479b1f7087c81e630ceda1cf146f437caa",
+    "method": "Unmodified tools/build_places_region.py with --region BD and no bbox, pyosmium 4.4.0 and SQLite 3.50.4. A separate local pass filtered callbacks on the five relevant keys after area assembly. Both files matched byte for byte. Count each stored point against ADM1 polygons and padded rectangles.",
+    "quick_check": "ok for both files",
+    "places": {
+      "file": "places.sqlite",
+      "bytes": 1454080,
+      "sha256": "f3785a63d5d28f3d2e21c3b571f3aa306ee0c1d37c6183c6426fee741757eb34",
+      "rows": 6636,
+      "multiple_boxes": 4446,
+      "outside_all_polygons": 143,
+      "sum_box_rows": 12704
+    },
+    "pois": {
+      "file": "national.sqlite",
+      "bytes": 2547712,
+      "sha256": "389b4f6c6b6e3226ef91617d49b8508c74c96569f3313035a06e32831328c40b",
+      "candidates": 20195,
+      "rows": 20177,
+      "multiple_boxes": 10035,
+      "outside_all_polygons": 211,
+      "sum_box_rows": 31808
+    },
+    "outside_all_boxes": 0,
+    "multiple_polygons": 0,
+    "max_boxes_per_row": 4,
+    "extra_rows_if_cut_by_box": 17699,
+    "division_counts": {
+      "BD-A": {
+        "places_in_polygon": 238,
+        "places_in_box": 947,
+        "pois_in_polygon": 1276,
+        "pois_in_box": 1663
+      },
+      "BD-B": {
+        "places_in_polygon": 2306,
+        "places_in_box": 3348,
+        "pois_in_polygon": 5388,
+        "pois_in_box": 11401
+      },
+      "BD-C": {
+        "places_in_polygon": 1576,
+        "places_in_box": 4309,
+        "pois_in_polygon": 8328,
+        "pois_in_box": 10519
+      },
+      "BD-D": {
+        "places_in_polygon": 485,
+        "places_in_box": 930,
+        "pois_in_polygon": 1520,
+        "pois_in_box": 2768
+      },
+      "BD-E": {
+        "places_in_polygon": 570,
+        "places_in_box": 937,
+        "pois_in_polygon": 1233,
+        "pois_in_box": 1904
+      },
+      "BD-F": {
+        "places_in_polygon": 643,
+        "places_in_box": 826,
+        "pois_in_polygon": 1070,
+        "pois_in_box": 1373
+      },
+      "BD-G": {
+        "places_in_polygon": 234,
+        "places_in_box": 450,
+        "pois_in_polygon": 470,
+        "pois_in_box": 737
+      },
+      "BD-H": {
+        "places_in_polygon": 441,
+        "places_in_box": 957,
+        "pois_in_polygon": 681,
+        "pois_in_box": 1443
+      }
+    },
+    "search": "OSM 3442474911 and 8541366252 have Bengali and English names. The Chinese alternate won for both. FTS prefix Dhaka, Chattogram and Chittagong missed the city rows."
+  },
+  "country": {
+    "code": "BD",
+    "name": "Bangladesh",
+    "name_bn": "বাংলাদেশ",
+    "admin_level": "country",
+    "members": [
+      "BD-A",
+      "BD-B",
+      "BD-C",
+      "BD-D",
+      "BD-E",
+      "BD-F",
+      "BD-G",
+      "BD-H"
+    ],
+    "bbox": {
+      "west": 88.008589006000022,
+      "south": 20.585248945999979,
+      "east": 92.680664482,
+      "north": 26.634243
+    },
+    "bbox_with_margin": {
+      "west": 87.85,
+      "south": 20.43,
+      "east": 92.84,
+      "north": 26.79
+    },
+    "layers": "country_layers"
+  },
+  "regions": [
+    {
+      "code": "BD-A",
+      "name": "Barishal",
+      "name_bn": "বরিশাল",
+      "country": "Bangladesh",
+      "country_iso": "BD",
+      "admin_level": "division",
+      "adm1_pcode": "BGD.001",
+      "adm1_srcid": "BD10",
+      "districts": {
+        "count": 6,
+        "items": [
+          {
+            "code": "BD-02",
+            "name": "Barguna",
+            "name_bn": "বরগুনা",
+            "adm2_pcode": "BGD.001.001",
+            "adm2_srcid": "BD1004"
+          },
+          {
+            "code": "BD-06",
+            "name": "Barishal",
+            "name_bn": "বরিশাল",
+            "adm2_pcode": "BGD.001.002",
+            "adm2_srcid": "BD1006"
+          },
+          {
+            "code": "BD-07",
+            "name": "Bhola",
+            "name_bn": "ভোলা",
+            "adm2_pcode": "BGD.001.003",
+            "adm2_srcid": "BD1009"
+          },
+          {
+            "code": "BD-25",
+            "name": "Jhalokati",
+            "name_bn": "ঝালকাঠি",
+            "iso_name": "Jhalakathi",
+            "adm2_pcode": "BGD.001.004",
+            "adm2_srcid": "BD1042"
+          },
+          {
+            "code": "BD-51",
+            "name": "Patuakhali",
+            "name_bn": "পটুয়াখালী",
+            "adm2_pcode": "BGD.001.005",
+            "adm2_srcid": "BD1078"
+          },
+          {
+            "code": "BD-50",
+            "name": "Pirojpur",
+            "name_bn": "পিরোজপুর",
+            "adm2_pcode": "BGD.001.006",
+            "adm2_srcid": "BD1079"
+          }
+        ]
+      },
+      "polygons_in_source": 135,
+      "bbox": {
+        "west": 89.857355703,
+        "south": 21.769186106,
+        "east": 90.9995444,
+        "north": 23.081365127000026
+      },
+      "bbox_with_margin": {
+        "west": 89.70,
+        "south": 21.61,
+        "east": 91.15,
+        "north": 23.24
+      },
+      "layers": "country_layers",
+      "other_divisions_in_margin_box": [
+        "BD-B",
+        "BD-C",
+        "BD-D"
+      ]
+    },
+    {
+      "code": "BD-B",
+      "name": "Chattogram",
+      "name_bn": "চট্টগ্রাম",
+      "country": "Bangladesh",
+      "country_iso": "BD",
+      "admin_level": "division",
+      "adm1_pcode": "BGD.002",
+      "adm1_srcid": "BD20",
+      "districts": {
+        "count": 11,
+        "items": [
+          {
+            "code": "BD-01",
+            "name": "Bandarban",
+            "name_bn": "বান্দরবান",
+            "adm2_pcode": "BGD.002.001",
+            "adm2_srcid": "BD2003"
+          },
+          {
+            "code": "BD-04",
+            "name": "Brahmanbaria",
+            "name_bn": "ব্রাহ্মণবাড়িয়া",
+            "adm2_pcode": "BGD.002.002",
+            "adm2_srcid": "BD2012"
+          },
+          {
+            "code": "BD-09",
+            "name": "Chandpur",
+            "name_bn": "চাঁদপুর",
+            "adm2_pcode": "BGD.002.003",
+            "adm2_srcid": "BD2013"
+          },
+          {
+            "code": "BD-10",
+            "name": "Chattogram",
+            "name_bn": "চট্টগ্রাম",
+            "adm2_pcode": "BGD.002.004",
+            "adm2_srcid": "BD2015"
+          },
+          {
+            "code": "BD-08",
+            "name": "Cumilla",
+            "name_bn": "কুমিল্লা",
+            "adm2_pcode": "BGD.002.005",
+            "adm2_srcid": "BD2019"
+          },
+          {
+            "code": "BD-11",
+            "name": "Cox's Bazar",
+            "name_bn": "কক্সবাজার",
+            "adm2_pcode": "BGD.002.006",
+            "adm2_srcid": "BD2022"
+          },
+          {
+            "code": "BD-16",
+            "name": "Feni",
+            "name_bn": "ফেনী",
+            "adm2_pcode": "BGD.002.007",
+            "adm2_srcid": "BD2030"
+          },
+          {
+            "code": "BD-29",
+            "name": "Khagrachhari",
+            "name_bn": "খাগড়াছড়ি",
+            "adm2_pcode": "BGD.002.008",
+            "adm2_srcid": "BD2046"
+          },
+          {
+            "code": "BD-31",
+            "name": "Lakshmipur",
+            "name_bn": "লক্ষ্মীপুর",
+            "adm2_pcode": "BGD.002.009",
+            "adm2_srcid": "BD2051"
+          },
+          {
+            "code": "BD-47",
+            "name": "Noakhali",
+            "name_bn": "নোয়াখালী",
+            "adm2_pcode": "BGD.002.010",
+            "adm2_srcid": "BD2075"
+          },
+          {
+            "code": "BD-56",
+            "name": "Rangamati",
+            "name_bn": "রাঙ্গামাটি পার্বত্য",
+            "adm2_pcode": "BGD.002.011",
+            "adm2_srcid": "BD2084"
+          }
+        ]
+      },
+      "polygons_in_source": 146,
+      "bbox": {
+        "west": 90.527208691999988,
+        "south": 20.585248945999979,
+        "east": 92.680664482,
+        "north": 24.269012585999974
+      },
+      "bbox_with_margin": {
+        "west": 90.37,
+        "south": 20.43,
+        "east": 92.84,
+        "north": 24.42
+      },
+      "layers": "country_layers",
+      "other_divisions_in_margin_box": [
+        "BD-A",
+        "BD-C",
+        "BD-G",
+        "BD-H"
+      ]
+    },
+    {
+      "code": "BD-C",
+      "name": "Dhaka",
+      "name_bn": "ঢাকা",
+      "country": "Bangladesh",
+      "country_iso": "BD",
+      "admin_level": "division",
+      "adm1_pcode": "BGD.003",
+      "adm1_srcid": "BD30",
+      "districts": {
+        "count": 13,
+        "items": [
+          {
+            "code": "BD-13",
+            "name": "Dhaka",
+            "name_bn": "ঢাকা",
+            "adm2_pcode": "BGD.003.001",
+            "adm2_srcid": "BD3026"
+          },
+          {
+            "code": "BD-15",
+            "name": "Faridpur",
+            "name_bn": "ফরিদপুর",
+            "adm2_pcode": "BGD.003.002",
+            "adm2_srcid": "BD3029"
+          },
+          {
+            "code": "BD-18",
+            "name": "Gazipur",
+            "name_bn": "গাজীপুর",
+            "adm2_pcode": "BGD.003.003",
+            "adm2_srcid": "BD3033"
+          },
+          {
+            "code": "BD-17",
+            "name": "Gopalganj",
+            "name_bn": "গোপালগঞ্জ",
+            "adm2_pcode": "BGD.003.004",
+            "adm2_srcid": "BD3035"
+          },
+          {
+            "code": "BD-26",
+            "name": "Kishoreganj",
+            "name_bn": "কিশোরগঞ্জ",
+            "adm2_pcode": "BGD.003.005",
+            "adm2_srcid": "BD3048"
+          },
+          {
+            "code": "BD-36",
+            "name": "Madaripur",
+            "name_bn": "মাদারীপুর",
+            "adm2_pcode": "BGD.003.006",
+            "adm2_srcid": "BD3054"
+          },
+          {
+            "code": "BD-33",
+            "name": "Manikganj",
+            "name_bn": "মানিকগঞ্জ",
+            "adm2_pcode": "BGD.003.007",
+            "adm2_srcid": "BD3056"
+          },
+          {
+            "code": "BD-35",
+            "name": "Munshiganj",
+            "name_bn": "মুন্সীগঞ্জ",
+            "adm2_pcode": "BGD.003.008",
+            "adm2_srcid": "BD3059"
+          },
+          {
+            "code": "BD-40",
+            "name": "Narayanganj",
+            "name_bn": "নারায়ণগঞ্জ",
+            "adm2_pcode": "BGD.003.009",
+            "adm2_srcid": "BD3067"
+          },
+          {
+            "code": "BD-42",
+            "name": "Narsingdi",
+            "name_bn": "নরসিংদী",
+            "adm2_pcode": "BGD.003.010",
+            "adm2_srcid": "BD3068"
+          },
+          {
+            "code": "BD-53",
+            "name": "Rajbari",
+            "name_bn": "রাজবাড়ী",
+            "adm2_pcode": "BGD.003.011",
+            "adm2_srcid": "BD3082"
+          },
+          {
+            "code": "BD-62",
+            "name": "Shariatpur",
+            "name_bn": "শরীয়তপুর",
+            "adm2_pcode": "BGD.003.012",
+            "adm2_srcid": "BD3086"
+          },
+          {
+            "code": "BD-63",
+            "name": "Tangail",
+            "name_bn": "টাঙ্গাইল",
+            "adm2_pcode": "BGD.003.013",
+            "adm2_srcid": "BD3093"
+          }
+        ]
+      },
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 89.296494273,
+        "south": 22.845963102999974,
+        "east": 91.25667973100002,
+        "north": 24.787018864
+      },
+      "bbox_with_margin": {
+        "west": 89.14,
+        "south": 22.69,
+        "east": 91.41,
+        "north": 24.94
+      },
+      "layers": "country_layers",
+      "other_divisions_in_margin_box": [
+        "BD-A",
+        "BD-B",
+        "BD-D",
+        "BD-E",
+        "BD-G",
+        "BD-H"
+      ]
+    },
+    {
+      "code": "BD-D",
+      "name": "Khulna",
+      "name_bn": "খুলনা",
+      "country": "Bangladesh",
+      "country_iso": "BD",
+      "admin_level": "division",
+      "adm1_pcode": "BGD.004",
+      "adm1_srcid": "BD40",
+      "districts": {
+        "count": 10,
+        "items": [
+          {
+            "code": "BD-05",
+            "name": "Bagerhat",
+            "name_bn": "বাগেরহাট",
+            "adm2_pcode": "BGD.004.001",
+            "adm2_srcid": "BD4001"
+          },
+          {
+            "code": "BD-12",
+            "name": "Chuadanga",
+            "name_bn": "চুয়াডাঙ্গা",
+            "adm2_pcode": "BGD.004.002",
+            "adm2_srcid": "BD4018"
+          },
+          {
+            "code": "BD-22",
+            "name": "Jashore",
+            "name_bn": "যশোর",
+            "adm2_pcode": "BGD.004.003",
+            "adm2_srcid": "BD4041"
+          },
+          {
+            "code": "BD-23",
+            "name": "Jhenaidah",
+            "name_bn": "ঝিনাইদহ",
+            "adm2_pcode": "BGD.004.004",
+            "adm2_srcid": "BD4044"
+          },
+          {
+            "code": "BD-27",
+            "name": "Khulna",
+            "name_bn": "খুলনা",
+            "adm2_pcode": "BGD.004.005",
+            "adm2_srcid": "BD4047"
+          },
+          {
+            "code": "BD-30",
+            "name": "Kushtia",
+            "name_bn": "কুষ্টিয়া",
+            "adm2_pcode": "BGD.004.006",
+            "adm2_srcid": "BD4050"
+          },
+          {
+            "code": "BD-37",
+            "name": "Magura",
+            "name_bn": "মাগুরা",
+            "adm2_pcode": "BGD.004.007",
+            "adm2_srcid": "BD4055"
+          },
+          {
+            "code": "BD-39",
+            "name": "Meherpur",
+            "name_bn": "মেহেরপুর",
+            "adm2_pcode": "BGD.004.008",
+            "adm2_srcid": "BD4057"
+          },
+          {
+            "code": "BD-43",
+            "name": "Narail",
+            "name_bn": "নড়াইল",
+            "adm2_pcode": "BGD.004.009",
+            "adm2_srcid": "BD4065"
+          },
+          {
+            "code": "BD-58",
+            "name": "Satkhira",
+            "name_bn": "সাতক্ষীরা",
+            "adm2_pcode": "BGD.004.010",
+            "adm2_srcid": "BD4087"
+          }
+        ]
+      },
+      "polygons_in_source": 111,
+      "bbox": {
+        "west": 88.55605197,
+        "south": 21.652702195000018,
+        "east": 89.967204621,
+        "north": 24.219476593000024
+      },
+      "bbox_with_margin": {
+        "west": 88.40,
+        "south": 21.50,
+        "east": 90.12,
+        "north": 24.37
+      },
+      "layers": "country_layers",
+      "other_divisions_in_margin_box": [
+        "BD-A",
+        "BD-C",
+        "BD-E"
+      ]
+    },
+    {
+      "code": "BD-E",
+      "name": "Rajshahi",
+      "name_bn": "রাজশাহী",
+      "country": "Bangladesh",
+      "country_iso": "BD",
+      "admin_level": "division",
+      "adm1_pcode": "BGD.006",
+      "adm1_srcid": "BD50",
+      "districts": {
+        "count": 8,
+        "items": [
+          {
+            "code": "BD-03",
+            "name": "Bogura",
+            "name_bn": "বগুড়া",
+            "adm2_pcode": "BGD.006.001",
+            "adm2_srcid": "BD5010"
+          },
+          {
+            "code": "BD-24",
+            "name": "Joypurhat",
+            "name_bn": "জয়পুরহাট",
+            "adm2_pcode": "BGD.006.002",
+            "adm2_srcid": "BD5038"
+          },
+          {
+            "code": "BD-48",
+            "name": "Naogaon",
+            "name_bn": "নওগাঁ",
+            "adm2_pcode": "BGD.006.003",
+            "adm2_srcid": "BD5064"
+          },
+          {
+            "code": "BD-44",
+            "name": "Natore",
+            "name_bn": "নাটোর",
+            "adm2_pcode": "BGD.006.004",
+            "adm2_srcid": "BD5069"
+          },
+          {
+            "code": "BD-45",
+            "name": "Chapainababganj",
+            "name_bn": "চাঁপাইনবাবগঞ্জ",
+            "iso_name": "Chapai Nawabganj",
+            "adm2_pcode": "BGD.006.005",
+            "adm2_srcid": "BD5070"
+          },
+          {
+            "code": "BD-49",
+            "name": "Pabna",
+            "name_bn": "পাবনা",
+            "adm2_pcode": "BGD.006.006",
+            "adm2_srcid": "BD5076"
+          },
+          {
+            "code": "BD-54",
+            "name": "Rajshahi",
+            "name_bn": "রাজশাহী",
+            "adm2_pcode": "BGD.006.007",
+            "adm2_srcid": "BD5081"
+          },
+          {
+            "code": "BD-59",
+            "name": "Sirajganj",
+            "name_bn": "সিরাজগঞ্জ",
+            "adm2_pcode": "BGD.006.008",
+            "adm2_srcid": "BD5088"
+          }
+        ]
+      },
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 88.008589006000022,
+        "south": 23.806272905000014,
+        "east": 89.826261401000011,
+        "north": 25.276841203
+      },
+      "bbox_with_margin": {
+        "west": 87.85,
+        "south": 23.65,
+        "east": 89.98,
+        "north": 25.43
+      },
+      "layers": "country_layers",
+      "other_divisions_in_margin_box": [
+        "BD-C",
+        "BD-D",
+        "BD-F",
+        "BD-H"
+      ]
+    },
+    {
+      "code": "BD-F",
+      "name": "Rangpur",
+      "name_bn": "রংপুর",
+      "country": "Bangladesh",
+      "country_iso": "BD",
+      "admin_level": "division",
+      "adm1_pcode": "BGD.007",
+      "adm1_srcid": "BD55",
+      "districts": {
+        "count": 8,
+        "items": [
+          {
+            "code": "BD-14",
+            "name": "Dinajpur",
+            "name_bn": "দিনাজপুর",
+            "adm2_pcode": "BGD.007.001",
+            "adm2_srcid": "BD5527"
+          },
+          {
+            "code": "BD-19",
+            "name": "Gaibandha",
+            "name_bn": "গাইবান্ধা",
+            "adm2_pcode": "BGD.007.002",
+            "adm2_srcid": "BD5532"
+          },
+          {
+            "code": "BD-28",
+            "name": "Kurigram",
+            "name_bn": "কুড়িগ্রাম",
+            "adm2_pcode": "BGD.007.003",
+            "adm2_srcid": "BD5549"
+          },
+          {
+            "code": "BD-32",
+            "name": "Lalmonirhat",
+            "name_bn": "লালমনিরহাট",
+            "adm2_pcode": "BGD.007.004",
+            "adm2_srcid": "BD5552"
+          },
+          {
+            "code": "BD-46",
+            "name": "Nilphamari",
+            "name_bn": "নীলফামারী",
+            "adm2_pcode": "BGD.007.005",
+            "adm2_srcid": "BD5573"
+          },
+          {
+            "code": "BD-52",
+            "name": "Panchagarh",
+            "name_bn": "পঞ্চগড়",
+            "adm2_pcode": "BGD.007.006",
+            "adm2_srcid": "BD5577"
+          },
+          {
+            "code": "BD-55",
+            "name": "Rangpur",
+            "name_bn": "রংপুর",
+            "adm2_pcode": "BGD.007.007",
+            "adm2_srcid": "BD5585"
+          },
+          {
+            "code": "BD-64",
+            "name": "Thakurgaon",
+            "name_bn": "ঠাকুরগাঁও",
+            "adm2_pcode": "BGD.007.008",
+            "adm2_srcid": "BD5594"
+          }
+        ]
+      },
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 88.085513,
+        "south": 25.036090027,
+        "east": 89.886890992000019,
+        "north": 26.634243
+      },
+      "bbox_with_margin": {
+        "west": 87.93,
+        "south": 24.88,
+        "east": 90.04,
+        "north": 26.79
+      },
+      "layers": "country_layers",
+      "other_divisions_in_margin_box": [
+        "BD-E",
+        "BD-H"
+      ]
+    },
+    {
+      "code": "BD-G",
+      "name": "Sylhet",
+      "name_bn": "সিলেট",
+      "country": "Bangladesh",
+      "country_iso": "BD",
+      "admin_level": "division",
+      "adm1_pcode": "BGD.008",
+      "adm1_srcid": "BD60",
+      "districts": {
+        "count": 4,
+        "items": [
+          {
+            "code": "BD-20",
+            "name": "Habiganj",
+            "name_bn": "হবিগঞ্জ",
+            "adm2_pcode": "BGD.008.001",
+            "adm2_srcid": "BD6036"
+          },
+          {
+            "code": "BD-38",
+            "name": "Moulvibazar",
+            "name_bn": "মৌলভীবাজার",
+            "adm2_pcode": "BGD.008.002",
+            "adm2_srcid": "BD6058"
+          },
+          {
+            "code": "BD-61",
+            "name": "Sunamganj",
+            "name_bn": "সুনামগঞ্জ",
+            "adm2_pcode": "BGD.008.003",
+            "adm2_srcid": "BD6090"
+          },
+          {
+            "code": "BD-60",
+            "name": "Sylhet",
+            "name_bn": "সিলেট",
+            "adm2_pcode": "BGD.008.004",
+            "adm2_srcid": "BD6091"
+          }
+        ]
+      },
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 90.929047086000026,
+        "south": 23.975407006000012,
+        "east": 92.498044521999987,
+        "north": 25.206354925000028
+      },
+      "bbox_with_margin": {
+        "west": 90.77,
+        "south": 23.82,
+        "east": 92.65,
+        "north": 25.36
+      },
+      "layers": "country_layers",
+      "other_divisions_in_margin_box": [
+        "BD-B",
+        "BD-C",
+        "BD-H"
+      ]
+    },
+    {
+      "code": "BD-H",
+      "name": "Mymensingh",
+      "name_bn": "ময়মনসিংহ",
+      "country": "Bangladesh",
+      "country_iso": "BD",
+      "admin_level": "division",
+      "adm1_pcode": "BGD.005",
+      "adm1_srcid": "BD45",
+      "districts": {
+        "count": 4,
+        "items": [
+          {
+            "code": "BD-21",
+            "name": "Jamalpur",
+            "name_bn": "জামালপুর",
+            "adm2_pcode": "BGD.005.001",
+            "adm2_srcid": "BD4539"
+          },
+          {
+            "code": "BD-34",
+            "name": "Mymensingh",
+            "name_bn": "ময়মনসিংহ",
+            "adm2_pcode": "BGD.005.002",
+            "adm2_srcid": "BD4561"
+          },
+          {
+            "code": "BD-41",
+            "name": "Netrakona",
+            "name_bn": "নেত্রকোণা",
+            "adm2_pcode": "BGD.005.003",
+            "adm2_srcid": "BD4572"
+          },
+          {
+            "code": "BD-57",
+            "name": "Sherpur",
+            "name_bn": "শেরপুর",
+            "adm2_pcode": "BGD.005.004",
+            "adm2_srcid": "BD4589"
+          }
+        ]
+      },
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 89.639110714000026,
+        "south": 24.247651577999989,
+        "east": 91.243412590999981,
+        "north": 25.43525149300001
+      },
+      "bbox_with_margin": {
+        "west": 89.48,
+        "south": 24.09,
+        "east": 91.40,
+        "north": 25.59
+      },
+      "layers": "country_layers",
+      "other_divisions_in_margin_box": [
+        "BD-B",
+        "BD-C",
+        "BD-E",
+        "BD-F",
+        "BD-G"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,745 @@
+{
+  "about": "One detailed map of Iceland, with eight regional boxes for comparison. Proposal for discussion in docs/REGIONS-IS.md. No code reads this file and nothing here ships. Country and regions use the same source list and the same ADM1 file.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Anonymous reads on 28 December 2026. 'opened' means the cited page, data or specified portion was read. 'search only' means only a search result was read. 'not checked' identifies a missing check, including blocked records. Counts refer to these snapshots.",
+  "codes": {
+    "proposal": "IS for Iceland and a possible IS.sqlite. Reuse eu-is for the map in packaging/europe-countries.json. ISO 3166-2:IS region codes IS-1 through IS-8 are comparison keys.",
+    "why": "IS occurs in neither STATE_CODES (engine/address_search.py) nor NAMES (packaging/state_maps.py), 52 entries each at 7abe0b4. build_packs.py dispatches two capitals to the US state path. Only IS of these nine codes fits the two-capital address index rules in engine/setup/manifest.py and install.py. Country publication is opt-in and empty.",
+    "verified": "opened: all eight shapeISO fields and the regional table in ISO 3166-2:IS - Wikipedia. It spells IS-1 Höfuðborgarsvæði. ISO record not checked (403 and JS shell).",
+    "listing": "https://en.wikipedia.org/wiki/ISO_3166-2:IS",
+    "iso": "https://www.iso.org/obp/ui/#iso:code:3166:IS"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID portion)",
+    "crops": "crops.sqlite (no direct crop equivalent selected)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (national.sqlite)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "copyright": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "share_alike": true,
+      "conditions": "Show legible credit by the map. Name and link ODbL 1.0, retain notices and include the licence or URI with data and documentation. Public use of a derivative database requires share-alike and machine-readable access to the database or qualifying changes. Credit geoBoundaries separately for the boxes.",
+      "verified": "opened: Copyright and License | OpenStreetMap, Licence/Attribution Guidelines - OpenStreetMap Foundation and ODbL §§4.2–4.6. The credit is a suitable form, not unique wording."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "terms": "https://www.natt.is/en/resources/open-data",
+      "attribution": "\"IS 50V Vatnafar\" by Náttúrufræðistofnun is licensed under CC BY 4.0.",
+      "share_alike": false,
+      "conditions": "Publisher example. Substitute the actual dataset name and author for each layer, link source and licence, retain supplied notices and modification history, and describe changes. Hold IS 50V Vatnafar pending resolution of conflicting access metadata.",
+      "verified": "opened: Open data | Náttúrufræðistofnun, the deed and legal code §3. IS 50V and DEM evidence below."
+    },
+    "HMS-reuse": {
+      "name": "Leiðbeiningar varðandi endurnot opinberra upplýsinga",
+      "url": "https://hms.is/gogn-og-maelabord/grunngogntilnidurhals/stadfangaskra",
+      "metadata": "https://gatt.natt.is/geonetwork/srv/api/records/%7BA879D973-CA98-49D7-AA50-7BC35047E461%7D",
+      "attribution": "Byggir á upplýsingum frá HMS",
+      "share_alike": false,
+      "conditions": "Identify the source. This fills the suggested fallback with the named owner. Linking the guidelines is recommended. Free, indefinite permission includes copying, redistribution, adaptation and commercial use. No suggestion of endorsement.",
+      "verified": "opened: HMS inline terms and GeoNetwork use constraints. No CC licence assumed."
+    },
+    "Natural-Earth": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened: Terms of Use. Optional credit. Extent check only."
+    },
+    "not-specified": {
+      "name": "No verified reuse grant",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked: no open bulk terms established for the AED register. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Hæðarlíkan útgáfa 1.0",
+        "publisher": "Náttúrufræðistofnun",
+        "url": "https://gatt.natt.is/geonetwork/srv/api/records/e6712430-a63c-4ae5-9158-c89d16da6361",
+        "listing": "https://ftp.natt.is/gisdata/raster/",
+        "downloads": [
+          {
+            "metres": 10,
+            "url": "https://ftp.natt.is/gisdata/raster/IslandsDEMv1.0_10x10m_isn2016_zmasl.tif",
+            "bytes": 2712559351
+          },
+          {
+            "metres": 20,
+            "url": "https://ftp.natt.is/gisdata/raster/IslandsDEMv1.0_20x20m_isn2016_zmasl.tif",
+            "bytes": 719018748
+          },
+          {
+            "metres": 50,
+            "url": "https://ftp.natt.is/gisdata/raster/IslandsDEMv1.0_50x50m_isn2016_zmasl.tif",
+            "bytes": 123973666
+          }
+        ],
+        "licence": "CC-BY-4.0",
+        "role": "primary",
+        "verified": "opened: DEM 1.0 catalogue, CC BY 4.0, listing and anonymous HTTP 206 TIFF headers. Full grids and 2 m tiles not checked.",
+        "notes": "Try 20 m zmasl. Compare custom GeoTIFF CRS with EPSG:8088, mask NoData and reproject. Check upstream notices before shipping.",
+        "attribution": "\"Hæðarlíkan útgáfa 1.0\" by Náttúrufræðistofnun is licensed under CC BY 4.0."
+      },
+      {
+        "dataset": "IS 50V Hæðargögn",
+        "publisher": "Náttúrufræðistofnun",
+        "url": "https://gatt.lmi.is/geonetwork/srv/api/records/6dc71751-5fbe-4464-9743-231700e09e48/formatters/xml",
+        "api": "https://atlas.lmi.is/heikir/d/1/s/1/c/4326/f/1",
+        "download": "https://atlas.lmi.is/heikir/downloadData/is_50v_haedargogn_epsg_4326.gpkg.zip",
+        "licence": "CC-BY-4.0",
+        "role": "cross-check",
+        "verified": "opened: XML, API and anonymous ZIP. Individual contours not checked.",
+        "notes": "Vector contours and spot heights. Use the raster for tiles.",
+        "attribution": "\"IS 50V Hæðargögn\" by Náttúrufræðistofnun is licensed under CC BY 4.0."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways and water polygons",
+        "publisher": "OpenStreetMap contributors",
+        "url": "https://download.geofabrik.de/europe/iceland/index.html",
+        "download": "https://download.geofabrik.de/europe/iceland/iceland-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous full PBF, see osm_extract",
+        "notes": "Start with the same PBF as the roads. Water geometry alone says nothing about potability."
+      },
+      {
+        "dataset": "IS 50V Vatnafar",
+        "publisher": "Náttúrufræðistofnun",
+        "url": "https://gatt.lmi.is/geonetwork/srv/api/records/83E61CBF-8498-4259-A40C-3B628EA34FB7/formatters/xml",
+        "api": "https://atlas.lmi.is/heikir/d/1/s/2/c/4326/f/1",
+        "download": "https://atlas.lmi.is/heikir/downloadData/is_50v_vatnafar_epsg_4326.gpkg.zip",
+        "licence": "CC-BY-4.0",
+        "role": "hold for clarification",
+        "verified": "opened: anonymous EPSG:4326 GeoPackage ZIP and dataset XML and terms. XML links CC BY 4.0 but also flags INSPIRE Article 13(1)(d) confidentiality. Confirm with publisher before redistribution.",
+        "notes": "Surface polygons include 34,358 lake/pond rows and 208 glacier rows. Separate water, ice, islands and ditches.",
+        "attribution": "\"IS 50V Vatnafar\" by Náttúrufræðistofnun is licensed under CC BY 4.0."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, reservoirs and dykes",
+        "publisher": "OpenStreetMap contributors",
+        "url": "https://download.geofabrik.de/europe/iceland/index.html",
+        "download": "https://download.geofabrik.de/europe/iceland/iceland-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous full PBF, see osm_extract",
+        "notes": "168 waterway=dam, 72 water=reservoir, 6 man_made=dyke objects. No verified inventory or condition data."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "IS 50V Yfirborð",
+        "publisher": "Náttúrufræðistofnun",
+        "url": "https://gatt.lmi.is/geonetwork/srv/api/records/7D6542BB-D252-49FA-B18E-08CAC2438C04/formatters/xml",
+        "api": "https://atlas.lmi.is/heikir/d/1/s/8/c/4326/f/1",
+        "download": "https://atlas.lmi.is/heikir/downloadData/is_50v_yfirbord_epsg_4326.gpkg.zip",
+        "licence": "CC-BY-4.0",
+        "role": "land cover only",
+        "verified": "opened: anonymous EPSG:4326 GeoPackage ZIP and dataset XML and terms.",
+        "notes": "4,503 general land-cover polygons. No mapping to orchard, vineyard or berries. Leave crops empty.",
+        "attribution": "\"IS 50V Yfirborð\" by Náttúrufræðistofnun is licensed under CC BY 4.0."
+      },
+      {
+        "dataset": "OSM land use",
+        "publisher": "OpenStreetMap contributors",
+        "url": "https://download.geofabrik.de/europe/iceland/index.html",
+        "download": "https://download.geofabrik.de/europe/iceland/iceland-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "cross-check",
+        "verified": "opened: anonymous full PBF, see osm_extract",
+        "notes": "Three landuse=orchard and one landuse=vineyard objects. Coverage and crop types not checked."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building outlines and heights",
+        "publisher": "OpenStreetMap contributors",
+        "url": "https://download.geofabrik.de/europe/iceland/index.html",
+        "download": "https://download.geofabrik.de/europe/iceland/iceland-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous full PBF, see osm_extract",
+        "notes": "138,260 closed ways with building present other than no. Assemble relations and deduplicate. Heights and completeness not checked."
+      },
+      {
+        "dataset": "IS 50V Mannvirki",
+        "publisher": "Náttúrufræðistofnun",
+        "url": "https://gatt.lmi.is/geonetwork/srv/api/records/4C05F02C-7095-4C65-97A1-AC91AE427664/formatters/xml",
+        "api": "https://atlas.lmi.is/heikir/d/1/s/4/c/4326/f/1",
+        "download": "https://atlas.lmi.is/heikir/downloadData/is_50v_mannvirki_epsg_4326.gpkg.zip",
+        "licence": "CC-BY-4.0",
+        "role": "cross-check",
+        "verified": "opened: anonymous EPSG:4326 GeoPackage ZIP and dataset XML and terms.",
+        "notes": "23,607 point features and 110 urban-area polygon rows. The polygons do not describe individual buildings.",
+        "attribution": "\"IS 50V Mannvirki\" by Náttúrufræðistofnun is licensed under CC BY 4.0."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors",
+        "url": "https://download.geofabrik.de/europe/iceland/index.html",
+        "download": "https://download.geofabrik.de/europe/iceland/iceland-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous full PBF, see osm_extract",
+        "notes": "Use name and the supported language aliases in tools/build_places_region.py."
+      },
+      {
+        "dataset": "IS 50V Örnefni",
+        "publisher": "Náttúrufræðistofnun",
+        "url": "https://www.natt.is/en/resources/geospatial-data/geographical-names",
+        "api": "https://atlas.lmi.is/heikir/d/1/s/5/c/4326/f/1",
+        "download": "https://atlas.lmi.is/heikir/downloadData/is_50v_ornefni_epsg_4326.gpkg.zip",
+        "licence": "CC-BY-4.0",
+        "role": "supplement",
+        "verified": "opened: anonymous EPSG:4326 GeoPackage ZIP and Geographical names and Atlas terms. Linked XML not checked (404).",
+        "notes": "Örnefnagrunnur. Select relevant categories from points, lines and polygons. Keep UUIDs and distinguish namesakes by feature type and location.",
+        "attribution": "\"IS 50V Örnefni\" by Náttúrufræðistofnun is licensed under CC BY 4.0."
+      },
+      {
+        "dataset": "IS 50V Mörk",
+        "publisher": "Náttúrufræðistofnun",
+        "url": "https://gatt.lmi.is/geonetwork/srv/api/records/A1919501-BA1F-4AEE-ABB8-00A3217258AA/formatters/xml",
+        "api": "https://atlas.lmi.is/heikir/d/1/s/6/c/4326/f/1",
+        "download": "https://atlas.lmi.is/heikir/downloadData/is_50v_mork_epsg_4326.gpkg.zip",
+        "licence": "CC-BY-4.0",
+        "role": "cross-check",
+        "verified": "opened: anonymous EPSG:4326 GeoPackage ZIP and dataset XML and terms.",
+        "notes": "Municipal and other administrative or judicial polygons. Do not equate court districts with the eight regions.",
+        "attribution": "\"IS 50V Mörk\" by Náttúrufræðistofnun is licensed under CC BY 4.0."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads and base map",
+        "publisher": "OpenStreetMap contributors",
+        "url": "https://download.geofabrik.de/europe/iceland/index.html",
+        "download": "https://download.geofabrik.de/europe/iceland/iceland-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous full PBF, see osm_extract",
+        "notes": "118,362 ways with highway, including paths. Keep the full extract for island coverage."
+      },
+      {
+        "dataset": "IS 50V Samgöngur",
+        "publisher": "Náttúrufræðistofnun",
+        "url": "https://gatt.lmi.is/geonetwork/srv/api/records/41D3314D-55AF-4FE3-9A9F-B9CB18AC5CAA/formatters/xml",
+        "api": "https://atlas.lmi.is/heikir/d/1/s/3/c/4326/f/1",
+        "download": "https://atlas.lmi.is/heikir/downloadData/is_50v_samgongur_epsg_4326.gpkg.zip",
+        "licence": "CC-BY-4.0",
+        "role": "cross-check",
+        "verified": "opened: anonymous EPSG:4326 GeoPackage ZIP and dataset XML and terms.",
+        "notes": "58,285 line records. Static geometry cannot establish current passability.",
+        "attribution": "\"IS 50V Samgöngur\" by Náttúrufræðistofnun is licensed under CC BY 4.0."
+      },
+      {
+        "dataset": "IS 50V Strandlína",
+        "publisher": "Náttúrufræðistofnun",
+        "url": "https://gatt.lmi.is/geonetwork/srv/api/records/FE3E66F8-7749-409A-8795-02207CE27613/formatters/xml",
+        "api": "https://atlas.lmi.is/heikir/d/1/s/7/c/4326/f/1",
+        "download": "https://atlas.lmi.is/heikir/downloadData/is_50v_strandlina_epsg_4326.gpkg.zip",
+        "licence": "CC-BY-4.0",
+        "role": "coastline",
+        "verified": "opened: anonymous EPSG:4326 GeoPackage ZIP and dataset XML and terms.",
+        "notes": "Check offshore coverage. The polygon layer reaches Kolbeinsey. See bbox_source. Hvalbakur appears in the change history but lies outside the downloaded polygon extent.",
+        "attribution": "\"IS 50V Strandlína\" by Náttúrufræðistofnun is licensed under CC BY 4.0."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Staðfangaskrá",
+        "publisher": "Húsnæðis-, mannvirkja- og skipulagsstofnun (HMS)",
+        "url": "https://hms.is/gogn-og-maelabord/grunngogntilnidurhals/stadfangaskra",
+        "download": "https://hmsstgsftpprodweu001.blob.core.windows.net/fasteignaskra/Stadfangaskra.csv",
+        "licence": "HMS-reuse",
+        "role": "primary",
+        "verified": "opened: page via web reader, metadata and anonymous CSV via direct GET and matching range resume.",
+        "bytes": 38414600,
+        "sha256": "a05d736e273518812ffe133e7dd7daa1ce78f1ad07aa777baafe3a5479e3ba8d",
+        "notes": "140,157 coordinate rows for 138,006 distinct HEINUM values. Keep separate from OSM."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM emergency and everyday help points",
+        "publisher": "OpenStreetMap contributors",
+        "url": "https://download.geofabrik.de/europe/iceland/index.html",
+        "download": "https://download.geofabrik.de/europe/iceland/iceland-261227.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous full PBF, see osm_extract",
+        "notes": "See raw tag counts and the separate result from tools/build_places_region.py. No verified AED availability."
+      },
+      {
+        "dataset": "Hver mínúta skiptir máli: Skráum öll hjartastuðtæki í kortasjá",
+        "publisher": "Heilbrigðisráðuneytið",
+        "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-10-15-hver-minuta-skiptir-mali-skraum-oll-hjartastudtaeki-i-kortasja/",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened: ministry announcement only. Anonymous bulk data, access requirements and reuse terms not checked.",
+        "notes": "Owners may limit visibility to emergency dispatch. Exclude this register."
+      }
+    ]
+  },
+  "addressing": {
+    "order": "Addressee, street and number with any letter or addition, three-digit postcode before locality, ICELAND for international mail. Pósthólf is for boxes. Preserve named premises without numbers.",
+    "postal_code": {
+      "format": "Three ASCII digits, stored as text. 101 Reykjavík, 611 Grímsey, 900 Vestmannaeyjar.",
+      "example_pattern": "101",
+      "source": {
+        "dataset": "Iceland (07/2002)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/islEn.pdf",
+        "licence": "n/a",
+        "verified": "opened: addressing sheet"
+      },
+      "localities": {
+        "dataset": "Svæðaskipting póstnúmera",
+        "publisher": "Pósturinn",
+        "url": "https://posturinn.is/einstaklingar/ymsar-upplysingar/verdskra/svaedaskipting-postnumera/",
+        "verified": "opened: table in embedded page data. Reuse licence not checked, examples only.",
+        "role": "not usable as found"
+      }
+    },
+    "registration": {
+      "dataset": "Skráning staðfanga",
+      "publisher": "HMS",
+      "url": "https://hms.is/fyrir-fagadilaa/skipulags--ogeda-byggingarfulltrui/skraning-stadfanga",
+      "verified": "opened: municipalities register addresses. One entrance or stairwell need not identify a unit."
+    },
+    "register": {
+      "verified": "opened: full CSV. Categories overlap. All POSTNR values matched [0-9]{3}.",
+      "coordinate_rows": 140157,
+      "distinct_address_ids": 138006,
+      "distinct_postcodes": 175,
+      "missing_house_number": 24284,
+      "with_letter": 14175,
+      "with_suffix": 12462,
+      "with_special_name": 878,
+      "different_nonempty_dative": 103545,
+      "main_entrances": 7913,
+      "fields": "HEINUM for the address, HNITNUM for a point. Keep HEITI_NF and HEITI_TGF, HUSNR, BOKST, VIDSK and SERHEITI. Use POSTNR and a verified locality lookup, not just SVFNR. Check TEGHNIT and YFIRFARID. Longitude E_HNIT_WGS84, latitude N_HNIT_WGS84."
+    },
+    "notes": "Proposed is-1 rule. Rank original NFC spelling and grammatical forms first. Secondary keys fold á ð é í ó ú ý þ æ ö to a d e i o u y th ae o. Preserve genuine language variants, suffixes and explicit units. The US parser wants a leading number and the German parser takes 101 as the house in Bergstaðastræti 45A, 101 Reykjavík. Both require five-digit postcodes. Only us and de-1 indexes are searched."
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Iceland | Geofabrik Download Server",
+    "publisher": "Geofabrik / OpenStreetMap contributors",
+    "url": "https://download.geofabrik.de/europe/iceland/index.html",
+    "latest": "https://download.geofabrik.de/europe/iceland/iceland-latest.osm.pbf",
+    "download": "https://download.geofabrik.de/europe/iceland/iceland-261227.osm.pbf",
+    "licence": "ODbL-1.0",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "bytes": 65087113,
+    "sha256": "cf5f4e95a3d23ded25d8333af42a73436cb733a62eac0cc1f0483d83900f1a2d",
+    "verified": "opened: listing, full anonymous download and clipping polygon",
+    "clip_url": "https://download.geofabrik.de/europe/iceland/iceland.geojson",
+    "raw_counts": {
+      "method": "pyosmium 4.4.0, nodes, ways and relations in the entire PBF. Counts are objects with each tag before filtering or deduplication.",
+      "amenity=hospital": 29,
+      "amenity=pharmacy": 107,
+      "amenity=fuel": 264,
+      "amenity=ferry_terminal": 42,
+      "amenity=shelter": 148,
+      "amenity=shelter and shelter_type=public_transport": 84,
+      "emergency=defibrillator": 37,
+      "waterway=dam": 168,
+      "water=reservoir": 72,
+      "man_made=dyke": 6,
+      "landuse=orchard": 3,
+      "landuse=vineyard": 1
+    }
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen ISL ADM1",
+    "boundary_id": "ISL-ADM1-53860390",
+    "publisher": "William & Mary geoLab and contributors, from OpenStreetMap, Wambacher",
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson",
+    "metadata": "https://www.geoboundaries.org/api/current/gbOpen/ISL/ADM1/",
+    "licence": "ODbL-1.0",
+    "attribution": "geoBoundaries (https://www.geoboundaries.org/) · © OpenStreetMap contributors",
+    "terms": "https://www.geoboundaries.org/",
+    "verified": "opened: metadata, full GeoJSON, attribution and ODbL. Represents 2017, source update 2023-01-19, built 2026-11-02.",
+    "sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+    "bytes": 3012141,
+    "features": 8,
+    "polygons": 27,
+    "interior_rings": 6,
+    "method": "CRS84. Minima and maxima over all ring vertices per shapeISO and across all features. Decimal subtraction of 0.15 then floor west and south to hundredths. Add 0.15 then ceil east and north. Each polygon counts once, holes excluded from count.",
+    "cross_check": [
+      {
+        "dataset": "IS 50V Strandlína",
+        "url": "https://atlas.lmi.is/heikir/downloadData/is_50v_strandlina_epsg_4326.gpkg.zip",
+        "licence": "CC-BY-4.0",
+        "sha256": "ef51942c9a4ece9f4b78ddaa5443a128b36d5a9de73cb11a5bdf9dee9cafa559",
+        "verified": "opened: 6,244 strandlina_flakar geometry envelopes in the anonymous EPSG:4326 export",
+        "bbox": {
+          "west": -24.53268117099998,
+          "south": 63.29576924400004,
+          "east": -13.494616208999958,
+          "north": 67.15017198898298
+        }
+      },
+      {
+        "dataset": "Natural Earth 1:10m Admin 0 – Countries",
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+        "licence": "Natural-Earth",
+        "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+        "verified": "opened: ADM0_A3 = ISL, five polygons",
+        "bbox": {
+          "west": -24.539906,
+          "south": 63.396715,
+          "east": -13.502919,
+          "north": 66.564154
+        }
+      }
+    ]
+  },
+  "country": {
+    "code": "IS",
+    "name": "Iceland",
+    "name_is": "Ísland",
+    "admin_level": "country",
+    "members": [
+      "IS-1",
+      "IS-2",
+      "IS-3",
+      "IS-4",
+      "IS-5",
+      "IS-6",
+      "IS-7",
+      "IS-8"
+    ],
+    "polygons_in_source": 27,
+    "bbox": {
+      "west": -24.5317483,
+      "south": 63.2959374,
+      "east": -13.4948065,
+      "north": 66.5664169
+    },
+    "bbox_with_margin": {
+      "west": -24.69,
+      "south": 63.14,
+      "east": -13.34,
+      "north": 66.72
+    },
+    "boundary_sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+    "layers": "country_layers",
+    "boundary_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson",
+    "hms_points_in_margin_box": 140157
+  },
+  "boundary_notes": [
+    "country.bbox is the ADM1 comparison extent. pilot.bbox is the actual extract cut. Both retain Grímsey, Heimaey and Surtsey. The ADM1 margin misses Kolbeinsey to the north and the IS 50V Örnefni point for Hvalbakur to the east.",
+    "Statistics Iceland put Hornafjörður in the South effective 2020-12-01. The historical IS-8 margin box contains just 2 of 1,562 HMS points with SVFNR 8401. All 1,562 fit the IS-7 margin box.",
+    "15 of 28 padded box pairs intersect. Inclusive rectangle tests on all 140,157 HMS rows give 298,567 hits, with 52,382 points in one, 30,996 in two, 42,923 in three and 13,856 in four. These are counts by box, not by region of residence."
+  ],
+  "regions": [
+    {
+      "code": "IS-1",
+      "name": "Capital Region",
+      "name_is": "Höfuðborgarsvæðið",
+      "name_is_iso_listing": "Höfuðborgarsvæði",
+      "country": "Iceland",
+      "country_iso": "IS",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -22.1254545,
+        "south": 63.9774124,
+        "east": -21.1826773,
+        "north": 64.3842428
+      },
+      "bbox_with_margin": {
+        "west": -22.28,
+        "south": 63.82,
+        "east": -21.03,
+        "north": 64.54
+      },
+      "hms_points_in_margin_box": 61422,
+      "boundary_sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+      "layers": "country_layers",
+      "boundary_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson"
+    },
+    {
+      "code": "IS-2",
+      "name": "Southern Peninsula",
+      "name_is": "Suðurnes",
+      "country": "Iceland",
+      "country_iso": "IS",
+      "admin_level": "region",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": -22.7537756,
+        "south": 63.7997787,
+        "east": -21.6694852,
+        "north": 64.0830828
+      },
+      "bbox_with_margin": {
+        "west": -22.91,
+        "south": 63.64,
+        "east": -21.51,
+        "north": 64.24
+      },
+      "hms_points_in_margin_box": 58526,
+      "boundary_sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+      "layers": "country_layers",
+      "boundary_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson"
+    },
+    {
+      "code": "IS-3",
+      "name": "Western Region",
+      "name_is": "Vesturland",
+      "country": "Iceland",
+      "country_iso": "IS",
+      "admin_level": "region",
+      "polygons_in_source": 11,
+      "bbox": {
+        "west": -24.0482947,
+        "south": 64.2984538,
+        "east": -19.8794169,
+        "north": 65.4839272
+      },
+      "bbox_with_margin": {
+        "west": -24.2,
+        "south": 64.14,
+        "east": -19.72,
+        "north": 65.64
+      },
+      "hms_points_in_margin_box": 36634,
+      "boundary_sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+      "layers": "country_layers",
+      "boundary_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson"
+    },
+    {
+      "code": "IS-4",
+      "name": "Westfjords",
+      "name_is": "Vestfirðir",
+      "country": "Iceland",
+      "country_iso": "IS",
+      "admin_level": "region",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -24.5317483,
+        "south": 64.9452973,
+        "east": -20.9777269,
+        "north": 66.4694971
+      },
+      "bbox_with_margin": {
+        "west": -24.69,
+        "south": 64.79,
+        "east": -20.82,
+        "north": 66.62
+      },
+      "hms_points_in_margin_box": 9993,
+      "boundary_sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+      "layers": "country_layers",
+      "boundary_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson"
+    },
+    {
+      "code": "IS-5",
+      "name": "Northwestern Region",
+      "name_is": "Norðurland vestra",
+      "country": "Iceland",
+      "country_iso": "IS",
+      "admin_level": "region",
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": -21.11442,
+        "south": 64.7762306,
+        "east": -18.2890012,
+        "north": 66.15930484208765
+      },
+      "bbox_with_margin": {
+        "west": -21.27,
+        "south": 64.62,
+        "east": -18.13,
+        "north": 66.31
+      },
+      "hms_points_in_margin_box": 12232,
+      "boundary_sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+      "layers": "country_layers",
+      "boundary_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson"
+    },
+    {
+      "code": "IS-6",
+      "name": "Northeastern Region",
+      "name_is": "Norðurland eystra",
+      "country": "Iceland",
+      "country_iso": "IS",
+      "admin_level": "region",
+      "polygons_in_source": 4,
+      "bbox": {
+        "west": -19.044163685622259,
+        "south": 64.6309351,
+        "east": -14.5294319,
+        "north": 66.5664169
+      },
+      "bbox_with_margin": {
+        "west": -19.2,
+        "south": 64.48,
+        "east": -14.37,
+        "north": 66.72
+      },
+      "hms_points_in_margin_box": 18508,
+      "boundary_sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+      "layers": "country_layers",
+      "boundary_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson"
+    },
+    {
+      "code": "IS-7",
+      "name": "Eastern Region",
+      "name_is": "Austurland",
+      "country": "Iceland",
+      "country_iso": "IS",
+      "admin_level": "region",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": -17.3598101,
+        "south": 63.7709701,
+        "east": -13.4948065,
+        "north": 65.9544271
+      },
+      "bbox_with_margin": {
+        "west": -17.51,
+        "south": 63.62,
+        "east": -13.34,
+        "north": 66.11
+      },
+      "hms_points_in_margin_box": 10883,
+      "boundary_sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+      "layers": "country_layers",
+      "boundary_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson"
+    },
+    {
+      "code": "IS-8",
+      "name": "Southern Region",
+      "name_is": "Suðurland",
+      "country": "Iceland",
+      "country_iso": "IS",
+      "admin_level": "region",
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": -21.913085,
+        "south": 63.2959374,
+        "east": -17.3029904,
+        "north": 64.8622221
+      },
+      "bbox_with_margin": {
+        "west": -22.07,
+        "south": 63.14,
+        "east": -17.15,
+        "north": 65.02
+      },
+      "hms_points_in_margin_box": 90369,
+      "boundary_sha256": "fa428e05f7fdfb7db38ae1db6a5048d2f05953f1f9c815cce00c3fb8b5302aa7",
+      "layers": "country_layers",
+      "boundary_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISL/ADM1/geoBoundaries-ISL-ADM1.geojson"
+    }
+  ],
+  "pilot": {
+    "map_id": "eu-is",
+    "source": "packaging/europe-countries.json at 7abe0b4, eu-is plus the unrounded margin from packaging/build_packs.py",
+    "bbox": {
+      "west": -25.85,
+      "south": 62.6955,
+      "east": -12.2671,
+      "north": 67.6508
+    },
+    "input": "osm_extract",
+    "builder": "tools/build_places_region.py --region IS",
+    "verified": "opened: scratch run with pyosmium 4.4.0. SQLite quick_check passed for both. No full map pack or app test. The console reports candidates before INSERT OR IGNORE. Only Hvalbakur and Kolbeinsey fall outside country.bbox_with_margin among stored places.",
+    "places": 2981,
+    "places_sqlite_bytes": 520192,
+    "pois": 2117,
+    "national_sqlite_bytes": 225280,
+    "scope": "Place finder and help points only. No streets, address search, new classes, terrain, other layers or publication in the first PR.",
+    "poi_candidates": 2118
+  },
+  "context": [
+    {
+      "title": "Country deep dive on the well-being economy: Iceland",
+      "url": "https://www.government.is/library/01-Ministries/Prime-Ministrers-Office/WHO00082_WELLBEING_ECONOMY_AW_WEB.pdf",
+      "verified": "opened"
+    },
+    {
+      "title": "Facts about Iceland | Nordic cooperation",
+      "url": "https://www.norden.org/en/information/facts-about-iceland",
+      "verified": "opened"
+    },
+    {
+      "title": "Population 1 January 2026 - Statistics Iceland",
+      "url": "https://www.statice.is/publications/news-archive/inhabitants/population-1-january-2026/",
+      "verified": "opened"
+    },
+    {
+      "title": "A change to the regional classification - Statistics Iceland",
+      "url": "https://statice.is/publications/news-archive/inhabitants/a-change-to-the-regional-classification/",
+      "verified": "opened"
+    },
+    {
+      "title": "112 - The Icelandic emergency hotline",
+      "url": "https://www.112.is/en/112",
+      "verified": "opened"
+    },
+    {
+      "title": "Ný Náttúrufræðistofnun tekur til starfa í dag | Náttúrufræðistofnun",
+      "url": "https://www.natt.is/is/frettir/2024/07/ny-natturufraedistofnun-tekur-til-starfa-i-dag",
+      "verified": "opened"
+    },
+    {
+      "title": "Base map data | Náttúrufræðistofnun",
+      "url": "https://www.natt.is/en/resources/geospatial-data/base-map-data",
+      "verified": "opened"
+    },
+    {
+      "title": "Data download | Náttúrufræðistofnun",
+      "url": "https://www.natt.is/en/resources/open-data/data-download",
+      "verified": "opened"
+    },
+    {
+      "title": "Niðurhal gagna",
+      "url": "https://atlas.lmi.is/heikir-html/download",
+      "verified": "opened"
+    },
+    {
+      "title": "Ný uppfærsla á hæðarlíkani af Íslandi | Náttúrufræðistofnun",
+      "url": "https://www.natt.is/is/frettir/2021/09/ny-uppfaersla-haedarlikani-af-islandi",
+      "verified": "opened"
+    },
+    {
+      "title": "Staðfangaskrá | Húsnæðis- mannvirkja- og skipulagsstofnun",
+      "url": "https://hms.is/gogn-og-maelabord/grunngogntilnidurhals/stadfangaskra",
+      "verified": "opened"
+    },
+    {
+      "title": "Skráning staðfanga | Húsnæðis- mannvirkja- og skipulagsstofnun",
+      "url": "https://hms.is/fyrir-fagadilaa/skipulags--ogeda-byggingarfulltrui/skraning-stadfanga",
+      "verified": "opened"
+    },
+    {
+      "title": "Nýjar útgáfur af ÍslandsDEM hæðarlíkaninu | Náttúrufræðistofnun",
+      "url": "https://www.natt.is/is/frettir/2020/10/nyjar-utgafur-af-islandsdem-haedarlikaninu",
+      "verified": "opened"
+    }
+  ]
+}
